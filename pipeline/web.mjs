@@ -6,7 +6,7 @@ import { root, save, sortedAreas } from './data.mjs'
 const out=join(root,'dist')
 mkdirSync(out,{recursive:true})
 for(const path of ['index.html','atlas.css']) copyFileSync(join(root,'app',path),join(out,path))
-const licenses=[]
+const licenses=[readFileSync(join(root,'licenses/CDLA-Permissive-2.0.txt'),'utf8')]
 for(const [font,dir,name] of [['manrope','@fontsource-variable','manrope'],['fraunces','@fontsource-variable','fraunces'],['plex','@fontsource','ibm-plex-mono']]) {
   const src=join(root,'node_modules',dir,name)
   const weight=font==='plex'?'400':'wght'

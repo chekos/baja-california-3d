@@ -17,6 +17,17 @@ terrain and other sources listed with the place.
 
 Map: [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), data under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 
+## Supplemental building outlines
+
+Where a source manifest lists Microsoft, untagged areas also use clipped
+[Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints).
+The [CDLA Permissive 2.0 agreement](licenses/CDLA-Permissive-2.0.txt) must
+accompany shared data. This repository includes the license text and the
+web and offline builds include it in their notices. No source imagery is
+distributed. The atlas omits overlaps with existing buildings and street
+centerlines. Footprints are machine detections and may have errors.
+The combined database is provided under ODbL 1.0. Keep both notices.
+
 ## Terrain
 
 [Mapzen Terrain Tiles, Skadi](https://github.com/tilezen/joerd/blob/master/docs/formats.md)

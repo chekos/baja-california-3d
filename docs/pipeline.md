@@ -29,6 +29,10 @@ Fetch optional upstream tools with `.venv/bin/python pipeline/setup.py oc mx`. T
 
 ### Refresh an area
 
+In areas with sparse building coverage, `footprintTiles` selects Mexico's zoom 9 quadkeys from the [Microsoft open dataset](https://github.com/microsoft/GlobalMLBuildingFootprints). Each versioned release file is pinned in `pipeline/versions.json`. The capture uses full OSM building coverage before adding this layer. It skips multi-ring and invalid detections, areas below 12 m², offshore or cross-window polygons, overlaps with mapped buildings, field and fountain exclusions, road centerlines, and duplicate detections. Where two detections overlap it prefers the larger one. The `localExclusions` field counts failures inside a coarse 500 m margin, with the first applicable exclusion recorded.
+
+`ml.json.gz` preserves its own layer. IDs starting with `m` concatenate a nine-digit quadkey with a one-based eight-digit row number in the precise pinned Mexican release. Look up licenses per layer in the manifest and retain the complete [data agreement](../licenses/CDLA-Permissive-2.0.txt). A negative or absent source height supplies no value.
+
 The checked-in snapshots are the durable input. The statewide PBF rotates. `pipeline/setup.py osm` checks its SHA-256 and rejects silent changes. To process a new epoch, review the source license, replication time, checksum and feature changes in an isolated branch. Update `pipeline/versions.json`, then run the following with the place id you are working on.
 
 ```sh
@@ -45,7 +49,7 @@ Each authoring module exports a dictionary of model constructors indexed by stop
 
 ## Contributions
 
-Run `npm run opencities -- tijuana --receipt` after `npm run data`. The adapter sends only OSM ways, mapped tree nodes and terrain through the pinned upstream scene builder, then runs its GLB importer and per-place checker. It removes municipality-derived height multiples before that builder classifies floors. The builder can generate its own approximations, including unmeasured heights and trees. The generated `work/exports/opencities/<id>.patch` is a binary-safe Git diff restricted to one place. The command tests application against the pinned index without changing it. The Git tree of this atlas, receipts and build commands reproduce the diff. Running with the same OS, Git, Node and dependency versions avoids compression differences.
+Run `npm run opencities -- tijuana --receipt` after `npm run data`. The adapter sends OSM ways, mapped tree nodes and terrain through the pinned upstream scene builder. Where Microsoft footprints are present, it also uses the builder’s anonymous house list and includes the full CDLA text in the generated sources. The exporter leaves those heights to the engine. It prepares the initial scene, then runs its GLB importer and per-place checker. It removes municipality-derived height multiples before that builder classifies floors. The builder can generate its own approximations, including unmeasured heights and trees. The generated `work/exports/opencities/<id>.patch` is a binary-safe Git diff restricted to one place. The command tests application against the pinned index without changing it. The Git tree of this atlas, receipts and build commands reproduce the diff. Running with the same OS, Git, Node and dependency versions avoids compression differences.
 
 For a region, get agreement on an appropriate classification first. A cluster of settlements does not automatically satisfy the single-city rule. For any prospective submission, recheck the live directory, branches, open issues and pull requests, confirm approval to contact the project, update the tool pin if needed, review the tour and run the current upstream `npm run ready -- mx/<id>`. A successful file check alone does not establish page speed or visual fidelity.
 

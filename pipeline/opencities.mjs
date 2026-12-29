@@ -61,6 +61,20 @@ export function keepTrees(raw,points,area) {
   return out.subarray(0,i)
 }
 
+// Only the OSM ways go through the normal way importer. Non-OSM footprints
+// enter through buildScene's anonymous house list. The engine supplies its
+// own display estimates for missing heights. None of them become OSM IDs.
+export function extraOutlines(features,from) {
+  const result=[]
+  for (const [key,t,pts] of features.buildings) {
+    if (!t.ml || !key.startsWith('m')) continue
+    const ring=[]
+    for(let i=0;i<pts.length-2;i+=2)ring.push(from([pts[i]/2,pts[i+1]/2]))
+    if(ring.length>=3)result.push({ring})
+  }
+  return result
+}
+
 export async function exportPlace(area, input, models) {
   assert.equal(area.kind, 'city', 'A region needs explicit upstream review before a city or park classification')
   assert.equal(git(oc, ['rev-parse', 'HEAD']).toString().trim(), pin)
@@ -91,10 +105,11 @@ export async function exportPlace(area, input, models) {
     parts: [], ground: [...mapped, ...roads, ...features.ground.map(way), ...(area.coast ? features.coast.map(way) : [])],
     beyond: true
   }
+  const more = extraOutlines(features,from)
   const id = 'mx/' + area.id
   const center = flip(area.center), reach = area.reach
   const { scene, half, trees:rawTrees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills:modelGround(hills,area),
-    most: Math.min(44200, Math.max(26000, map.buildings.length)), looked: area.stops.map(s => flip(s.at)) })
+    more, most: Math.min(44200, Math.max(26000, map.buildings.length+more.length)), looked: area.stops.map(s => flip(s.at)) })
   terrainMask(scene,half,area.coast)
   const trees=keepTrees(rawTrees,features.trees??[],area)
   counts.trees=trees.length/6
@@ -119,6 +134,10 @@ export async function exportPlace(area, input, models) {
       { name: 'INEGI, Relieve continental, 2016', license: 'Libre uso de la información', url: 'https://www.inegi.org.mx/inegi/terminos.html', used: 'Terrain via Mapzen' }
     ]
   }
+  if(more.length) place.sources.push({
+    name: 'Microsoft Global ML Building Footprints', license: 'CDLA-Permissive-2.0',
+    url: versions.microsoft.source, used: 'Supplemental building outlines. License in SOURCES.md.'
+  })
   for (const stop of area.stops) facts[stop.osm] = { ...facts[stop.osm], name: stop.name }
   save(join(folder, 'place.json'), place)
   save(join(folder, 'scene.json'), JSON.stringify(scene))
@@ -145,6 +164,13 @@ export async function exportPlace(area, input, models) {
       notes: s.notes, credit: 'Baja California 3D', license: 'MIT'
     }, console.log)
   }
+  if(more.length) sources.push('## Supplemental building outlines', '',
+    'Microsoft Global ML Building Footprints. Only open data was used.',
+    'These detections exclude overlaps with mapped buildings and street centerlines.',
+    'Heights for these footprints are estimated by the engine. The upstream source does not provide verified heights.',
+    versions.microsoft.source,'',
+    ...manifest.extraLayers[0].releaseFiles.map(x=>'- '+x.url+' (SHA-256 '+x.sha256+')'), '',
+    readFileSync(join(root,'licenses/CDLA-Permissive-2.0.txt'),'utf8'))
   save(join(folder, 'SOURCES.md'), sources.join('\n'))
   save(join(folder, 'LESSONS.md'), '# ' + area.name + '\n\n' + area.lesson + '\n')
   // No tracked file in the upstream checkout is edited. Only the generated city can enter the patch.

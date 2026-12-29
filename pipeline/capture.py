@@ -224,6 +224,14 @@ def capture(place, dest):
                "candidates": candidates, "features": {k: len(v) for k, v in features.items()
                                                      if k != "coverage"},
                "artifacts": [pack(dest / "osm.json.gz", features), pack(dest / "terrain.json.gz", hills)]}
+    if place.get("footprintTiles"):
+        from footprints import collect
+        if candidates > len(features["buildings"]):
+            raise ValueError("Use all mapped buildings before adding supplementary detections")
+        to, _ = projection(place["center"])
+        extra, layer = collect(place, features, to, (*sw, *ne))
+        receipt["extraLayers"] = [layer]
+        receipt["artifacts"].append(pack(dest / "ml.json.gz", extra))
     (dest / "manifest.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))
 

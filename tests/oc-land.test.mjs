@@ -3,7 +3,13 @@ import { join } from 'node:path'
 import { root, digest, json, sortedAreas } from '../pipeline/data.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { terrainMask, keepTrees, modelGround } from '../pipeline/opencities.mjs'
+import { terrainMask, keepTrees, modelGround, extraOutlines } from '../pipeline/opencities.mjs'
+
+test('unidentified detections go into the anonymous house list without implied heights or fake OSM ids',()=>{
+  const square=[0,0, 2,0, 2,2, 0,2, 0,0]
+  const rows=[['w1',{height:8},square],['m2',{ml:true,height:7},square]]
+  assert.deepEqual(extraOutlines({buildings:rows},xy=>xy),[{ring:[[0,0],[1,0],[1,1],[0,1]]}])
+})
 
 test('drape roads over an inland heightfield even without a coastline',()=>{
   const scene={land:[],hills:{half:3360}}

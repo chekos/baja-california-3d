@@ -44,6 +44,18 @@ export function source(area, folder = join(root, 'sources', area.id)) {
   assert.equal(hills.half, Math.round(1.05 * area.reach))
   assert.ok(hills.steps.every(Number.isInteger) && Number.isFinite(hills.low))
   assert.ok(features.buildings?.length && features.roads?.length, 'Empty capture')
+  assert.equal(features.buildings.length,manifest.features.buildings)
+  if (area.footprintTiles) {
+    const layer = manifest.extraLayers[0]
+    assert.equal(layer.license,versions.microsoft.license)
+    assert.equal(layer.url,versions.microsoft.source)
+    assert.deepEqual(layer.releaseFiles,area.footprintTiles.map(quadkey=>({quadkey,...versions.microsoft.mexico[quadkey]})))
+    const ml = read('ml')
+    assert.equal(ml.length,layer.count)
+    assert.ok(ml.every(([id,t])=>t.ml && area.footprintTiles.includes(id.slice(1,10))))
+    assert.equal(ml.filter(([,t])=>t.height).length,layer.positiveHeights)
+    features.buildings = features.buildings.concat(ml)
+  }
   if (area.context) {
     const context=json(join(folder,'context.json'))
     assert.equal(context.osm.sha256,manifest.osm.sha256)
