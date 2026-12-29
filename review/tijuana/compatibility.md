@@ -6,6 +6,8 @@ The [five stops](README.md) pass the local browser review. The [hardware and sof
 
 ## OpenCities
 
+**Submission on hold.** [Another contributor claimed this place](https://github.com/william-wei-zhu/opencities/issues/1291) after the independent review. See the [cross-project check](../../contributions/opencities/README.md). Keep the export for inspection only.
+
 The [patch receipt](opencities.json) gives the exact file list and digest. The prepared diff contains only files under `places/mx/tijuana/`. It was built by upstream revision [1fa64e2](https://github.com/william-wei-zhu/opencities/tree/1fa64e24ff311b095699b372ec57b5050f212b74). Rechecking it in a detached local worktree incorporating [5ebfd7c](https://github.com/william-wei-zhu/opencities/tree/5ebfd7c28645ceb34de2ef5cf8a122fd2f37b4ff) left its contents intact. Neither checkout was pushed.
 
 - The upstream checker and Git application check passed. The upstream exporter retained 29,870 buildings and 2,938 mapped trees. Its own estimation rules add trees and estimate 1,288 building heights. The independent viewer preserves unknown height as null.

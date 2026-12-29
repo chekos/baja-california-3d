@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "checkpoints": [
+    {
+      "id": "pipeline",
+      "branch": "atlas/baja-01-pipeline",
+      "commit": "177e93f171119e3cb2df8b1a94f91695309ab41b"
+    },
+    {
+      "id": "tijuana",
+      "branch": "atlas/baja-02-tijuana",
+      "commit": "7268f1509826d5faacc543a3cb3a1fd308165eb9",
+      "patchBranch": "atlas/oc-tijuana",
+      "patchCommit": "64c155c4f198502ebd6c705698f4a569061d93d1"
+    },
+    {
+      "id": "mexicali",
+      "branch": "atlas/baja-03-mexicali",
+      "commit": "01ec4238f4f61dea5f27dab58c05866b0e015bc6",
+      "patchBranch": "atlas/oc-mexicali",
+      "patchCommit": "40b74e0d902839ed75f72f84eb99cfe4bb57aa30"
+    },
+    {
+      "id": "ensenada",
+      "branch": "atlas/baja-04-ensenada",
+      "commit": "efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5",
+      "patchBranch": "atlas/oc-ensenada",
+      "patchCommit": "c437c40c520f223cb21a3132b3cdc768fad71aba"
+    },
+    {
+      "id": "playas-de-rosarito",
+      "branch": "atlas/baja-05-playas-de-rosarito",
+      "commit": "3b47d6b9585772e1a0bbe9cb7c372253eeac8386",
+      "patchBranch": "atlas/oc-playas-de-rosarito",
+      "patchCommit": "eec4a1ad4088e11a69ed4c06fd49d0d60098c7ca"
+    },
+    {
+      "id": "valle-de-guadalupe",
+      "branch": "atlas/baja-06-valle-de-guadalupe",
+      "commit": "bfcbce4f9bedcd1a732a882c65a55ba4ce53e53f"
+    }
+  ]
+}
