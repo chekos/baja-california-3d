@@ -139,3 +139,63 @@ test('Phone guide matches the reviewed app and every stop has a target and an im
   assert.ok(g.pdf.internalLinks>=g.pdf.mapLinks*2)
   assert.ok(g.pdf.distinctURLs>=stops*3)
 })
+
+test('GIS receipt ties every feature count and raster to the assessed map snapshots',()=>{
+  const data=read('exchange'), gis=read('gis')
+  assert.equal(hash(join(folder,'exchange.json')),gis.exchangeSha256)
+  assert.equal(data.catalogSha256,read('guide').catalogSha256)
+  assert.equal(data.crs,'OGC:CRS84')
+  assert.deepEqual(data.axes,['longitude','latitude'])
+  const heights={tag:0,levels:0,municipal:0,ml:0,unknown:0}
+  let n=0, cells=0
+  for(const [name,info] of Object.entries(data.layers)) {
+    assert.equal(info.count,gis.layers[name])
+    assert.equal(info.count,Object.values(info.byArea).reduce((a,b)=>a+b,0))
+    assert.equal(info.count,Object.values(info.geometry).reduce((a,b)=>a+b,0))
+    n+=info.count
+  }
+  for(const a of places) {
+    const path=join(root,'review',a.id,'assets.json')
+    assert.equal(data.receipts[a.id],hash(path))
+    const {stats}=json(path)
+    for(const [k,v] of Object.entries(stats.heights)) heights[k]+=v
+    for(const [name,k] of Object.entries({huellas:'footprints',arboles:'mappedTrees',paradas:'models',vialidades:'roads'})) {
+      assert.equal(data.layers[name].byArea[a.id]??0,stats[k])
+    }
+    const grid=gis.terrain[a.id]
+    assert.equal(grid.samples,grid.size[0]*grid.size[1])
+    assert.deepEqual([grid.min_m,grid.max_m],[stats.relief.min,stats.relief.max])
+    cells+=grid.samples
+  }
+  assert.equal(n,gis.features)
+  assert.equal(cells,gis.rasterCells)
+  assert.deepEqual(heights,gis.heightMethods)
+  assert.equal(data.repairs.count,Object.values(data.repairs.byArea).reduce((a,b)=>a+b,0))
+  assert.ok(data.repairs.withNonArea<=data.repairs.count)
+})
+
+test('GIS stop points are ordered and carry the exact published heights, evidence links and relative GLB paths',()=>{
+  const file=join(folder,'paradas.geojson')
+  assert.equal(hash(file),read('exchange').layers.paradas.sha256)
+  const layer=json(file)
+  assert.equal(layer.type,'FeatureCollection')
+  assert.equal(layer.license,'https://opendatacommons.org/licenses/odbl/1-0/')
+  let index=0
+  for(const area of places) {
+    for(const [offset,s] of area.stops.entries()) {
+      const point=layer.features[index++], p=point.properties
+      assert.equal(point.id,area.id+'/'+s.id)
+      assert.equal(p.uid,point.id)
+      assert.equal(p.name,s.name)
+      assert.equal(p.area_kind,area.kind)
+      assert.equal(p.stop_order,offset+1)
+      assert.equal(p.published_m,s.measuredHeight??null)
+      assert.equal(p.height_source,s.heightSource??null)
+      assert.equal(p.reference,s.sources[0])
+      assert.equal(p.osm_id,s.osm)
+      assert.deepEqual(point.geometry,{type:'Point',coordinates:s.at})
+      for(const level of ['lod0','lod1'])assert.equal(p[level],'data/'+point.id+'/'+level+'.glb')
+    }
+  }
+  assert.equal(index,layer.features.length)
+})
