@@ -1,3 +1,5 @@
+button,select{-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.9)}
 @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(./manrope.woff2) format("woff2")}
 @font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(./fraunces.woff2) format("woff2")}
 @font-face{font-family:Plex;font-style:normal;font-weight:400;font-display:swap;src:url(./plex.woff2) format("woff2")}

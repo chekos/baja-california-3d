@@ -55,8 +55,12 @@ export function block(rows, base, mat) {
   geometry.computeBoundingSphere()
   const natural=new BufferAttribute(new Uint8Array(ordinary),3,true)
   const classified=new BufferAttribute(new Uint8Array(data),3,true)
+  // Vertex assembly needs ordinary JS arrays only during triangulation.
+  // Free their backing stores before the per-tile event handlers can retain them.
+  p.length=normal.length=ordinary.length=data.length=ix.length=0
   geometry.setAttribute('color',natural)
   const mesh=new Mesh(geometry,mat)
+  mesh.userData.alternateColors=[natural,classified]
   mesh.userData.setColor=visible=>geometry.setAttribute('color',visible?classified:natural)
   mesh.userData.lookup=face=>spans.find(s=>s[0]>face)?.[1]
   mesh.receiveShadow=true

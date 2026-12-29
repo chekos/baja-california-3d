@@ -22,6 +22,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     ctx.setTransform(ratio,0,0,ratio,0,0)
     ctx.clearRect(0,0,w,h)
     ctx.drawImage(artwork(shade),...at(-extent,-extent),extent*span*2,extent*span*2)
+    const labels=[],dots=land.anchors.map(({x,z})=>at(x,z))
     for(let i of [...land.anchors.keys()].filter(i=>i!==focus).concat([focus])) {
       const anchor=land.anchors[i]
       const [px,py]=at(anchor.x,anchor.z),picked=i===focus
@@ -36,9 +37,14 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
         const text=anchor.stop.name, tw=ctx.measureText(text).width+20
         const a=clamp(px-tw/2,6,Math.max(7,w-tw-6))
         if(px<0||px>w||py<0||py>h)continue
+        const y=[py+19,py-43].find(y=> y>4 && y+24<h &&
+          !dots.some(([x,z])=>x>a-16&&x<a+tw+16&&z>y-15&&z<y+39) &&
+          !labels.some(([x,z,width])=>x+width>a-4&&x<a+tw+4&&z+24>y-4&&z<y+28))
+        if(y===undefined)continue
+        labels.push([a,y,tw])
         ctx.fillStyle='#fffaf0'
-        ctx.beginPath();ctx.roundRect(a,py+19,tw,24,5);ctx.fill()
-        ctx.fillStyle='#1b3a39';ctx.fillText(text,a+tw/2,py+31)
+        ctx.beginPath();ctx.roundRect(a,y,tw,24,5);ctx.fill()
+        ctx.fillStyle='#1b3a39';ctx.fillText(text,a+tw/2,y+12)
       }
     }
     location(land.from(...origin),0,1/span)

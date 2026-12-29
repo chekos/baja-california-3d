@@ -9,14 +9,14 @@
     "guessed": 1288,
     "sections": 18,
     "bridges": 465,
-    "trees": 2602,
-    "mappedTrees": 0
+    "trees": 5498,
+    "mappedTrees": 2938
   },
   "graphicsBytes": 56558742,
   "graphicsLimit": 250000000,
-  "openingBytes": 1243397,
-  "patchBytes": 4744150,
-  "sha256": "dc80cf026a2aee1fae3d1de303003e454dc381be957c802c813b40ca7482556a",
+  "openingBytes": 1258010,
+  "patchBytes": 4762116,
+  "sha256": "1bc0fbd8e495c748c6471c18b9e2416f82ad0747fc9705b343e0d7836fb24384",
   "files": [
     "places/mx/tijuana/LESSONS.md",
     "places/mx/tijuana/SOURCES.md",

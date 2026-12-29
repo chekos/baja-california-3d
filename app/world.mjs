@@ -75,6 +75,7 @@ function geometryBytes(scene) {
     const g=node.geometry
     for(const attr of Object.values(g.attributes)) arrays.add(attr.array.buffer)
     if(g.index) arrays.add(g.index.array.buffer)
+    for(const attr of node.userData.alternateColors??[]) arrays.add(attr.array.buffer)
     for(const attr of [node.instanceMatrix,node.instanceColor]) if(attr) arrays.add(attr.array.buffer)
   })
   return Array.from(arrays).reduce((sum,a)=>sum+a.byteLength,0)
