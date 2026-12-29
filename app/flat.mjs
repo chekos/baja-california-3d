@@ -1,4 +1,4 @@
-import { clamp,mapArtwork } from './map.mjs'
+import { clamp,mapArtwork,contains } from './map.mjs'
 
 // North-up overview and a usable tour on computers without WebGL 2.
 export function makeFlat({canvas,map,land,select,location,inspect}) {
@@ -47,6 +47,15 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
         ctx.fillStyle='#1b3a39';ctx.fillText(text,a+tw/2,y+12)
       }
     }
+    const length=[10,20,50,100,200,500,1000,2000,5000,10000].filter(m=>m*span<=94).at(-1)??5
+    const bar=length*span,x=20,y=h-40
+    ctx.fillStyle='#fbf8f0e8'
+    ctx.beginPath();ctx.roundRect(x-8,y-21,Math.max(56,bar+16),35,6);ctx.fill()
+    ctx.fillStyle=ctx.strokeStyle='#173d39'
+    ctx.font='500 11px Plex, monospace';ctx.textAlign='left'
+    ctx.fillText(length>=1000?length/1000+' km':length+' m',x,y-9)
+    ctx.beginPath();ctx.lineWidth=1.5;ctx.moveTo(x,y-1);ctx.lineTo(x,y+4)
+    ctx.lineTo(x+bar,y+4);ctx.lineTo(x+bar,y-1);ctx.stroke()
     location(land.from(...origin),0,1/span)
   }
   function move(x,z) {
@@ -70,7 +79,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     const [x,z]=from(e.clientX-rect.left,e.clientY-rect.top)
     const closest=land.anchors.map((a,i)=>[Math.hypot(a.x-x,a.z-z)*span,i]).sort((a,b)=>a[0]-b[0])[0]
     if(closest[0]<22)select(closest[1])
-    else inspect(null,x,z)
+    else inspect(map.buildings.findLast(row=>contains(row[4],x,z)),x,z)
   })
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0018))},{passive:false})
   new ResizeObserver(render).observe(canvas)

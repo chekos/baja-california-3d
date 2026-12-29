@@ -54,6 +54,17 @@ export function terrain(map, area) {
   return {n,original,field,height,sample,anchors,to,from,step}
 }
 
+// Even/odd point inclusion in an absolute half-metre ring.
+export function contains(pts,x,z) {
+  const u=x*2,v=-z*2
+  let inside=false
+  for(let i=0,j=pts.length-2;i<pts.length;j=i,i+=2) {
+    const a=pts[i+1],b=pts[j+1]
+    if((a>v)!==(b>v)&&u<(pts[j]-pts[i])*(v-a)/(b-a)+pts[i])inside=!inside
+  }
+  return inside
+}
+
 export function path(ctx,coords) {
   ctx.beginPath()
   ctx.moveTo(coords[0]/2, -coords[1]/2)

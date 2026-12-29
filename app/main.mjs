@@ -1,4 +1,4 @@
-import { terrain, heightKey, pretty, clamp } from './map.mjs'
+import { terrain, heightKey, pretty, clamp, contains } from './map.mjs'
 import { makeFlat } from './flat.mjs'
 import { createWorld } from './world.mjs'
 
@@ -43,8 +43,10 @@ async function file(name) {
     }
     return bytes.buffer
   }
-  const response=await fetch('./'+name)
+  const model=name.endsWith('.glb')
+  const response=await fetch('./'+name+(model?'.bin':''))
   if(!response.ok) throw Error(name+' · '+response.status)
+  if(model)return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   return response.arrayBuffer()
 }
 const read=async name=>JSON.parse(new TextDecoder().decode(await file(name)))
@@ -137,7 +139,7 @@ async function init() {
       if(!$('way').hidden)$('way').href='https://www.openstreetmap.org/way/'+id.slice(1)
     } else {
       $('way').hidden=true
-      desc=(Math.abs(x)>area.reach||Math.abs(z)>area.reach)?'Fuera de la ventana del mapa':
+      desc=(Math.abs(x)>area.reach||Math.abs(z)>area.reach||map.coverage&&!contains(map.coverage,x,z))?'Fuera de la ventana del mapa':
         'Relieve de referencia · '+Math.round(land.sample(x,z))+' m s. n. m.'
     }
     $('kind').textContent=kind
@@ -267,7 +269,7 @@ async function init() {
     row('h3','Gira y acerca')
     row('p','En 3D, arrastra para girar. Desliza con dos dedos o con el botón derecho para mover el centro. Usa la rueda, dos dedos o los botones de zoom para acercarte.')
     row('h3','Recorre la ciudad')
-    row('p','Elige una parada en el recorrido. En el mapa, toca un número para abrir la vista correspondiente. En 3D, toca un edificio para consultar su altura o el suelo para conocer su elevación.')
+    row('p','Elige una parada en el recorrido. En el mapa, toca un número para abrir la vista correspondiente. Toca un edificio para consultar su altura o el suelo para conocer su elevación.')
     row('h3','Teclado')
     row('p','Con el mapa enfocado, usa las flechas para moverte, A y D para girar, + y − para acercar o alejar y 0 para volver al encuadre. Las teclas 1 a 5 eligen una parada. Esc cierra una ficha.')
     if(!world)row('p','Esta sesión usa la vista 2D. Para ver las maquetas, abre la página con WebGL 2 habilitado.')

@@ -103,7 +103,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   const controls=new OrbitControls(camera,canvas)
   controls.screenSpacePanning=false
   controls.minDistance=7
-  controls.maxDistance=area.reach*4.45
+  controls.maxDistance=area.reach*7.8
   controls.maxPolarAngle=rad(102)
   controls.minPolarAngle=rad(.01)
   controls.rotateSpeed=.62
@@ -260,7 +260,9 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       target.clone().add(new T.Vector3(Math.sin(delta)*Math.cos(rad(pitch)),Math.sin(rad(pitch)),-Math.cos(delta)*Math.cos(rad(pitch))).multiplyScalar(d))
     if(view==='general') {
       target.set(0,land.height(0,0),0)
-      eye.copy(target).add(new T.Vector3(.23,2.12,1.54).multiplyScalar(map.reach*fit))
+      const extent=Math.max(1,.99/camera.aspect)
+      eye.copy(target).add(new T.Vector3(.22,2.92,2.25).multiplyScalar(map.reach*extent))
+      target.z+=.105*map.reach
     }
     return {target,eye}
   }

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { MeshLambertMaterial } from 'three'
 import { block } from '../app/buildings.mjs'
-import { sampler, frame, terrain } from '../app/map.mjs'
+import { sampler, frame, terrain, contains } from '../app/map.mjs'
 
 test('north-first samples and world axes',()=>{
   const f=frame({center:[-117,32]})
@@ -20,6 +20,14 @@ test('do not alter source elevations when preparing a landmark foundation',()=>{
   assert.equal(data.sample(-2,-2),20)
   assert.equal(data.height(-2,-2),24)
   assert.equal(data.anchors[0].y,24)
+})
+
+test('identify a footprint in both winding directions and keep south positive',()=>{
+  const polygon=[-4,8,4,8,4,16,-4,16,-4,8]
+  assert.ok(contains(polygon,0,-6))
+  assert.equal(contains(polygon,0,6),false)
+  assert.equal(contains(polygon,-3,-6),false)
+  assert.ok(contains([-4,8,-4,16,4,16,4,8],0,-6))
 })
 
 test('indexed wall and roof faces retain their original map record',()=>{

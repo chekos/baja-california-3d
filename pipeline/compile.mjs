@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib'
 import { join, resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -70,7 +71,9 @@ async function models(area, out) {
         panels[n] = cls
       }
       save(path, result.bytes)
-      levels.push({ ...record(path), triangles: result.triangles, boundsM: result.box, errors: issues.numErrors, warnings: issues.numWarnings })
+      const compressed = path + '.bin'
+      save(compressed, gzipSync(result.bytes, { level: 9 }))
+      levels.push({ ...record(path), web: record(compressed), triangles: result.triangles, boundsM: result.box, errors: issues.numErrors, warnings: issues.numWarnings })
     }
     const meta = { version: 1, id: s.id, name: s.name, city_id: 'baja-' + area.id,
       center: s.at, author: 'chekos', license: 'MIT', units: 'm', up: 'Y', base_y: 0,
@@ -97,6 +100,8 @@ export async function compile(area) {
   const bytes = record(mapFile)
   const initial = bytes.bytes + assets.reduce((n, asset) => n + asset.levels[0].bytes, 0)
   assert.ok(initial < 10000000)
+  const transfer = bytes.bytes + assets.reduce((n, asset) => n + asset.levels[0].web.bytes, 0)
+  const firstStop = transfer + (assets[0]?.levels[1].web.bytes ?? 0)
   const receipt = { version: 1, id: area.id, checked: area.checked, bbox: manifest.bbox,
     ...(manifest.context && { context:manifest.context }),
     attribution: {
@@ -113,14 +118,14 @@ export async function compile(area) {
       ]
     },
     sources: record(join(root, 'sources', area.id, 'manifest.json')), credits: [...geoCredit, ...(area.dataSources ?? [])],
-    index: record(join(root, 'places', area.id + '.json')), stats, map: bytes, baseAndLOD0Bytes: initial, assets }
+    index: record(join(root, 'places', area.id + '.json')), stats, map: bytes, baseAndLOD0Bytes: initial, webBaseBytes: transfer, webFirstStopBytes: firstStop, assets }
   save(join(out, 'receipt.json'), receipt)
   if (process.argv.includes('--receipts')) {
     save(join(root, 'review', area.id, 'assets.json'), receipt)
     save(join(root, 'contributions/mexico-3d', 'baja-' + area.id + '.draft.json'), registry(area, stats))
   }
   console.log(area.id, stats.footprints, 'footprints,', stats.roads, 'road segments,', initial, 'bytes including LOD0')
-  return { ...area, stats, bbox: manifest.bbox, revision: bytes.sha256.slice(0, 12), dataBytes: initial,
+  return { ...area, stats, bbox: manifest.bbox, revision: bytes.sha256.slice(0, 12), dataBytes: transfer,
     date: manifest.osm.asOf.slice(0, 10) }
 }
 

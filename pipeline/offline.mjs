@@ -2,7 +2,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { gzipSync } from 'node:zlib'
 import { digest, root, save } from './data.mjs'
 
 const read = name => readFileSync(join(root, 'dist', name))
@@ -18,7 +17,7 @@ for (const area of catalog) {
   for (const stop of area.stops) if (stop.model) {
     for (const level of [0, 1]) {
       const name = directory + stop.id + '/lod' + level + '.glb'
-      archive[name] = encode(gzipSync(read(name), { level: 9 }))
+      archive[name] = encode(read(name + '.bin'))
     }
   }
 }

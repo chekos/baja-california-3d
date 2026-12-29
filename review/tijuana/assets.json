@@ -111,6 +111,8 @@
     "sha256": "0d20c718f4aaf2ae6133bdf6211952e558742600b9b357beb70410fa7c6a0493"
   },
   "baseAndLOD0Bytes": 2434282,
+  "webBaseBytes": 1849255,
+  "webFirstStopBytes": 2080321,
   "assets": [
     {
       "version": 1,
@@ -172,6 +174,11 @@
           "file": "lod0.glb",
           "bytes": 170920,
           "sha256": "dbb24cff57729ca24659bed4589f672c1ea4b00ddca263cdfa45a0c2dafebfe6",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 35164,
+            "sha256": "05673bc4da29502d74e8b23ee7e869e90809eb849a35b5e5bc85dcdc9c466404"
+          },
           "triangles": 2984,
           "boundsM": [
             [
@@ -192,6 +199,11 @@
           "file": "lod1.glb",
           "bytes": 880864,
           "sha256": "9277c192f968138df8b58587d60f0c7fce79b4acf3e9756916d8df5952f6501a",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 231066,
+            "sha256": "45b24e95e33e7bb333c3a0b02261c721eb83f268222f5457fa2283737c61abb9"
+          },
           "triangles": 21200,
           "boundsM": [
             [
@@ -258,6 +270,11 @@
           "file": "lod0.glb",
           "bytes": 124132,
           "sha256": "a4e930a23f6ebbdd24815ccc7d959cec504f523e0761e6c48e92b8ef102e793b",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 22651,
+            "sha256": "c6b74e9e362453ef8f8c742af011f1bbf96609e23b13ea5e5cb4c631f889de5b"
+          },
           "triangles": 1944,
           "boundsM": [
             [
@@ -278,6 +295,11 @@
           "file": "lod1.glb",
           "bytes": 584620,
           "sha256": "1f3f87803cb3cae87262b50cf68afe0e0de37cc630358399d7d2ffa3147f5ed5",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 113893,
+            "sha256": "00c81329d1d9ed8cccc27dfa4f01b8f5f28d15235cf2bd9db06db1d27e36f654"
+          },
           "triangles": 10884,
           "boundsM": [
             [
@@ -345,6 +367,11 @@
           "file": "lod0.glb",
           "bytes": 141124,
           "sha256": "55ca2c4fb807bbe78ac5792ada71d997b48891893645bbccbef6989f66519ac5",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 22422,
+            "sha256": "111e50bf9fb2ac5992f5182c7205b0947616fe7a5523f79a1d353ed86d2e6058"
+          },
           "triangles": 1948,
           "boundsM": [
             [
@@ -365,6 +392,11 @@
           "file": "lod1.glb",
           "bytes": 573916,
           "sha256": "8b1e1ad627381a807e74e9ba4fcb4438ea14cf627e5fdd3471c2849206075cd5",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 109201,
+            "sha256": "f6de1ab10245779e56fb208992f985341592cbfe2844b129e6398e127e49350e"
+          },
           "triangles": 8588,
           "boundsM": [
             [
@@ -434,6 +466,11 @@
           "file": "lod0.glb",
           "bytes": 170024,
           "sha256": "0dee0d732aed42e78f0f9d7e0ed33413d8a0e41b630679424233821d4882da58",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 33853,
+            "sha256": "51b4b533cfb6e9b8c74fe5832ca8b7495fad3d60539d114beb75755d1cc41ecf"
+          },
           "triangles": 2524,
           "boundsM": [
             [
@@ -454,6 +491,11 @@
           "file": "lod1.glb",
           "bytes": 623164,
           "sha256": "16e3453a77a7aa571c579ddc740614a0ecc795d65e3438a9e9f57443539d383a",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 125922,
+            "sha256": "3187ffcd27b41cd5ebc9c8bca9329ee27762f6ce6b951954c372f4396b8efddc"
+          },
           "triangles": 9832,
           "boundsM": [
             [
@@ -528,6 +570,11 @@
           "file": "lod0.glb",
           "bytes": 120000,
           "sha256": "0f7b63c4f2e672d39570905e68adc158c6d64c644390e3452307c29e654c1638",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 27083,
+            "sha256": "16146861ad395f98d4d204156a8e2b9e142605b1c92fccc908bfa7b3bcf7f618"
+          },
           "triangles": 1872,
           "boundsM": [
             [
@@ -548,6 +595,11 @@
           "file": "lod1.glb",
           "bytes": 396672,
           "sha256": "9492f4c6bc8336a65cd988dd677e5baad66f42eb501562a746b8dfea3fd81e5f",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 95511,
+            "sha256": "39200024c761b30025b5a1fdfa060aa8bd936f90f8babfc629a8c35fd7d5376c"
+          },
           "triangles": 6620,
           "boundsM": [
             [
