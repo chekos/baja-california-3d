@@ -104,7 +104,7 @@ def extract(path, place):
     radius = round(reach * 2.2)
     core = 2 * reach
     limit = place.get("maxBuildings", 30000)
-    focuses = [to(*p["at"]) for p in place["stops"]]
+    focuses = [to(*p.get("sample", p["at"])) for p in place["stops"]]
     named = {wid for p in place["stops"] for wid in [p["osm"], *p.get("named", [])]}
     wanted = {wid for p in place["stops"] for wid in [p["osm"], *p.get("replace", [])]}
     rows = collections.defaultdict(list)

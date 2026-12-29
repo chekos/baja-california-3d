@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "id": "tijuana",
+  "checked": "2026-12-29",
+  "bbox": [
+    -117.056992,
+    32.492854,
+    -116.988808,
+    32.550346
+  ],
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+          "asOf": "2026-12-23T02:18:51Z",
+          "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N32W118",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W118.hgt.gz",
+            "sha256": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b"
+          },
+          {
+            "tile": "N32W117",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W117.hgt.gz",
+            "sha256": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 1346,
+    "sha256": "aeccc247f7fd84474e6251582e3a60dcd1541d174975d45fca0393fc868774c2"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA"
+  ],
+  "index": {
+    "file": "tijuana.json",
+    "bytes": 8287,
+    "sha256": "0be5757a16e0c87d7777bf9033cc58afebdf02f95cb3a859f545f6d8848e28e2"
+  },
+  "stats": {
+    "footprints": 29988,
+    "roads": 8798,
+    "heights": {
+      "tag": 518,
+      "levels": 187,
+      "municipal": 27933,
+      "ml": 0,
+      "unknown": 1350
+    },
+    "measuredBaseHeights": 0,
+    "models": 5,
+    "relief": {
+      "min": 9.9,
+      "p02": 14.2,
+      "median": 85.6,
+      "p98": 246,
+      "max": 288.5
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 1686932,
+    "sha256": "40ff4a6a206f096c4a4fadb75625b51aa176786cc7fdf40cb74ae9952c65cd12"
+  },
+  "baseAndLOD0Bytes": 2413132,
+  "assets": [
+    {
+      "version": 1,
+      "id": "cecut",
+      "name": "La Bola del CECUT",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0238672,
+        32.5300896
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Domo",
+        "2": "Concreto",
+        "3": "Piedra clara",
+        "4": "Muro de la fuente",
+        "5": "Bronce",
+        "6": "Cristal",
+        "7": "Vasos de la fuente",
+        "8": "El Cubo",
+        "9": "Celosía",
+        "10": "Juntas",
+        "11": "Jardín",
+        "12": "Entrada",
+        "13": "Explanada"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "CECUT, plano y memoria de instalaciones. Referencias visuales de El Randy y Omar Bárcena (CC BY 2.0), Chiko elektriko (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The model distinguishes the dome, its two arc-shaped fountain basins, lateral stairs, the hall, Museo de las Californias and El Cubo. Footprints and basin orientation follow OSM, spatial relationships follow the CECUT plan. The estimated shell spans about 36 m within a 44 m mapped footprint. The theatre screen is smaller. Heights and finishes are visual approximations. Still basin surfaces do not indicate active water jets.",
+      "references": [
+        "https://www.cecut.gob.mx/pdf/cartelera/febrero_2025.pdf#page=3",
+        "https://www.cecut.gob.mx/oit/pdf/rendicioncuentas_etapa1.pdf#page=75",
+        "https://commons.wikimedia.org/wiki/File:Cecut.jpg",
+        "https://commons.wikimedia.org/wiki/File:CECUT_9_-_Flickr_-_Arquitecto_Defecto.jpg",
+        "https://commons.wikimedia.org/wiki/File:El_Cubo_Tijuana_II.jpg",
+        "https://www.jornada.com.mx/2022/08/02/cultura/a04n1cul"
+      ],
+      "osm": [
+        "w32455876",
+        "w511176426",
+        "w685729073",
+        "w685729074",
+        "w546464907",
+        "w546464908"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 170920,
+          "sha256": "3675a6b4e23fd0e66a0fe9ad11e2a6db2f64b09866e4965224ae633d9d17ed8b",
+          "triangles": 2984,
+          "boundsM": [
+            [
+              -40.887,
+              0,
+              -85.668
+            ],
+            [
+              120.017,
+              30.86,
+              84.649
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 880868,
+          "sha256": "13b822f098875b6155039312805c5a830701df2fb402fcdcc2a7e47941c6269b",
+          "triangles": 21200,
+          "boundsM": [
+            [
+              -40.991,
+              0,
+              -85.668
+            ],
+            [
+              120.017,
+              30.86,
+              84.829
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "casa-de-la-cultura",
+      "name": "Casa de la Cultura",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0521083,
+        32.5318439
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Ladrillo",
+        "2": "Columnas",
+        "3": "Ventanas",
+        "4": "Marcos",
+        "5": "Cornisa",
+        "6": "Rejas",
+        "7": "Basamento",
+        "8": "Puerta",
+        "9": "Azotea"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "Sistema de Información Cultural, Secretaría de Cultura. Referencia visual de CesarBojorquez (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The former school in Altamira has an entrance facing the mapped north-east footpath. Brick wings, pale cornices, stairs and a central colonnade follow the frontal photograph. Heights, window grids and rear elevation are illustrative.",
+      "references": [
+        "https://sic.cultura.gob.mx/ficha.php?estado_id=2&table=centro_cultural&table_id=876",
+        "https://commons.wikimedia.org/wiki/File:Casa_de_la_Cultura_en_Tijuana..jpg"
+      ],
+      "osm": [
+        "w743075883"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 124132,
+          "sha256": "a4e930a23f6ebbdd24815ccc7d959cec504f523e0761e6c48e92b8ef102e793b",
+          "triangles": 1944,
+          "boundsM": [
+            [
+              -31.197,
+              0,
+              -32.448
+            ],
+            [
+              31.422,
+              16.04,
+              32.192
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 584620,
+          "sha256": "1f3f87803cb3cae87262b50cf68afe0e0de37cc630358399d7d2ffa3147f5ed5",
+          "triangles": 10884,
+          "boundsM": [
+            [
+              -31.197,
+              0,
+              -32.448
+            ],
+            [
+              31.422,
+              16.04,
+              32.192
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "torre-agua-caliente",
+      "name": "Torre de Agua Caliente",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0329709,
+        32.5225077
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Estuco",
+        "2": "Alero",
+        "3": "Teja",
+        "4": "Herrería",
+        "5": "Ventanas",
+        "6": "Mosaico",
+        "7": "Ocre",
+        "8": "Base",
+        "9": "Friso"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "Agencia Fronteriza de Noticias y Semanario ZETA. Referencia visual de Chiko elektriko (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "This is the 1988 replica at the sports hall of fame, distinct from the Minarete. The base follows the four arms of the mapped plan. Curved supports, arches, painted frieze, balconies and stepped eaves are visual estimates, including overall height.",
+      "references": [
+        "https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana",
+        "https://zetatijuana.com/2017/06/el-salon-de-la-fama/",
+        "https://commons.wikimedia.org/wiki/File:Torre_de_Agua_Caliente.jpg"
+      ],
+      "osm": [
+        "w972113425"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 141124,
+          "sha256": "55ca2c4fb807bbe78ac5792ada71d997b48891893645bbccbef6989f66519ac5",
+          "triangles": 1948,
+          "boundsM": [
+            [
+              -13.227,
+              0,
+              -13.227
+            ],
+            [
+              13.227,
+              21.75,
+              13.227
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 573916,
+          "sha256": "8b1e1ad627381a807e74e9ba4fcb4438ea14cf627e5fdd3471c2849206075cd5",
+          "triangles": 8588,
+          "boundsM": [
+            [
+              -13.295,
+              0,
+              -13.295
+            ],
+            [
+              13.295,
+              21.75,
+              13.295
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "las-torres",
+      "name": "Las Torres de Agua Caliente",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0071777,
+        32.5127157
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cristal azul",
+        "2": "Cristal plata",
+        "3": "Montante",
+        "4": "Esquinas",
+        "5": "Juntas",
+        "6": "Concreto",
+        "7": "Podio",
+        "8": "Vestíbulo",
+        "9": "Corona"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "The Skyscraper Center, fichas 49076 y 49075. Referencia visual de Scalif (CC BY-SA 3.0).",
+      "checked": "2026-12-29",
+      "notes": "Both buildings have a published architectural height of 89.9 m. This overrides conflicting 110 m tags on the two OSM ways. The center of the shared base bounds anchors both towers. The shared podium, faceted crowns, vertical fins and glazing are approximate. Only the two overall heights are documented.",
+      "references": [
+        "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+        "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
+        "https://commons.wikimedia.org/wiki/File:Tijuana_Twin_Towers.jpg"
+      ],
+      "osm": [
+        "w484667407",
+        "w413771906",
+        "w60788236"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 170024,
+          "sha256": "0dee0d732aed42e78f0f9d7e0ed33413d8a0e41b630679424233821d4882da58",
+          "triangles": 2524,
+          "boundsM": [
+            [
+              -130.649,
+              0,
+              -55.391
+            ],
+            [
+              130.645,
+              89.9,
+              55.4
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 623164,
+          "sha256": "16e3453a77a7aa571c579ddc740614a0ecc795d65e3438a9e9f57443539d383a",
+          "triangles": 9832,
+          "boundsM": [
+            [
+              -130.657,
+              0,
+              -55.411
+            ],
+            [
+              130.659,
+              89.9,
+              55.406
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "published",
+      "height_m": 89.9,
+      "height_source": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076"
+    },
+    {
+      "version": 1,
+      "id": "estadio-caliente",
+      "name": "Estadio Caliente",
+      "city_id": "baja-tijuana",
+      "center": [
+        -116.9932234,
+        32.5062006
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cancha",
+        "2": "Césped",
+        "3": "Líneas",
+        "4": "Banda",
+        "5": "Concreto",
+        "6": "Palcos",
+        "7": "Gradas",
+        "8": "Gradas oscuras",
+        "9": "Estructura",
+        "10": "Pantalla"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "Club Tijuana. Referencia visual de AnakTianshi (CC BY-SA 3.0).",
+      "checked": "2026-12-29",
+      "notes": "The field alignment, asymmetric stands and extended northern end follow separate OSM pitch, stadium and grandstand ways. Seat banks, light masts, aisles and stand heights are illustrative. No advertising or team insignia are reproduced.",
+      "references": [
+        "https://www.xolos.com.mx/mas/club/estadio",
+        "https://commons.wikimedia.org/wiki/File:Estadio_Caliente.JPG"
+      ],
+      "osm": [
+        "w415386530",
+        "w685700132",
+        "w1067732003",
+        "w1067732004",
+        "w224519515",
+        "w1067728914"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 120000,
+          "sha256": "0f7b63c4f2e672d39570905e68adc158c6d64c644390e3452307c29e654c1638",
+          "triangles": 1872,
+          "boundsM": [
+            [
+              -75.863,
+              0,
+              -91.294
+            ],
+            [
+              100.959,
+              40.5,
+              97.947
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 396672,
+          "sha256": "9492f4c6bc8336a65cd988dd677e5baad66f42eb501562a746b8dfea3fd81e5f",
+          "triangles": 6620,
+          "boundsM": [
+            [
+              -75.863,
+              0,
+              -92.245
+            ],
+            [
+              100.959,
+              40.5,
+              98.008
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}

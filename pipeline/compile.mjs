@@ -97,6 +97,19 @@ export async function compile(area) {
   const initial = bytes.bytes + assets.reduce((n, asset) => n + asset.levels[0].bytes, 0)
   assert.ok(initial < 10000000)
   const receipt = { version: 1, id: area.id, checked: area.checked, bbox: manifest.bbox,
+    attribution: {
+      sourceCode: 'MIT · see LICENSE',
+      modelGeometry: 'Original procedural studies, MIT. See each asset for reference authors and dimensions.',
+      referencePolicy: 'Citations only. No photographs, logos, basemap images or textures were embedded.',
+      layers: [
+        { name: 'Street lines, mapped polygons, masks and anchors', source: 'OpenStreetMap contributors',
+          license: 'ODbL-1.0', url: 'https://www.openstreetmap.org/copyright', extract: manifest.osm },
+        { name: 'Resampled Skadi elevations', source: geoCredit[1], tiles: manifest.terrain,
+          licenses: ['https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
+            'https://www.inegi.org.mx/inegi/terminos.html'] },
+        ...(manifest.extraLayers ?? [])
+      ]
+    },
     sources: record(join(root, 'sources', area.id, 'manifest.json')), credits: [...geoCredit, ...(area.dataSources ?? [])],
     index: record(join(root, 'places', area.id + '.json')), stats, map: bytes, baseAndLOD0Bytes: initial, assets }
   save(join(out, 'receipt.json'), receipt)

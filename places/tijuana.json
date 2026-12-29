@@ -155,8 +155,8 @@
       "district": "Agua Caliente",
       "osm": "w484667407",
       "at": [
-        -117.0076986,
-        32.5128115
+        -117.0071777,
+        32.5127157
       ],
       "replace": [
         "w413771906",
@@ -168,28 +168,32 @@
         19
       ],
       "focus": [
-        45,
+        -3.65,
         40,
-        11
+        0.6
       ],
       "pad": [
-        48,
-        9,
+        -0.75,
+        -1.5,
         127,
-        29,
+        30,
         -13
       ],
       "text": "Dos torres con esquinas recortadas comparten una base sobre el bulevar Agua Caliente. Las fichas arquitectónicas publican 89.9 m para cada una.",
       "measuredHeight": 89.9,
       "heightSource": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
       "credit": "The Skyscraper Center, fichas 49076 y 49075. Referencia visual de Scalif (CC BY-SA 3.0).",
-      "notes": "Both buildings have a published architectural height of 89.9 m. This overrides conflicting 110 m tags on the two OSM ways. The western Grand Hotel anchors the model. The shared podium, faceted crowns, vertical fins and glazing are approximate. Only the two overall heights are documented.",
+      "notes": "Both buildings have a published architectural height of 89.9 m. This overrides conflicting 110 m tags on the two OSM ways. The center of the shared base bounds anchors both towers. The shared podium, faceted crowns, vertical fins and glazing are approximate. Only the two overall heights are documented.",
       "sources": [
         "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
         "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
         "https://commons.wikimedia.org/wiki/File:Tijuana_Twin_Towers.jpg"
       ],
-      "model": "las-torres"
+      "model": "las-torres",
+      "sample": [
+        -117.0076986,
+        32.5128115
+      ]
     },
     {
       "id": "estadio-caliente",
