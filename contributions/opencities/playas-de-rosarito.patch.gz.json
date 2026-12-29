@@ -1,0 +1,9 @@
+{
+  "place": "mx/playas-de-rosarito",
+  "source": "3b47d6b9585772e1a0bbe9cb7c372253eeac8386",
+  "base": "1fa64e24ff311b095699b372ec57b5050f212b74",
+  "patchSha256": "520c6ff1ee67f6acb2dc1c06e8f531a7e9122ff0a3a3a2b5487f3afebd709dd5",
+  "gzipSha256": "377d0e18ce9d21cf21773730febd3a34e375ebd285cab37e093533f236d3724b",
+  "bytes": 1083545,
+  "status": "For review only. Recheck live duplicates, source references and upstream readiness before submission."
+}
