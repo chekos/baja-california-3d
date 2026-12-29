@@ -38,8 +38,13 @@ async function file(name) {
   if(archive) {
     const encoded=archive[name]
     if(!encoded) throw Error('Falta '+name)
-    const str=atob(encoded), bytes=new Uint8Array(str.length)
-    for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i)
+    let bytes
+    if(Uint8Array.fromBase64) bytes=Uint8Array.fromBase64(encoded)
+    else {
+      const str=atob(encoded)
+      bytes=new Uint8Array(str.length)
+      for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i)
+    }
     if(name.endsWith('.glb')) {
       return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     }

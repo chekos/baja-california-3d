@@ -31,6 +31,31 @@ def close(page, trigger):
     assert page.evaluate("document.activeElement.id") == trigger
 
 
+def locator(page, area, stop):
+    # Check the rendered canvas, independently of the production camera transform.
+    sample = page.locator('#inset').evaluate("""(c,{at, center, reach})=>{
+        const {width:w,height:h}=c
+        const data=c.getContext('2d').getImageData(0,0,w,h).data
+        let n=0,x=0,y=0
+        for(let i=0;i<data.length;i+=4) {
+            if(data[i]!==170 || data[i+1]!==62 || data[i+2]!==36 || data[i+3]!==255)continue
+            n++
+            x+=(i/4)%w+.5
+            y+=Math.floor(i/4/w)+.5
+        }
+        if(!n)throw Error("Missing locator dot")
+        const pixelsPerDegree=111320*143/reach
+        const east=(at[0]-center[0])*pixelsPerDegree*Math.cos(center[1]*Math.PI/180)
+        const south=(center[1]-at[1])*pixelsPerDegree
+        const expected=(a,size)=>Math.max(18,Math.min(size-18,size/2+a))
+        const err=Math.hypot(x/n-expected(east,w),y/n-expected(south,h))
+        return {pixels:n, errorPx:Number(err.toFixed(3)),
+                panned:Math.abs(east)>w/2-18||Math.abs(south)>h/2-18}
+    }""", dict(at=stop['at'], center=area['center'], reach=area['reach']))
+    assert 135 <= sample['pixels'] <= 210 and sample['errorPx'] < .5, (stop['id'], sample)
+    return sample
+
+
 def probe(browser, book, area):
     ctx = browser.new_context(viewport=SIZE, device_scale_factor=SCALE, has_touch=True,
                               is_mobile=True, locale='es-MX', reduced_motion='reduce',
@@ -64,13 +89,14 @@ def probe(browser, book, area):
     audit(page, 'stop menu')
     close(page, 'tour-open')
     links = 0
-    visits = []
+    visits, markers = [], {}
     for n, stop in enumerate(stops, 1):
         # A numeric shortcut should honor reduced motion, even during detail loading.
         page.keyboard.press(str(n))
         assert not page.evaluate("atlasMetrics().moving")
         idle(page, stop['id'])
         assert page.locator('#title').inner_text() == stop['name']
+        markers[stop['id']] = locator(page, area, stop)
         modal(page, 'sources', stop['name'])
         hrefs = page.locator('#content a').evaluate_all('a=>a.map(x=>x.getAttribute("href"))')
         for href in stop['sources']:
@@ -103,7 +129,7 @@ def probe(browser, book, area):
     audit(page, '2D after loss of 3D')
     assert not failures, failures
     ctx.close()
-    return dict(startup=first, stops=visits, sourceLinks=links, focusReturned=True,
+    return dict(startup=first, stops=visits, locator=markers, sourceLinks=links, focusReturned=True,
                 reducedMotion=True, contextLoss='retained stop, wrapped to first and classified in 2D',
                 axe=['help', 'menu', 'all source dialogs', '2D after context loss'], errors=failures)
 

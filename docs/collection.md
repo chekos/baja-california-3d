@@ -37,6 +37,19 @@ Run `python3 pipeline/resilience.py --chromium /path/to/chromium` after the comb
 
 The test follows all 25 stops by number, checks focus return from help, the menu and every source dialog, compares source URLs, and audits these views with axe. It then uses the browser's WebGL context loss extension. The real loss event must retain the last stop, preserve keyboard and touch navigation in 2D, and allow classification to be turned on. Use `--record` to refresh the checked-in receipt after review.
 
+### Comparing the portable builds
+
+The [paired measurements](../review/collection/startup.md) include the slower base-geometry times as well as the faster settled views. To repeat them, keep the original collection commit available locally. In a shallow clone, fetch just that commit first. The example assumes the current viewer and portable file are already built, the Python review environment is active and `work/first-collection` is unused.
+
+```sh
+git worktree add --detach work/first-collection 0cd8301983380bdc3af1bb14b3cc451f9b761e17
+(cd work/first-collection && npm ci --ignore-scripts --no-audit --no-fund && npm run build && npm run offline)
+python3 pipeline/render_check.py
+python3 pipeline/startup_compare.py 'work/first-collection/work/offline/Baja California 3D.html'
+```
+
+Run the timing comparison alone. Both scripts accept `--chromium /path/to/chromium`. Each writes under `work/collection/` unless `--record` is passed. The image comparison serves both versions from memory, draws each layer with the same local browser and checks all RGBA pixels. The timing comparison checks identical backing dimensions, model geometry byte counts, triangle counts and draw calls within each area. The separate reduced-motion test also reads the actual red dot on each locator canvas and checks its center against the stop coordinates.
+
 ## External checks
 
 See [OpenCities compatibility](../contributions/opencities/README.md) for the current hold and the local cross-branch check. With verified per-city preview trees present, `python3 pipeline/trials.py` launches the native SIZES script in a new browser for every sample. It performs three rounds through the four cities in order, one city at a time. The script verifies the patch hash, threshold counts and medians. It preserves the earlier single-run reports. Time measurements on this shared software renderer are diagnostic. Passing the file, size or camera checks does not certify the full upstream site. The [federated registry drafts](../contributions/mexico-3d) remain incomplete without an approved URL.
