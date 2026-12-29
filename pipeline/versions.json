@@ -62,6 +62,16 @@
         "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013223/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
         "uploadDate": "2026-02-23",
         "sha256": "8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f"
+      },
+      "023013232": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013232/part-00127-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "33327ab67218a64ca55b2db6b1ac5076269a4a80a5c57d9da564a89e0210f629"
+      },
+      "023031001": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "33b4aa3b63e76b07135faf177f33948b7454158284d4de79be56d5c2d637390b"
       }
     }
   },

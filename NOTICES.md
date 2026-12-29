@@ -17,6 +17,18 @@ terrain and other sources listed with the place.
 
 Map: [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), data under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 
+## Valle de Guadalupe planning reference
+
+The independent [2018 overlay](sources/valle-de-guadalupe/README.md) comes
+from the numerical table in the [published administrative program](https://imipens.org/download/3277/#page=17).
+Administrative texts fall under [Mexico's LFDA, article 14 VIII](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf#page=5).
+The [IMIP copy](https://imipens.org/download/3274/#page=8) supplies the numbers.
+The projection, outline and explanatory text are independent interpretations.
+Only the official publication is authoritative. The municipal zoning file is
+a verification reference only. Neither that file nor its geometry, styles or
+images is distributed. Settlement locations are from OpenStreetMap. Retain
+the ODbL attribution when sharing the combined data.
+
 ## Supplemental building outlines
 
 Where a source manifest lists Microsoft, untagged areas also use clipped
