@@ -89,6 +89,35 @@ export function source(area, folder = join(root, 'sources', area.id)) {
     assert.equal(context.count,features.trees.length)
     manifest.context=context
   }
+  if (area.planning) {
+    assert.equal(area.kind, 'region')
+    const file=join(folder,'sector.geojson'), receipt=record(file)
+    assert.equal(receipt.sha256,area.planning.sha256)
+    const [core,...localities]=json(file).features
+    const p=core.properties
+    assert.equal(core.geometry.type,'Polygon')
+    assert.equal(core.geometry.coordinates.length,1)
+    assert.equal(p.source,area.planning.source)
+    const {to}=project(area.center)
+    const half=lonlat=>to(lonlat).map(m=>Math.round(2*m))
+    const outline=core.geometry.coordinates[0].flatMap(half)
+    assert.equal(outline.length,2*p.tableRows)
+    assert.deepEqual(outline.slice(0,2),outline.slice(-2))
+    assert.ok(outline.every(d=>Math.abs(d)<2*area.reach),'Study window cuts the sector')
+    const settlements=localities.map(({properties:{name,node,within2018},geometry})=>{
+      assert.equal(geometry.type,'Point')
+      const [x,y]=half(geometry.coordinates)
+      const inView=Math.max(Math.abs(x),Math.abs(y))<2*area.reach
+      assert.ok(inView||!within2018)
+      return {name,node,x:x/2,z:-y/2,inView,within2018}
+    })
+    features.sector={year:p.year,outline,settlements:settlements.filter(s=>s.inView)}
+    manifest.extraLayers=[...(manifest.extraLayers??[]),{
+      name:p.name,year:p.year,source:area.planning.source,conditions:area.planning.notes,
+      notes:p.scope,localities:'© OpenStreetMap contributors, ODbL 1.0',receipt,
+      provenance:record(join(folder,'scope.json')),publishedHa:p.publishedHa,simplifiedHa:p.simplifiedHa
+    }]
+  }
   return { features, hills, manifest }
 }
 
@@ -118,6 +147,9 @@ export function validate(area, features) {
     }
     if (stop.model) {
       assert.ok(stop.notes && stop.credit && stop.model === stop.id)
+      for (const id of stop.replaceML ?? []) {
+        assert.ok(id.startsWith('m')&&features.buildings.some(([key,t])=>id===key&&t.ml),'Unknown detection '+id)
+      }
       for (const id of stop.replace ?? []) assert.ok(known.has(id), 'Unknown replaced feature ' + id)
     }
   }

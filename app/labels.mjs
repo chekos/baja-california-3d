@@ -56,6 +56,33 @@ export function streetLines(roads) {
   return list.sort((a,b)=>a.grade-b.grade||b.length-a.length)
 }
 
+// Leave labels out when the phone has insufficient room. The full set is
+// also available as text and on the locator in the area information panel.
+export function placeNames(ctx,settlements,at,w,h,dots,labels,controls) {
+  ctx.save()
+  ctx.font='800 12px Manrope, sans-serif'
+  ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
+  const avoid=[...controls,...dots.map(([x,y])=>[x-17,y-17,x+17,y+17]),
+    ...labels.map(([x,y,width])=>[x-4,y-3,x+width+4,y+27])]
+  for(const s of settlements) {
+    const [x,y]=at(s.x,s.z)
+    if(x<4||x>w-4||y<4||y>h-4||intersects([x-3,y-3,6,6],avoid))continue
+    const width=ctx.measureText(s.name).width
+    const choices=[[x+6,y],[x-width-6,y],[x-width/2,y-14],[x-width/2,y+14],
+      [x+6,y-13],[x-width-6,y+13],[x-width-6,y-13],[x+6,y+13]]
+    const where=choices.find(([u,v])=>u>4&&u+width<w-4&&v>10&&v<h-12&&
+      !intersects([u-3,v-9,width+6,18],avoid))
+    if(!where)continue
+    const [u,v]=where
+    ctx.fillStyle='#244c3f';ctx.strokeStyle='#fffaf0'
+    ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,3,0,2*Math.PI);ctx.stroke();ctx.fill()
+    ctx.lineWidth=3.5;ctx.strokeText(s.name,u,v);ctx.fillText(s.name,u,v)
+    avoid.push([u-5,v-10,u+width+5,v+10])
+    labels.push([u,v-12,width])
+  }
+  ctx.restore()
+}
+
 export function streetNames(ctx,lines,at,span,w,h,dots,labels,controls) {
   const seen=new Set()
   ctx.save()

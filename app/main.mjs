@@ -1,4 +1,4 @@
-import { terrain, heightKey, pretty, clamp, contains, atSea } from './map.mjs'
+import { terrain, heightKey, pretty, clamp, contains, atSea, parcelAt } from './map.mjs'
 import { makeFlat } from './flat.mjs'
 import { createWorld } from './world.mjs'
 
@@ -131,12 +131,18 @@ async function init() {
     $('inspection').hidden=false
     const where=land.from(x,z)
     let desc='',kind=coord(where)
+    const parcel=!item&&parcelAt(map,x,z)
     if(item) {
       const [id,dm,method]=item
       kind=(dm?dm/10+' m · ':'')+heightKey[method][0]
       desc=coord(where)
       $('way').hidden=!id.startsWith('w')
       if(!$('way').hidden)$('way').href='https://www.openstreetmap.org/way/'+id.slice(1)
+    } else if(parcel) {
+      kind=parcel[1].landuse==='vineyard'?'Viñedo · uso de suelo en OSM':'Huerta · uso de suelo en OSM'
+      desc=coord(where)+' · '+Math.round(land.sample(x,z))+' m s. n. m.'
+      $('way').hidden=false
+      $('way').href='https://www.openstreetmap.org/way/'+parcel[0].slice(1)
     } else {
       $('way').hidden=true
       desc=(Math.abs(x)>area.reach||Math.abs(z)>area.reach||map.coverage&&!contains(map.coverage,x,z))?'Fuera de la ventana del mapa':
@@ -226,9 +232,22 @@ async function init() {
       const add=(label,val)=>{row('dt',label,list);row('dd',val,list)}
       add('Huellas en la capa base',pretty(stats.footprints))
       add('Tramos de calle y camino',pretty(stats.roads))
+      if(stats.landscape) {
+        add('Polígonos de viñedo',pretty(stats.landscape.vineyards))
+        add('Polígonos de huerta',pretty(stats.landscape.orchards))
+        add('Tramos de arroyo intermitente',pretty(stats.landscape.streams))
+      }
       if(stats.mappedTrees) add('Árboles cartografiados',pretty(stats.mappedTrees))
       add('Extremos de la malla de relieve',stats.relief.min+' – '+stats.relief.max+' m')
       add('Mapa y siluetas',(area.dataBytes/1e6).toFixed(2)+' MB')
+      if(map.sector) {
+        row('h3','Poblados y viñedos')
+        const names=match=>map.sector.settlements.filter(s=>s.within2018===match).map(s=>s.name)
+        row('p','Localidades dentro del perímetro aproximado de '+map.sector.year+' según su punto en OSM. '+new Intl.ListFormat('es-MX').format(names(true))+'.')
+        if(names(false).length)row('p','En el mapa, fuera del perímetro. '+new Intl.ListFormat('es-MX').format(names(false))+'.')
+        row('p','Toca un polígono verde de viñedo o huerta para ver su fuente. El uso de suelo cartografiado no indica propiedad, producción ni acceso público. La delimitación del programa es una referencia histórica sin efecto legal.')
+        url('Programa sectorial · tabla 1, sección 3.3.1',area.planning.source)
+      }
       row('h3','Cómo leer las alturas')
       const heights=row('dl','')
       for(const [method,n] of Object.entries(stats.heights)) if(n) {

@@ -111,6 +111,14 @@ export function path(ctx,coords,append=false) {
   for(let i=2;i<coords.length;i+=2) ctx.lineTo(coords[i]/2,-coords[i+1]/2)
 }
 
+// Keep parcel inspection separate from height evidence. No inferred crops,
+// varieties, ownership, production figures or access rights.
+export function parcelAt(map,x,z) {
+  if(!map.sector||Math.max(Math.abs(x),Math.abs(z))>map.reach)return
+  return map.ground.findLast(([,tags,p])=>['vineyard','orchard'].includes(tags.landuse)&&
+    p[0]===p.at(-2)&&p[1]===p.at(-1)&&contains(p,x,z))
+}
+
 const land={
   wood:'#8da78a',scrub:'#bbc391',grassland:'#bbcb96',sand:'#f2dab0',wetland:'#9cbdae',
   forest:'#84a285',grass:'#a4bd82',cemetery:'#c5c6aa',meadow:'#becb9c',garden:'#8dac76',
@@ -173,23 +181,35 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
     const closes=p[0]===p.at(-2)&&p[1]===p.at(-1)
     path(ctx,p)
     if(closes && land[group]) {
-      ctx.fillStyle=land[group];ctx.fill()
+      ctx.fillStyle=map.sector&&group==='vineyard'?(flat?'#99af5b':'#899e4d'):land[group]
+      if(t.intermittent==='yes')ctx.fillStyle='#a9c7c4'
+      ctx.fill()
+      if(map.sector&&group==='vineyard') {
+        ctx.lineWidth=Math.max(.8,pixel*1.1);ctx.strokeStyle='#647f44';ctx.stroke()
+      }
     } else if(t.waterway||t.railway||t.man_made||t.aeroway) {
       ctx.lineWidth=t.railway?2.2:t.waterway?(group==='river'?24:group==='canal'?10:3.1):t.aeroway?26:pierStrokeM
       ctx.strokeStyle=t.railway?'#847c78':t.waterway?'#669da6':'#b39c7b'
+      if(map.sector&&t.waterway) {
+        ctx.lineWidth=Math.max(ctx.lineWidth,pixel*(group==='river'?3:1.6))
+        ctx.strokeStyle='#43899a'
+        if(t.intermittent==='yes')ctx.setLineDash([Math.max(27,pixel*10),Math.max(16,pixel*6)])
+      }
       ctx.stroke()
+      ctx.setLineDash([])
     }
   }
   const order=map.roads.filter(r=>inTile(r[3])).sort((a,b)=>a[4]-b[4]||roadWidth(a[1])-roadWidth(b[1]))
   for(const [,kind,,points,elevated] of order) {
-    const width=roadWidth(kind)
+    const meters=roadWidth(kind)
+    const width=map.sector?Math.max(meters,pixel*(meters>=10?3.5:meters>5?1.45:.6)):meters
     path(ctx,points)
-    if(width>=5) {
-      ctx.lineWidth=width+(elevated?3.1:1.8)
+    if(meters>=5) {
+      ctx.lineWidth=width+(elevated?3.1:1.8)+(map.sector&&meters>=10?pixel*1.3:0)
       ctx.strokeStyle=elevated?'#8d8e80':flat?'#bab4a8':'#b6ac99';ctx.stroke()
     }
     ctx.lineWidth=width
-    ctx.strokeStyle=width>=10?(flat?'#d6a568':'#e5c596'):width<4?'#e9ddc6':flat?'#fffdf6':'#f1e7d0'
+    ctx.strokeStyle=meters>=10?(flat?'#d6a568':'#e5c596'):meters<4?'#e9ddc6':flat?'#fffdf6':'#f1e7d0'
     ctx.stroke()
     if(center&&width>=9) {
       ctx.lineWidth=.38;ctx.strokeStyle='#fff4d7';ctx.stroke()

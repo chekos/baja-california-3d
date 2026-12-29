@@ -35,7 +35,7 @@ export function registry(area, stats, liveURL = null) {
 
 export function makeMap(area, features, hills) {
   const counts = { tag: 0, levels: 0, municipal: 0, ml: 0, unknown: 0 }
-  const replaced = new Set(area.stops.filter(s => s.model).flatMap(s => [s.osm, ...(s.replace ?? [])]))
+  const replaced = new Set(area.stops.filter(s => s.model).flatMap(s => [s.osm, ...(s.replace ?? []), ...(s.replaceML ?? [])]))
   const buildings = []
   for (const [id, tags, coords] of features.buildings) {
     if (replaced.has(id)) continue
@@ -51,7 +51,14 @@ export function makeMap(area, features, hills) {
     footprints: buildings.length, roads: roads.length, mappedTrees: features.trees?.length ?? 0, heights: counts, measuredBaseHeights: 0,
     models: area.stops.filter(s => s.model).length, relief: relief(hills)
   }
+  if (features.sector) stats.landscape = {
+    vineyards: ground.filter(([,t])=>t.landuse==='vineyard').length,
+    orchards: ground.filter(([,t])=>t.landuse==='orchard').length,
+    streams: ground.filter(([,t])=>t.waterway && t.intermittent==='yes').length,
+    localities: features.sector.settlements.filter(s=>s.within2018).length
+  }
   return { map: { version: 1, center: area.center, reach: area.reach, buildings, roads, ground, hills,
+    ...(features.sector && { sector:features.sector }),
     ...(features.trees && { trees: features.trees }),
     ...(features.sea && { sea: features.sea }), ...(features.coverage && { coverage: features.coverage }) }, stats }
 }
@@ -86,6 +93,7 @@ async function models(area, out) {
     })
     entries.push({ ...meta, source: 'models/' + area.id + '.mjs', credit: s.credit, checked: area.checked,
       notes: s.notes, references: s.sources, osm: [s.osm, ...(s.replace ?? [])], levels,
+      ...(s.replaceML && { replacedDetections:s.replaceML }),
       heightStatus: s.measuredHeight ? 'published' : 'study only · no verified height',
       ...(s.measuredHeight && { height_m: s.measuredHeight, height_source: s.heightSource }) })
   }

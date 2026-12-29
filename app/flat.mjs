@@ -1,5 +1,5 @@
 import { clamp,mapArtwork,contains } from './map.mjs'
-import { intersects, placePins, streetLines, streetNames } from './labels.mjs'
+import { intersects, placePins, placeNames, streetLines, streetNames } from './labels.mjs'
 
 // North-up overview and a usable tour on computers without WebGL 2.
 export function makeFlat({canvas,map,land,select,location,inspect}) {
@@ -24,6 +24,18 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     ctx.setTransform(ratio,0,0,ratio,0,0)
     ctx.clearRect(0,0,w,h)
     ctx.drawImage(artwork(shade),...at(-extent,-extent),extent*span*2,extent*span*2)
+    if(map.sector) {
+      const ring=map.sector.outline
+      ctx.save();ctx.beginPath()
+      for(let i=0;i<ring.length;i+=2) {
+        const p=at(ring[i]/2,-ring[i+1]/2)
+        if(!i)ctx.moveTo(...p);else ctx.lineTo(...p)
+      }
+      ctx.closePath();ctx.setLineDash([6,4]);ctx.lineJoin='round'
+      ctx.strokeStyle='#fff9e8ae';ctx.lineWidth=3.5;ctx.stroke()
+      ctx.strokeStyle='#7a3654';ctx.lineWidth=1.55;ctx.stroke()
+      ctx.restore()
+    }
     const labels=[],exact=land.anchors.map(({x,z})=>at(x,z))
     // Map controls move when the viewport rotates or an extra credit line wraps.
     const originBox=canvas.getBoundingClientRect()
@@ -64,6 +76,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
         ctx.fillStyle='#1b3a39';ctx.fillText(text,a+tw/2,y+12)
       }
     }
+    if(map.sector)placeNames(ctx,map.sector.settlements,at,w,h,dots,labels,avoid)
     if(!shade)streetNames(ctx,lines??=streetLines(map.roads),at,span,w,h,dots,labels,avoid)
     const length=[10,20,50,100,200,500,1000,2000,5000,10000].filter(m=>m*span<=94).at(-1)??5
     const bar=length*span,x=20,y=h-40
