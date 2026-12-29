@@ -140,14 +140,14 @@ async function init() {
       if(!$('way').hidden)$('way').href='https://www.openstreetmap.org/way/'+id.slice(1)
     } else if(parcel) {
       kind=parcel[1].landuse==='vineyard'?'Viñedo · uso de suelo en OSM':'Huerta · uso de suelo en OSM'
-      desc=coord(where)+' · '+Math.round(land.sample(x,z))+' m s. n. m.'
+      desc=coord(where)+' · '+Math.round(land.sample(x,z))+'\u00a0m\u202fs.\u202fn.\u202fm.'
       $('way').hidden=false
       $('way').href='https://www.openstreetmap.org/way/'+parcel[0].slice(1)
     } else {
       $('way').hidden=true
       desc=(Math.abs(x)>area.reach||Math.abs(z)>area.reach||map.coverage&&!contains(map.coverage,x,z))?'Fuera de la ventana del mapa':
         atSea(map.sea,x,z)?'Costa y mar · sin datos de profundidad':
-        'Relieve de referencia · '+Math.round(land.sample(x,z))+' m s. n. m.'
+        'Relieve de referencia · '+Math.round(land.sample(x,z))+'\u00a0m\u202fs.\u202fn.\u202fm.'
     }
     $('kind').textContent=kind
     $('property').textContent=desc
