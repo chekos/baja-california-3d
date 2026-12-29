@@ -1,0 +1,77 @@
+{
+  "sha256": "394cebddff9d1a6b2b7f157f37e2360b539adda368fe1f145e22e23958e39fe3",
+  "chromium": "158.0.8127.0",
+  "screens": {
+    "ensenada": [
+      {
+        "size": [
+          320,
+          568
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": true,
+          "stageHeight": 284.90625
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": true,
+          "stageHeight": 284.90625
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "markers": 5
+      }
+    ]
+  },
+  "switches": []
+}
