@@ -10,8 +10,9 @@ Recorre Baja California con mapas de datos abiertos y maquetas originales. Compa
 - [Mexicali](review/mexicali/README.md) · [Umbral de La Chinesca](review/mexicali/phone-arco-ground.jpg) · [Plaza Calafia](review/mexicali/desktop-calafia.jpg)
 - [Ensenada](review/ensenada/README.md) · [Riviera](review/ensenada/phone-riviera-ground.jpg) · [Desde el malecón](review/ensenada/desktop-asta.jpg) · [Mercado Negro](review/ensenada/phone-mercado-ground.jpg)
 - [Playas de Rosarito](review/playas-de-rosarito/README.md) · [Hotel](review/playas-de-rosarito/desktop-hotel.jpg) · [Mercado de Artesanías](review/playas-de-rosarito/phone-mercado-ground.jpg) · [Alberca](review/playas-de-rosarito/desktop-acuatico-ground.jpg)
+- [Valle de Guadalupe](review/valle-de-guadalupe/README.md) · [Entrada del museo](review/valle-de-guadalupe/phone-museo-ground.jpg) · [Viñedos y poblados](review/valle-de-guadalupe/region.svg) · [Perímetro de 2018](sources/valle-de-guadalupe/README.md)
 
-Cada recorte cubre un sector de estudio. La ficha de datos muestra su extensión real, las fuentes y la densidad de cartografía. La secuencia de trabajo continúa en la región del Valle de Guadalupe.
+Hay cinco paradas en cada uno de los cuatro sectores urbanos y en la región vitivinícola del Valle de Guadalupe. Cada ficha indica el alcance del mapa, las fuentes y las limitaciones de las maquetas.
 
 ## Abrir en local
 
@@ -38,6 +39,7 @@ Para crear un único archivo HTML con mapa, modelos, tipografía y avisos de lic
 | Acercar o alejar | Rueda, botones de zoom, teclas + y − |
 | Restablecer la cámara | Botón de centrar o tecla 0 |
 | Consultar altura y fuente | Selecciona una huella o un edificio de la capa base |
+| Consultar un viñedo o una huerta | Selecciona una parcela en el mapa del Valle de Guadalupe |
 | Comparar con fotos | Botón Fuentes en cada parada |
 | Consultar cobertura | Botón de datos o créditos del mapa |
 
