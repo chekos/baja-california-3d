@@ -1,0 +1,365 @@
+{
+  "id": "ensenada",
+  "name": "Ensenada",
+  "kind": "city",
+  "order": 3,
+  "branch": "atlas/baja-04-ensenada",
+  "checked": "2026-12-29",
+  "center": [
+    -116.615,
+    31.861
+  ],
+  "reach": 3400,
+  "node": 122136160,
+  "population": 330652,
+  "wikidata": "Q656189",
+  "stops": [
+    {
+      "id": "riviera",
+      "name": "Riviera de Ensenada",
+      "osm": "w706510983",
+      "at": [
+        -116.6193387,
+        31.8584917
+      ],
+      "model": "riviera",
+      "district": "Zona Centro",
+      "camera": [
+        205,
+        143,
+        26
+      ],
+      "focus": [
+        -4.45,
+        6,
+        3.44
+      ],
+      "ground": [
+        258,
+        63,
+        1.73
+      ],
+      "groundFocus": [
+        -44.3,
+        4.92,
+        -5.48
+      ],
+      "groundLabel": "Desde Costero",
+      "pad": [
+        1.8,
+        7.4,
+        64,
+        31,
+        -47
+      ],
+      "text": "Desde el bulevar Costero se distinguen los techos de teja y la torre del antiguo hotel. El Salón Casino ocupa el cuerpo octagonal del Riviera de 1930.",
+      "credit": "Centro Social, Cívico y Cultural Riviera, INBAL y Sistema de Información Cultural. Vistas de Jorge Dominguez Marenco y Tony the Marine (CC BY-SA 3.0) y Adam Jones (CC BY-SA 2.0).",
+      "evidence": "El octágono del Salón Casino coincide con una huella interior. La declaratoria de 2011 describe la sucesión de tres arcos del acceso. La torre y la arquería se contrastaron con fotos. No se verificaron alturas.",
+      "notes": "Mapped compound rotated 47 degrees toward the waterfront. The historical hotel block detached from the main center is absent. White stucco, the square belvedere, tile roofs, ironwork and arches follow the external views. The arcade count, door positions, service wings, interior courtyards and heights are schematic. The Teatro Riviera is a separate structure. Three nested outlines are modeled as part of the whole. The eight-sided hall and three nested arches are described in the 2011 heritage declaration. The 2023 profile is a check on relative massing only.",
+      "sources": [
+        "https://rivieradeensenada.com.mx/espacios/",
+        "https://inba.gob.mx/multimedia/transparencia/inmuebles/36/36-ARCH-36_antiguo_hotel_playa.pdf#page=1",
+        "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=600",
+        "https://commons.wikimedia.org/wiki/File:Ex_Hotel_Riviera.jpg",
+        "https://commons.wikimedia.org/wiki/File:Facade_of_Cultural_Center_-_Former_Hotel_Riviera_-_Ensenada,_BC_-_Mexico_(6778846050).jpg",
+        "https://commons.wikimedia.org/wiki/File:Mexico-Ensenada-Riviera_del_Pacifico_Cultural_and_Convention_Center.jpg"
+      ],
+      "replace": [
+        "w706511004",
+        "w706511005",
+        "w706511006"
+      ]
+    },
+    {
+      "id": "caracol",
+      "name": "Caracol Museo de Ciencias",
+      "osm": "w1072389353",
+      "at": [
+        -116.6203832,
+        31.8571886
+      ],
+      "model": "caracol",
+      "district": "Club Rotario",
+      "camera": [
+        211,
+        210,
+        25
+      ],
+      "focus": [
+        0,
+        7,
+        0
+      ],
+      "ground": [
+        253,
+        35.7,
+        1.76
+      ],
+      "groundFocus": [
+        -9.12,
+        5.94,
+        0.42
+      ],
+      "groundLabel": "Desde la escalera",
+      "pad": [
+        -13.2,
+        -1.42,
+        96,
+        24,
+        -54
+      ],
+      "text": "Frente al puerto, el Caracol dedica sus salas al cielo, la tierra y el mar. Una escalera ancha sube al vestíbulo acristalado entre las dos alas.",
+      "evidence": "La huella sigue un eje de 187 m. Un estudio de la Universidad de Sonora describe el acceso, el vidrio y la distribución de las salas. El ritmo de la fachada, las rampas y los niveles son esquemáticos.",
+      "credit": "Sistema de Información Cultural, Universidad de Sonora y Gobierno de Baja California. Referencias de arquitectura y materiales. Sin imágenes incorporadas.",
+      "notes": "The long axis follows the mapped polygon at Club Rotario. Building massing, the bow at the northwest end and contrasting hall widths use the outline. Stairs, metal screens, glazing and stepped roof levels are informed by the published architecture study and public facilities description. The study includes a conceptual rendering. The plans were not traced. Curtain walls, ramps, doors and heights are approximate. The 2023 estimates are contextual and cannot establish the height of the museum.",
+      "sources": [
+        "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=620",
+        "https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2780/1/mendozacoronadodanithl.pdf#page=71",
+        "https://www.bajacalifornia.gob.mx/Documentos/coplade/planeacion/historico/2008-2013/Segundo_Informe_de_Gobierno_2009.pdf#page=236"
+      ]
+    },
+    {
+      "id": "asta",
+      "name": "Asta de Ventana al Mar",
+      "osm": "n122124940",
+      "at": [
+        -116.6241639,
+        31.8593503
+      ],
+      "model": "asta",
+      "district": "Malecón",
+      "camera": [
+        74,
+        168,
+        26
+      ],
+      "focus": [
+        0,
+        49,
+        0
+      ],
+      "pad": [
+        0,
+        0,
+        14.1,
+        15.1,
+        -35
+      ],
+      "text": "El asta se alza entre la ciudad y el agua. Desde la explanada de Ventana al Mar se ven las dársenas, los muelles y los brazos del puerto.",
+      "evidence": "ASIPONA publica 105 m. La etiqueta del mapa indica 100 m. El estudio representa el asta sin bandera, como en la vista desde el puerto de mayo de 2014. El diámetro y la base son aproximaciones.",
+      "credit": "ASIPONA Ensenada. Fotos de Michael Boyd (CC BY 3.0), Isaacmoon (CC BY-SA 3.0) e Isaacvp (CC BY-SA 4.0).",
+      "notes": "The port authority gives the mast height as 105 m. OSM node 122124940 records 100 m. The pole terminates at the published height above local grade. The May 2014 harbor view documents it without a flag. Diameter, joint spacing, base, halyard and paving are schematic. Only the small central apron is modeled. The wider esplanade and pier alignments use the map.",
+      "heightSource": "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar",
+      "measuredHeight": 105,
+      "sources": [
+        "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar",
+        "https://commons.wikimedia.org/wiki/File:Cruiseport_Village,_Bahia_Ensenada,_Ensenada,_B.C.,_Mexico_-_panoramio_(cropped).jpg",
+        "https://commons.wikimedia.org/wiki/File:Malecón_en_Ensenada,_Baja_California.JPG",
+        "https://commons.wikimedia.org/wiki/File:Asta_Bandera_en_Ensenada,_Baja_California_02.jpg"
+      ]
+    },
+    {
+      "id": "mercado",
+      "name": "Mercado Negro",
+      "osm": "w393302887",
+      "at": [
+        -116.6281059,
+        31.8613027
+      ],
+      "model": "mercado",
+      "district": "Recinto portuario",
+      "camera": [
+        220,
+        39,
+        22
+      ],
+      "focus": [
+        0,
+        2.5,
+        0
+      ],
+      "ground": [
+        198,
+        10.7,
+        1.67
+      ],
+      "groundFocus": [
+        3.93,
+        1.61,
+        -7.9
+      ],
+      "groundLabel": "En el pasillo",
+      "pad": [
+        0,
+        0,
+        8.7,
+        15.5,
+        -18
+      ],
+      "text": "Frente al puerto, el Mercado Negro reúne pescaderías bajo un mismo techo. Entra al pasillo para ver los mostradores y las cajas junto al hielo.",
+      "evidence": "El color azul y amarillo procede de una foto del exterior de 2010. Las fotos interiores muestran cajas y mostradores. Se representó un pasillo abierto. El acomodo de los puestos es ilustrativo.",
+      "credit": "Exterior de wisley y mostrador de Hernán García Crespo (CC BY 2.0). Mercado de mariscos de Tomás Castelazo (CC BY-SA 2.5).",
+      "notes": "A roughly 16 × 30 m hall aligned to the OSM market outline. The blue walls, yellow base and roll-up door follow the 2010 public exterior view. The counters and crates reflect the reference photographs. The roof, stall arrangement, product shapes and height are schematic. No named vendor or price is represented. The open interior can be viewed down the aisle.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Outside_the_fish_market_(4371531454).jpg",
+        "https://commons.wikimedia.org/wiki/File:Mercado_negro,_Ensenada_(11863835083).jpg",
+        "https://commons.wikimedia.org/wiki/File:Mercado_de_mariscos.jpg"
+      ],
+      "open": true
+    },
+    {
+      "id": "aduana",
+      "name": "Antigua Aduana Marítima",
+      "osm": "w662505609",
+      "at": [
+        -116.6301333,
+        31.864111
+      ],
+      "model": "aduana",
+      "district": "Ryerson",
+      "camera": [
+        132,
+        49,
+        19
+      ],
+      "focus": [
+        2.22,
+        5.64,
+        0.84
+      ],
+      "ground": [
+        110,
+        34,
+        1.69
+      ],
+      "groundFocus": [
+        5.54,
+        6,
+        2.22
+      ],
+      "groundLabel": "Desde Ryerson",
+      "pad": [
+        0,
+        0,
+        15.7,
+        18.9,
+        69
+      ],
+      "text": "Dos escaleras suben al pórtico de la antigua aduana. La casa de madera se armó en Ensenada en 1887. El frontón y los ventanales miran a Ryerson.",
+      "evidence": "El polígono abarca el predio. El edificio ocupa solo parte de él. Las fotos orientan la escalera doble, el pórtico, el ático y los remates ondulados. La altura, los jardines y la planta posterior requieren verificación.",
+      "credit": "Sistema de Información Cultural y fotografías de Lizet1825 y Javiermkn (CC BY-SA 4.0).",
+      "notes": "The OSM envelope is treated as the site. The timber structure is narrower than this polygon. Paired stair flights, a blue-trimmed gable, a columned porch and the undulating wall face Ryerson. The original photographs determine the front proportions. Side and rear dimensions, terrace level and height are estimated. The ground study simplifies the slope.",
+      "sources": [
+        "https://sic.gob.mx/ficha.php?table=museo&table_id=1281",
+        "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Maritima.JPG",
+        "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Marítima_Ensenada.jpg"
+      ]
+    }
+  ],
+  "footprintTiles": [
+    "023031010"
+  ],
+  "dataSources": [
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+  ],
+  "extraCredits": [
+    {
+      "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "short": "Microsoft",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+      "short": "Open Buildings",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+    }
+  ],
+  "temporal": true,
+  "context": {
+    "center": [
+      -116.616,
+      31.856
+    ],
+    "sizeKm": [
+      13.4,
+      10.9
+    ],
+    "ocean": [
+      -116.651,
+      31.836
+    ],
+    "path": "review/ensenada/region.svg",
+    "alt": "El puerto y el malecón quedan en la ribera norte de la bahía. Las cinco paradas acompañan la línea de costa entre la Antigua Aduana y el Caracol.",
+    "points": [
+      [
+        "UABC",
+        -116.66281,
+        31.865722
+      ],
+      [
+        "Parque Keki",
+        -116.6233292,
+        31.8767479
+      ],
+      [
+        "Estadio Municipal",
+        -116.596362,
+        31.826349
+      ]
+    ],
+    "labels": [
+      [
+        "BAHÍA DE TODOS SANTOS",
+        106,
+        575
+      ],
+      [
+        "ENSENADA",
+        529,
+        183
+      ]
+    ],
+    "scaleKm": 2,
+    "spotLabels": {
+      "1": [
+        18,
+        -10
+      ],
+      "2": [
+        11,
+        22
+      ],
+      "3": [
+        -8,
+        18
+      ],
+      "4": [
+        -15,
+        4
+      ],
+      "5": [
+        -17,
+        -10
+      ]
+    }
+  },
+  "description": "Dos museos abren la ruta junto al puerto. La explanada de Ventana al Mar, las pescaderías y la Antigua Aduana siguen la orilla hasta el casco histórico.",
+  "scope": "Ventana de 6.8 km de lado en la bahía de Todos Santos. Incluye el puerto, la zona centro, el inicio de Playa Hermosa y las laderas al norte. La Bufadora y los valles agrícolas quedan fuera.",
+  "lesson": "The shoreline is the limit between land and open water. Preserve the mapped piers over the harbor. Never infer maritime depths from the low-resolution elevation grid. Use the pin on the civic esplanade for the mast itself. The port authority gives 105 m for the pole. OSM reports 100 m. Heights of neighboring buildings are independent estimates.",
+  "view": {
+    "at": [
+      31.8584917,
+      -116.6193387
+    ],
+    "facing": 52,
+    "distance": 159,
+    "rise": 0.42,
+    "lookUp": 7
+  },
+  "coast": true,
+  "inland": [
+    -116.61933,
+    31.85849
+  ]
+}

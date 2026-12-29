@@ -159,6 +159,142 @@ function riviera(k) {
   }
 }
 
+// Approximation of the stepped seafront elevations. Local X runs from
+// the curved northwestern end toward the large halls at the southeast.
+function caracol(k) {
+  const [concrete,white,deck,glass,deep,reflect,frameMat,silver,steel,light,screen]=paint(
+    ['Concreto',0xbeb9ac],['Revestimiento',0xf2eee5],['Explanada',0xc7bfb1],['Cristal',0x44849a,.22,.5],
+    ['Vidrio oscuro',0x285569,.11,.48],['Reflejo',0x75afbd,.27,.48],['Estructura',0xc9d2d2,.3,.6],
+    ['Lámina',0x919c9f,.31,.56],['Acero',0x445962,.4,.49],['Plafón',0xe8e4d8],['Celosía',0x829899,.32])
+  const f=frame(k,rad(-54)),fine=k.fine
+  function face(a,b,y,h,skin=glass,columns=true) {
+    const dx=b[0]-a[0],dz=b[1]-a[1],w=Math.hypot(dx,dz)
+    const q=frame(f,-Math.atan2(dz,dx),.5*(a[0]+b[0]),.5*(a[1]+b[1]),y)
+    q.box(skin,0,0,0,w+.08,h,.27)
+    q.box(frameMat,0,h-.33,.09,w+.26,.33,.47)
+    const n=Math.ceil(w/(fine?2.5:6.8))
+    for(let j=0;j<=n;j++) {
+      const x=w*(j/n-.5)
+      q.box(frameMat,x,0,.19,.14,h,.27)
+      if(columns&&j%3===0)q.box(white,x,0,.39,.28,h,.41)
+      if(j===n||!fine)continue
+      const panel=[deep,glass,reflect,glass,deep,glass][j%6]
+      q.box(panel,x+w/(2*n),.08,.147,w/n-.11,h-.18,.028)
+      q.box(deep,x+w/(2*n),.1,.166,w/n-.07,Math.min(h*.3,3.36),.06)
+    }
+    for(let j=3.1;j<h-.6;j+=3.57)q.box(frameMat,0,j,.205,w,.13,.13)
+    return q
+  }
+  function volume(poly,h,mat=concrete) {
+    f.prism(mat,poly,0,h)
+    f.prism(silver,poly,h,.29)
+    for(let j=0;j<poly.length&&fine;j++) {
+      const [x,z]=poly[j], [a,b]=poly[(j+1)%poly.length]
+      f.beam(white,[x,h+.28,z],[a,h+.28,b],.27,.31)
+    }
+  }
+  const left=[[-102.45,-6.3],[-102.2,-3.6],[-100.2,.28],[-97.6,2.58],[-95.4,3.23],
+    [-82.42,5.97],[-71.8,8.25],[-64.92,9],[-50.8,9.81],[-41.2,8.83],[-27.6,6],[-3.37,2.48]]
+  volume([...left.slice(0,7),[-71.8,-11.8],[-76,-7.29],[-76,-6.27],[-89,-6.27],[-89,-9.75],[-101.15,-9.75]],12.21,white)
+  volume([...left.slice(6,10),[-41.2,-9.89],[-54.4,-10.57],[-54.4,-12.43],[-71.8,-11.8]],9.43)
+  volume([...left.slice(9),[-3.32,-12.33],[-39.85,-12.4],[-39.89,-9.86],[-41.21,-9.86]],10.5)
+  for(let j=0;j<11;j++) {
+    const h=j<6?12.21:j<9?9.43:10.5
+    face(left[j],left[j+1],2.74,h-2.74,glass,j>=4)
+  }
+  f.box(white,-61.5,9.72,-3.72,15.17,1.81,10.79)
+  f.box(silver,-61.5,11.5,-3.72,15.65,.19,11.09)
+  // Central hall, broad stair and recessed lobby.
+  volume([[-3.47,-12.4],[-3.47,-.2],[9.12,-.2],[9.12,-12.38]],11.64)
+  const hall=face([-3.5,.02],[9.23,.02],3.2,8.44,deep)
+  for(const x of [-3.69,0,3.69])pane(hall,frameMat,steel,x,0,.51,3.44,3.1,2,1,.08)
+  const arc=[[9.05,-.26],[9,1.9],[7.38,4.33],[4.08,9.06],[.08,12.97],[-1.93,14.24]]
+  f.prism(deck,[[.1,-.74],...arc,[-3.02,14.11],[-3.36,1.04]],0,3.25)
+  f.box(deck,-8.37,0,7.37,12.98,3.26,12.6)
+  f.box(deck,1.75,0,2.51,11.62,3.27,4.6)
+  steps(f,concrete,-8.4,0,21.27,12.63,3.28,8.73,k.steps(9,21))
+  if(fine)for(const x of [-14.58,-8.4,-2.22]) {
+    f.beam(steel,[x,1.09,21.31],[x,4.33,12.57],.091)
+    for(let i=0;i<=6;i++)f.box(steel,x,.19+3.19*i/6,21.16-8.6*i/6,.093,1,.09)
+  }
+  f.box(light,0,10.8,5.81,19.4,.48,11.84)
+  f.box(silver,0,11.26,5.81,19.73,.22,12.05)
+  for(const x of [-8.86,-.86]) {
+    f.cylinder(steel,x,2.81,10.34,.31,.32,8.05,12)
+    for(const s of sides)f.beam(steel,[x,7,10.34],[x+s*1.57,10.86,10.34],.21)
+  }
+  // The longer hall wing has a sloping seaward wall and several roof levels.
+  volume([[-1.7,14],[-1.7,20.42],[10,21.8],[32,25.12],[32,-12.51],[9,-12.51],[9,.02],
+    [6.65,5.47],[.05,12.84]],12.64,white)
+  volume([[32,-12.46],[32,25.12],[63.38,29.94],[63.28,-12.43]],15.1,white)
+  volume([[63.29,29.94],[84.41,33],[84.34,13.74],[74.98,13.72],[74.98,.17],[84.36,-.99],
+    [84.36,-12.45],[63.24,-12.45]],12.87)
+  face([9.91,21.86],[31.98,25.19],2.11,10.45,glass)
+  const screenwall=face([32.07,25.23],[63.32,30.04],2.31,12.72,deep)
+  face([63.27,30.03],[84.29,33.07],2.14,10.6,glass)
+  face([84.33,33.06],[84.32,13.73],3.15,9.7,glass)
+  face([84.36,-.94],[84.36,-12.41],2.54,10.21,glass)
+  face([84,-12.52],[63.3,-12.52],2.1,10.68,deep)
+  face([63.19,-12.52],[32.06,-12.52],2.25,12.7,glass)
+  face([31.97,-12.52],[9,-12.52],3.07,9.51,glass)
+  face([-3,-12.53],[-39.75,-12.53],3.01,7.4,glass)
+  if(fine) {
+    for(let i=0;i<=36;i++)screenwall.box(screen,-15.67+i*.869,0,.8,.124,12.67,.57,.25)
+    for(let i=0;i<5;i++)screenwall.box(white,0,i*2.99,.93,31.42,.121,.21)
+    for(let i=0;i<7;i++) {
+      f.box(frameMat,38+3.27*i,15.43,4.18,2.12,.32,9.73)
+      f.box(steel,38+3.27*i,15.78,4.18,1.85,.08,9.48)
+    }
+  }
+  // The approach addresses Club Rotario on the southwestern side.
+  const terrace=frame(f,0,-30.2,10.38)
+  terrace.box(deck,0,0,0,35.29,.12,11.47)
+  terrace.add(new k.T.BoxGeometry(33.1,.62,3.12).rotateZ(.0755),concrete,[1.44,1.655,.27],.059)
+  for(const side of sides) {
+    terrace.beam(steel,[-15,1.75,1.24+side*1.45],[17.88,4.24,-.7+side*1.45],.09)
+    for(let j=0;j<=11;j++)terrace.box(steel,-15+j*2.99,.74+j*.226,1.24-.177*j+side*1.45,.085,1.04,.085)
+  }
+}
+
+// The esplanade's mast without a flag, as seen from the pier in May 2014.
+// The authority gives the height, not the nominal diameters or joint spacing.
+function asta(k) {
+  const [steel,glint,seam,wire,base,pavers,course,lip]=paint(
+    ['Acero',0x939c9d,.53,.4],['Coronación',0xd0cdc3,.36,.5],['Anillos',0x6f7b7b,.53,.66],
+    ['Driza',0x514f41,.25],['Pedestal',0xb7ab9a],['Explanada',0xd5b89b],
+    ['Cintas',0xb77860],['Loseta',0xe4d1b6])
+  const f=frame(k,rad(-35)),fine=k.fine
+  f.box(pavers,0,0,0,27,.1,29)
+  for(const z of [-12.7,-7.8,7.8,12.7]) {
+    f.box(course,0,.1,z,26.99,.016,1.3)
+    if(fine)for(const side of sides)f.box(lip,0,.11,z+side*.74,26.98,.012,.09)
+  }
+  f.cylinder(base,0,.1,0,3.22,3.08,.28,k.steps(16,48))
+  f.cylinder(glint,0,.37,0,1.82,1.85,.15,k.steps(12,44))
+  // The centerline has no modeled offset. Crown and finial terminate at 105 m.
+  const n=k.steps(12,32)
+  for(const [i,[bottom,top,r1,r2]] of [
+    [.52,9.4,1.31,1.21],[9.4,20,1.21,1.095],[20,31.3,1.095,.978],
+    [31.3,42,.978,.865],[42,52.3,.865,.752],[52.3,63,.752,.65],
+    [63,73.5,.65,.544],[73.5,84,.544,.443],[84,94.5,.443,.342],[94.5,104.12,.342,.249]
+  ].entries()) {
+    f.cylinder(steel,0,bottom,0,r1,r2,top-bottom,n)
+    if(fine||i===0)f.cylinder(seam,0,bottom,0,r1+.049,r1+.047,i===0?.31:.1,n)
+  }
+  f.cylinder(seam,0,104.1,0,.31,.318,.24,n)
+  f.cylinder(glint,0,104.34,0,.24,.07,.66,n)
+  if(fine) {
+    for(let i=0;i<28;i++) {
+      const a=i*pi/14
+      f.cylinder(seam,Math.sin(a)*1.65,.52,Math.cos(a)*1.65,.078,.077,.136,6)
+    }
+    for(const side of sides)f.beam(wire,[side*.15,104,-.41],[side*.23,2.6,-1.42],.044)
+    f.box(seam,0,1.88,-1.27,.72,.98,.19)
+    f.box(glint,0,2.1,-1.376,.55,.53,.053)
+    f.box(glint,0,103.88,-.31,.52,.154,.58)
+  }
+}
+
 // The market aisle is deliberately open. Stalls and crates are generic
 // context for a hand-built study, never a directory of current vendors.
 function mercado(k) {
@@ -320,4 +456,4 @@ function aduana(k) {
   }
 }
 
-export default {riviera, mercado, aduana}
+export default {riviera, caracol, asta, mercado, aduana}
