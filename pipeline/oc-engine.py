@@ -21,12 +21,12 @@ MOUNT = """async place => {
   city.tour(city.place.landmarks)
   return city.place.landmarks
 }"""
-SHOW = """async ({n, camera}) => {
+SHOW = """async ({n, camera, height}) => {
   const city = testCity, stops = city.place.landmarks, stop = stops[n]
   city.tour(stops, [], stop.id)
   city.show(stop)
   const at=stop.at
-  city.setCamera({at,facing:(camera[0]+180)%360,distance:camera[1]*1.4,rise:camera[2]*Math.PI/180})
+  city.setCamera({at,height,facing:(camera[0]+180)%360,distance:camera[1]*1.4,rise:camera[2]*Math.PI/180})
   await city.complete()
   return city.gaze().cam
 }"""
@@ -65,8 +65,12 @@ def run():
             p.goto(site+'/places/index.json')
             stops=p.evaluate(MOUNT,'mx/'+area['id'])
             assert [s['id'] for s in stops]==[s['osm'] for s in area['stops']]
+            foundations={m['name']:m['foot']/10 for m in scene['models']}
             for i, s in enumerate(area['stops']):
-                pose=p.evaluate(SHOW,dict(n=i,camera=s['camera']))
+                # Use the model's decimeter foundation in the prepared scene. The
+                # default nine-point average can miss a small site on a hillside.
+                aim=round(foundations[s['id']]+s.get('focus',[0,6,0])[1],3)
+                pose=p.evaluate(SHOW,dict(n=i,camera=s['camera'],height=aim))
                 p.wait_for_function('id => testCity.spotOf(id) !== null',arg=s['osm'],timeout=45000)
                 frame(p)
                 at=p.evaluate('id => testCity.spotOf(id)',s['osm'])
@@ -77,7 +81,7 @@ def run():
                 shot=folder/(s['id']+'.jpg')
                 p.screenshot(path=str(shot),type='jpeg',quality=80,timeout=45000)
                 sights.append(dict(id=s['osm'], name=s['name'], targetLatLon=stops[i]['at'],
-                                    engineLatLon=at, centerDifferenceM=round(delta,2)))
+                                    engineLatLon=at, focusHeightM=aim, centerDifferenceM=round(delta,2)))
                 print(sights[-1],flush=True)
             assert not errors,errors
             assert all(any(name in details for name in [s['id']+'.bin',s['id']+'-small.bin'])

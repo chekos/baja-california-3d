@@ -1,0 +1,103 @@
+{
+  "mapLayers": {
+    "roads": 2552,
+    "green": 171,
+    "land": 1,
+    "water": 22,
+    "piers": 46
+  },
+  "place": "mx/ensenada",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "method": "mountCity, tour, show, setCamera, complete, spotOf. No avatar or badge.",
+  "viewport": [
+    780,
+    540
+  ],
+  "sights": [
+    {
+      "id": "w706510983",
+      "name": "Riviera de Ensenada",
+      "targetLatLon": [
+        31.858393,
+        -116.61948
+      ],
+      "engineLatLon": [
+        31.85848383039885,
+        -116.61941100810905
+      ],
+      "focusHeightM": 11.9,
+      "centerDifferenceM": 12.03
+    },
+    {
+      "id": "w1072389353",
+      "name": "Caracol Museo de Ciencias",
+      "targetLatLon": [
+        31.857195,
+        -116.620461
+      ],
+      "engineLatLon": [
+        31.857186669062163,
+        -116.62038089048191
+      ],
+      "focusHeightM": 8.7,
+      "centerDifferenceM": 7.63
+    },
+    {
+      "id": "n122124940",
+      "name": "Asta de Ventana al Mar",
+      "targetLatLon": [
+        31.85935,
+        -116.624164
+      ],
+      "engineLatLon": [
+        31.859349802371543,
+        -116.62416364326984
+      ],
+      "focusHeightM": 50.4,
+      "centerDifferenceM": 0.04
+    },
+    {
+      "id": "w393302887",
+      "name": "Mercado Negro",
+      "targetLatLon": [
+        31.861302,
+        -116.628106
+      ],
+      "engineLatLon": [
+        31.861302730865972,
+        -116.62810557522582
+      ],
+      "focusHeightM": 6.2,
+      "centerDifferenceM": 0.09
+    },
+    {
+      "id": "w662505609",
+      "name": "Antigua Aduana Marítima",
+      "targetLatLon": [
+        31.86409,
+        -116.630065
+      ],
+      "engineLatLon": [
+        31.86411713977722,
+        -116.63015480870173
+      ],
+      "focusHeightM": 16.34,
+      "centerDifferenceM": 9.01
+    }
+  ],
+  "nearResponses": [
+    "aduana.bin",
+    "asta.bin",
+    "caracol.bin",
+    "mercado.bin",
+    "riviera.bin"
+  ],
+  "patchReceiptSha256": "ca327c01e1930589747aa19a21de307839a65b0b48b572f45cf55328981ca5b8",
+  "captures": {
+    "opencities-riviera.jpg": "c9b1e303e32a6fc32a7bd669fd5fb0f93a3b24a26f471b720273b65bfacc91b2",
+    "opencities-caracol.jpg": "57d1ff1a6b0ff8e4affb727331d0844892632c81cb17ba15e912392a5692418a",
+    "opencities-asta.jpg": "2375ae6b737849008cd1b22084813e9dc72df9237c4b081488d307b3b07deb18",
+    "opencities-mercado.jpg": "c6c683af9fca022bf8865faac5f3916e94c03056596adef12b9ab984d81cf3d7",
+    "opencities-aduana.jpg": "6fb19a22acc44c850130f5c5d808e840bfcf9a7dc129d1b0f01e8fd99bcac60b"
+  }
+}

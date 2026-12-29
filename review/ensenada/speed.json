@@ -1,0 +1,23 @@
+{
+  "patchReceiptSha256": "ca327c01e1930589747aa19a21de307839a65b0b48b572f45cf55328981ca5b8",
+  "method": "SIZES · Chromium software renderer · 390 × 844, DPR 2, 4× CPU slowdown · localhost",
+  "diagnostic": {
+    "place": "mx/ensenada",
+    "opens ms": 1130,
+    "all in ms": 2545,
+    "longest freeze ms": 187,
+    "shapes MB": 39,
+    "page MB": 41,
+    "data to open MB": 1.14,
+    "M triangles": 0.36,
+    "draws": 25
+  },
+  "limits": {
+    "opens ms": 2000,
+    "longest freeze ms": 200,
+    "shapes MB": 250,
+    "page MB": 150,
+    "data to open MB": 2.5
+  },
+  "exceeded": []
+}
