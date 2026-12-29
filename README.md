@@ -11,3 +11,5 @@ Use openly licensed geospatial sources with provenance and visible attribution. 
 Public repository with incremental feature branches and reproducible checkpoints. Preview review comes first; public hosting, public claims and upstream PRs follow Sergio's approval. No credentials, personal details, private datasets or closed imagery in this repository.
 
 See [source credits and license terms](NOTICES.md).
+
+[Reproducible build and data contract](docs/pipeline.md)

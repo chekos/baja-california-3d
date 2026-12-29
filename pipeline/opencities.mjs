@@ -1,0 +1,119 @@
+/** Build a city-only patch in an isolated scratch tree using OpenCities' original builder. */
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, mkdirSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import assert from 'node:assert/strict'
+import { digest, project, relief, root, save, sortedAreas, source, validate, versions } from './data.mjs'
+
+const oc = join(root, 'work/oc')
+const engine = join(oc, 'packages/opencities/src')
+const git = (cwd, args) => execFileSync('git', args, { cwd, maxBuffer: 50000000 })
+const flip = ([lon, lat]) => [lat, lon]
+const compact = x => JSON.stringify(x) + '\n'
+const pin = versions.upstream.oc.revision
+
+export async function exportPlace(area, input, models) {
+  assert.equal(area.kind, 'city', 'A region needs explicit upstream review before a city or park classification')
+  assert.equal(git(oc, ['rev-parse', 'HEAD']).toString().trim(), pin)
+  const { features, hills, manifest } = input
+  const { buildScene } = await import(join(engine, 'builder/scene.mjs'))
+  const { roadFactsFrom } = await import(join(engine, 'builder/road-facts.mjs'))
+  const { addLandmark } = await import(join(engine, 'builder/landmark.mjs'))
+  const { ROADS } = await import(join(engine, 'builder/roads.mjs'))
+  const { from } = project(area.center)
+  function way([key, tags, points]) {
+    const geometry = []
+    for (let i = 0; i < points.length; i += 2) {
+      const [lon, lat] = from([points[i] / 2, points[i+1] / 2])
+      geometry.push({ lat, lon })
+    }
+    const { municipal, ...t } = tags
+    // Municipal floor multiples are estimates. Let the upstream builder classify those from levels.
+    if (municipal && Number(tags.height) === Number(tags['building:levels']) * 3.5) delete t.height
+    return { type: 'way', id: Number(key.slice(1)), tags: t, geometry }
+  }
+  const roads = features.roads.filter(([,t]) => Object.hasOwn(ROADS, t.highway)).map(way)
+  const map = {
+    buildings: features.buildings.filter(([id]) => id.startsWith('w')).map(way),
+    parts: [], ground: [...roads, ...features.ground.map(way), ...(area.coast ? features.coast.map(way) : [])],
+    beyond: true
+  }
+  const id = 'mx/' + area.id
+  const center = flip(area.center), reach = area.reach
+  const { scene, trees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills,
+    most: Math.min(44200, Math.max(26000, map.buildings.length)), looked: area.stops.map(s => flip(s.at)) })
+  const out = join(root, 'work/exports/opencities')
+  mkdirSync(out, { recursive: true })
+  const staging = mkdtempSync(join(out, area.id + '-'))
+  const path = 'places/' + id
+  const folder = join(staging, path)
+  const levels = relief(hills)
+  const first = area.stops[0]
+  const place = {
+    id, name: area.name, region: 'Baja California', country: 'Mexico', kind: 'city', center, reach,
+    population: area.population, populationSource: 'https://www.openstreetmap.org/node/' + area.node,
+    qualifies: area.name + ' has ' + area.population + ' residents according to the 2020 population tag.',
+    osm: 'node/' + area.node, wikidata: area.wikidata, style: 'city', maintainers: ['chekos'],
+    photos: null, counts, relief: Math.round(levels.p98 - levels.p02), built: area.checked, added: area.checked,
+    view: area.view ?? { at: flip(first.at), facing: first.camera[0], distance: first.camera[1], rise: .37, lookUp: 12 },
+    landmarks: area.stops.map(s => ({ id: s.osm, name: s.name, ...(s.also && { also: s.also }) })),
+    sources: [
+      { name: 'OpenStreetMap contributors', license: 'ODbL-1.0', url: 'https://www.openstreetmap.org/copyright', used: 'Streets, buildings, land and water' },
+      { name: 'Mapzen Terrain Tiles via AWS', license: 'Various open licenses', url: versions.terrain.source, used: 'Resampled Skadi terrain' },
+      { name: 'INEGI, Relieve continental, 2016', license: 'Libre uso de la información', url: 'https://www.inegi.org.mx/inegi/terminos.html', used: 'Terrain via Mapzen' }
+    ]
+  }
+  for (const stop of area.stops) facts[stop.osm] = { ...facts[stop.osm], name: stop.name }
+  save(join(folder, 'place.json'), place)
+  save(join(folder, 'scene.json'), JSON.stringify(scene))
+  save(join(folder, 'facts.json'), compact(facts))
+  save(join(folder, 'trees.bin'), trees)
+  const streets = roadFactsFrom(roads, scene, { id, center })
+  streets.read = manifest.osm.asOf.slice(0, 10)
+  save(join(folder, 'road-facts.json'), compact(streets))
+  const sources = ['# ' + area.name, '', 'Map: OpenCities, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.',
+    'Extract by OpenStreetMap France, ' + manifest.osm.asOf + '. The study area covers part of the urban locality.',
+    'Model dimensions are visual estimates unless the reference documents a height. Recorded OSM heights may also be estimates.',
+    'Terrain adapted from Mapzen Terrain Tiles via AWS. Fuente: INEGI, Relieve continental, 2016.',
+    'USGS 3DEP, GMTED2010 and SRTM, NOAA ETOPO1. Terrain was resampled independently of INEGI.',
+    '', '## Landmark references', '']
+  for (const s of area.stops) {
+    sources.push('### ' + s.name, '', ...(s.notes ? [s.notes, ''] : []), ...s.sources.map(u => '- ' + u + ' (checked ' + area.checked + ')'), '')
+    if (!s.model) continue
+    await addLandmark(folder, join(models, s.id, 'lod1.glb'), {
+      id: s.id, building: s.osm, name: s.name, by: 'chekos', at: flip(s.at),
+      replaces: s.replace ?? [], plain: join(models, s.id, 'lod0.glb'),
+      source: 'https://github.com/chekos/baja-california-3d/blob/' + area.branch + '/models/' + area.id + '.mjs',
+      notes: s.notes, credit: 'Baja California 3D', license: 'MIT'
+    }, console.log)
+  }
+  save(join(folder, 'SOURCES.md'), sources.join('\n'))
+  save(join(folder, 'LESSONS.md'), '# ' + area.name + '\n\n' + area.lesson + '\n')
+  // No tracked file in the upstream checkout is edited. Only the generated city can enter the patch.
+  git(staging, ['init', '-q'])
+  git(staging, ['add', '--', path])
+  const patch = git(staging, ['diff', '--cached', '--binary', '--full-index', '--no-color', '--', path])
+  const patchFile = join(out, area.id + '.patch')
+  save(patchFile, patch)
+  git(oc, ['apply', '--check', '--cached', patchFile])
+  const checked = execFileSync('npm', ['run', '-s', 'check', '--', folder], { cwd: oc, encoding: 'utf8' })
+  const { weightOfPlace, MOST } = await import(join(engine, 'weight.mjs'))
+  const { downloadOf } = await import(join(engine, 'check.mjs'))
+  const graphicsBytes = weightOfPlace(folder)
+  const openingBytes = ['place.json', 'scene.json', 'facts.json', 'trees.bin']
+    .reduce((sum, file) => sum + downloadOf(file, readFileSync(join(folder, file))), 0)
+  const result = { pin, path, counts, graphicsBytes, graphicsLimit: MOST, openingBytes, patchBytes: patch.length, sha256: digest(patch),
+    files: git(staging, ['ls-files']).toString().trim().split('\n'), check: 'passed', apply: 'passed' }
+  console.log(checked.slice(0, 900))
+  console.log('Patch ready for local review', patchFile, result.sha256)
+  return result
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const area = sortedAreas().find(a => a.id === process.argv[2])
+  assert.ok(area, 'Supply an atlas id')
+  const input = source(area)
+  validate(area, input.features)
+  const result = await exportPlace(area, input, join(root, 'dist/data', area.id))
+  if (process.argv.includes('--receipt')) save(join(root, 'review', area.id, 'opencities.json'), result)
+}

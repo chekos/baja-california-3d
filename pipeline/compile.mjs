@@ -1,0 +1,118 @@
+import { join, resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+import { validateBytes } from 'gltf-validator'
+import { root, save, record, height, validate, source, relief, sortedAreas, zip } from './data.mjs'
+import { assemble } from './geometry.mjs'
+
+export const repo = 'https://github.com/chekos/baja-california-3d'
+const geoCredit = [
+  '© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France',
+  'Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA'
+]
+
+export function registry(area, stats, liveURL = null) {
+  if (liveURL) {
+    const u = new URL(liveURL)
+    assert.ok(u.protocol === 'https:' && !u.username && !u.password && u.hostname.includes('.') &&
+      !/\.(test|invalid|example|local)$|^example\.|^localhost$/.test(u.hostname))
+    assert.equal(u.searchParams.get('lugar'), area.id, 'A deep link to this area is required')
+  }
+  return {
+    id: 'baja-' + area.id, name: area.name, state: 'Baja California', kind: 'atlas',
+    center: area.center, summary: area.description, stats: {
+      'Edificios en la capa base': stats.footprints, 'Tramos viales': stats.roads, 'Paradas': area.stops.length
+    },
+    engine: 'Three.js · WebGL 2', live_url: liveURL, repo_url: repo,
+    author: { name: 'chekos', handle: '@chekos', github: 'https://github.com/chekos' },
+    data_sources: [...geoCredit, ...(area.dataSources ?? [])],
+    license: 'MIT (código y modelos propios), ODbL 1.0 (datos derivados de OSM). Ver NOTICES.md.', status: 'beta'
+  }
+}
+
+export function makeMap(area, features, hills) {
+  const counts = { tag: 0, levels: 0, municipal: 0, ml: 0, unknown: 0 }
+  const replaced = new Set(area.stops.filter(s => s.model).flatMap(s => [s.osm, ...(s.replace ?? [])]))
+  const buildings = []
+  for (const [id, tags, coords] of features.buildings) {
+    if (replaced.has(id)) continue
+    const [value, method] = height(tags)
+    counts[method]++
+    buildings.push([id, value === null ? null : Math.round(value * 10), method, tags.building, coords])
+  }
+  const roads = features.roads.map(([id, t, path]) => [id, t.highway, t.name ?? '', path, +(!!t.bridge && t.bridge !== 'no')])
+  const ground = features.ground.filter(([id]) => !replaced.has(id))
+  const stats = {
+    footprints: buildings.length, roads: roads.length, heights: counts, measuredBaseHeights: 0,
+    models: area.stops.filter(s => s.model).length, relief: relief(hills)
+  }
+  return { map: { version: 1, center: area.center, reach: area.reach, buildings, roads, ground, hills,
+    ...(features.sea && { sea: features.sea }), ...(features.coverage && { coverage: features.coverage }) }, stats }
+}
+
+async function models(area, out) {
+  const selected = area.stops.filter(s => s.model)
+  if (!selected.length) return []
+  const maker = await import(pathToFileURL(join(root, 'models', area.id + '.mjs')))
+  const entries = []
+  for (const s of selected) {
+    const panels = {}, levels = []
+    for (const lod of [0, 1]) {
+      const path = join(out, s.id, 'lod' + lod + '.glb')
+      const result = assemble(maker.default[s.id], lod === 1)
+      const { issues } = await validateBytes(result.bytes)
+      assert.equal(issues.numErrors, 0, s.id + ' ' + JSON.stringify(issues.messages.slice(0, 4)))
+      if (s.measuredHeight) assert.ok(Math.abs(result.box[1][1] - s.measuredHeight) < .01)
+      for (const [n, cls] of Object.entries(result.panels)) {
+        assert.ok(!panels[n] || panels[n] === cls)
+        panels[n] = cls
+      }
+      save(path, result.bytes)
+      levels.push({ ...record(path), triangles: result.triangles, boundsM: result.box, errors: issues.numErrors, warnings: issues.numWarnings })
+    }
+    const meta = { version: 1, id: s.id, name: s.name, city_id: 'baja-' + area.id,
+      center: s.at, author: 'chekos', license: 'MIT', units: 'm', up: 'Y', base_y: 0,
+      lod0: 'lod0.glb', lod1: 'lod1.glb', attributes: ['NORMAL', '_PANEL'], panels }
+    if (s.measuredHeight) save(join(out, s.id, 'manifest.json'), {
+      ...meta, height_m: s.measuredHeight, height_source: s.heightSource
+    })
+    entries.push({ ...meta, source: 'models/' + area.id + '.mjs', credit: s.credit, checked: area.checked,
+      notes: s.notes, references: s.sources, osm: [s.osm, ...(s.replace ?? [])], levels,
+      heightStatus: s.measuredHeight ? 'published' : 'study only · no verified height',
+      ...(s.measuredHeight && { height_m: s.measuredHeight, height_source: s.heightSource }) })
+  }
+  return entries
+}
+
+export async function compile(area) {
+  const { features, hills, manifest } = source(area)
+  validate(area, features)
+  const out = join(root, 'dist/data', area.id)
+  const { map, stats } = makeMap(area, features, hills)
+  const mapFile = join(out, 'map.bin')
+  save(mapFile, zip(map))
+  const assets = await models(area, out)
+  const bytes = record(mapFile)
+  const initial = bytes.bytes + assets.reduce((n, asset) => n + asset.levels[0].bytes, 0)
+  assert.ok(initial < 10000000)
+  const receipt = { version: 1, id: area.id, checked: area.checked, bbox: manifest.bbox,
+    sources: record(join(root, 'sources', area.id, 'manifest.json')), credits: [...geoCredit, ...(area.dataSources ?? [])],
+    index: record(join(root, 'places', area.id + '.json')), stats, map: bytes, baseAndLOD0Bytes: initial, assets }
+  save(join(out, 'receipt.json'), receipt)
+  if (process.argv.includes('--receipts')) {
+    save(join(root, 'review', area.id, 'assets.json'), receipt)
+    save(join(root, 'contributions/mexico-3d', 'baja-' + area.id + '.draft.json'), registry(area, stats))
+  }
+  console.log(area.id, stats.footprints, 'footprints,', stats.roads, 'road segments,', initial, 'bytes including LOD0')
+  return { ...area, stats, bbox: manifest.bbox, revision: bytes.sha256.slice(0, 12), dataBytes: initial,
+    date: manifest.osm.asOf.slice(0, 10) }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const catalog = []
+  for (const area of sortedAreas()) catalog.push(await compile(area))
+  assert.ok(catalog.length)
+  save(join(root, 'dist/catalog.json'), catalog)
+  save(join(root, 'dist/NOTICES.md'), readFileSync(join(root, 'NOTICES.md')))
+}
