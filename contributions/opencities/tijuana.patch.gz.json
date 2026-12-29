@@ -1,0 +1,9 @@
+{
+  "place": "mx/tijuana",
+  "source": "7268f1509826d5faacc543a3cb3a1fd308165eb9",
+  "base": "1fa64e24ff311b095699b372ec57b5050f212b74",
+  "patchSha256": "b59847d10b7f359c636351901c7f968e5b0250239605bd896f7ee4eade73215a",
+  "gzipSha256": "1cdc1a63cc75b1a6c6e199474fb05f490a594d9d3608c834fc619ada803a3b3a",
+  "bytes": 1855864,
+  "status": "For review only. Recheck live duplicates, source references and upstream readiness before submission."
+}
