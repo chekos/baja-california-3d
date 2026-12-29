@@ -7,14 +7,15 @@ function palm(f,stem,green,x,z,h,seed) {
   const q=frame(f,seed,x,z)
   q.cylinder(stem,0,0,0,.35,.2,h,7)
   q.cylinder(green,0,h-.79,0,.39,.5,.96,7)
-  const fronds=k=>k.steps(5,10)
+  const fronds=k=>k.steps(7,15)
   const crown=[]
   for(let i=0;i<fronds(q);i++) {
-    const a=i*2*pi/fronds(q),r=h*.38*(1+.13*Math.cos(i*4))
+    const a=i*2*pi/fronds(q),r=h*.43*(1+.19*Math.cos(i*4))
     const p=(d,w,dh)=>[r*d*Math.sin(a)+w*Math.cos(a),dh,r*d*Math.cos(a)-w*Math.sin(a)]
-    const tip=p(1,0,i%2?-.52:.59),b=p(.55,.48,.74+i%2*.54),c=p(.55,-.48,.76+i%2*.54)
+    const tip=p(1,0,i%2?-.52:.59),b=p(.55,.56,.74+i%2*.54),c=p(.55,-.56,.76+i%2*.54)
     const m=p(.57,0,1.16+i%2*.54),o=[0,0,0]
-    crown.push(o,b,m,o,m,c,b,tip,m,m,tip,c)
+    // Both faces remain visible from a plaza and from above.
+    crown.push(o,b,m,o,m,c,b,tip,m,m,tip,c, o,m,b,o,c,m,b,m,tip,m,c,tip)
   }
   const g=new q.T.BufferGeometry()
   g.setAttribute('position',new q.T.Float32BufferAttribute(crown.flat(),3))
@@ -373,8 +374,8 @@ function palacio(k) {
       for(let j=0;j<3;j++)light(f,x,1.1+j*3.99,.34,1.48,1.59)
     }
   }
-  f.box(wine,-4.97,7.22,.338,14.9,1.19,.35)
-  if(k.fine)letters(f,white,'CASA MUNICIPAL',-4.97,7.48,.55,12.85,.67,.068)
+  f.box(wine,-5.99,7.22,.338,13.47,1.19,.35)
+  if(k.fine)letters(f,white,'CASA MUNICIPAL',-5.99,7.48,.55,11.75,.67,.068)
   f.box(maroon,0,12.89,0,32.03,.18,.89)
   const crown=[[-3.29,12.83],[-3.29,13.43],[-2.94,13.61],[-2.51,13.62],[-2.08,13.81],
     [-1.68,14.29],[-1.52,14.98],[-1.52,15.32],[-.86,15.32],[-.59,15.71],[-.25,15.81],
@@ -409,4 +410,108 @@ function palacio(k) {
   }
 }
 
-export default {hotel, mercado, parque, palacio}
+
+// Aquatics hall. The long pool is 25 m. Internal placement and the roof profile are estimates.
+function acuatico(k) {
+  const [wall,silver,slate,sky,tiles,deep,blue,water,shade,pale,steel,yellow,orange,teal]=paint(
+    ['Acabado',0xe7ebdf],['Lámina',0x99aeb6,.13,.66],['Borde',0x4b707e],
+    ['Tragaluz',0xd0edf2,.03,.3],['Mosaico',0x236889],['Fondo',0x145675],['Carril',0x1f65b0],
+    ['Agua',0x48bed3,.08,.26],['Sombra',0x254457],['Blanco',0xfffbeb],
+    ['Acero',0x6d848b,.25,.45],['Amarillo',0xffcc40],['Naranja',0xf26c37],['Vidrio',0x63abbd,.15,.28])
+  const q=frame(k,rad(-1))
+  const end=[[-34.5,.6],[-33.2,-13.4],[-29.9,-20.5],[-28.6,-20.5],[-28.6,20],
+    [-29.7,20],[-33.2,18.1]]
+  q.prism(tiles,end,0,2.87)
+  q.prism(wall,end,2.87,3.48)
+  q.prism(silver,end,6.35,.43)
+  q.box(wall,29,0,0,10.7,6.21,39.98)
+  q.box(tiles,29,0,0,10.81,1.84,40.13)
+  q.box(silver,29,6.21,0,11.1,.43,40.27)
+  q.box(wall,-2.5,0,0,52.7,.34,40)
+  for(const s of sides) {
+    const side=frame(q,s<0?pi:0,-2.5,s*19.74)
+    side.box(tiles,0,.28,0,52.8,1.8,.52)
+    side.box(wall,0,2.08,0,52.8,5.47,.52)
+    side.box(teal,0,3.31,0,52.7,2.65,.69)
+    side.box(slate,0,5.92,0,52.71,.21,.88)
+    side.box(slate,0,3.15,0,52.71,.21,.88)
+    if(k.fine)for(let i=-17;i<=17;i++)side.box(pale,1.49*i,3.26,0,.11,2.72,.77)
+    const gate=frame(q,s*pi/2,s===1?23.69:-28.76,0)
+    gate.box(tiles,0,.34,0,39.74,1.55,.4)
+    gate.box(wall,0,1.89,0,39.74,5.55,.33)
+    gate.face(silver,[[-20,7.28],[0,10.55],[20,7.28]],-.21,.42)
+    gate.box(teal,0,3.38,0,34.4,2.34,.45)
+    if(k.fine)for(let i=-11;i<=11;i++)gate.box(pale,1.46*i,3.32,0,.14,2.46,.53)
+    for(let i=0;i<9;i++) {
+      const x=-26.1+i*5.91
+      const roof=frame(q,0,x,0)
+      const g=new k.T.BoxGeometry(5.92,.24,20.78).rotateX(s*.156)
+      roof.add(g,i%3===1?sky:silver,[0,9.04,s*10.21])
+    }
+  }
+  for(let i=0;i<10;i++) {
+    const x=-29.05+i*5.91
+    for(const s of sides) {
+      q.box(slate,x,0,s*19.44,.38,7.31,1.34)
+      q.beam(steel,[x,10.45,0],[x,7.23,s*20.45],.34)
+      q.beam(slate,[x,8.72,0],[x,5.58,s*19.4],.2)
+      if(k.fine) for(let j=0;j<12;j++){
+        const p=i=>[x,8.72-.261*i+(i%2?1.63:0),s*i*1.611]
+        q.beam(steel,p(j),p(j+1),.11)
+      }
+    }
+  }
+  q.box(slate,-2.4,10.57,0,53.5,.27,.62)
+  q.box(tiles,21.8,.3,20.25,12.6,5.65,.54)
+  pane(q,shade,pale,21.84,.31,20.58,8.17,3.64,6,2)
+  q.box(slate,21.8,4.04,21.38,13.1,.29,3.14)
+  if(k.fine)letters(q,pale,'CENTRO ACUATICO',21.8,4.62,20.63,11,.85,.065)
+  steps(q,wall,21.8,.01,22.11,9.19,.33,1.5,2)
+  // Six lanes and a smaller teaching basin separated by a walking deck.
+  for(const [x,w,d] of [[0,25,15],[-20.98,9.96,12.5]]) {
+    q.box(tiles,x,.34,0,w+1.38,.18,d+1.38)
+    q.box(pale,x,.52,0,w+.43,.088,d+.43)
+    q.box(water,x,.608,0,w,.024,d)
+    for(const s of sides){
+      q.box(blue,x,.61,s*(d*.5+.181),w+.44,.044,.14)
+      q.box(blue,x+s*(w*.5+.181),.61,0,.14,.044,d+.43)
+    }
+  }
+  if(!k.fine)return
+  for(let j=0;j<7;j++){
+    const z=-7.5+j*2.5
+    q.box(blue,0,.634,z,25,.079,.09)
+    for(let n=0;n<50;n++) {
+      const x=-12.25+.5*n
+      const m=n<7||n>42?orange:n%2?blue:j%2?pale:yellow
+      q.box(m,x,.628,z,.395,.139,.152)
+    }
+    if(j===6)continue
+    const lane=z+1.25
+    q.box(deep,0,.634,lane,21.08,.01,.188)
+    for(const s of sides)q.box(deep,s*10.45,.634,lane,.18,.011,1.05)
+    q.box(steel,12.9,.61,lane,.3,.51,.44)
+    q.box(pale,12.86,1.11,lane,.83,.14,.65)
+    q.box(blue,12.86,1.25,lane,.8,.034,.61)
+    for(const s of sides)q.box(steel,12.65,.87,lane+s*.27,.24,.091,.052)
+  }
+  for(const s of sides) {
+    const u=frame(q,s*pi/2,7.5*s,0)
+    for(const t of sides)u.cylinder(steel,t*8.77,.32,0,.075,.075,3.17,7)
+    const top=x=>3.14+.21*(x/8.7)**2
+    for(let j=0;j<34;j++) {
+      const x=j*.51-8.66
+      u.beam(shade,[x,top(x),0],[x+.51,top(x+.51),0],.021)
+      u.face([yellow,orange,pale,blue][j%4],[[x+.046,top(x)],[x+.46,top(x+.51)],[x+.255,top(x)-.4]],-.018,.037)
+    }
+  }
+  for(let j=0;j<6;j++){
+    q.box(silver,-.7,.34,-12.5-j*1.06,34,.45+j*.43,1.1)
+    q.box(j%2?sky:blue,-.7,.78+j*.43,-12.71-j*1.06,34,.08,.49)
+  }
+  for(let i=-13;i<=11;i++)q.box(silver,i*2,.339,4.8,.025,.01,27)
+  for(let i=-9;i<10;i++)q.box(silver,-2,.339,i*1.9,52,.01,.025)
+  for(const z of [-13,-8,8,13])q.box(pale,-2,6.18,z,49,.143,.39)
+}
+
+export default {hotel, mercado, parque, palacio, acuatico}

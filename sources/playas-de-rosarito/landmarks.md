@@ -50,3 +50,13 @@ Fotografía de José González Peña (2021, CC BY-SA 4.0). Ayuntamiento de Playa
 - [Referencia 1](https://commons.wikimedia.org/wiki/File:Palacio_municipal_Playas_de_Rosarito.png)
 - [Referencia 2](https://www.rosarito.gob.mx/archivo_nuevo/2022-02/22-de-octubre-del-2021%2C-020058821000038%2C-informacion-de-oficialia-mayor.pdf#page=7)
 - [Referencia 3](https://ecosderosarito.com/wp/wp-content/uploads/2026/04/ECOS-2038.pdf#page=1)
+
+## Centro Acuático Rosarito
+
+The semi-Olympic pool, wading pool and service areas are listed in the municipal works report. Its indexed photo descriptions identify triangular trusses, translucent strips, flags, blue tile, starting platforms and bleachers. The 2010 report and directory support 25 m. The directory reports six lanes. Lane width, water depth, the axes and spacing of the pools, entrance location, exterior materials, roof pitch, interior details and total height are display estimates. No club insignia, personal or contact information, or reference image is included.
+
+Ayuntamiento de Playas de Rosarito, RTNoticias y Places2Swim.
+
+- [Referencia 1](https://www.rosarito.gob.mx/archivo_nuevo/2023-08/informe-del-programa-de-obra-al-segundo-trimestre-2023.pptx.pdf#page=6)
+- [Referencia 2](https://rosaritoenlanoticia.blogspot.com/2010/09/)
+- [Referencia 3](https://www.places2swim.com/locations/centro-acuatico-rosarito-in-rosarito-mexico/ce484976-d2b0-482f-b3f0-e18d2b7f2e4f)
