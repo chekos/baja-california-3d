@@ -33,9 +33,13 @@ export async function exportPlace(area, input, models) {
     return { type: 'way', id: Number(key.slice(1)), tags: t, geometry }
   }
   const roads = features.roads.filter(([,t]) => Object.hasOwn(ROADS, t.highway)).map(way)
+  const mapped = (features.trees ?? []).map(([id, x, y, palm]) => {
+    const [lon, lat] = from([x / 2, y / 2])
+    return { type: 'node', id, lat, lon, tags: { natural: 'tree', ...(palm && { leaf_type: 'palm' }) } }
+  })
   const map = {
     buildings: features.buildings.filter(([id]) => id.startsWith('w')).map(way),
-    parts: [], ground: [...roads, ...features.ground.map(way), ...(area.coast ? features.coast.map(way) : [])],
+    parts: [], ground: [...mapped, ...roads, ...features.ground.map(way), ...(area.coast ? features.coast.map(way) : [])],
     beyond: true
   }
   const id = 'mx/' + area.id
@@ -55,7 +59,7 @@ export async function exportPlace(area, input, models) {
     qualifies: area.name + ' has ' + area.population + ' residents according to the 2020 population tag.',
     osm: 'node/' + area.node, wikidata: area.wikidata, style: 'city', maintainers: ['chekos'],
     photos: null, counts, relief: Math.round(levels.p98 - levels.p02), built: area.checked, added: area.checked,
-    view: area.view ?? { at: flip(first.at), facing: first.camera[0], distance: first.camera[1], rise: .37, lookUp: 12 },
+    view: area.view ?? { at: flip(first.at), facing: (first.camera[0] + 180) % 360, distance: first.camera[1], rise: .37, lookUp: 12 },
     landmarks: area.stops.map(s => ({ id: s.osm, name: s.name, ...(s.also && { also: s.also }) })),
     sources: [
       { name: 'OpenStreetMap contributors', license: 'ODbL-1.0', url: 'https://www.openstreetmap.org/copyright', used: 'Streets, buildings, land and water' },

@@ -73,22 +73,36 @@ const roads={motorway:12,trunk:11,primary:11,secondary:10,tertiary:9,residential
   unclassified:6,service:4,cycleway:2,path:1.6,footway:1.8,pedestrian:3.5,steps:1.5,track:3.5}
 
 function roadWidth(kind) { return kind.endsWith('_link') ? 5 : roads[kind] ?? 5 }
-export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach}={}) {
+export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach,center=null}={}) {
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=side
   const ctx=canvas.getContext('2d',{willReadFrequently:true}), pixel=2*extent/side
   ctx.translate(side/2,side/2)
   ctx.scale(1/pixel,1/pixel)
+  const [cx,cz]=center??[0,0]
+  ctx.translate(-cx,-cz)
+  const x0=cx-extent-28,x1=cx+extent+28,z0=cz-extent-28,z1=cz+extent+28
+  function inTile(p) {
+    if(!center)return true
+    let left=true,right=true,up=true,down=true
+    for(let i=0;i<p.length;i+=2) {
+      left=left&&p[i]<2*x0;right=right&&p[i]>2*x1
+      up=up&&p[i+1]>-2*z0;down=down&&p[i+1]<-2*z1
+      if(!left&&!right&&!up&&!down)return true
+    }
+    return false
+  }
   ctx.lineJoin='round'
   ctx.lineCap='round'
   ctx.save()
   if(map.coverage) { path(ctx,map.coverage); ctx.closePath(); ctx.clip() }
   ctx.fillStyle=flat?'#e6dfcd':'#d7c7ad'
-  ctx.fillRect(-extent,-extent,2*extent,2*extent)
+  ctx.fillRect(-map.reach,-map.reach,2*map.reach,2*map.reach)
   for(const coast of map.sea??[]) {
     path(ctx,coast); ctx.fillStyle=flat?'#8bc4ce':'#568f9b';ctx.fill()
   }
   for(const [,t,p] of map.ground) {
+    if(!inTile(p))continue
     const group=t.natural||t.leisure||t.landuse||t.waterway||t.amenity||t.man_made||t.aeroway
     const closes=p[0]===p.at(-2)&&p[1]===p.at(-1)
     path(ctx,p)
@@ -100,7 +114,7 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
       ctx.stroke()
     }
   }
-  const order=map.roads.slice().sort((a,b)=>a[4]-b[4]||roadWidth(a[1])-roadWidth(b[1]))
+  const order=map.roads.filter(r=>inTile(r[3])).sort((a,b)=>a[4]-b[4]||roadWidth(a[1])-roadWidth(b[1]))
   for(const [,kind,,points,elevated] of order) {
     const width=roadWidth(kind)
     path(ctx,points)
@@ -111,8 +125,12 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
     ctx.lineWidth=width
     ctx.strokeStyle=width>=10?(flat?'#d6a568':'#e5c596'):width<4?'#e9ddc6':flat?'#fffdf6':'#f1e7d0'
     ctx.stroke()
+    if(center&&width>=9) {
+      ctx.lineWidth=.38;ctx.strokeStyle='#fff4d7';ctx.stroke()
+    }
   }
   for(const [,h,method,,points] of map.buildings) {
+    if(!inTile(points))continue
     path(ctx,points)
     if(flat) {
       ctx.fillStyle=color?heightKey[method][1]:h>210?'#897867':h>90?'#ab9987':'#c3b5a3'
@@ -123,6 +141,10 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
     } else {
       ctx.strokeStyle='rgba(86,64,44,.23)';ctx.lineWidth=2.8;ctx.stroke()
     }
+  }
+  if(flat) {
+    ctx.fillStyle='#738e56'
+    for(const [,x,y] of map.trees??[])ctx.fillRect(x/2-1.9,-y/2-1.9,3.8,3.8)
   }
   ctx.restore()
   if(map.coverage) {

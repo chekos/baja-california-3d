@@ -220,6 +220,7 @@ async function init() {
       const add=(label,val)=>{row('dt',label,list);row('dd',val,list)}
       add('Huellas en la capa base',pretty(stats.footprints))
       add('Tramos de calle y camino',pretty(stats.roads))
+      if(stats.mappedTrees) add('Árboles cartografiados',pretty(stats.mappedTrees))
       add('Extremos de la malla de relieve',stats.relief.min+' – '+stats.relief.max+' m')
       add('Mapa y siluetas',(area.dataBytes/1e6).toFixed(2)+' MB')
       row('h3','Cómo leer las alturas')
@@ -229,6 +230,7 @@ async function init() {
       }
       row('p','Las alturas registradas en OSM también pueden ser estimaciones. Una huella sin altura se muestra en planta. Las dimensiones de cada modelo son aproximadas salvo las que cuentan con una fuente publicada.')
       row('p','La malla de elevación se suaviza en los cimientos para asentar los modelos. Usa la vista como guía visual. Los valores de relieve proceden de la malla original.')
+      if(stats.mappedTrees) row('p','Los árboles usan ubicaciones individuales de OSM. Su altura y su copa son símbolos gráficos. Solo se usa el símbolo de palmera cuando existe información botánica suficiente.')
       row('h3','Datos y licencias')
       url(dataCredit,osmCredit)
       url('Mapzen Terrain Tiles · Skadi, USGS y NOAA','https://github.com/tilezen/joerd/blob/master/docs/attribution.md')
@@ -302,8 +304,8 @@ async function init() {
   ticks.renderer='WebGL2'
   setView()
   if(onMap){plan.dataView(colored);plan.navigate(active,mode)}
-  else inset()
   await world.start(active,mode,colored)
+  if(!onMap) inset()
 }
 init().catch(e=>{
   console.error(e)

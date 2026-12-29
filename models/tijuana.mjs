@@ -4,7 +4,7 @@ import { frame, paint, pi, rad, sides, steps, pane } from './tools.mjs'
 // mapped footprints, published heights, and the distinction between them.
 function cecut(k) {
   const [shell,concrete,sand,stone,bronze,glazing,pool,red,screen,trim,verdure,door,pavers] = paint(
-    ['Domo',0xd89854,0,.93],['Concreto',0xd9b485],['Piedra clara',0xefdbba],
+    ['Domo',0xdcae6f,0,.93],['Concreto',0xd9b485],['Piedra clara',0xefdbba],
     ['Muro de la fuente',0xb57954],['Bronce',0x854435,.16,.7],['Cristal',0x245166,.22,.33],
     ['Vasos de la fuente',0x529b93,.1,.34],['El Cubo',0xb9412d],['Celosía',0x77675f,.18],
     ['Juntas',0xbc8e68],['Jardín',0x788f57],['Entrada',0x1a2428],['Explanada',0xe2caa5])

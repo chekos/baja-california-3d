@@ -44,10 +44,11 @@ export function makeMap(area, features, hills) {
   const roads = features.roads.map(([id, t, path]) => [id, t.highway, t.name ?? '', path, +(!!t.bridge && t.bridge !== 'no')])
   const ground = features.ground.filter(([id]) => !replaced.has(id))
   const stats = {
-    footprints: buildings.length, roads: roads.length, heights: counts, measuredBaseHeights: 0,
+    footprints: buildings.length, roads: roads.length, mappedTrees: features.trees?.length ?? 0, heights: counts, measuredBaseHeights: 0,
     models: area.stops.filter(s => s.model).length, relief: relief(hills)
   }
   return { map: { version: 1, center: area.center, reach: area.reach, buildings, roads, ground, hills,
+    ...(features.trees && { trees: features.trees }),
     ...(features.sea && { sea: features.sea }), ...(features.coverage && { coverage: features.coverage }) }, stats }
 }
 
@@ -97,6 +98,7 @@ export async function compile(area) {
   const initial = bytes.bytes + assets.reduce((n, asset) => n + asset.levels[0].bytes, 0)
   assert.ok(initial < 10000000)
   const receipt = { version: 1, id: area.id, checked: area.checked, bbox: manifest.bbox,
+    ...(manifest.context && { context:manifest.context }),
     attribution: {
       sourceCode: 'MIT · see LICENSE',
       modelGeometry: 'Original procedural studies, MIT. See each asset for reference authors and dimensions.',

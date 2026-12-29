@@ -34,3 +34,9 @@ license in [LICENSE](LICENSE). Data licenses remain separate. There is no
 licence here to reuse third-party photography, branding, audio or imagery.
 The optional build tools run from pinned, separate checkouts. Their notices
 are preserved in [licenses](licenses).
+
+The viewer includes [Three.js](https://github.com/mrdoob/three.js) under MIT.
+Manrope, Fraunces and IBM Plex Mono are bundled locally from Fontsource under
+the SIL Open Font License 1.1. The web build copies their copyright and
+license notices into `dist/THIRD_PARTY.txt` along with the Three.js notice.
+The downloadable HTML includes the same texts.

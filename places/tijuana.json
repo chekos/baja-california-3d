@@ -12,6 +12,13 @@
     32.5216
   ],
   "reach": 3200,
+  "view": {
+    "at": [32.529973, -117.023526],
+    "facing": 57,
+    "distance": 266,
+    "rise": 0.53,
+    "lookUp": 10
+  },
   "border": true,
   "node": 4145201092,
   "population": 1810645,
@@ -45,9 +52,9 @@
         13
       ],
       "ground": [
-        236,
-        68,
-        2.45
+        241,
+        60.5,
+        2.3
       ],
       "groundFocus": [
         0,
@@ -76,7 +83,8 @@
       "named": [
         "w685729073",
         "w685729074"
-      ]
+      ],
+      "evidence": "Las huellas ubican el edificio, los dos vasos de la fuente y El Cubo. El plano del CECUT ayuda a situar las salas. El diámetro exterior de 36 m es una aproximación visual dentro de la huella de 44 m. No se ha verificado la altura ni el funcionamiento actual de la fuente."
     },
     {
       "id": "casa-de-la-cultura",
@@ -193,7 +201,8 @@
       "sample": [
         -117.0076986,
         32.5128115
-      ]
+      ],
+      "evidence": "Las dos fichas de The Skyscraper Center indican 89.9 m de altura arquitectónica, incluida la corona. Los 110 m etiquetados en OSM discrepan de esa cifra. La base y los acabados son aproximaciones."
     },
     {
       "id": "estadio-caliente",
@@ -237,5 +246,55 @@
       ],
       "model": "estadio-caliente"
     }
-  ]
+  ],
+  "context": {
+    "path": "review/tijuana/region.svg",
+    "alt": "Sector del atlas al sur de la línea internacional. Playas de Tijuana y el Pacífico se sitúan al oeste del recorte detallado.",
+    "center": [
+      -117.045,
+      32.521
+    ],
+    "sizeKm": [
+      20,
+      11
+    ],
+    "ocean": [
+      -117.146,
+      32.51
+    ],
+    "points": [
+      [
+        "Playas de Tijuana",
+        -117.1198087,
+        32.5209242
+      ]
+    ],
+    "labels": [
+      [
+        "ESTADOS UNIDOS",
+        322,
+        45
+      ],
+      [
+        "TIJUANA",
+        400,
+        395
+      ],
+      [
+        "PACÍFICO",
+        16,
+        329
+      ]
+    ]
+  },
+  "view": {
+    "at": [
+      32.5299728,
+      -117.0235263
+    ],
+    "facing": 57,
+    "distance": 266,
+    "rise": 0.53,
+    "lookUp": 10
+  }
 }

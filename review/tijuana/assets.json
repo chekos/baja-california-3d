@@ -8,6 +8,29 @@
     -116.988808,
     32.550346
   ],
+  "context": {
+    "version": 1,
+    "osm": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+      "asOf": "2026-12-23T02:18:51Z",
+      "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+      "license": "ODbL-1.0"
+    },
+    "symbols": {
+      "tree": "Locations only. Generic crown and height for visual context.",
+      "palm": "Only when mapped by leaf type, family or genus."
+    },
+    "count": 2938,
+    "trees": {
+      "file": "trees.json.gz",
+      "bytes": 20922,
+      "sha256": "7326799f12b3546d72aa070855a1af7d28ee49dc56a4ad36ee1216b1f4887bd3"
+    },
+    "locator": {
+      "path": "review/tijuana/region.svg",
+      "sha256": "cc8f45afee992b28aef495cc79ddf4ff3c84befb3f706a63b35626a7cad3bff9"
+    }
+  },
   "attribution": {
     "sourceCode": "MIT · see LICENSE",
     "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
@@ -58,12 +81,13 @@
   ],
   "index": {
     "file": "tijuana.json",
-    "bytes": 8289,
-    "sha256": "1b9c3d0dfbfc67a90554086677123fed5b18ce1ddc9830a552c6010f8654cdc9"
+    "bytes": 9745,
+    "sha256": "a8186ea49b01bda3e8b8368b366d9254c2227e4140d0cb70aa5dbd5303770bb6"
   },
   "stats": {
     "footprints": 29988,
     "roads": 8798,
+    "mappedTrees": 2938,
     "heights": {
       "tag": 518,
       "levels": 187,
@@ -83,10 +107,10 @@
   },
   "map": {
     "file": "map.bin",
-    "bytes": 1686932,
-    "sha256": "40ff4a6a206f096c4a4fadb75625b51aa176786cc7fdf40cb74ae9952c65cd12"
+    "bytes": 1708082,
+    "sha256": "0d20c718f4aaf2ae6133bdf6211952e558742600b9b357beb70410fa7c6a0493"
   },
-  "baseAndLOD0Bytes": 2413132,
+  "baseAndLOD0Bytes": 2434282,
   "assets": [
     {
       "version": 1,
@@ -147,7 +171,7 @@
         {
           "file": "lod0.glb",
           "bytes": 170920,
-          "sha256": "3675a6b4e23fd0e66a0fe9ad11e2a6db2f64b09866e4965224ae633d9d17ed8b",
+          "sha256": "dbb24cff57729ca24659bed4589f672c1ea4b00ddca263cdfa45a0c2dafebfe6",
           "triangles": 2984,
           "boundsM": [
             [
@@ -166,8 +190,8 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 880868,
-          "sha256": "13b822f098875b6155039312805c5a830701df2fb402fcdcc2a7e47941c6269b",
+          "bytes": 880864,
+          "sha256": "9277c192f968138df8b58587d60f0c7fce79b4acf3e9756916d8df5952f6501a",
           "triangles": 21200,
           "boundsM": [
             [

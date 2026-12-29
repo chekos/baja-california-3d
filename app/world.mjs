@@ -2,6 +2,7 @@ import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clamp, mapArtwork, rad } from './map.mjs'
+import { treeSymbols } from './trees.mjs'
 import { populate } from './buildings.mjs'
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -74,6 +75,7 @@ function geometryBytes(scene) {
     const g=node.geometry
     for(const attr of Object.values(g.attributes)) arrays.add(attr.array.buffer)
     if(g.index) arrays.add(g.index.array.buffer)
+    for(const attr of [node.instanceMatrix,node.instanceColor]) if(attr) arrays.add(attr.array.buffer)
   })
   return Array.from(arrays).reduce((sum,a)=>sum+a.byteLength,0)
 }
@@ -117,7 +119,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     return {x,y,z,stop,node,lods:[],index:i}
   })
   const textures=[]
-  const textureSide=mobile?2048:3072
+  const textureSide=mobile?1536:2048
   function surface(data) {
     if(!textures[+data]) {
       const art=mapArtwork(map,textureSide,{color:data})
@@ -139,10 +141,32 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   const floor=new T.Mesh(ground,new T.MeshLambertMaterial({map:surface(false),alphaTest:.35}))
   floor.receiveShadow=true
   // Discard the 5% resampling margin, including partial cells.
-  floor.material.onBeforeCompile=shader=>{
-    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
-      '#include <map_fragment>\n if(any(lessThan(vMapUv,vec2(0.)))||any(greaterThan(vMapUv,vec2(1.))))discard;')
+  const patch={value:null},basis={value:new T.Vector3()}
+  let detailTile=''
+  function textureAt(site,color) {
+    const key=site.stop.id+String(color)
+    if(key===detailTile)return
+    const half=clamp(site.stop.camera[1]*1.54,170,840)
+    const art=mapArtwork(map,mobile?1024:1536,{extent:half,center:[site.x,site.z],color})
+    if(patch.value)patch.value.dispose()
+    patch.value=new T.CanvasTexture(art)
+    patch.value.colorSpace=T.SRGBColorSpace
+    patch.value.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4)
+    basis.value.set(.5+site.x/(2*map.reach),.5-site.z/(2*map.reach),map.reach/half)
+    detailTile=key
   }
+  floor.material.onBeforeCompile=shader=>{
+    shader.uniforms.uNearMap=patch
+    shader.uniforms.uFrame=basis
+    shader.fragmentShader='uniform sampler2D uNearMap; uniform vec3 uFrame;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      if(any(lessThan(vMapUv,vec2(0.)))||any(greaterThan(vMapUv,vec2(1.))))discard;
+      vec2 insetUv=(vMapUv-uFrame.xy)*uFrame.z;
+      float mixLevel=1.-smoothstep(.41,.49,max(abs(insetUv.x),abs(insetUv.y)));
+      diffuseColor*=mix(texture2D(map,vMapUv),texture2D(uNearMap,insetUv+.5),mixLevel);
+    `)
+  }
+  const greenery=treeSymbols(map,land)
+  scene.add(greenery)
   scene.add(floor)
   let focus=0, mode='tour', colored=false, ready=false, dirty=false, playing=0, fixed=true
   let modelBytes=0
@@ -161,6 +185,11 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     camera.updateProjectionMatrix()
     scene.fog.density=.000027+.00082/(1+(range/430)**1.35)
     const visible=Math.max(1500,range*2.2)
+    greenery.visible=range<1250
+    for(const cluster of greenery.children) {
+      const {x,z}=cluster.userData
+      cluster.visible=Math.hypot(x-controls.target.x,z-controls.target.z)<Math.max(780,range+600)
+    }
     for(const tile of city.children) {
       const sphere=tile.geometry.boundingSphere
       tile.visible=controls.target.distanceTo(sphere.center)-sphere.radius<visible
@@ -171,6 +200,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   }
   function setSun() {
     const a=sites[focus]
+    textureAt(a,colored)
     const span=mode==='general'?map.reach:Math.max(52,a.stop.camera[1]*.61)
     sun.target.position.copy(a.node.position)
     sun.position.copy(sun.target.position).add(new T.Vector3(-.7,1.07,1.17).multiplyScalar(span*1.8))
@@ -222,7 +252,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const [bearing,distance,pitch]=street||stop.camera
     const f=street?stop.groundFocus:stop.focus
     const target=node.position.clone().add(new T.Vector3(...(f??[0,6,0])))
-    const fit=clamp((street?1:.99)/camera.aspect,.98,1.67)
+    const fit=street?clamp(.96/camera.aspect,1,1.145):clamp(.99/camera.aspect,.98,1.67)
     const d=distance*fit
     const delta=rad(bearing)
     const eye=street?node.position.clone().add(new T.Vector3(Math.sin(delta)*d,pitch,-Math.cos(delta)*d)):
@@ -236,6 +266,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   function stopFlight() { if(playing) cancelAnimationFrame(playing);playing=0 }
   function navigate(index,view,now=false) {
     focus=index;mode=view;fixed=true
+    camera.fov=view==='calle'?(camera.aspect<1?54:46):(camera.aspect<1?50:43)
     stopFlight()
     setLevels()
     const site=sites[index], {target,eye}=sample(index,view)
@@ -265,6 +296,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     colored=v
     for(const tile of city.children) tile.userData.setColor(v)
     floor.material.map=surface(v)
+    textureAt(sites[focus],v)
     change()
   }
   function rotate(a) {
@@ -334,7 +366,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   const observe=new ResizeObserver(resize)
   const pi=Math.PI
   async function start(index,view,shade) {
-    focus=index;mode=view
+    focus=index;mode=view;colored=shade
+    textureAt(sites[index],shade)
     await Promise.all(sites.map(s=>detail(s,0)))
     observe.observe(canvas)
     resize()

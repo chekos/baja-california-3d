@@ -44,6 +44,16 @@ export function source(area, folder = join(root, 'sources', area.id)) {
   assert.equal(hills.half, Math.round(1.05 * area.reach))
   assert.ok(hills.steps.every(Number.isInteger) && Number.isFinite(hills.low))
   assert.ok(features.buildings?.length && features.roads?.length, 'Empty capture')
+  if (area.context) {
+    const context=json(join(folder,'context.json'))
+    assert.equal(context.osm.sha256,manifest.osm.sha256)
+    assert.equal(context.locator.path,area.context.path)
+    assert.equal(record(join(root,area.context.path)).sha256,context.locator.sha256)
+    assert.deepEqual(record(join(folder,'trees.json.gz')),context.trees)
+    features.trees=JSON.parse(gunzipSync(readFileSync(join(folder,'trees.json.gz'))))
+    assert.equal(context.count,features.trees.length)
+    manifest.context=context
+  }
   return { features, hills, manifest }
 }
 
