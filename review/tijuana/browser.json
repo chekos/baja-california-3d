@@ -3,11 +3,11 @@
   "engine": "Chromium 158.0.8127.0 · SwiftShader",
   "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
   "resourceSha256": {
-    "index.html": "0fb4288b7198a7d6faf5a94c765cc77a786b30a3bbbfbdc1a1c9070c6ade664b",
-    "atlas.js": "80ae45fb9d072bf14928357431415536409bf54218b5e4cf2740eb2793b9182b",
-    "atlas.css": "db53500de3c8870e68a0e534121a39b7d0bbb110f32894ef203d03ef006d244f",
-    "catalog.json": "5a053b45af9af7b603289b0856da7dbbffd1a23292e8dd439dccd1b337e0ae10",
-    "data/tijuana/receipt.json": "a6242aae93f90ea89bf577cd5ec54364d08f7ef372befa14be99d03ed05aa069"
+    "index.html": "72d57ade9da6c43dd6641ffdb7b1ae8d2b59e126dc2dc166e8c3794058fb4a2b",
+    "atlas.js": "77c2ade3ecc05b4e779605b1549ee9668b9b5b5222d7e3a13537ca20e44695ac",
+    "atlas.css": "75298bd44d5103e7ef21430badd411e932ffb41ed8f3fbfa62b20e6c20d47d1b",
+    "catalog.json": "df7e50b7a898671c746eb58410b0c78aa101350220606433a9712dc8852afd31",
+    "data/tijuana/receipt.json": "f8508d90697be5656dcbda0887fe1fc8b998613b1f0cfe4c47386eeff8355e1a"
   },
   "desktop": {
     "viewport": [
@@ -15,20 +15,20 @@
       860
     ],
     "startup": {
-      "firstRenderSubmissionMs": 1197,
-      "sceneReadyMs": 2714,
-      "decodedMapMs": 137,
-      "longestStartupTaskMs": 622,
-      "responseBodyBytes": 2887552
+      "firstRenderSubmissionMs": 1378,
+      "sceneReadyMs": 2885,
+      "decodedMapMs": 255,
+      "longestStartupTaskMs": 601,
+      "responseBodyBytes": 2979078
     },
     "stops": [
       {
         "stop": "cecut",
         "triangles": 248910,
         "draws": 73,
-        "geometryBytes": 39211557,
-        "modelBytes": 1607064,
-        "heapBytes": 56571278,
+        "geometryBytes": 39253821,
+        "modelBytes": 1651148,
+        "heapBytes": 56741151,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -39,9 +39,9 @@
         "stop": "casa-de-la-cultura",
         "triangles": 219913,
         "draws": 44,
-        "geometryBytes": 39787693,
-        "modelBytes": 2191684,
-        "heapBytes": 57723501,
+        "geometryBytes": 39829957,
+        "modelBytes": 2235768,
+        "heapBytes": 57881225,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -51,10 +51,10 @@
       {
         "stop": "torre-agua-caliente",
         "triangles": 220109,
-        "draws": 47,
-        "geometryBytes": 40353133,
-        "modelBytes": 2765600,
-        "heapBytes": 58664564,
+        "draws": 49,
+        "geometryBytes": 40395397,
+        "modelBytes": 2810588,
+        "heapBytes": 58852892,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -65,9 +65,9 @@
         "stop": "las-torres",
         "triangles": 186859,
         "draws": 48,
-        "geometryBytes": 40967869,
-        "modelBytes": 3388764,
-        "heapBytes": 59669889,
+        "geometryBytes": 41010133,
+        "modelBytes": 3433752,
+        "heapBytes": 59868757,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -76,11 +76,11 @@
       },
       {
         "stop": "estadio-caliente",
-        "triangles": 156590,
-        "draws": 47,
-        "geometryBytes": 41355237,
-        "modelBytes": 3785436,
-        "heapBytes": 60608514,
+        "triangles": 158926,
+        "draws": 49,
+        "geometryBytes": 41485149,
+        "modelBytes": 3918992,
+        "heapBytes": 60910738,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -89,15 +89,15 @@
       }
     ],
     "captures": {
-      "desktop-cecut.jpg": "d40c36eba7e658b424afa0724af4945cece4becb5a6a3581716b7d8ae10f189d",
-      "desktop-cecut-ground.jpg": "fd14799e8d305af4e4b61f7184ab8a4e69d0d41c2f347d538fb81555cc928be1",
-      "desktop-casa-de-la-cultura.jpg": "0ed6269936be801bde339e7c5e7e45b85aac075cc2c7945ba2233d3ac557e815",
-      "desktop-torre-agua-caliente.jpg": "4092224a72a9e20dd1bf3c0ca5d439761c799d1e3930bbc20d198be6d9fc4aba",
-      "desktop-las-torres.jpg": "2d12ce5f782d86f0157602d5da7b792f67e1269362bf06fbaba22807c6a4d3e0",
-      "desktop-estadio-caliente.jpg": "a431c072a4b383b71c5ed8ecf19ba544a314522c73f8455f7caee9fe7171858e",
-      "desktop-overview.jpg": "2dfd906f957aee8603c35dbf0a4b407d65d6f28ace639feabb82c81fe55486fe",
-      "desktop-map.jpg": "46ccd4e422a7aa56c8d61472caaf2065cd6f20d4afb337a19688875f0480668a",
-      "desktop-heights.jpg": "212594aef0d6f370fe7f82043933e13c5eab87191d432454ce1cd2667173fdb9"
+      "desktop-cecut.jpg": "502d6f9470f1490d3ec553207bfb4c87688cce0c5230159b37b8b05bd142f8c9",
+      "desktop-cecut-ground.jpg": "32dedcd3658ab686fd96051d579514a1f0e8a74af360f70f88d360b15737b905",
+      "desktop-casa-de-la-cultura.jpg": "2895d0d7cbc67eecbb5fca6fb8f36841a0d194daddb235430d651e4c9238a3ad",
+      "desktop-torre-agua-caliente.jpg": "30eaee5da73a1c1e722acce5e6b95e4d24e7d7190e14b4ca17cd08c4923adc61",
+      "desktop-las-torres.jpg": "d65cc2dc848038c002dabfa1c656226ba7222af14804ab382f3cada4a6d563df",
+      "desktop-estadio-caliente.jpg": "592ddc9148505d212288390f151ae13700a20d138b3bab5181fd8e90af1e52db",
+      "desktop-overview.jpg": "6103e0c469944f63b9e4677ecedca2c761260fe8913b08a88ca015e9fbbc4de7",
+      "desktop-map.jpg": "dc4b0db02b275cdec9b017531b39b0d938312715097e9f97823578c2738228da",
+      "desktop-heights.jpg": "78608ee1367aef9fffa2015d8cc712fa9f3aa1738c527cab7ba1de27f7f7a584"
     },
     "axe21AA": [
       "tour",
@@ -112,20 +112,20 @@
       844
     ],
     "startup": {
-      "firstRenderSubmissionMs": 594,
-      "sceneReadyMs": 919,
-      "decodedMapMs": 125,
-      "longestStartupTaskMs": 355,
-      "responseBodyBytes": 2887552
+      "firstRenderSubmissionMs": 601,
+      "sceneReadyMs": 883,
+      "decodedMapMs": 150,
+      "longestStartupTaskMs": 154,
+      "responseBodyBytes": 2979078
     },
     "stops": [
       {
         "stop": "cecut",
         "triangles": 237822,
         "draws": 71,
-        "geometryBytes": 39211557,
-        "modelBytes": 1607064,
-        "heapBytes": 56549286,
+        "geometryBytes": 39253821,
+        "modelBytes": 1651148,
+        "heapBytes": 56774594,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -136,9 +136,9 @@
         "stop": "casa-de-la-cultura",
         "triangles": 215404,
         "draws": 42,
-        "geometryBytes": 39787693,
-        "modelBytes": 2191684,
-        "heapBytes": 57760445,
+        "geometryBytes": 39829957,
+        "modelBytes": 2235768,
+        "heapBytes": 57943621,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -148,10 +148,10 @@
       {
         "stop": "torre-agua-caliente",
         "triangles": 218873,
-        "draws": 46,
-        "geometryBytes": 40353133,
-        "modelBytes": 2765600,
-        "heapBytes": 58748744,
+        "draws": 48,
+        "geometryBytes": 40395397,
+        "modelBytes": 2810588,
+        "heapBytes": 58963476,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -162,9 +162,9 @@
         "stop": "las-torres",
         "triangles": 183919,
         "draws": 46,
-        "geometryBytes": 40967869,
-        "modelBytes": 3388764,
-        "heapBytes": 59730161,
+        "geometryBytes": 41010133,
+        "modelBytes": 3433752,
+        "heapBytes": 59944457,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -173,11 +173,11 @@
       },
       {
         "stop": "estadio-caliente",
-        "triangles": 153943,
-        "draws": 44,
-        "geometryBytes": 41355237,
-        "modelBytes": 3785436,
-        "heapBytes": 60609382,
+        "triangles": 156279,
+        "draws": 46,
+        "geometryBytes": 41485149,
+        "modelBytes": 3918992,
+        "heapBytes": 60927442,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -186,13 +186,13 @@
       }
     ],
     "captures": {
-      "phone-cecut.jpg": "40eb30a37ba6197435e580a628cf617bb39ac66907ba603d8e304055d25a8ef1",
-      "phone-cecut-ground.jpg": "af5c4b650e566458c838edef588ba27f3b02550cd71be25479c7d1117da01709",
-      "phone-casa-de-la-cultura.jpg": "41bf09a957b15b1316cff8669fd40b87de11ca1e2b93db7d3a60d14e3dd2acd1",
-      "phone-torre-agua-caliente.jpg": "6582e49cfc3732f882a440d5aa32022dec695f1bb211ca9a7fb7a4cb5cf6b73f",
-      "phone-las-torres.jpg": "ba30f98fdde3fc7a9addbca18ca3bf193de5f5c2f429cb7fe9952676253d918b",
-      "phone-estadio-caliente.jpg": "2554e6fc53e37771577407a602411a66daf542022f7722a3b456b15889b7553b",
-      "phone-map.jpg": "133ca75c6121294f8d9c6ac74a1b9a6ae7522946ca76b8bc4847cfb2098ea719"
+      "phone-cecut.jpg": "24039a1c03431b2890fa988a7886ba45a376c169e8de1e15b2665077721a5ad0",
+      "phone-cecut-ground.jpg": "aa2c7af4fcf4812dd7a6de282ece8eb49f25d9337f9a600172fd2cd2bc1e1a2b",
+      "phone-casa-de-la-cultura.jpg": "8e10c6a62572b15a402c43af753cf85a222adc86cb468a1144cf462478a3ff55",
+      "phone-torre-agua-caliente.jpg": "9a2c6878d49f122bb66d70abf227cb8b3fee733ddcfb10530725ea1cbcc56bbc",
+      "phone-las-torres.jpg": "f34badfe7bc35c1cddc186f89628cc627cbb8f26e8c7523971877960c5288fe4",
+      "phone-estadio-caliente.jpg": "69837de75362b59e0e6388fe88791d090436b38223e87bc0cd166fc38b932fbf",
+      "phone-map.jpg": "a886a4c64cbb4d0369f58d4abb874639ead03ed880fbcee5197b3040d0f623a8"
     },
     "axe21AA": [
       "tour",
@@ -202,9 +202,10 @@
     "runtimeErrors": []
   },
   "noWebGL": "passed forced 2D",
+  "phoneMapTargetsTapped": 5,
   "offline": {
-    "bytes": 4309361,
-    "sha256": "7a3225189ce614017b0d77009873288501293af9f32966e84f88e2e873a1a11f",
+    "bytes": 14712801,
+    "sha256": "2687bf417b672a1f03fb8fe0ee9ca9d3b29036fd67a78deb122d8a73393a55da",
     "phoneAnimatedStops": 5,
     "networking": "disabled"
   }

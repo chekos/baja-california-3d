@@ -1,5 +1,7 @@
 import { frame, paint, pi, rad, sides, steps, pane } from './tools.mjs'
 
+import { planFor, towerArms } from './control-frame.mjs'
+
 // All measurements are model parameters. See places/tijuana.json for observations,
 // mapped footprints, published heights, and the distinction between them.
 function cecut(k) {
@@ -203,10 +205,12 @@ function casa(k) {
 }
 
 function torre(k) {
-  const [white,stucco,clay,iron,glass,tile,ochre,stone,sand] = paint(
+  const [white,stucco,clay,iron,glass,tile,ochre,stone,sand,support] = paint(
     ['Estuco',0xfff5d9],['Alero',0xded0ac],['Teja',0x7e4933],['Herrería',0x302e2f,.38],
-    ['Ventanas',0x39505b,.16],['Mosaico',0x395c60],['Ocre',0xb97d34],['Base',0xbda177],['Friso',0xeac083])
-  const f=frame(k,rad(39))
+    ['Ventanas',0x39505b,.16],['Mosaico',0x395c60],['Ocre',0xb97d34],['Base',0xbda177],['Friso',0xeac083],['Apoyos',0xfff5d9])
+  const ring=planFor('tijuana','torre-agua-caliente')('w972113425')
+  const {turn,supports}=towerArms(ring)
+  const f=frame(k,turn)
   f.cylinder(stone,0,0,0,13.3,13.3,.19,k.steps(16,48))
   f.cylinder(stucco,0,.16,0,12.8,12.8,.19,k.steps(16,48))
   // A square lantern turned diagonally to the compass, with four open arches.
@@ -218,14 +222,6 @@ function torre(k) {
     for(let i=0;i<=n;i++) arch.push([3.51*Math.cos(pi*i/n),.49+5.16*Math.sin(pi*i/n)])
     arch.push([-3.51,.35])
     front.face(white,arch,3.53,1.27)
-    const foot=frame(front,pi/4)
-    const profile=[[5.28,.35],[5.28,8.2],[6.61,8.2]]
-    for(let i=1;i<=n;i++) {
-      const t=i*pi/(2*n)
-      profile.push([6.61+6.1*(1-Math.cos(t)),8.2-6.49*Math.sin(t)])
-    }
-    profile.push([12.71,.35])
-    foot.face(white,profile,-.66,1.32)
     for(const side of sides) {
       front.face(ochre,[[side*1.61,13.81],[side*3.77,13.81],[side*2.69,11.45]],4.805,.04)
       front.face(tile,[[side*1.97,13.76],[side*3.46,13.76],[side*2.69,11.98]],4.85,.034)
@@ -252,6 +248,19 @@ function torre(k) {
       }
       front.add(new k.T.CylinderGeometry(.415,.415,.1,16).rotateX(pi/2),ochre,[0,6.09,4.88])
     }
+  }
+  // The four curved feet have different plan bearings and widths. Preserve
+  // the continuous inner arch and use each mapped end for its outside edge.
+  for(const {start,turn,length,width} of supports) {
+    const foot=frame(k,turn,...start)
+    const profile=[[0,.35],[0,8.2],[1.33,8.2]]
+    const n=k.steps(11,27)
+    for(let i=1;i<=n;i++) {
+      const t=i*pi/(2*n)
+      profile.push([1.33+(length-1.33)*(1-Math.cos(t)),8.2-6.49*Math.sin(t)])
+    }
+    profile.push([length,.35])
+    foot.face(support,profile,-width/2,width)
   }
   for(const [y,w,d] of [[13.99,10.88,7.93],[16.44,9.43,6.16],[18.75,7.14,0]]) {
     f.box(stucco,0,y-.12,0,w-.34,.3,w-.34)
@@ -326,10 +335,10 @@ function torres(k) {
 }
 
 function estadio(k) {
-  const [grass,grassB,white,track,masonry,shade,red,burgundy,steel,screen] = paint(
+  const [grass,grassB,white,track,masonry,shade,red,burgundy,steel,screen,gallery] = paint(
     ['Cancha',0x418157],['Césped',0x488c57],['Líneas',0xfffee1],['Banda',0x315841],
     ['Concreto',0xc3b4a3],['Palcos',0x30383d,.16],['Gradas',0xc73938],['Gradas oscuras',0x84222c],
-    ['Estructura',0x878e8b,.27],['Pantalla',0x223543,.11])
+    ['Estructura',0x878e8b,.27],['Pantalla',0x223543,.11],['Cubiertas laterales',0x878e8b,.27])
   const { fine, T }=k
   const f=frame(k,rad(-.48),10.75,21.25)
   const w=68.5, d=106.5
@@ -395,11 +404,24 @@ function estadio(k) {
       panel.box(j%4?red:burgundy,0,15.1,12.3-t*30,11.7,2.6+t*13,30/k.steps(3,12))
     }
   }
-  for (const [x,z,w,l,h] of [[77,-2,24,126,26],[-83,-42,5,39,18],[-83,32,5,43,18]]) {
-    f.box(masonry,x,0,z,w,h,l)
-    f.box(shade,x,h-6.75,z,w+.4,5.62,l+.56)
-    f.box(steel,x,h,z,w+1.32,1.12,l+1.82)
-    if(fine) for(let j=0;j<l;j+=4.5) f.box(masonry,x,0,z+j-l/2,w+.71,h,.31)
+  // These three outlines are relative to the stadium anchor, not the shifted
+  // pitch frame. Share their horizontal positions across both levels of detail.
+  const plan=planFor('tijuana','estadio-caliente')
+  for(const [key,h] of [['w685700132',26],['w1067732004',18],['w1067732003',18]]) {
+    const ring=plan(key)
+    k.prism(masonry,ring,0,h-6.75)
+    k.prism(shade,ring,h-6.75,5.62)
+    k.prism(masonry,ring,h-1.13,1.13)
+    k.prism(gallery,ring,h,1.12)
+    if(fine) for(let i=0;i<ring.length;i++) {
+      const [x,z]=ring[i], [x1,z1]=ring[(i+1)%ring.length]
+      const dx=x1-x, dz=z1-z
+      const n=Math.floor(Math.hypot(dx,dz)/4.5)
+      for(let j=0;j<n;j++) {
+        const t=(j+.5)/n
+        k.box(masonry,x+dx*t,h-6.76,z+dz*t,.31,5.64,.44,Math.atan2(-dz,dx))
+      }
+    }
   }
   f.box(shade,0,15,-101,26,21,2)
   f.box(screen,0,22,-99.83,24,13.1,.4)

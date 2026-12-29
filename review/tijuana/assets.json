@@ -81,8 +81,8 @@
   ],
   "index": {
     "file": "tijuana.json",
-    "bytes": 9745,
-    "sha256": "a8186ea49b01bda3e8b8368b366d9254c2227e4140d0cb70aa5dbd5303770bb6"
+    "bytes": 9817,
+    "sha256": "7d06437a1782d9b04270bc77f6024549b56df7f5ff16d5ddc69f233b261302de"
   },
   "stats": {
     "footprints": 29988,
@@ -110,9 +110,9 @@
     "bytes": 1708082,
     "sha256": "0d20c718f4aaf2ae6133bdf6211952e558742600b9b357beb70410fa7c6a0493"
   },
-  "baseAndLOD0Bytes": 2434282,
-  "webBaseBytes": 1849255,
-  "webFirstStopBytes": 2080321,
+  "baseAndLOD0Bytes": 2478366,
+  "webBaseBytes": 1856737,
+  "webFirstStopBytes": 2087803,
   "assets": [
     {
       "version": 1,
@@ -348,12 +348,13 @@
         "6": "Mosaico",
         "7": "Ocre",
         "8": "Base",
-        "9": "Friso"
+        "9": "Friso",
+        "10": "Apoyos"
       },
       "source": "models/tijuana.mjs",
       "credit": "Agencia Fronteriza de Noticias y Semanario ZETA. Referencia visual de Chiko elektriko (CC BY-SA 4.0).",
       "checked": "2026-12-29",
-      "notes": "This is the 1988 replica at the sports hall of fame, distinct from the Minarete. The base follows the four arms of the mapped plan. Curved supports, arches, painted frieze, balconies and stepped eaves are visual estimates, including overall height.",
+      "notes": "This is the 1988 replica at the sports hall of fame, distinct from the Minarete. The lantern orientation and four arm ends follow the mapped outline (© OpenStreetMap contributors, ODbL 1.0). Curved supports, arches, painted frieze, balconies and stepped eaves are visual estimates, including overall height.",
       "references": [
         "https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana",
         "https://zetatijuana.com/2017/06/el-salon-de-la-fama/",
@@ -365,24 +366,24 @@
       "levels": [
         {
           "file": "lod0.glb",
-          "bytes": 141124,
-          "sha256": "55ca2c4fb807bbe78ac5792ada71d997b48891893645bbccbef6989f66519ac5",
+          "bytes": 142024,
+          "sha256": "a74402c65f9d7543977fc62386a18b0551dce5a6fe427c1714f24fcb0ac27510",
           "web": {
             "file": "lod0.glb.bin",
-            "bytes": 22422,
-            "sha256": "111e50bf9fb2ac5992f5182c7205b0947616fe7a5523f79a1d353ed86d2e6058"
+            "bytes": 22429,
+            "sha256": "d8b8c3470a23206dc3c0a2193910d85d184147fc66cc88cd9c9a96ddde74a6de"
           },
           "triangles": 1948,
           "boundsM": [
             [
-              -13.227,
+              -13.201,
               0,
-              -13.227
+              -13.201
             ],
             [
-              13.227,
+              13.201,
               21.75,
-              13.227
+              13.201
             ]
           ],
           "errors": 0,
@@ -390,24 +391,24 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 573916,
-          "sha256": "8b1e1ad627381a807e74e9ba4fcb4438ea14cf627e5fdd3471c2849206075cd5",
+          "bytes": 574820,
+          "sha256": "97d9248e63f66ba3f0b559aa45d38defd79b117c25cee204e154e3a12308aa84",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 109201,
-            "sha256": "f6de1ab10245779e56fb208992f985341592cbfe2844b129e6398e127e49350e"
+            "bytes": 109788,
+            "sha256": "c4337cc0aa728c01fec28e9376802f6d1cd2321fb50b2b59639cbea60d6ba363"
           },
           "triangles": 8588,
           "boundsM": [
             [
-              -13.295,
+              -13.299,
               0,
-              -13.295
+              -13.299
             ],
             [
-              13.295,
+              13.299,
               21.75,
-              13.295
+              13.299
             ]
           ],
           "errors": 0,
@@ -547,12 +548,13 @@
         "7": "Gradas",
         "8": "Gradas oscuras",
         "9": "Estructura",
-        "10": "Pantalla"
+        "10": "Pantalla",
+        "11": "Cubiertas laterales"
       },
       "source": "models/tijuana.mjs",
       "credit": "Club Tijuana. Referencia visual de AnakTianshi (CC BY-SA 3.0).",
       "checked": "2026-12-29",
-      "notes": "The field alignment, asymmetric stands and extended northern end follow separate OSM pitch, stadium and grandstand ways. Seat banks, light masts, aisles and stand heights are illustrative. No advertising or team insignia are reproduced.",
+      "notes": "The field and stands use separate local origins. Three side buildings use mapped outlines (© OpenStreetMap contributors, ODbL 1.0). Seat banks, light masts, aisles and stand heights are illustrative. No advertising or team insignia are reproduced.",
       "references": [
         "https://www.xolos.com.mx/mas/club/estadio",
         "https://commons.wikimedia.org/wiki/File:Estadio_Caliente.JPG"
@@ -568,24 +570,24 @@
       "levels": [
         {
           "file": "lod0.glb",
-          "bytes": 120000,
-          "sha256": "0f7b63c4f2e672d39570905e68adc158c6d64c644390e3452307c29e654c1638",
+          "bytes": 163184,
+          "sha256": "3c6fe2e5ca4837f2ba669ce219785c8ef75154493f7afd1d6387fa305200e6f4",
           "web": {
             "file": "lod0.glb.bin",
-            "bytes": 27083,
-            "sha256": "16146861ad395f98d4d204156a8e2b9e142605b1c92fccc908bfa7b3bcf7f618"
+            "bytes": 34558,
+            "sha256": "3e1ddedbdb11b0c9261cf469dd378125c56428bcfc8c2b41553809b694449540"
           },
-          "triangles": 1872,
+          "triangles": 2308,
           "boundsM": [
             [
-              -75.863,
+              -93.254,
               0,
               -91.294
             ],
             [
-              100.959,
+              100.237,
               40.5,
-              97.947
+              107.524
             ]
           ],
           "errors": 0,
@@ -593,24 +595,24 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 396672,
-          "sha256": "9492f4c6bc8336a65cd988dd677e5baad66f42eb501562a746b8dfea3fd81e5f",
+          "bytes": 485240,
+          "sha256": "10f9759fac10c2baef5e6f82c58cd17c577e1c5bc661dead851428ef9b24bab8",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 95511,
-            "sha256": "39200024c761b30025b5a1fdfa060aa8bd936f90f8babfc629a8c35fd7d5376c"
+            "bytes": 113045,
+            "sha256": "630c3a5732e9d2bc4a50be9273c7d6dbb6e89fe12d189bbe7fb30c4b1065b86d"
           },
-          "triangles": 6620,
+          "triangles": 7788,
           "boundsM": [
             [
-              -75.863,
+              -93.457,
               0,
               -92.245
             ],
             [
-              100.959,
+              100.454,
               40.5,
-              98.008
+              107.524
             ]
           ],
           "errors": 0,

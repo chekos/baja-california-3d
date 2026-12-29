@@ -26,7 +26,7 @@ El área común se divide entre el área cubierta por cualquiera de las dos figu
 - Los trazos rojos marcan la referencia principal, edificios y vasos de agua. Las líneas azules discontinuas corresponden a caminos, canchas y otros elementos del entorno. Cada lámina tiene una escala por parada.
 - Hay 16 referencias principales de edificio, siete de recinto y dos puntos. En el asta de Ventana al Mar y el Museo Comunitario Ruso solo se puede contrastar la ubicación. Los recintos pueden contener espacios abiertos y varias construcciones.
 - Las Torres de Agua Caliente comparten un anclaje en la base, a 31.19 m del contorno de la primera torre. En el Caracol, el centro del rectángulo que contiene la planta queda 0.43 m fuera del polígono en uno de sus entrantes.
-- En esta versión las dos estructuras del poniente del Estadio Caliente se ven unos 18 m al este de sus huellas. Los apoyos de la Torre de Agua Caliente también se apartan del contorno irregular. La revisión permite localizar ambas diferencias.
+- La [primera comparación](https://github.com/chekos/baja-california-3d/blob/d381232c59105216f6b6f1d0dbf2ab1afb4fcf5d/review/alignment/tijuana.svg) mostró un desfase de unos 18 m en los edificios al poniente del Estadio Caliente. Ahora las tres cubiertas laterales siguen sus propias huellas. Cada apoyo de la Torre de Agua Caliente alcanza el centro de su extremo en el mapa. Los perfiles y las alturas siguen siendo aproximaciones.
 
 ## Datos y reproducción
 

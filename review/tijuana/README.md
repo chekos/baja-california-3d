@@ -97,12 +97,12 @@ Club Tijuana. Referencia visual de AnakTianshi (CC BY-SA 3.0).
 | Importación municipal con altura igual a pisos × 3.5 m | 27,933 |
 | Sin altura, solo en planta | 1,350 |
 
-La descarga inicial de datos incluye el mapa y cinco siluetas en 1.85 MB. Con el detalle de la primera parada suma 2.08 MB. El archivo HTML para revisión sin conexión ocupa 4.31 MB.
+La descarga inicial de datos incluye el mapa y cinco siluetas en 1.86 MB. Con el detalle de la primera parada suma 2.09 MB. El archivo HTML para revisión sin conexión ocupa 14.71 MB.
 
 | Prueba de escritorio o emulación | Primer envío a WebGL | Escena preparada | Tarea más larga al abrir | Respuestas iniciales | Heap máximo entre las paradas | Geometría máxima |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1360 × 860 | 1197 ms | 2714 ms | 622 ms | 2.89 MB | 60.61 MB | 41.36 MB |
-| 390 × 844 | 594 ms | 919 ms | 355 ms | 2.89 MB | 60.61 MB | 41.36 MB |
+| 1360 × 860 | 1378 ms | 2885 ms | 601 ms | 2.98 MB | 60.91 MB | 41.49 MB |
+| 390 × 844 | 601 ms | 883 ms | 154 ms | 2.98 MB | 60.93 MB | 41.49 MB |
 
 Una apertura por tamaño en Chromium 158.0.8127.0 · SwiftShader, servidor local sin limitación de red y escala 1. El reloj mide el envío del primer dibujo, no su llegada a la pantalla. Se solicitó recolección de basura antes de leer cada muestra de memoria. Los búferes de geometría pueden formar parte de esa memoria. No se suman. Las cifras excluyen texturas, asignaciones del controlador y el resto del proceso. La prueba de teléfono emula controles táctiles. Falta la revisión en un equipo físico.
 
@@ -111,6 +111,8 @@ Se recorrieron las cinco paradas en ambos tamaños, además de probar el mapa si
 [Capturas, mediciones y huellas digitales](browser.json) · [Geometría, licencias y fuentes](assets.json) · [Datos de entrada](../../sources/tijuana/manifest.json) · [Generador de modelos](../../models/tijuana.mjs)
 
 ## Adaptadores
+
+Las pruebas de OpenCities de esta sección se refieren al [primer corte de Tijuana](https://github.com/chekos/baja-california-3d/tree/7268f1509826d5faacc543a3cb3a1fd308165eb9). El visor del atlas incorpora después los ajustes de la torre y el estadio que se ven en el [plano comparativo](../alignment/README.md).
 
 El parche de OpenCities se genera con `npm run opencities -- tijuana` sobre la revisión [1fa64e24ff](https://github.com/william-wei-zhu/opencities/tree/1fa64e24ff311b095699b372ec57b5050f212b74). La comprobación local de archivos y la aplicación de prueba pasaron. [Inventario y SHA-256 del parche](opencities.json).
 

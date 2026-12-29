@@ -227,7 +227,7 @@
             -117.0329709,
             32.5225077
           ],
-          "glbSha256": "8b1e1ad627381a807e74e9ba4fcb4438ea14cf627e5fdd3471c2849206075cd5",
+          "glbSha256": "97d9248e63f66ba3f0b559aa45d38defd79b117c25cee204e154e3a12308aa84",
           "triangles": 8588,
           "primary": "w972113425",
           "heightStatus": "study only · no verified height",
@@ -238,15 +238,15 @@
             }
           },
           "modelBoundsM": [
-            -13.295,
-            -13.295,
-            13.295,
-            13.295
+            -13.299,
+            -13.299,
+            13.299,
+            13.299
           ],
           "upperBandModelM": 14.138,
           "planAreaM2": [
-            554.11,
-            141.76,
+            554.12,
+            156.37,
             119.72
           ],
           "components": {},
@@ -255,7 +255,7 @@
               "w972113425"
             ],
             "scaleBarM": 5,
-            "unitsPerM": 12.297856,
+            "unitsPerM": 12.294157,
             "origin": [
               290.0,
               1559.5
@@ -321,8 +321,8 @@
             -116.9932234,
             32.5062006
           ],
-          "glbSha256": "9492f4c6bc8336a65cd988dd677e5baad66f42eb501562a746b8dfea3fd81e5f",
-          "triangles": 6620,
+          "glbSha256": "10f9759fac10c2baef5e6f82c58cd17c577e1c5bc661dead851428ef9b24bab8",
+          "triangles": 7788,
           "primary": "w415386530",
           "heightStatus": "study only · no verified height",
           "controls": {
@@ -352,16 +352,16 @@
             }
           },
           "modelBoundsM": [
-            -75.863,
+            -93.457,
             -92.245,
-            100.959,
-            98.008
+            100.454,
+            107.524
           ],
           "upperBandModelM": 26.325,
           "planAreaM2": [
-            27972.81,
-            18250.21,
-            4417.66
+            28805.15,
+            19082.82,
+            5418.29
           ],
           "components": {},
           "plate": {
@@ -376,7 +376,7 @@
             "scaleBarM": 50,
             "unitsPerM": 1.590405,
             "origin": [
-              283.87,
+              284.44,
               2627.99
             ]
           }
@@ -1426,8 +1426,8 @@
       "bytes": 17057
     },
     "tijuana.svg": {
-      "sha256": "4a240f65cdfb3317039b8f467cc51aa6a0861af80e29a5fe31ba0b9d749a5881",
-      "bytes": 55970
+      "sha256": "12152971a9423b9002a4c8b9f3bc3a733921dccfcc1d92b69762b15080038719",
+      "bytes": 65669
     },
     "mexicali.svg": {
       "sha256": "3a4dd45687cea228c2fae305542f0425829f8d0d8e0b386ceef8f7ec49493a9b",

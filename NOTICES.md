@@ -70,6 +70,13 @@ licence here to reuse third-party photography, branding, audio or imagery.
 The optional build tools run from pinned, separate checkouts. Their notices
 are preserved in [licenses](licenses).
 
+Two Tijuana studies use [the pinned OSM outlines](sources/landmark-controls.geojson)
+for the ends of the Torre de Agua Caliente supports and three Estadio Caliente
+side buildings. Credit © OpenStreetMap contributors and keep the ODbL 1.0
+notice with those works. The source database and transformation are available as
+[GeoJSON](sources/landmark-controls.geojson) and [code](models/control-frame.mjs).
+The vertical profiles, colours and architectural details are interpretations.
+
 The viewer includes [Three.js](https://github.com/mrdoob/three.js) under MIT.
 Manrope, Fraunces and IBM Plex Mono are bundled locally from Fontsource under
 the SIL Open Font License 1.1. The web build copies their copyright and

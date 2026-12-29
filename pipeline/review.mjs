@@ -113,6 +113,10 @@ if(existsSync(join(folder,'screens.json'))) {
 }
 if(hasOC) {
   const c=read('opencities')
+  if(area.id==='tijuana') out.push('Las pruebas de OpenCities de esta sección se refieren al '+
+    link('primer corte de Tijuana','https://github.com/chekos/baja-california-3d/tree/7268f1509826d5faacc543a3cb3a1fd308165eb9')+
+    '. El visor del atlas incorpora después los ajustes de la torre y el estadio que se ven en el '+
+    link('plano comparativo','../alignment/README.md')+'.','')
   out.push('El parche de OpenCities se genera con `npm run opencities -- '+area.id+'` sobre la revisión '+
     link(c.pin.slice(0,10),'https://github.com/william-wei-zhu/opencities/tree/'+c.pin)+'. '+
     'La comprobación local de archivos y la aplicación de prueba pasaron. '+
