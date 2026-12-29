@@ -23,3 +23,16 @@ The same names were searched in open issue and PR titles, bodies and comments. T
 At [México 3D 1031738](https://github.com/CoyStan/mexico-3d/tree/10317389e51ce548bdc5648c9814126e31ce130b/cities) there were no matching registry entries, open issues, pull requests or area slugs in branch names. This is a separate registry that allows overlapping projects. Its [drafts](../mexico-3d) require approved public viewer URLs.
 
 Recheck the live index, latest contribution rules, directory, claims and pull requests before any later external contact or submission. Get the project owner's approval first. File checks are only part of the upstream process. Review timing, the complete site tour and full readiness in a suitable environment. No claim, comment, PR or deployment is part of these exports.
+
+## Combined check on the later checkout
+
+All four independent exports reproduced byte for byte from the shared builder. Each archive passed a Git application check against the original pin. In a local [d01d83d checkout](https://github.com/william-wei-zhu/opencities/tree/d01d83dd73e8633dc8fde42636179773376f1bde), all four applied together. The staged 88 paths matched the reviewed file lists. Each per-city Git diff retained its checksum. The native place and neighborhood checks passed for each city. See the [machine-readable record](../../review/collection/patches.json).
+
+The script uses a detached local worktree with the same package lock as the original pin. Its sparse checkout includes the small example indexes the neighborhood check needs. Keep the candidate branches available locally. With the dependencies, four generated patch files and two revisions present, rerun with
+
+```sh
+git -C work/oc fetch --no-tags --depth=1 --filter=blob:none origin d01d83dd73e8633dc8fde42636179773376f1bde
+python3 pipeline/verify_patches.py
+```
+
+This writes to `work/collection/`. The combined worktree is for compatibility checks only. It does not combine the four city changes into a contribution. Browser checks and speed trials use the original pin.
