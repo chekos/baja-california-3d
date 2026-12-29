@@ -8,4 +8,4 @@ Use openly licensed geospatial sources with provenance and visible attribution. 
 - [OpenCities](https://github.com/william-wei-zhu/opencities): city data and community viewer contributions.
 - [México 3D](https://github.com/CoyStan/mexico-3d): separately hosted project registry.
 
-Private development and review first. Public hosting, public claims and upstream PRs follow Sergio's preview approval. No credentials, personal details, private datasets or closed imagery in this repository.
+Public repository with incremental feature branches and reproducible checkpoints. Preview review comes first; public hosting, public claims and upstream PRs follow Sergio's approval. No credentials, personal details, private datasets or closed imagery in this repository.
