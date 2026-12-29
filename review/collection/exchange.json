@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "crs": "OGC:CRS84",
+  "axes": [
+    "longitude",
+    "latitude"
+  ],
+  "catalogSha256": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+  "receipts": {
+    "tijuana": "a6242aae93f90ea89bf577cd5ec54364d08f7ef372befa14be99d03ed05aa069",
+    "mexicali": "d8db47451724cbd11542ff8dffb3d294455b923db9e77e9ed04ce2e7429dc693",
+    "ensenada": "40ca539126759472ea7ce00270372eb4d4bd0e3fec42a973df208fc170bac7e5",
+    "playas-de-rosarito": "8951b66993436a522dcefbf86b2a5f6c8662f0e8998c933623449e2151aa23a2",
+    "valle-de-guadalupe": "83069ea902b07c2bc40620f78b40a79d8ccc4386cbfe9291ef9b562c88005475"
+  },
+  "layers": {
+    "paradas": {
+      "count": 25,
+      "geometry": {
+        "Point": 25
+      },
+      "byArea": {
+        "tijuana": 5,
+        "mexicali": 5,
+        "ensenada": 5,
+        "playas-de-rosarito": 5,
+        "valle-de-guadalupe": 5
+      },
+      "bbox": [
+        -117.0587111,
+        31.8571886,
+        -115.4689155,
+        32.6649415
+      ],
+      "bytes": 21999,
+      "sha256": "40cf7310dac07eacc48b1389d7a0cdce1149a671d2e64de13d1d2ca53f8535f7"
+    },
+    "ventanas": {
+      "count": 5,
+      "geometry": {
+        "Polygon": 5
+      },
+      "byArea": {
+        "tijuana": 1,
+        "mexicali": 1,
+        "ensenada": 1,
+        "playas-de-rosarito": 1,
+        "valle-de-guadalupe": 1
+      },
+      "bbox": [
+        -117.08968773,
+        31.83045742,
+        -115.43822818,
+        32.66912034
+      ],
+      "bytes": 5315,
+      "sha256": "7b2cce4ebfe51aba2c7f395731f710ca8c3799afa86d4489ee0790df6062afa7"
+    },
+    "vialidades": {
+      "count": 21159,
+      "geometry": {
+        "LineString": 21159
+      },
+      "byArea": {
+        "tijuana": 8798,
+        "mexicali": 4378,
+        "ensenada": 3576,
+        "playas-de-rosarito": 2752,
+        "valle-de-guadalupe": 1655
+      },
+      "bbox": [
+        -117.08332321,
+        31.83045742,
+        -115.43822818,
+        32.669035
+      ],
+      "bytes": 9176816,
+      "sha256": "f6a2045712a345c3d6a34249383f3142664a89481123f61b17d475632248f7b6"
+    },
+    "arboles": {
+      "count": 3203,
+      "geometry": {
+        "Point": 3203
+      },
+      "byArea": {
+        "tijuana": 2938,
+        "mexicali": 29,
+        "ensenada": 236
+      },
+      "bbox": [
+        -117.0528956,
+        31.83188124,
+        -115.48181897,
+        32.66296241
+      ],
+      "bytes": 708560,
+      "sha256": "058d7c9c760929720d70764a913c047eb7336f2dd46dc81e7cc08310230a6a72"
+    },
+    "parcelas": {
+      "count": 525,
+      "geometry": {
+        "Polygon": 525
+      },
+      "byArea": {
+        "ensenada": 3,
+        "valle-de-guadalupe": 522
+      },
+      "bbox": [
+        -116.69984951,
+        31.88824578,
+        -116.46777951,
+        32.1384664
+      ],
+      "bytes": 297890,
+      "sha256": "9d899e89b9c807ba2d39246f19df32fea744085c7d9507e58ace3636beb41180"
+    },
+    "cauces": {
+      "count": 195,
+      "geometry": {
+        "LineString": 195
+      },
+      "byArea": {
+        "tijuana": 57,
+        "mexicali": 5,
+        "ensenada": 47,
+        "playas-de-rosarito": 80,
+        "valle-de-guadalupe": 6
+      },
+      "bbox": [
+        -117.0891183,
+        31.75852964,
+        -115.12569951,
+        32.71145774
+      ],
+      "bytes": 200319,
+      "sha256": "36e7eaa8ddde1fc582b697bd06f89fd7b20af1800ecf759889f002664ac8b509"
+    },
+    "mar": {
+      "count": 3,
+      "geometry": {
+        "Polygon": 3
+      },
+      "byArea": {
+        "ensenada": 1,
+        "playas-de-rosarito": 2
+      },
+      "bbox": [
+        -117.08968773,
+        31.83045742,
+        -116.60985444,
+        32.38649174
+      ],
+      "bytes": 17316,
+      "sha256": "979386e783e3cd6f815f982f6c048fe471c2a37e69e42eaa609b7c2e0608a271"
+    },
+    "sector-2018": {
+      "count": 1,
+      "geometry": {
+        "Polygon": 1
+      },
+      "byArea": {
+        "valle-de-guadalupe": 1
+      },
+      "bbox": [
+        -116.7425166,
+        31.9550401,
+        -116.4405518,
+        32.1561308
+      ],
+      "bytes": 7675,
+      "sha256": "d5387fb536eda3ffd0120ca80749249cab6e3cf1d1ef1ae8b620b2fce58ac115"
+    },
+    "localidades": {
+      "count": 6,
+      "geometry": {
+        "Point": 6
+      },
+      "byArea": {
+        "valle-de-guadalupe": 6
+      },
+      "bbox": [
+        -116.6893478,
+        31.9678732,
+        -116.4986266,
+        32.1767305
+      ],
+      "bytes": 2063,
+      "sha256": "055a1141a2cba892f52ea692b0a99c9afad02ceaad798264647ca0b96788ffab"
+    },
+    "huellas": {
+      "count": 100030,
+      "geometry": {
+        "Polygon": 99991,
+        "MultiPolygon": 39
+      },
+      "byArea": {
+        "tijuana": 29988,
+        "mexicali": 26391,
+        "ensenada": 26518,
+        "playas-de-rosarito": 11472,
+        "valle-de-guadalupe": 5661
+      },
+      "bbox": [
+        -117.08351462,
+        31.83046191,
+        -115.43822818,
+        32.66897212
+      ],
+      "bytes": 54721563,
+      "sha256": "18ea4ed58caf4f53e3e2dfe61af1d2819cb33de36b25a7de120658bea052b75b"
+    }
+  },
+  "repairs": {
+    "software": "Shapely 2.2.0 / GEOS 3.14.1",
+    "method": "linework, retain polygonal parts",
+    "count": 103,
+    "withNonArea": 57,
+    "byArea": {
+      "tijuana": 102,
+      "ensenada": 1
+    },
+    "sha256": "81bea50134f06c19e380c8aa5e26024838117ac425a62043d8a5e1d7fa054e2b"
+  }
+}
