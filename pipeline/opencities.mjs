@@ -13,6 +13,15 @@ const flip = ([lon, lat]) => [lat, lon]
 const compact = x => JSON.stringify(x) + '\n'
 const pin = versions.upstream.oc.revision
 
+// The model schema permits 600 characters. Keep every longer account in SOURCES.md.
+export function modelNotes(notes) {
+  if (notes.length <= 600) return notes
+  const tail = ' Geometry and height are approximate. See SOURCES.md for the source dates, limitations and full method.'
+  const stop = notes.lastIndexOf('. ', 599 - tail.length)
+  assert.ok(stop > 0, 'Write a short first sentence for the model notes')
+  return notes.slice(0, stop + 1) + tail
+}
+
 // buildScene returns only coastal land rings. As in the upstream CLI, hilly
 // inland maps need a finite ground mask for flat roads, parks and water.
 export function terrainMask(scene,half,coastal) {
@@ -189,7 +198,7 @@ export async function exportPlace(area, input, models) {
       id: s.id, building: s.osm, name: s.name, by: 'chekos', at: flip(s.at),
       replaces: s.replace ?? [], ...(s.open && {open:true}), plain: join(models, s.id, 'lod0.glb'),
       source: 'https://github.com/chekos/baja-california-3d/blob/' + area.branch + '/models/' + area.id + '.mjs',
-      notes: s.notes, credit: 'Baja California 3D', license: 'MIT'
+      notes: modelNotes(s.notes), credit: 'Baja California 3D', license: 'MIT'
     }, console.log)
   }
   if(more.length) sources.push('## Supplemental building outlines', '',

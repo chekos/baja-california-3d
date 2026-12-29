@@ -182,14 +182,29 @@ header{gap:5px}
 #overview span{font-size:9px}
 #story{font-size:12.5px}
 }
+/* A long place name should remain legible even on a 320px screen. */
+@media(max-width:399px){
+  select{font-size:14px}
+}
+@media(max-width:375px){
+  .wordmark span{font-size:0;letter-spacing:0}
+  .wordmark em{font-size:16px;letter-spacing:-.5px}
+}
 @media(max-height:725px) and (max-width:760px){
 header{height:50px}
 h1{font-size:25px}
 #story{font-size:12.5px}
-.nav{margin-top:9px}
-#panel{max-height:45%}
+.nav{margin-top:4px;position:sticky;bottom:0;background:var(--paper);padding:4px 0 2px;flex:none}
+#panel{max-height:45%;padding-bottom:max(5px,env(safe-area-inset-bottom));scroll-padding-bottom:56px}
 #overview canvas{width:62px;height:41px}
 #tools .iconbutton{width:38px;min-width:38px;min-height:38px;height:38px}
+}
+@media(max-height:620px) and (orientation:portrait) {
+  #summary{padding-top:1px}
+  #story{line-height:1.36}
+  h1{margin:0 0 5px}
+  .meta{margin-top:3px}
+  .nav{box-shadow:0 -3px 4px var(--paper)}
 }
 @media(max-height:510px) and (orientation:landscape){
 header{height:44px}

@@ -21,6 +21,12 @@ CHECK = """() => {
                     ['mapcredit','tools'],['switches','tools'],['mapcredit','street']]) {
    if(visible(a)&&visible(b)&&intersects(box(a),box(b)))fail.push(a+' overlaps '+b)
  }
+ const picker=document.getElementById('places'), style=getComputedStyle(picker)
+ const probe=document.createElement('canvas').getContext('2d')
+ probe.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily
+ probe.letterSpacing=style.letterSpacing
+ if(probe.measureText(picker.selectedOptions[0].text).width>box('places').width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)+1)fail.push('place name ellipsis')
+ if(visible('next') && (box('next').bottom>innerHeight+.51||box('next').top<0))fail.push('next requires scrolling')
  const tools=document.querySelector('#tools .group').getBoundingClientRect()
  if(Math.max(box('center').height*3,box('center').width*3)+4<Math.max(tools.width,tools.height)
     || Math.min(tools.width,tools.height)>box('center').height+4)fail.push('zoom bar stretched')

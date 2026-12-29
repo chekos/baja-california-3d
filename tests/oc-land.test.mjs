@@ -3,7 +3,16 @@ import { join } from 'node:path'
 import { root, digest, json, sortedAreas } from '../pipeline/data.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { linePier, pierStrokes, terrainMask, keepTrees, modelGround, extraOutlines } from '../pipeline/opencities.mjs'
+import { modelNotes, linePier, pierStrokes, terrainMask, keepTrees, modelGround, extraOutlines } from '../pipeline/opencities.mjs'
+
+test('native metadata preserves short notes and points to long source accounts', () => {
+  const sentence='The mapped site is a study. '
+  assert.equal(modelNotes(sentence), sentence)
+  const summary=modelNotes(sentence.repeat(25))
+  assert.ok(summary.length <= 600 && summary.startsWith(sentence))
+  assert.ok(summary.includes('SOURCES.md'))
+  assert.throws(()=>modelNotes('a'.repeat(601)),/short first sentence/)
+})
 
 test('unidentified detections go into the anonymous house list without implied heights or fake OSM ids',()=>{
   const square=[0,0, 2,0, 2,2, 0,2, 0,0]
