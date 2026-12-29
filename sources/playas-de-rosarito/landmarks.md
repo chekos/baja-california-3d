@@ -29,3 +29,24 @@ Ecos de Rosarito, El Imparcial y Tijuana en Ruta. Disposición de las calles int
 - [Referencia 1](https://ecosderosarito.com/repuntan-ventas-en-mercado-de-artesanias/)
 - [Referencia 2](https://www.elimparcial.com/tij/rosarito/2022/09/23/disminuyen-ventas-de-mercado-de-artesanias-de-rosarito/)
 - [Referencia 3](https://tijuanaenruta.com/es/que-hacer/mercado-de-artesanias-rosarito)
+
+## Parque Abelardo L. Rodríguez
+
+A study of the earlier arrangement. The three OSM building ways were edited in February 2018. The old Centro cultural, Teatro del pueblo and the unnamed northern wing appear here as simple massing. Twelve mapped walks (w561346038 through w561346049) define the garden beds. Detections m02301322300087948 and m02301322300196330 reinforce the location of the theater and cultural wing. The positions of benches, trees and open stage furnishings are illustrative. Heights, the theater opening and all elevations are inferred. A recent cultural center project affects this site. Site review is needed before representing the new buildings or their uses.
+
+Archivo Histórico de Playas de Rosarito, Ayuntamiento y Ecos de Rosarito. Huellas y andadores de OpenStreetMap.
+
+- [Referencia 1](https://imacrosarito.wixsite.com/archivorosarito/post/cemac-un-antecedente-del-desarrollo-art%C3%ADstico-y-cultural-de-playas-de-rosarito)
+- [Referencia 2](https://www.rosarito.gob.mx/archivo_nuevo/2026-04/06-enero-2026%2C-1120058826000004%2C-informacion-del-parque-abelardo-l.-rodriguez..pdf#page=4)
+- [Referencia 3](https://ecosderosarito.com/reactivan-biblioteca-del-parque-abelardo-l-rodriguez/)
+- [Referencia 4](https://ecosderosarito.com/prepara-ayuntamiento-festival-cultural-de-apertura-del-nuevo-centro-cultural-rosarito/)
+
+## Palacio Municipal
+
+The six shallow arches on the projecting central front and the offset arched window follow the open 2021 view. The indexed April 2026 cover description identifies blue glass, wine trim, an entrance ramp, palms and the lettering. The institutional emblem is omitted. The modeled entrance faces the larger parking setback next to Calle Páramo. Its orientation, the hidden entrance area, rear, wings, roof and all vertical dimensions need verification. The source estimate for the building is not a surveyed height.
+
+Fotografía de José González Peña (2021, CC BY-SA 4.0). Ayuntamiento de Playas de Rosarito y Ecos de Rosarito.
+
+- [Referencia 1](https://commons.wikimedia.org/wiki/File:Palacio_municipal_Playas_de_Rosarito.png)
+- [Referencia 2](https://www.rosarito.gob.mx/archivo_nuevo/2022-02/22-de-octubre-del-2021%2C-020058821000038%2C-informacion-de-oficialia-mayor.pdf#page=7)
+- [Referencia 3](https://ecosderosarito.com/wp/wp-content/uploads/2026/04/ECOS-2038.pdf#page=1)

@@ -236,4 +236,177 @@ function mercado(k) {
   if(fine)letters(portal,white,'ARTESANIAS',0,4.39,.25,9.31,1.17,.113)
   for(const sign of sides)portal.box(ochre,sign*3.98,.08,0,.69,4,.71)
 }
-export default {hotel, mercado}
+
+// Park paths follow w561346038 through w561346049. This is the earlier site arrangement.
+function parque(k) {
+  const [plaza,bed,turf,leaf,green,pine,wood,cream,stone,metal,tiles,teal,blue,glass,shade]=paint(
+    ['Andador',0xe5d4bb],['Orilla',0xcab296],['Césped',0x92ac64],
+    ['Jardín',0x617f4a],['Follaje',0x7e9f55],['Palma',0x4b6a3f],['Tronco',0x926142],
+    ['Estuco',0xfff0ce],['Cantera',0xc58a59],['Barandal',0x414f4b,.28,.52],['Cubierta',0xb5573b],
+    ['Marquesina',0x3a797a],['Escenario',0x2c5561],['Ventana',0x45626b,.15,.31],['Bambalinas',0x26383c])
+  const q=frame(k,rad(25))
+  q.prism(plaza,[[-43.9,-44.2],[47.6,-44],[42.5,39],[42.5,47.4],[-44.4,45.5]],0,.1)
+  for(const p of [
+    [[-42,-42],[-38,-42],[-31,-38],[-31,-19],[-24,-17],[-24,32],[-27,38],[-42,43]],
+    [[-21.1,11.3],[-3.2,11.7],[-21.7,30.2]],
+    [[-20.4,31.9],[0,12],[6.6,12.3],[6.2,33]],
+    [[9.6,12.4],[16.6,12.7],[35.4,34],[9.1,33.1]],
+    [[19,4.1],[37.3,4.6],[36.7,31.8],[18.8,10.9]],
+    [[19,-5.5],[37.4,-4.7],[37.3,1.8],[18.9,1.4]],
+    [[-20,-24.6],[-14,-23],[-8.7,-11],[-6,-10],[-20.5,-10]],
+    [[-24,40],[-22.3,35.4],[37.6,37.3],[40.8,40],[40.8,45],[-26,43.4]]
+  ]) {
+    q.prism(bed,p,.09,.19)
+    const u=p.reduce((a,t)=>a+t[0],0)/p.length,v=p.reduce((a,t)=>a+t[1],0)/p.length
+    q.prism(turf,p.map(([x,z])=>[.95*x+.05*u,.95*z+.05*v]),.27,.05)
+  }
+  // Built volumes at the north side. The western outbuilding remains in the base data.
+  const wing=[[-4.4,-22.5],[-4.4,-13.1],[1.7,-13],[1.5,-10.3],[29.1,-9.1],
+    [29.5,-18.3],[34.4,-18.2],[34.8,-27.3],[8,-27.7],[7.4,-24.1],[3.1,-24.5],[3.2,-22.2]]
+  q.prism(cream,wing,0,5.1)
+  q.prism(stone,wing,5.1,.21)
+  q.box(cream,-9,0,-33,33.5,3.9,9.24)
+  hip(q,tiles,-9,4.02,-33,34,10.1,1.36)
+  const f=frame(q,-.042,15,-9.61)
+  f.box(stone,0,.1,0,27.6,.53,.24)
+  f.box(teal,0,3.89,.2,27.9,.34,1.73)
+  f.box(blue,0,.11,.14,7.3,4.41,.84)
+  pane(f,glass,cream,0,.11,.6,5,3.12,4,2)
+  for(const s of sides)for(let i=0;i<3;i++) {
+    pane(f,glass,cream,s*(5.49+i*3.1),1.01,.17,2.44,2.29,3,2)
+    f.box(stone,s*(6.93+i*3.1),.13,.26,.24,3.78,.44)
+  }
+  if(k.fine) {
+    letters(f,cream,'CEMAC',0,3.54,.62,4.3,.7,.067)
+    for(let i=0;i<6;i++)pane(q,glass,stone,-23.4+i*3.62,1,-28.35,2.6,1.91,3,1)
+  }
+  // Small open-front theater and apron, in the square mapped outline.
+  const t=frame(q,-.054,-11.8,1.2)
+  t.box(stone,0,0,0,14.3,1.02,13.2)
+  t.box(cream,0,1,-5.38,14.2,5.54,2.14)
+  t.box(shade,0,1,-4.28,11.8,5.43,.25)
+  t.box(wood,0,1,1,13.71,.13,10.44)
+  steps(t,bed,0,.1,8.17,8.9,1.03,1.96,6)
+  for(const s of sides) {
+    t.box(cream,s*6.62,1,0,.96,5.69,12.9)
+    t.box(blue,s*5.81,1.1,5.7,1.73,5.47,1.22)
+    t.box(teal,s*6.15,1.1,6.34,.4,5.61,.2)
+  }
+  t.box(teal,0,5.53,5.68,13,1.15,1.48)
+  t.box(cream,0,6.59,0,14.71,.39,13.57)
+  hip(t,tiles,0,7.07,0,15,13.9,1.72)
+  if(k.fine)letters(t,cream,'TEATRO DEL PUEBLO',0,5.87,6.47,9.4,.58,.062)
+  const trees=[[-38,-31],[-34,-9],[-39,1],[-35,15],[-36,30],[-16,15],[-1,27],[15,26],
+    [32,13],[30,-2],[-16,-17],[0,40],[29,41],[-38,-18],[-27,4],[-39,21],[-34,38],[-12,27],
+    [3,18],[19,30],[34,23],[24,7],[22,-3],[-9,38],[17,42],[-18,39],[-37,7]]
+  for(const [i,[x,z]] of trees.slice(0,k.steps(13,trees.length)).entries()) {
+    const h=5.8+Math.abs(3.9*Math.sin(11*i))
+    if(i%3===0) palm(q,wood,pine,x,z,h+1.45,i)
+    else {
+      q.cylinder(wood,x,0,z,.38,.26,h*.71,6)
+      q.sphere(i%2?leaf:green,x,h*.71,z,h*.39,h*.46,h*.39,k.steps(6,10))
+      if(k.fine)q.sphere(i%2?green:leaf,x+1.6,h*.72,z-1,h*.22,h*.29,h*.26,8)
+    }
+  }
+  if(k.fine)for(const [x,z,a] of [[-15,12,0],[-8,12,0],[11,13,0],[30,5,0],[4,32,180],
+    [-15,31,180],[24,32,180],[29,32,180],[10,21,-90],[6,21,90],[-20,21,-90],[19,8,-90]]) {
+    const b=frame(q,rad(a),x,z,.28)
+    b.box(wood,0,.4,0,2.38,.16,.57)
+    b.box(wood,0,.7,-.29,2.38,.45,.11)
+    for(const s of sides) b.box(metal,s*.85,0,0,.15,.44,.46)
+  }
+}
+
+
+// Casa Municipal. Six shallow bays, narrower lights in the side wings, bell parapet.
+function palacio(k) {
+  const [white,cream,wine,maroon,sand,shadow,blue,trim,gold,metal,wood,lawn,leaf]=paint(
+    ['Estuco',0xfff8eb],['Cal',0xf4e6ce],['Vino',0x88373a],['Moldura',0x612f32],
+    ['Plaza',0xd7be99],['Sombra',0x323a41],['Cristal',0x44758c,.18,.23],
+    ['Aluminio',0xb4c1ba,.25,.44],['Bronce',0xcb9b51,.41,.39],['Acero',0x556264,.4,.41],
+    ['Tronco',0x7c563b],['Jardín',0x7c944b],['Palma',0x517043])
+  const q=frame(k,rad(-171),.47,-.08)
+  q.box(cream,0,0,-.36,31.4,12.17,50.94)
+  q.box(white,0,0,-.42,48.2,11.49,39.05)
+  q.box(sand,0,11.49,-.42,48.32,.21,39.15)
+  q.box(wine,0,11.66,-.42,48.51,.32,39.35)
+  q.box(cream,0,11.94,-.36,31.6,.76,51.14)
+  q.box(wine,0,12.64,-.36,31.85,.26,51.43)
+  q.box(sand,0,12.9,-.36,30.96,.03,50.32)
+  q.box(sand,0,11.98,-.42,47.66,.03,38.3)
+  const f=frame(q,0,0,25.2)
+  f.box(wine,0,.03,-.07,31.47,12.84,.48)
+  const light=(p,x,y,z,w,h)=>{
+    p.box(maroon,x,y-.13,z,w+.47,h+.37,.22)
+    p.box(blue,x,y,z+.13,w,h,.09)
+    if(k.fine) {
+      p.box(wine,x,y+h+.19,z+.031,w+.67,.13,.34)
+      p.box(cream,x,y-.2,z+.049,w+.51,.13,.36)
+      p.box(trim,x,y+.28*h,z+.18,w,.045,.047)
+      p.box(trim,x,y,z+.18,.042,h,.047)
+    }
+  }
+  for(let i=0;i<6;i++) {
+    const x=(i-2.5)*5.16
+    let poly=[[x-2.274,.27],[x+2.274,.27]]
+    for(let j=0;j<=k.steps(6,18);j++) {
+      const u=1-2*j/k.steps(6,18)
+      poly.push([x+u*2.274,12.04-.76*u*u])
+    }
+    f.face(white,poly,.165,.09)
+    if(i===3) {
+      opening(f,maroon,x,3.71,.246,3.32,4.36,.21)
+      opening(f,blue,x,3.88,.46,2.79,3.81,.052)
+      f.box(shadow,x,.36,.28,3.9,3.11,.12)
+      pane(f,blue,trim,x,.44,.41,3.51,2.96,4,2)
+      if(k.fine){
+        f.box(cream,x,3.52,.58,3.81,.27,1.32)
+        f.box(metal,x,3.76,1.2,3.72,.07,.061)
+        f.box(metal,x,4.59,1.2,3.72,.07,.061)
+        for(let j=0;j<=18;j++)f.box(metal,x-1.82+j*.203,3.76,1.2,.037,.87,.041)
+        f.box(trim,x,3.92,.52,.085,3.74,.045)
+        f.box(trim,x,6.27,.52,2.78,.074,.045)
+      }
+      for(const [r,d,m] of [[1.28,.285,gold],[1.11,.329,cream]])
+        f.add(new k.T.CircleGeometry(r,30),m,[x,10.02,d])
+    } else {
+      for(let j=0;j<3;j++)light(f,x,1.1+j*3.99,.34,1.48,1.59)
+    }
+  }
+  f.box(wine,-4.97,7.22,.338,14.9,1.19,.35)
+  if(k.fine)letters(f,white,'CASA MUNICIPAL',-4.97,7.48,.55,12.85,.67,.068)
+  f.box(maroon,0,12.89,0,32.03,.18,.89)
+  const crown=[[-3.29,12.83],[-3.29,13.43],[-2.94,13.61],[-2.51,13.62],[-2.08,13.81],
+    [-1.68,14.29],[-1.52,14.98],[-1.52,15.32],[-.86,15.32],[-.59,15.71],[-.25,15.81],
+    [-.21,16.21],[.21,16.21],[.25,15.81],[.59,15.71],[.86,15.32],[1.52,15.32],[1.52,14.98],
+    [1.68,14.29],[2.08,13.81],[2.51,13.62],[2.94,13.61],[3.29,13.43],[3.29,12.83]]
+  f.face(wine,crown,-.8,1.21)
+  opening(f,shadow,0,12.41,.419,1.32,1.8)
+  f.cylinder(gold,0,12.77,.56,.41,.18,.73,12)
+  f.cylinder(gold,0,12.64,.56,.11,.11,.24,10)
+  if(k.fine)line(f,maroon,crown,.48,.111)
+  for(const s of sides) {
+    f.box(wine,s*4.18,12.8,0,1.56,.77,.73)
+    f.cylinder(maroon,s*4.18,13.56,0,.28,.16,.42,8)
+    const wing=frame(q,s*pi/2,s*24.08,-.42)
+    for(let j=0;j<3;j++) {
+      for(let i=0;i<4;i++)light(q,s*(16.86+1.77*i),1.72+j*3.59,19.14,.94,.91)
+      if(k.fine)for(let i=0;i<10;i++)light(wing,-16.4+3.65*i,1.25+j*3.59,.042,1.56,1.38)
+      else wing.box(blue,0,1.34+j*3.59,.051,34.7,1.28,.15)
+    }
+    f.box(sand,s*17.88,0,3.9,9.1,.26,3.7)
+    f.box(lawn,s*17.88,.24,3.9,8.81,.13,3.43)
+    for(let i=0;i<2;i++)palm(f,wood,leaf,s*(15.84+i*4.09),3.76,7.9+i*2.38,i+s*.58)
+  }
+  const rear=frame(q,pi,0,-25.89)
+  for(let i=0;i<3;i++)for(let j=0;j<6;j++)light(rear,(j-2.5)*5.11,1.26+i*3.93,0,1.71,1.59)
+  f.box(cream,2.58,.02,1.47,6.02,.42,2.86)
+  steps(f,sand,2.58,.02,3.89,5.98,.42,1.0,3)
+  f.face(sand,[[-6.83,.02],[-.41,.02],[-.41,.44]],.75,1.93)
+  for(const z of [.81,2.6]) {
+    f.beam(metal,[-6.78,.89,z],[-.42,1.31,z],.072)
+    for(let i=0;i<=4;i++)f.box(metal,-6.78+i*1.59,.03+i*.102,z,.067,.88,.067)
+  }
+}
+
+export default {hotel, mercado, parque, palacio}
