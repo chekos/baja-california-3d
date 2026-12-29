@@ -9,8 +9,9 @@ Recorre Baja California con mapas de datos abiertos y maquetas originales. Compa
 - [Tijuana](review/tijuana/README.md) · [Desde la plaza del CECUT](review/tijuana/phone-cecut-ground.jpg) · [Plano de alturas](review/tijuana/desktop-heights.jpg)
 - [Mexicali](review/mexicali/README.md) · [Umbral de La Chinesca](review/mexicali/phone-arco-ground.jpg) · [Plaza Calafia](review/mexicali/desktop-calafia.jpg)
 - [Ensenada](review/ensenada/README.md) · [Riviera](review/ensenada/phone-riviera-ground.jpg) · [Desde el malecón](review/ensenada/desktop-asta.jpg) · [Mercado Negro](review/ensenada/phone-mercado-ground.jpg)
+- [Playas de Rosarito](review/playas-de-rosarito/README.md) · [Hotel](review/playas-de-rosarito/desktop-hotel.jpg) · [Mercado de Artesanías](review/playas-de-rosarito/phone-mercado-ground.jpg) · [Alberca](review/playas-de-rosarito/desktop-acuatico-ground.jpg)
 
-Cada recorte cubre un sector de estudio. La ficha de datos muestra su extensión real, las fuentes y la densidad de cartografía. La secuencia de trabajo continúa por Playas de Rosarito y después por la región del Valle de Guadalupe.
+Cada recorte cubre un sector de estudio. La ficha de datos muestra su extensión real, las fuentes y la densidad de cartografía. La secuencia de trabajo continúa en la región del Valle de Guadalupe.
 
 ## Abrir en local
 
