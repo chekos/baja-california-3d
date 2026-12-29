@@ -97,3 +97,45 @@ test('One portable file covers all tours, transitions, selected accessibility ch
   }
   assert.equal(markers,r.markerTaps)
 })
+
+test('Phone guide matches the reviewed app and every stop has a target and an image',()=>{
+  const g=read('guide'), r=read('browser')
+  assert.equal(g.offlineSha256,r.sha256)
+  assert.equal(g.networking,'disabled')
+  assert.equal(g.catalogSha256,r.reports[places[0].id].resourceSha256['catalog.json'])
+  assert.equal(hash(join(folder,'guia-visual.pdf')),g.pdf.sha256)
+  assert.equal(readFileSync(join(folder,'guia-visual.pdf')).length,g.pdf.bytes)
+  assert.deepEqual(Object.keys(g.frames['norte.jpg'].targets),places.map(a=>a.id))
+  let stops=0, closeViews=0
+  for (const a of places) {
+    const map=g.frames[a.id+'-map.jpg']
+    assert.equal(map.mode,'mapa')
+    assert.deepEqual(Object.keys(map.targets),a.stops.map(s=>s.id))
+    for (const s of a.stops) {
+      const name=a.id+'-'+s.id
+      const shot=g.frames[name+'.jpg']
+      assert.equal(shot.stop,s.id)
+      assert.equal(shot.mode,'tour')
+      stops++
+      if(s.ground) {
+        const close=g.frames[name+'-ground.jpg']
+        assert.equal(close.mode,'calle')
+        assert.equal(close.stop,s.id)
+        closeViews++
+      }
+    }
+  }
+  for (const {size:[w,h],targets,sha256} of Object.values(g.frames)) {
+    assert.match(sha256,/^[0-9a-f]{64}$/)
+    for (const [x,y] of Object.values(targets||{})) {
+      assert.ok(x>0 && x<w && y>0 && y<h)
+    }
+  }
+  assert.equal(Object.keys(g.frames).length,1+places.length+stops+closeViews)
+  assert.equal(g.pdf.pages,2+places.length+stops)
+  assert.equal(g.pdf.stops,stops)
+  assert.equal(g.pdf.closeViews,closeViews)
+  assert.equal(g.pdf.mapLinks,places.length+stops)
+  assert.ok(g.pdf.internalLinks>=g.pdf.mapLinks*2)
+  assert.ok(g.pdf.distinctURLs>=stops*3)
+})

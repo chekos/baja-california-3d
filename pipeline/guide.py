@@ -19,7 +19,8 @@ from guide_frames import BOOK, OUT
 from qa import ROOT, WEB, signature
 
 # The reference collection remains fixed even when newer experiments exist.
-BASE = 'https://github.com/chekos/baja-california-3d/tree/63c442dca01d55edee0765ec6dd89038f1b51df3/'
+TREE = 'https://github.com/chekos/baja-california-3d/tree/63c442dca01d55edee0765ec6dd89038f1b51df3/'
+BASE = TREE.replace('/tree/', '/blob/')
 OSM = 'https://www.openstreetmap.org/'
 W, H, M = 390, 806, 19
 BODY = W-2*M
@@ -102,7 +103,8 @@ class Guide:
         self.urls = set()
         self.destinations = []
         self.toc = []
-        checked = datetime.fromisoformat(max(a['checked'] for a in catalog)).replace(tzinfo=timezone.utc)
+        self.map_links = 0
+        checked = datetime.fromisoformat(max(a['checked'] for a in catalog)).replace(tzinfo=timezone.utc,hour=12)
         os.environ['SOURCE_DATE_EPOCH'] = str(int(checked.timestamp()))
         self.c = canvas.Canvas(str(target),pagesize=(W,H),pageCompression=1,invariant=1,lang='es-MX')
         self.c.setTitle('Baja California 3D · 25 paradas')
@@ -147,13 +149,25 @@ class Guide:
         w,h=info['size']
         high=BODY*h/w
         self.c.drawImage(str(path),M,H-y-high,width=BODY,height=high)
+        if 'targets' in info:
+            section = '' if key=='norte.jpg' else key.removesuffix('-map.jpg')+'/'
+            points=[(section+dest,M+BODY*u/w,y+BODY*v/w) for dest,(u,v) in info['targets'].items()]
+            for dest,x,z in points:
+                # Expand the hit area around a printed point without overlapping nearby links.
+                gap=min(max(abs(x-a),abs(z-b)) for other,a,b in points if other!=dest)
+                reach=min(20,(gap-1)/2,x-M,W-M-x,z-y,y+high-z)
+                assert reach>6,(key,dest,reach)
+                self.link(dest,x-reach,z-reach,2*reach,2*reach)
+                self.map_links+=1
         return y+high
 
     def link(self, dest,x,y,w,h):
         assert x>=0 and x+w<=W and y>=0 and y+h<=H, (dest,x,y,w,h)
         rect=(x,H-y-h,x+w,H-y)
         if dest.startswith('https://'):
-            dest=quote(dest, safe=":/#?%[]@!            self.urls.add(dest)'()*+,;=-._~")
+            original = urlparse(dest)
+            dest=quote(dest, safe=":/#?%[]@!&'()*+,;=-._~")
+            assert ' ' not in dest and urlparse(dest).query.count('&') == original.query.count('&')
             self.urls.add(dest)
             self.c.linkURL(dest,rect,relative=0,thickness=0)
         else:
@@ -299,7 +313,7 @@ class Guide:
             ('Las estimaciones', 'Google Research, Open Buildings 2.5D Temporal V1, ODbL 1.0. Contains modified Copernicus Sentinel data (2023). Los datos modelados pueden combinar techos contiguos y omitir cambios recientes.',
              'Investigación y datos', 'https://sites.research.google/gr/open-buildings/temporal/'),
             ('El visor y esta guía', 'Modelos y software originales bajo licencia MIT. Imágenes tomadas del visor local, sin fotos de terceros. Las referencias abren la página de su autor. Tipografías Manrope, Fraunces e IBM Plex Mono, SIL OFL 1.1.',
-             'Código y recorridos',BASE)
+             'Código y recorridos',TREE)
         ]
         for title,para,link,url in groups:
             self.text(title,y,BOLD,15.4,RUST)
@@ -332,11 +346,13 @@ class Guide:
                     assert uri.startswith('https://')
                     links.append(uri)
                 else:
-                    assert obj.get('/Dest')
+                    dest=obj['/Dest'][0].get_object()
+                    assert pdf.get_page_number(dest)==self.toc.index(self.destinations[jumps])
                     jumps+=1
-        assert set(links)==self.urls
+        assert set(links)==self.urls and len(self.destinations)==jumps
+        assert self.map_links==self.num+len(self.data)
         n=sum(bool(s.get('ground')) for a in self.data for s in a['stops'])
-        return dict(pages=self.pages, stops=self.num, closeViews=n, internalLinks=jumps, externalLinks=len(links),
+        return dict(pages=self.pages, stops=self.num, closeViews=n, mapLinks=self.map_links, internalLinks=jumps, externalLinks=len(links),
                     distinctURLs=len(set(links)),bytes=self.file.stat().st_size,sha256=signature(self.file))
 
 

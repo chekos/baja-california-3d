@@ -25,6 +25,12 @@ The guide generator captures original, unedited map and WebGL views at the page'
 
 Review output normally goes to `work/qa/`, `work/collection/`, `work/screen-review/` and `work/guide/`. Pass `--record` to the aggregate review and guide composition commands to deliberately refresh their repository receipts. The separate city branches preserve the earlier, individual-file measurements.
 
+### Using the PDF
+
+Download the [Spanish phone guide](../review/collection/guia-visual.pdf) and open it in a reader that supports internal PDF links. On the first page, tap a red point or the name below the map to open an area. Tap a numbered marker or its row to reach a landmark. Each page links back to its area. The external links open references for comparison, including dated images where available. All 32 pages and 46 atlas views work offline. The [receipt](../review/collection/guide.json) records each capture, the active camera, the map targets and the exact file hash.
+
+For a new proof, regenerate the frames and review every page of `work/guide/Baja California 3D - Guia visual.pdf`. Composition checks the page count and every link destination, including URL query strings and coordinates of the 30 map links. Run the same guide composition command with `--record` after review to write `guide.json`. Replace `review/collection/guia-visual.pdf` with that reviewed PDF and run `node --test tests/collection.test.mjs` to check the hashes, camera list, target bounds and coverage of the entire catalog.
+
 ## External checks
 
 See [OpenCities compatibility](../contributions/opencities/README.md) for the current hold and the local cross-branch check. With verified per-city preview trees present, `python3 pipeline/trials.py` launches the native SIZES script in a new browser for every sample. It performs three rounds through the four cities in order, one city at a time. The script verifies the patch hash, threshold counts and medians. It preserves the earlier single-run reports. Time measurements on this shared software renderer are diagnostic. Passing the file, size or camera checks does not certify the full upstream site. The [federated registry drafts](../contributions/mexico-3d) remain incomplete without an approved URL.

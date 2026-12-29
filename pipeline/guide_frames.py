@@ -34,6 +34,10 @@ def record(browser, area):
         dest = OUT / (key + '-' + title + '.jpg')
         panel.screenshot(path=str(dest), type='jpeg', quality=90)
         saved[dest.name] = dict(size=list(size), sha256=signature(dest), mode=mode, stop=stop)
+        if mode == 'mapa':
+            targets = metrics['mapTargets']
+            assert len(targets) == len(area['stops'])
+            saved[dest.name]['targets'] = {s['id']:[round(x,3),round(y,3)] for s,(x,y) in zip(area['stops'],targets)}
         print(dest.name, dest.stat().st_size, flush=True)
 
     idle(page,area['stops'][0]['id'])
@@ -67,6 +71,9 @@ def run():
         dest=OUT/'norte.jpg'
         cover.screenshot(path=str(dest),type='jpeg',quality=94)
         frames[dest.name]=dict(size=[1632,1024],sha256=signature(dest),mode='locator')
+        locator=json.loads((WEB/'norte/manifest.json').read_text())
+        assert locator['size']==[816,512]
+        frames[dest.name]['targets']={s['id']:[2*p for p in s['point']] for s in locator['labels']}
         cover.close()
         for area in areas:
             frames.update(record(browser,area))

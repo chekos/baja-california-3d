@@ -1,0 +1,564 @@
+{
+  "pdf": {
+    "pages": 32,
+    "stops": 25,
+    "closeViews": 15,
+    "mapLinks": 30,
+    "internalLinks": 155,
+    "externalLinks": 140,
+    "distinctURLs": 109,
+    "bytes": 3988988,
+    "sha256": "1dbefe910127927efafe29c5590901878c4f7985bc7d651df887274250235ac1"
+  },
+  "offlineSha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+  "catalogSha256": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+  "browser": "158.0.8127.0",
+  "networking": "disabled",
+  "frames": {
+    "norte.jpg": {
+      "size": [
+        1632,
+        1024
+      ],
+      "sha256": "d06d94633d03339f386940e1d8f172c46930beeee5318af7b2301835c4816b5c",
+      "mode": "locator",
+      "targets": {
+        "tijuana": [
+          271.18,
+          216.7
+        ],
+        "mexicali": [
+          1440.56,
+          107.42
+        ],
+        "ensenada": [
+          578.6,
+          805.0
+        ],
+        "playas-de-rosarito": [
+          248.48,
+          364.62
+        ],
+        "valle-de-guadalupe": [
+          596.3,
+          619.76
+        ]
+      }
+    },
+    "tijuana-map.jpg": {
+      "size": [
+        600,
+        522
+      ],
+      "sha256": "6606393ece5fc11d10310ad050bc39d43a9b34b96603a2d6d9e2353d55fcbe01",
+      "mode": "mapa",
+      "stop": null,
+      "targets": {
+        "cecut": [
+          293.114,
+          189.314
+        ],
+        "casa-de-la-cultura": [
+          92.041,
+          174.501
+        ],
+        "torre-agua-caliente": [
+          228.297,
+          253.335
+        ],
+        "las-torres": [
+          411.941,
+          336.019
+        ],
+        "estadio-caliente": [
+          511.293,
+          391.032
+        ]
+      }
+    },
+    "tijuana-cecut.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "21f486f6009ed508ac256e5891743d60a245be885aebec5b72fb053202b4e37c",
+      "mode": "tour",
+      "stop": "cecut"
+    },
+    "tijuana-cecut-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "c4d6e8b06dc7e735b3db6980df6d51a023a918f940601087423fa9d0518bf91d",
+      "mode": "calle",
+      "stop": "cecut"
+    },
+    "tijuana-casa-de-la-cultura.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "35411d0e2ba78722b86cec36af25b28daf4c97a5682a0b633812048f1155348b",
+      "mode": "tour",
+      "stop": "casa-de-la-cultura"
+    },
+    "tijuana-torre-agua-caliente.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "741d260c10eef7af9489aa659dd2b6b1db87455a72c719e636372e41a265dbaf",
+      "mode": "tour",
+      "stop": "torre-agua-caliente"
+    },
+    "tijuana-las-torres.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "1f2d23c8f940a1380b4764e44d6939bd1bd9791b67d70fc5615601572b2a8647",
+      "mode": "tour",
+      "stop": "las-torres"
+    },
+    "tijuana-estadio-caliente.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "9b78a230b5ebcc1be34ba4d41a6785ce03dad65e9f72b96d0162edde3a777bb8",
+      "mode": "tour",
+      "stop": "estadio-caliente"
+    },
+    "mexicali-map.jpg": {
+      "size": [
+        600,
+        522
+      ],
+      "sha256": "3e2dcbb69858b01f2d02b94300394f7bd02cb38e19f13246c31c7f8a6151049b",
+      "mode": "mapa",
+      "stop": null,
+      "targets": {
+        "arco": [
+          169.617,
+          138.851
+        ],
+        "catedral": [
+          195.323,
+          97.792
+        ],
+        "cuauhtemoc": [
+          144.619,
+          54.453
+        ],
+        "rectoria": [
+          317.501,
+          94.449
+        ],
+        "calafia": [
+          293.088,
+          292.453
+        ]
+      }
+    },
+    "mexicali-arco.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "45fcf7f08dd2437fd019db3194f2d5e6532553c06be2771e06746e49bd9f851a",
+      "mode": "tour",
+      "stop": "arco"
+    },
+    "mexicali-arco-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "bde4bcba192f7f3c54285bac0f5fd3c4c1789341ef6b0da3b3644c15e5d52d1f",
+      "mode": "calle",
+      "stop": "arco"
+    },
+    "mexicali-catedral.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "a6801da76f33e9f8950d1ecb6b1b1caeccd54e30e9f135113fa6823637aab6e2",
+      "mode": "tour",
+      "stop": "catedral"
+    },
+    "mexicali-cuauhtemoc.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "8b5f00565f0830aa4c8ab1058ba88bc16c56767cb7bb5132c46dfb89df86d94c",
+      "mode": "tour",
+      "stop": "cuauhtemoc"
+    },
+    "mexicali-rectoria.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "eb005a6f1cf035184235af3175cded301e451d7f41e72218221dc70a099364de",
+      "mode": "tour",
+      "stop": "rectoria"
+    },
+    "mexicali-calafia.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "f630778fe1288d9e73146464a15300a8fcdb1bb5b528e7ba105eff0a87a6f720",
+      "mode": "tour",
+      "stop": "calafia"
+    },
+    "mexicali-calafia-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "621ddc61146216cabbc986c92ef360ccebf80ffc2f676a85c0b002ae50cf8c78",
+      "mode": "calle",
+      "stop": "calafia"
+    },
+    "ensenada-map.jpg": {
+      "size": [
+        600,
+        522
+      ],
+      "sha256": "98cde5ba79ee05e373114d298790936539ed1458a4a6f761ea1a39bcf55a388a",
+      "mode": "mapa",
+      "stop": null,
+      "targets": {
+        "riviera": [
+          299.6,
+          278.359
+        ],
+        "caracol": [
+          279.818,
+          315.374
+        ],
+        "asta": [
+          209.387,
+          277.852
+        ],
+        "mercado": [
+          220.132,
+          230.897
+        ],
+        "aduana": [
+          182.693,
+          211.553
+        ]
+      }
+    },
+    "ensenada-riviera.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "cee3cf177f9821489f0b59a65b5a6fcac9c163cb35bc9703e93d8fd9e6fbfff6",
+      "mode": "tour",
+      "stop": "riviera"
+    },
+    "ensenada-riviera-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "28d6d147dcc8ce3cf1d30d2574060fcbddcc25af65f814006c3024507195031d",
+      "mode": "calle",
+      "stop": "riviera"
+    },
+    "ensenada-caracol.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "c46eb3acfdeffbbfedf31e3a65d0a941c971a5b2ad0e824d3ce81e330417564b",
+      "mode": "tour",
+      "stop": "caracol"
+    },
+    "ensenada-caracol-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "ba7790d74e6d1ecb4c9fc412bb0c530e22ac6147aa3c73562da164052a813b4e",
+      "mode": "calle",
+      "stop": "caracol"
+    },
+    "ensenada-asta.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "3e0443f0036eed290a2e62757d3cd8a5e4a105c15060b90e42b374f77b6315e7",
+      "mode": "tour",
+      "stop": "asta"
+    },
+    "ensenada-mercado.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "9fd1cbbf0e536531d394c3b7d4a2e05cf00e66f4345bb7f715e853f6ebb3771f",
+      "mode": "tour",
+      "stop": "mercado"
+    },
+    "ensenada-mercado-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "82f3327d2edece5d29fb1fe67e30c097ae44b33b049ccbfcb09bb908270a92ed",
+      "mode": "calle",
+      "stop": "mercado"
+    },
+    "ensenada-aduana.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "544c0431eaef05be8e2677f409fcca5689d81a9ecd60f26edd05d354d615a017",
+      "mode": "tour",
+      "stop": "aduana"
+    },
+    "ensenada-aduana-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "ced6f141a6d05af923424866e2daded97a6889f9b6caf05dc8b8ca212070b4cc",
+      "mode": "calle",
+      "stop": "aduana"
+    },
+    "playas-de-rosarito-map.jpg": {
+      "size": [
+        600,
+        522
+      ],
+      "sha256": "3f4b4a96f6c107dc3dd6b3d057b4868ef9a8cf22c08a216a30da4d09afd68b22",
+      "mode": "mapa",
+      "stop": null,
+      "targets": {
+        "hotel": [
+          290.913,
+          447.237
+        ],
+        "mercado": [
+          296.785,
+          366.844
+        ],
+        "parque": [
+          243.967,
+          346.922
+        ],
+        "palacio": [
+          290.804,
+          196.778
+        ],
+        "acuatico": [
+          264.217,
+          48.719
+        ]
+      }
+    },
+    "playas-de-rosarito-hotel.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "5502d032939165fd222fbdcf20bf6672b51ca3e8ddaf11e84258208d78c78b28",
+      "mode": "tour",
+      "stop": "hotel"
+    },
+    "playas-de-rosarito-hotel-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "a5b5f77b640d4a93526b474c2c649c70d8860ef726817b1a0bf566bad0528e07",
+      "mode": "calle",
+      "stop": "hotel"
+    },
+    "playas-de-rosarito-mercado.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "20b087a3415a37333d4c9041ee67acb93426e22dfbe90627058ade7398f67384",
+      "mode": "tour",
+      "stop": "mercado"
+    },
+    "playas-de-rosarito-mercado-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "36954443bfe677e9a1527b863ae7d01abea4866e7fd71e3b08367716104e1c33",
+      "mode": "calle",
+      "stop": "mercado"
+    },
+    "playas-de-rosarito-parque.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "0a2f1254ce288c7da3b1773883dd9a0c5beec9d080309a1204be99077ca76bb4",
+      "mode": "tour",
+      "stop": "parque"
+    },
+    "playas-de-rosarito-palacio.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "1d6d5f28627d8c000c7e451e345c5a7cb0ebb90ebda76da88ff26f0c1d3404fc",
+      "mode": "tour",
+      "stop": "palacio"
+    },
+    "playas-de-rosarito-palacio-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "ebcb4cdc8ba82d0f44844b4436e662ec6601d2a73fb581777c35fec9b076326b",
+      "mode": "calle",
+      "stop": "palacio"
+    },
+    "playas-de-rosarito-acuatico.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "7614f8c2cec20873d1a745050a7a5f32acdbd3b6f9e77e8ac2cade39c2fb2172",
+      "mode": "tour",
+      "stop": "acuatico"
+    },
+    "playas-de-rosarito-acuatico-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "131231059c6f0fe15499bd4457e29de015d927bc2672742d02ea5b2bf6f7e770",
+      "mode": "calle",
+      "stop": "acuatico"
+    },
+    "valle-de-guadalupe-map.jpg": {
+      "size": [
+        600,
+        522
+      ],
+      "sha256": "98f9434b4706acfe2a004f074fd1a426f720fa73080012f860ad6ef60bd531e5",
+      "mode": "mapa",
+      "stop": null,
+      "targets": {
+        "museo": [
+          307.291,
+          259.245
+        ],
+        "liceaga": [
+          212.455,
+          421.478
+        ],
+        "porvenir": [
+          250.811,
+          245.127
+        ],
+        "ruso": [
+          312.759,
+          220.522
+        ],
+        "cetto": [
+          413.74,
+          171.945
+        ]
+      }
+    },
+    "valle-de-guadalupe-museo.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "963767f92b82957cfa6da34e9bd492f0c7b78fbcea6ea706efac572325c8ba70",
+      "mode": "tour",
+      "stop": "museo"
+    },
+    "valle-de-guadalupe-museo-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "ee72518ee90ed9749e1481c453bc2e64db49bbf026f23ddc47cb3d3aee0e4e5c",
+      "mode": "calle",
+      "stop": "museo"
+    },
+    "valle-de-guadalupe-liceaga.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "841e7509459cc5e796574e6a9082072aca1762cc5d32ded3e98fbc3406229286",
+      "mode": "tour",
+      "stop": "liceaga"
+    },
+    "valle-de-guadalupe-liceaga-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "4bfa5ce713abfebf368ca6cc6c63866f2eb42d7f43ca27ad0c1a739ec4360b7c",
+      "mode": "calle",
+      "stop": "liceaga"
+    },
+    "valle-de-guadalupe-porvenir.jpg": {
+      "size": [
+        908,
+        750
+      ],
+      "sha256": "9f739d6e531c4669f6f6e9776d2be01eb5b1798934bc34066de69c37ec1b8937",
+      "mode": "tour",
+      "stop": "porvenir"
+    },
+    "valle-de-guadalupe-ruso.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "3f0c3e8ae7c1360e7241deb3394bbdc11cdee8574cf6a3734f1cad30d7af6635",
+      "mode": "tour",
+      "stop": "ruso"
+    },
+    "valle-de-guadalupe-ruso-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "44a7ae458255dfc7a6785408c1964e65daf8b6e5114c07f7bd3162f2c58bd2e4",
+      "mode": "calle",
+      "stop": "ruso"
+    },
+    "valle-de-guadalupe-cetto.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "d213a1c1bf28db1a13261bb1c25035abc592afb63f2103b5ed1ec81eb0cd903f",
+      "mode": "tour",
+      "stop": "cetto"
+    },
+    "valle-de-guadalupe-cetto-ground.jpg": {
+      "size": [
+        908,
+        512
+      ],
+      "sha256": "f198c93ddd38f49c2e3e6b7d7c9f7c926f38f2fccb8fcd0c3a32e94807946406",
+      "mode": "calle",
+      "stop": "cetto"
+    }
+  }
+}
