@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "dataset": {
+    "name": "Google Research Open Buildings 2.5D Temporal V1",
+    "license": "ODbL-1.0",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+    "input": "Contains modified Copernicus Sentinel data (2023)",
+    "date": "2023-06-30",
+    "index": {
+      "file": "81_EPSG_32611_2023_06_30.json",
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/81_EPSG_32611_2023_06_30.json",
+      "sha256": "8df51a5a2a1118c0cd1dfba1534fa477906127954e465b0727f934f5b8e8ac3f"
+    }
+  },
+  "grid": "EPSG:32611",
+  "cellMeters": 4,
+  "bounds": [
+    640236,
+    3609752,
+    646532,
+    3616020
+  ],
+  "bands": [
+    "building_height",
+    "building_presence"
+  ],
+  "pieces": [
+    {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/80d74_2023_06_30/tile_S1jFYyhR3R0.tif",
+      "origin": [
+        636116,
+        3616168
+      ],
+      "window": [
+        1030,
+        37,
+        1574,
+        1567
+      ],
+      "ranges": [
+        [
+          0,
+          262144,
+          "079131cc6fa23d70813bd3f634714252b78b190e5ce424f98feba58c5e6f9d82"
+        ],
+        [
+          523225363,
+          1023594,
+          "d8e0691fe4e9f28262a6f59e35dbf519c1f004066b2ed70cb54f38fa2a43a9ee"
+        ],
+        [
+          524789585,
+          1229992,
+          "1dc7f220fadf02c45bb7064b24e8e379a5d94a8054655ff5f5a4e9632b2532a1"
+        ],
+        [
+          526468758,
+          1207860,
+          "fb2f90b94ee2bb27ee22cf8a03a71d66c4101eb9fb3b6bf78663b4c98d3c33d5"
+        ],
+        [
+          527917188,
+          1095099,
+          "c0a5b7ff1a8aa96005bb1c2c3172ad8135fef7036037aec6a974c093978b2f5d"
+        ],
+        [
+          531275938,
+          2226809,
+          "2fe76e294f1885ca5c9662038da92ad02b615be1c1b9590cf64884bcf738fe68"
+        ],
+        [
+          534757618,
+          2708543,
+          "532afc97096e845557571f56fa05da184561cc016dc9004fa5986c55cd8724cb"
+        ],
+        [
+          538546998,
+          2656431,
+          "1844315fa9e5d323f3f3c364c7fdd1afdad47ed0ee662a4f34bfa883a87a991f"
+        ],
+        [
+          541879652,
+          2505021,
+          "4d52ebf031e8bb02eb056a60cf97e1a40c72a46100fb5146a0e4e711aabcf4e2"
+        ]
+      ]
+    }
+  ],
+  "sourceBytes": 14915493
+}

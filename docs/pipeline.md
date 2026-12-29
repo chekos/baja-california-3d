@@ -33,6 +33,10 @@ In areas with sparse building coverage, `footprintTiles` selects Mexico's zoom 9
 
 `ml.json.gz` preserves its own layer. IDs starting with `m` concatenate a nine-digit quadkey with a one-based eight-digit row number in the precise pinned Mexican release. Look up licenses per layer in the manifest and retain the complete [data agreement](../licenses/CDLA-Permissive-2.0.txt). A negative or absent source height supplies no value.
 
+For an area with `temporal: true`, the separate height pass uses the public 2023 Open Buildings GeoTIFFs and the 4 m overview. See [attribution and license](../NOTICES.md). On a machine with GDAL 3.10 Python bindings and NumPy, run `/usr/bin/python3 pipeline/temporal.py sources/mexicali` to verify a saved result or use `--record` on an isolated branch after inspecting a new area. Run `/usr/bin/python3 tests/temporal_gdal.py` for the small sampling tests. These optional tools are unnecessary for an ordinary atlas build.
+
+The raster script reads only the needed height and presence blocks by HTTPS byte range. Each input window, offset, length and digest is in `height-ranges.json`. The per-area limit is 85 MB. The score is uncalibrated. The local inclusion rule requires at least two interior cell centers and at least half of all interior centers with a score of 0.65 or higher and a height between 2 and 100 m. Whole-meter medians are estimates above ground from 2023. They can miss changes, merge adjacent roofs or miss narrow elements. They never replace an OSM height, floor count or model. They have their own sidecar to avoid attaching an inferred value to a source way. OpenCities generates its own estimates without this input.
+
 The checked-in snapshots are the durable input. The statewide PBF rotates. `pipeline/setup.py osm` checks its SHA-256 and rejects silent changes. To process a new epoch, review the source license, replication time, checksum and feature changes in an isolated branch. Update `pipeline/versions.json`, then run the following with the place id you are working on.
 
 ```sh

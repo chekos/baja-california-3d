@@ -12,6 +12,16 @@ test('replace only mapped outlines covered by authored geometry', () => {
   assert.equal(map.buildings[0][1], null)
   assert.equal(stats.measuredBaseHeights, 0)
 })
+test('modeled context never overrides a floor count, known height or landmark',()=>{
+  const {map,stats}=makeMap(area,{
+    buildings:[['w1',{},[]],['w4',{height:'5'},[]],['w5',{'building:levels':'2'},[]],['m6',{},[]],['m7',{},[]]],
+    heightEstimates:{w1:32,w4:12,w5:8,m6:9},roads:[],ground:[]
+  },{low:1,steps:[0,3]})
+  assert.deepEqual(map.buildings.map(row=>row.slice(0,3)),[
+    ['w4',50,'tag'],['w5',64,'levels'],['m6',90,'ml'],['m7',null,'unknown']])
+  assert.equal(stats.measuredBaseHeights,0)
+})
+
 test('draft does not invent a public viewer address', () => {
   assert.equal(registry(area, {}).live_url, null)
   assert.throws(() => registry(area, {}, 'https://example.org/?lugar=fixture'))

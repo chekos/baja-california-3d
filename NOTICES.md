@@ -28,6 +28,18 @@ distributed. The atlas omits overlaps with existing buildings and street
 centerlines. Footprints are machine detections and may have errors.
 The combined database is provided under ODbL 1.0. Keep both notices.
 
+## Modeled building heights
+
+Where listed in an area receipt, [Google Research, Open Buildings 2.5D
+Temporal V1](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1)
+provides relative height and building presence estimates. We use the
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) option.
+Contains modified Copernicus Sentinel data (2023). The atlas samples
+the June 2023 product, thresholds the presence band and takes medians
+inside mapped outlines. See [the project overview](https://sites.research.google/gr/open-buildings/temporal/)
+and the dataset notes on effective resolution and errors. No satellite
+images or consumer maps are bundled.
+
 ## Terrain
 
 [Mapzen Terrain Tiles, Skadi](https://github.com/tilezen/joerd/blob/master/docs/formats.md)

@@ -53,5 +53,17 @@
         "sha256": "69b90fb21e7155620c9e571342362fcdf4430f09a566b3da74ce7f60933b7511"
       }
     }
+  },
+  "openBuildings": {
+    "name": "Google Research Open Buildings 2.5D Temporal V1",
+    "license": "ODbL-1.0",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+    "input": "Contains modified Copernicus Sentinel data (2023)",
+    "date": "2023-06-30",
+    "index": {
+      "file": "81_EPSG_32611_2023_06_30.json",
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/81_EPSG_32611_2023_06_30.json",
+      "sha256": "8df51a5a2a1118c0cd1dfba1534fa477906127954e465b0727f934f5b8e8ac3f"
+    }
   }
 }

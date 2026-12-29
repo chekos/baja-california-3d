@@ -115,6 +115,12 @@ def make_svg(path, area, base):
         svg.append(f'<text x="{x}" y="{y}" fill="#224c48" font-size="17" letter-spacing="1.2" font-weight="600">{escape(text)}</text>')
     for i, stop in enumerate(area["stops"], 1):
         a, b = xy(*to(*stop["at"])).split(",")
+        if str(i) in cfg.get("spotLabels", {}):
+            dx, dy = cfg["spotLabels"][str(i)]
+            tx, ty = round(float(a)+dx, 1), round(float(b)+dy, 1)
+            svg.append(f'<path d="M{a} {b}L{tx} {ty}" stroke="#8e331f" stroke-width="1.5"/>')
+            svg.append(f'<circle cx="{a}" cy="{b}" r="3" fill="#8e331f" stroke="white"/>')
+            a, b = tx, ty
         svg.append(f'<circle cx="{a}" cy="{b}" r="11" fill="#9d3922" stroke="#fff" stroke-width="2"/>')
         svg.append(f'<text x="{a}" y="{float(b)+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="white">{i}</text>')
     size = round(2*k*1000*cfg.get("scaleKm", 2))

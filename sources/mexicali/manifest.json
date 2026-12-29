@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "mexicali",
+  "center": [
+    -115.4713,
+    32.6443
+  ],
+  "reach": 3100,
+  "bbox": [
+    -115.5043718,
+    32.6164524,
+    -115.4382282,
+    32.6721476
+  ],
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N32W116",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W116.hgt.gz",
+      "sha256": "36225a561457be53bf4f69ed6d9c087f9a66583801c93e71c0906a3fc9461895"
+    }
+  ],
+  "candidates": 821,
+  "features": {
+    "roads": 4378,
+    "ground": 533,
+    "border": 2,
+    "buildings": 821
+  },
+  "artifacts": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 215167,
+      "sha256": "87cd0792fa8ff50157d60865a2bfa06ae4a6ba5e8a2ff0eeaddcf821c092a6e0"
+    },
+    {
+      "file": "terrain.json.gz",
+      "bytes": 17402,
+      "sha256": "562e502bf60029c6cb006d0498a5fb72ead5cb62e96df2b4d98fd5b45db811d6"
+    },
+    {
+      "file": "ml.json.gz",
+      "bytes": 965325,
+      "sha256": "1201a6a90ca16356151aa16878a7138daa1562179851d2a6863e0f457d1e96aa"
+    }
+  ],
+  "extraLayers": [
+    {
+      "name": "Supplementary building outlines",
+      "source": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0",
+      "agreement": "licenses/CDLA-Permissive-2.0.txt",
+      "releaseFiles": [
+        {
+          "quadkey": "023013231",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013231/part-00145-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "69b90fb21e7155620c9e571342362fcdf4430f09a566b3da74ce7f60933b7511"
+        }
+      ],
+      "count": 25574,
+      "positiveHeights": 0,
+      "localExclusions": {
+        "detectionOverlap": 924,
+        "osmOverlap": 661,
+        "outside": 8437,
+        "smallOrInvalid": 256,
+        "street": 310
+      }
+    }
+  ]
+}

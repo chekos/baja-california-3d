@@ -56,6 +56,23 @@ export function source(area, folder = join(root, 'sources', area.id)) {
     assert.equal(ml.filter(([,t])=>t.height).length,layer.positiveHeights)
     features.buildings = features.buildings.concat(ml)
   }
+  if (area.temporal) {
+    const layer=json(join(folder,'heights.json'))
+    const inputs=json(join(folder,'height-ranges.json'))
+    assert.deepEqual(inputs.dataset,versions.openBuildings)
+    assert.deepEqual(record(join(folder,'height-ranges.json')),layer.samples)
+    assert.deepEqual(record(join(folder,'heights.json.gz')),layer.data)
+    assert.deepEqual(layer.sources,manifest.artifacts.filter(a=>a.file==='osm.json.gz'||a.file==='ml.json.gz'))
+    assert.equal(layer.license,versions.openBuildings.license)
+    const heights=JSON.parse(gunzipSync(readFileSync(join(folder,'heights.json.gz'))))
+    const ids=new Set(features.buildings.map(b=>b[0]))
+    assert.equal(Object.keys(heights).length,layer.counts.estimated)
+    for(const [id,h] of Object.entries(heights)) {
+      assert.ok(ids.has(id) && Number.isInteger(h) && h>=2 && h<=100)
+    }
+    features.heightEstimates=heights
+    manifest.extraLayers=[...(manifest.extraLayers??[]),layer]
+  }
   if (area.context) {
     const context=json(join(folder,'context.json'))
     assert.equal(context.osm.sha256,manifest.osm.sha256)

@@ -28,7 +28,8 @@ export function registry(area, stats, liveURL = null) {
     engine: 'Three.js · WebGL 2', live_url: liveURL, repo_url: repo,
     author: { name: 'chekos', handle: '@chekos', github: 'https://github.com/chekos' },
     data_sources: [...geoCredit, ...(area.dataSources ?? [])],
-    license: 'MIT (código y modelos propios), ODbL 1.0 (datos derivados de OSM). Ver NOTICES.md.', status: 'beta'
+    license: area.footprintTiles ? 'MIT (código y modelos propios), ODbL 1.0, CDLA Permissive 2.0. Ver NOTICES.md.' :
+      'MIT (código y modelos propios), ODbL 1.0 (datos derivados de OSM). Ver NOTICES.md.', status: 'beta'
   }
 }
 
@@ -38,7 +39,9 @@ export function makeMap(area, features, hills) {
   const buildings = []
   for (const [id, tags, coords] of features.buildings) {
     if (replaced.has(id)) continue
-    const [value, method] = height(tags)
+    const [h, kind] = height(tags)
+    const guess = features.heightEstimates?.[id]
+    const [value, method] = h === null && guess ? [guess, 'ml'] : [h, kind]
     counts[method]++
     buildings.push([id, value === null ? null : Math.round(value * 10), method, tags.building, coords])
   }
