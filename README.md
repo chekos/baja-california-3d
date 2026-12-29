@@ -2,6 +2,8 @@
 
 Recorre Baja California con mapas de datos abiertos y maquetas originales. Compara las fachadas con sus referencias, gira alrededor de los modelos o explora el mapa por procedencia de las alturas.
 
+[Guía para teléfono · 32 páginas](review/collection/guia-visual.pdf) · [Las 25 paradas en GeoJSON](review/collection/paradas.geojson) · [Datos y pruebas](review/collection/README.md)
+
 [![Vista oblicua del conjunto del CECUT](review/tijuana/desktop-cecut.jpg)](review/tijuana/README.md)
 
 ## Recorridos
@@ -13,6 +15,14 @@ Recorre Baja California con mapas de datos abiertos y maquetas originales. Compa
 - [Valle de Guadalupe](review/valle-de-guadalupe/README.md) · [Entrada del museo](review/valle-de-guadalupe/phone-museo-ground.jpg) · [Viñedos y poblados](review/valle-de-guadalupe/region.svg) · [Perímetro de 2018](sources/valle-de-guadalupe/README.md)
 
 Hay cinco paradas en cada uno de los cuatro sectores urbanos y en la región vitivinícola del Valle de Guadalupe. Cada ficha indica el alcance del mapa, las fuentes y las limitaciones de las maquetas.
+
+## Leer el paisaje
+
+Abre **Mapa regional** para comparar el relieve de la frontera, la costa y el Valle de Guadalupe. Desplaza el control de latitud para cambiar el perfil de elevación. Los cinco puntos rojos llevan a los recorridos.
+
+[![Mapa regional con perfil de elevación](review/collection/desktop-region.jpg)](review/collection/phone-region.jpg)
+
+El [informe comparativo](review/collection/README.md) explica qué cubre cada recorte y cómo interpretar las alturas. La [guía para SIG y juegos](docs/exchange.md) muestra cómo generar las diez capas, los modelos GLB y los cinco GeoTIFF con los mismos datos que usa el visor.
 
 ## Abrir en local
 
@@ -27,7 +37,9 @@ npm run preview
 
 Abre [el atlas local](http://127.0.0.1:4173/?lugar=tijuana). La compilación usa los datos incluidos en esta rama. Las vistas no requieren claves, teselas externas ni una cuenta. Usa un navegador moderno con WebGL 2 para ver las maquetas. También hay un modo [solo mapa](http://127.0.0.1:4173/?lugar=tijuana&motor=2d).
 
-Para crear un único archivo HTML con mapa, modelos, tipografía y avisos de licencia, ejecuta `npm run offline -- tijuana` después de compilar. Ábrelo desde `work/offline/` en un navegador que ejecute JavaScript local. Omite el identificador para incluir todos los recorridos. Las referencias externas se consultan en línea.
+Después de compilar, ejecuta `npm run offline` para guardar los cinco recorridos en un solo archivo HTML de 14.68 MB. Para guardar únicamente Tijuana, usa `npm run offline -- tijuana`. Abre el archivo en `work/offline/` con un navegador que ejecute JavaScript local. Las referencias externas se consultan en línea.
+
+En teléfono, la [guía visual de 4 MB](review/collection/guia-visual.pdf) permite navegar por las 25 paradas sin ejecutar código. Descárgala y toca los puntos del mapa o los nombres. Los enlaces a las fuentes permiten comparar cada maqueta con sus referencias.
 
 ## Controles
 
