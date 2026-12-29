@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "center": [
+    -116.3,
+    32.19
+  ],
+  "size": [
+    816,
+    512
+  ],
+  "stepMeters": 250,
+  "bbox": [
+    -117.382704,
+    31.6150808,
+    -115.217296,
+    32.7649192
+  ],
+  "format": "gzip · little endian int16 m EGM96 · centers of pixels · row major, north first",
+  "noData": -32768,
+  "samples": 278791,
+  "min": -12,
+  "max": 1866,
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N31W118",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31W118.hgt.gz",
+      "sha256": "f0d1a92f29115d7ac994122ded81253e8cefd2f0038ba8709023bbf18626c0e9"
+    },
+    {
+      "tile": "N32W118",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W118.hgt.gz",
+      "sha256": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b"
+    },
+    {
+      "tile": "N31W117",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31W117.hgt.gz",
+      "sha256": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4"
+    },
+    {
+      "tile": "N32W117",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W117.hgt.gz",
+      "sha256": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159"
+    },
+    {
+      "tile": "N31W116",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31W116.hgt.gz",
+      "sha256": "84c5b873712b5920a55f54419937fadcaf634dbb5db27f32142b24dc0c78c703"
+    },
+    {
+      "tile": "N32W116",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W116.hgt.gz",
+      "sha256": "36225a561457be53bf4f69ed6d9c087f9a66583801c93e71c0906a3fc9461895"
+    }
+  ],
+  "credit": "© OpenStreetMap contributors · ODbL 1.0 · Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+  "labels": [
+    {
+      "id": "tijuana",
+      "center": [
+        -117.0229,
+        32.5216
+      ],
+      "reach": 3200,
+      "point": [
+        135.59,
+        108.35
+      ]
+    },
+    {
+      "id": "mexicali",
+      "center": [
+        -115.4713,
+        32.6443
+      ],
+      "reach": 3100,
+      "point": [
+        720.28,
+        53.71
+      ]
+    },
+    {
+      "id": "ensenada",
+      "center": [
+        -116.615,
+        31.861
+      ],
+      "reach": 3400,
+      "point": [
+        289.3,
+        402.5
+      ]
+    },
+    {
+      "id": "playas-de-rosarito",
+      "center": [
+        -117.053,
+        32.3555
+      ],
+      "reach": 3450,
+      "point": [
+        124.24,
+        182.31
+      ]
+    },
+    {
+      "id": "valle-de-guadalupe",
+      "center": [
+        -116.5915,
+        32.069
+      ],
+      "reach": 14800,
+      "point": [
+        298.15,
+        309.88
+      ]
+    }
+  ],
+  "context": [
+    {
+      "osm": "n3280130361",
+      "name": "Tecate",
+      "version": 11,
+      "at": [
+        -116.6298787,
+        32.5653831
+      ]
+    },
+    {
+      "osm": "n5256835161",
+      "name": "La Rumorosa",
+      "version": 3,
+      "at": [
+        -116.0568687,
+        32.5245569
+      ]
+    },
+    {
+      "osm": "n7042642248",
+      "name": "La Misión",
+      "version": 1,
+      "at": [
+        -116.8508901,
+        32.09263
+      ]
+    }
+  ],
+  "assets": {
+    "norte.svg": {
+      "bytes": 313307,
+      "sha256": "1df87f543d97d22ae90f19d055044bd43d036ba10725c44ae22a138a623e2089"
+    },
+    "norte.bin": {
+      "bytes": 365912,
+      "sha256": "cd42936d938acffde9f7083304abf61a6c69be88e0d27fd9b73d0f99dbc9fa8b"
+    }
+  }
+}
