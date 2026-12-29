@@ -74,3 +74,26 @@ Two viewports complete the tour with reduced motion. A separate local-file test 
 ## Branches and review
 
 Each numbered area branch starts at the previous verified checkpoint. Its `review/<id>/` folder contains the model sources, map references, numerical results and original viewer captures through relative links. The matching `atlas/oc-<id>` branch, when present, adds a compressed place-only patch in `contributions/opencities/` for review against the recorded upstream pin. Keep these generated patch branches separate from the atlas source. Revalidate a patch against the current upstream branch in a separate checkout before opening any pull request.
+
+### Local OpenCities trial
+
+Prepare a detached, sparse test tree from the pinned checkout and the generated patch. This can be run on a POSIX system with Git, Node 24 and Chromium. The helper creates hard links for the locally installed dependencies. Keep the worktrees on one filesystem and do not run package installation in the preview tree. If an older trial exists, use a fresh workspace to preserve the earlier evidence.
+
+```sh
+.venv/bin/python pipeline/setup.py oc
+npm run build
+npm run opencities -- tijuana
+.venv/bin/python pipeline/oc-worktree.py tijuana
+.venv/bin/python pipeline/oc-engine.py tijuana
+ATLAS_BROWSER=/absolute/path/to/chromium node pipeline/oc-tour.mjs tijuana
+```
+
+The helper verifies the patch and checks neighbors, then runs the pinned project's prepare-data step for that one place. It prepares an isolated local commit which is never pushed. The engine test checks that the terrain mask and road network exist, then visits all five landmarks and checks the high-detail responses without an avatar. The tour script runs the upstream automated visit on loopback with software WebGL, blocking optional remote media. It writes `work/oc-tour/<id>/result.json` and a local diagnostic screenshot. It does not change the site, relax tour timeouts or claim that a failure is a pass.
+
+For size diagnostics, run `.venv/bin/python pipeline/oc-speed.py tijuana`. The wrapper supplies a loopback server to the upstream `site/scripts/speed.mjs` with `SIZES` mode. Use the browser revision installed for that project's Playwright package. The optional `--record` flag saves the output in the review folder. This tests a software renderer. The upstream ready command also needs the entire site and its test fixtures. Read the place's compatibility notes before interpreting results.
+
+On a candidate branch created from the place checkpoint, run `node pipeline/package-patch.mjs tijuana`. It checks the generated patch against the expected SHA-256 and the pinned Git index. To inspect that compressed branch artifact from a separate clean OpenCities checkout, use `gzip -dc /path/to/tijuana.patch.gz | git apply --check`. Do not send it while approval or upstream checks are outstanding.
+
+## Future work
+
+The atlas currently contains no audio. If a later place study includes sound, keep a reusable asset or emitter definition separate from the geographic zone, and keep listener position and orientation with the active camera. Make playback optional. [How to make your 3D worlds sound better](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better) is a design reference for that later work.

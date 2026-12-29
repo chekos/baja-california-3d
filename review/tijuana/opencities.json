@@ -12,11 +12,18 @@
     "trees": 5498,
     "mappedTrees": 2938
   },
+  "ground": {
+    "inland": true,
+    "masks": 1,
+    "roads": 3912,
+    "green": 625,
+    "water": 26
+  },
   "graphicsBytes": 56558742,
   "graphicsLimit": 250000000,
-  "openingBytes": 1258010,
-  "patchBytes": 4762116,
-  "sha256": "1bc0fbd8e495c748c6471c18b9e2416f82ad0747fc9705b343e0d7836fb24384",
+  "openingBytes": 1258038,
+  "patchBytes": 4762175,
+  "sha256": "6c4f9f54e58d128d9ee50b95ea979eee8f81ece9d7aaacd2e0f362229f051421",
   "files": [
     "places/mx/tijuana/LESSONS.md",
     "places/mx/tijuana/SOURCES.md",

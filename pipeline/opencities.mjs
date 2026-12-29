@@ -12,6 +12,16 @@ const flip = ([lon, lat]) => [lat, lon]
 const compact = x => JSON.stringify(x) + '\n'
 const pin = versions.upstream.oc.revision
 
+// buildScene returns only coastal land rings. As in the upstream CLI, hilly
+// inland maps need a finite ground mask for flat roads, parks and water.
+export function terrainMask(scene,half,coastal) {
+  if(!scene.hills||scene.land.length)return
+  assert.ok(!coastal,'A coastal area must retain its shoreline')
+  const edge=2*half
+  scene.inland=true
+  scene.land=[[-edge,-edge, edge,-edge, edge,edge, -edge,edge]]
+}
+
 export async function exportPlace(area, input, models) {
   assert.equal(area.kind, 'city', 'A region needs explicit upstream review before a city or park classification')
   assert.equal(git(oc, ['rev-parse', 'HEAD']).toString().trim(), pin)
@@ -44,8 +54,9 @@ export async function exportPlace(area, input, models) {
   }
   const id = 'mx/' + area.id
   const center = flip(area.center), reach = area.reach
-  const { scene, trees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills,
+  const { scene, half, trees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills,
     most: Math.min(44200, Math.max(26000, map.buildings.length)), looked: area.stops.map(s => flip(s.at)) })
+  terrainMask(scene,half,area.coast)
   const out = join(root, 'work/exports/opencities')
   mkdirSync(out, { recursive: true })
   const staging = mkdtempSync(join(out, area.id + '-'))
@@ -106,7 +117,7 @@ export async function exportPlace(area, input, models) {
   const graphicsBytes = weightOfPlace(folder)
   const openingBytes = ['place.json', 'scene.json', 'facts.json', 'trees.bin']
     .reduce((sum, file) => sum + downloadOf(file, readFileSync(join(folder, file))), 0)
-  const result = { pin, path, counts, graphicsBytes, graphicsLimit: MOST, openingBytes, patchBytes: patch.length, sha256: digest(patch),
+  const result = { pin, path, counts, ground: { inland:!!scene.inland, masks:scene.land.length, roads:scene.roads.length, green:scene.green.length, water:scene.water.length }, graphicsBytes, graphicsLimit: MOST, openingBytes, patchBytes: patch.length, sha256: digest(patch),
     files: git(staging, ['ls-files']).toString().trim().split('\n'), check: 'passed', apply: 'passed' }
   console.log(checked.slice(0, 900))
   console.log('Patch ready for local review', patchFile, result.sha256)
