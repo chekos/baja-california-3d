@@ -62,6 +62,14 @@ def terrain(center, reach, grid):
     _, back = projection(center)
     ax = np.linspace(-reach * 2, reach * 2, grid)
     x, y = back(*np.meshgrid(ax, ax[::-1]))
+    z, items = sample_skadi(x, y)
+    dm = np.round(z * 10).astype(int)
+    return {"half": reach, "across": grid, "low": int(dm.min()) / 10,
+            "steps": np.diff(dm.ravel(), prepend=dm.min()).tolist()}, items
+
+
+def sample_skadi(x, y):
+    """Sample any rectangular lon/lat grid in the pinned tiles."""
     z = np.full(x.shape, np.nan)
     items = []
     for lon in np.unique(np.floor(x).astype(int)):
@@ -81,9 +89,7 @@ def terrain(center, reach, grid):
                        + b * ((1 - a) * data[j+1, i] + a * data[j+1, i+1]))
     if not np.all(np.isfinite(z)) or z.min() < -2000 or z.max() > 4000:
         raise ValueError("Coverage gap or invalid terrain")
-    dm = np.round(z * 10).astype(int)
-    return {"half": reach, "across": grid, "low": int(dm.min()) / 10,
-            "steps": np.diff(dm.ravel(), prepend=dm.min()).tolist()}, items
+    return z, items
 
 
 def clip_faces(edges, reach, anchor):
