@@ -1,6 +1,11 @@
 // Preserve exact coordinates under displaced touch targets. Prefer to move
 // close groups outwards and keep each number clear of other stops and controls.
-export function placePins(points,w,h) {
+export function intersects(box,avoid) {
+  const [x,y,w,h]=box
+  return avoid.some(([l,t,r,b])=>x+w>l&&x<r&&y+h>t&&y<b)
+}
+
+export function placePins(points,w,h,avoid=[]) {
   const placed=[]
   const inside=([x,y])=>x>=0&&x<=w&&y>=0&&y<=h
   for(const [i,[x,y]] of points.entries()) {
@@ -10,14 +15,14 @@ export function placePins(points,w,h) {
     const dy=cluster.reduce((v,p)=>v+y-p[1],0)
     const dir=dx||dy?Math.atan2(dy,dx):i*2.4
     const candidates=cluster.length?[]:[[x,y]]
-    for(const d of [29,43,59,76,96]) {
+    for(const d of [29,43,59,76,96,121,148]) {
       for(let k=0;k<16;k++) {
         const a=dir+Math.ceil(k/2)*(k%2?1:-1)*Math.PI/8
         candidates.push([x+Math.cos(a)*d,y+Math.sin(a)*d])
       }
     }
     const good=([a,b])=>a>19&&a<w-19&&b>19&&b<h-29&&
-      !(b<68&&a<250) && !(b>h-184&&a>w-64) &&
+      !intersects([a-18,b-18,36,36],avoid) &&
       !placed.some(([u,v])=>Math.hypot(u-a,v-b)<38) &&
       !points.some(([u,v],j)=>i!==j&&Math.hypot(u-a,v-b)<19)
     placed.push(candidates.find(good)??[x,y])
@@ -51,13 +56,13 @@ export function streetLines(roads) {
   return list.sort((a,b)=>a.grade-b.grade||b.length-a.length)
 }
 
-export function streetNames(ctx,lines,at,span,w,h,dots,labels) {
+export function streetNames(ctx,lines,at,span,w,h,dots,labels,controls) {
   const seen=new Set()
   ctx.save()
   ctx.font='700 11px Manrope, sans-serif'
   ctx.textBaseline='middle';ctx.textAlign='center';ctx.lineJoin='round'
   ctx.fillStyle='#454237';ctx.strokeStyle='#fffaf0';ctx.lineWidth=3.6
-  const avoid=[[0,0,272,72],[w-81,h-197,w,h],[0,h-76,133,h],[0,h-37,w,h],
+  const avoid=[...controls,
     ...dots.map(([x,y])=>[x-23,y-23,x+23,y+23]),
     ...labels.map(([x,y,width])=>[x-12,y-6,x+width+12,y+30])]
   for(const line of lines) {

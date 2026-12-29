@@ -4,8 +4,8 @@
   "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
   "resourceSha256": {
     "index.html": "0fb4288b7198a7d6faf5a94c765cc77a786b30a3bbbfbdc1a1c9070c6ade664b",
-    "atlas.js": "1eee0dddf08cdfce9e7a90f16ad05b31796f9c29f947015cdcc050a4eeb74ca6",
-    "atlas.css": "db53500de3c8870e68a0e534121a39b7d0bbb110f32894ef203d03ef006d244f",
+    "atlas.js": "65e0769103c6d6d78d2ea8d460c199775278be1a011c93e466a41bb1d4a190b6",
+    "atlas.css": "eed315efe1d8342b2f71e11123090cd02b21a7b8d58ca45664d693b1cf592c74",
     "catalog.json": "dd835759b28af3c76889bf1b366ef021ac93da6ed27d9ab8af1d6a31cdfed422",
     "data/mexicali/receipt.json": "d8db47451724cbd11542ff8dffb3d294455b923db9e77e9ed04ce2e7429dc693"
   },
@@ -15,11 +15,11 @@
       860
     ],
     "startup": {
-      "firstRenderSubmissionMs": 967,
-      "sceneReadyMs": 2295,
-      "decodedMapMs": 147,
-      "longestStartupTaskMs": 437,
-      "responseBodyBytes": 2452099
+      "firstRenderSubmissionMs": 1016,
+      "sceneReadyMs": 2142,
+      "decodedMapMs": 163,
+      "longestStartupTaskMs": 456,
+      "responseBodyBytes": 2452544
     },
     "stops": [
       {
@@ -28,7 +28,7 @@
         "draws": 31,
         "geometryBytes": 18654191,
         "modelBytes": 2057692,
-        "heapBytes": 31919642,
+        "heapBytes": 31925034,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -41,7 +41,7 @@
         "draws": 46,
         "geometryBytes": 19068115,
         "modelBytes": 2482740,
-        "heapBytes": 33039889,
+        "heapBytes": 33048361,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -54,7 +54,7 @@
         "draws": 25,
         "geometryBytes": 20254187,
         "modelBytes": 3678228,
-        "heapBytes": 34447683,
+        "heapBytes": 34448383,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -67,7 +67,7 @@
         "draws": 35,
         "geometryBytes": 21146331,
         "modelBytes": 4578868,
-        "heapBytes": 35666146,
+        "heapBytes": 35670470,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -80,7 +80,7 @@
         "draws": 43,
         "geometryBytes": 22505035,
         "modelBytes": 5946964,
-        "heapBytes": 37471255,
+        "heapBytes": 37407975,
         "textureCount": 5,
         "backingCanvas": [
           966,
@@ -97,8 +97,8 @@
       "desktop-calafia.jpg": "27a2c40fa36c6af768c95e8483c2d10b8642fd23bc814a5309066b6ab108dfd7",
       "desktop-calafia-ground.jpg": "b9fa1f7b0b0fc9b2a228fc54b5206053986a6ee9e45908669b314e9f6043db19",
       "desktop-overview.jpg": "a7b36714a27f22c63222271066bd561a32c54e66a227f08f72a441389715afde",
-      "desktop-map.jpg": "86888808a910927cf52b0098735a0ce11a6e29eedf7a8ae82800b44f38dfe268",
-      "desktop-heights.jpg": "4ed2049ff8c941e877dd50d2ceeaf9ab272670795c1514ed2090a82bd55c3722"
+      "desktop-map.jpg": "b80354deae6d919900c1df08a833ed9c10582fcbb254fa3fcffe67383eeaf086",
+      "desktop-heights.jpg": "ef7400d6c10abbcd9ce82424e80f333ebf91e72fc64038df1ca902d3268eee2c"
     },
     "axe21AA": [
       "tour",
@@ -113,11 +113,11 @@
       844
     ],
     "startup": {
-      "firstRenderSubmissionMs": 451,
-      "sceneReadyMs": 629,
-      "decodedMapMs": 97,
-      "longestStartupTaskMs": 223,
-      "responseBodyBytes": 2452099
+      "firstRenderSubmissionMs": 485,
+      "sceneReadyMs": 649,
+      "decodedMapMs": 117,
+      "longestStartupTaskMs": 225,
+      "responseBodyBytes": 2452544
     },
     "stops": [
       {
@@ -126,7 +126,7 @@
         "draws": 31,
         "geometryBytes": 18654191,
         "modelBytes": 2057692,
-        "heapBytes": 31945958,
+        "heapBytes": 31949370,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -139,7 +139,7 @@
         "draws": 36,
         "geometryBytes": 19068115,
         "modelBytes": 2482740,
-        "heapBytes": 32971085,
+        "heapBytes": 32974025,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -152,7 +152,7 @@
         "draws": 24,
         "geometryBytes": 20254187,
         "modelBytes": 3678228,
-        "heapBytes": 34473055,
+        "heapBytes": 34476299,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -165,7 +165,7 @@
         "draws": 33,
         "geometryBytes": 21146331,
         "modelBytes": 4578868,
-        "heapBytes": 35691362,
+        "heapBytes": 35694494,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -178,7 +178,7 @@
         "draws": 40,
         "geometryBytes": 22505035,
         "modelBytes": 5946964,
-        "heapBytes": 37424563,
+        "heapBytes": 37416891,
         "textureCount": 5,
         "backingCanvas": [
           390,
@@ -194,7 +194,7 @@
       "phone-rectoria.jpg": "0f0324c9929c350f58b4c700df2dabce6dd8a7ec7a06f0347f8e55c1461beadc",
       "phone-calafia.jpg": "7c7cda674daa95a3319fa161d9886379f7c3cc2d94ff61b6eb7430cbb4236895",
       "phone-calafia-ground.jpg": "8a9eabfdeb16e9f6d22be192d4315d50b084d3b72c01da5569a8de8218e9a7b6",
-      "phone-map.jpg": "619045c61accfa8dd7ff94f139c4cacf02bcd88da1b971e987a612c6b35f08c3"
+      "phone-map.jpg": "e18ea2cc7544e2f1862fee86b7935427aa4748ab36522bf5566c80345504ed32"
     },
     "axe21AA": [
       "tour",
@@ -206,8 +206,8 @@
   "noWebGL": "passed forced 2D",
   "phoneMapTargetsTapped": 5,
   "offline": {
-    "bytes": 4089992,
-    "sha256": "4935ab30bd9ab80e2302d404960255c57e48bde1da40dc276b3ea2fbdb0cd80f",
+    "bytes": 4090437,
+    "sha256": "a445fa360427865b9f206b2fa15460fd04b458cabf5ae0a3cc0cf4bb46b7e341",
     "phoneAnimatedStops": 5,
     "networking": "disabled"
   }

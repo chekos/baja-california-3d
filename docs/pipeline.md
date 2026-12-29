@@ -79,6 +79,8 @@ Pass `--chromium /path/to/chromium` to use a compatible local browser. By defaul
 
 Two viewports complete the tour with reduced motion. A separate local-file test completes it with motion on and networking disabled. Timings record map decode, the first render command and completion of the background building batches. The largest startup task is observed through the Long Tasks API. Measurements exclude display latency and the operating system's graphics allocations. Heap and geometry buffers can overlap. Treat results as local diagnostic measurements. Inspect all views manually, including on a physical phone, before any public launch.
 
+For the four phone layouts, run `npm run offline -- mexicali` and `.venv/bin/python pipeline/screens.py "work/offline/Baja California 3D - Mexicali.html" --area mexicali`. The test checks controls in portrait and landscape, taps every marker and reports short panels that can scroll. To test the entire atlas, build it with `npm run offline`, pass `"work/offline/Baja California 3D.html"` and omit `--area`. That also tests the offline place selector through the catalog. View captures and the HTML file hash under `work/screen-review/`.
+
 ## Branches and review
 
 Each numbered area branch starts at the previous verified checkpoint. Its `review/<id>/` folder contains the model sources, map references, numerical results and original viewer captures through relative links. The matching `atlas/oc-<id>` branch, when present, adds a compressed place-only patch in `contributions/opencities/` for review against the recorded upstream pin. Keep these generated patch branches separate from the atlas source. Revalidate a patch against the current upstream branch in a separate checkout before opening any pull request.

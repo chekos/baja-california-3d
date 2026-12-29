@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { MeshLambertMaterial } from 'three'
-import { placePins, streetLines } from '../app/labels.mjs'
+import { intersects, placePins, streetLines } from '../app/labels.mjs'
 import { block } from '../app/buildings.mjs'
 import { sampler, frame, terrain, contains } from '../app/map.mjs'
 
@@ -16,6 +16,16 @@ test('nearby stops spread into separate touch targets without reordering',()=>{
   assert.deepEqual(dots[4],real[4])
   const zoomed=[[90,180],[200,300]]
   assert.deepEqual(placePins(zoomed,375,605),zoomed)
+})
+
+test('map pins clear controls even when the phone is on its side',()=>{
+  const avoid=[[10,10,218,52],[163,197,291,240],[0,212,126,252],[0,248,303,276]]
+  const real=[[21,45],[95,36],[90,19],[240,222],[87,220]]
+  const dots=placePins(real,303,276,avoid)
+  dots.forEach(([x,y],i)=>{
+    assert.equal(intersects([x-18,y-18,36,36],avoid),false)
+    assert.ok(dots.every(([u,v],j)=>j===i||Math.hypot(x-u,y-v)>=38))
+  })
 })
 
 test('street text follows named straight segments in local meters',()=>{

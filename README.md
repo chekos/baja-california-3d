@@ -7,8 +7,9 @@ Recorre Baja California con mapas de datos abiertos y maquetas originales. Compa
 ## Recorridos
 
 - [Tijuana](review/tijuana/README.md) · [Desde la plaza del CECUT](review/tijuana/phone-cecut-ground.jpg) · [Plano de alturas](review/tijuana/desktop-heights.jpg)
+- [Mexicali](review/mexicali/README.md) · [Umbral de La Chinesca](review/mexicali/phone-arco-ground.jpg) · [Plaza Calafia](review/mexicali/desktop-calafia.jpg)
 
-Cada recorte cubre un sector de estudio. La ficha de datos muestra su extensión real, las fuentes y la densidad de cartografía. La secuencia de trabajo continúa por Mexicali, Ensenada y Playas de Rosarito, después por la región del Valle de Guadalupe.
+Cada recorte cubre un sector de estudio. La ficha de datos muestra su extensión real, las fuentes y la densidad de cartografía. La secuencia de trabajo continúa por Ensenada y Playas de Rosarito, después por la región del Valle de Guadalupe.
 
 ## Abrir en local
 

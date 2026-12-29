@@ -1,5 +1,5 @@
 import { clamp,mapArtwork,contains } from './map.mjs'
-import { placePins, streetLines, streetNames } from './labels.mjs'
+import { intersects, placePins, streetLines, streetNames } from './labels.mjs'
 
 // North-up overview and a usable tour on computers without WebGL 2.
 export function makeFlat({canvas,map,land,select,location,inspect}) {
@@ -25,7 +25,14 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     ctx.clearRect(0,0,w,h)
     ctx.drawImage(artwork(shade),...at(-extent,-extent),extent*span*2,extent*span*2)
     const labels=[],exact=land.anchors.map(({x,z})=>at(x,z))
-    dots=placePins(exact,w,h)
+    // Map controls move when the viewport rotates or an extra credit line wraps.
+    const originBox=canvas.getBoundingClientRect()
+    const avoid=[[0,h-65,126,h-22]]
+    for(const id of ['switches','tools','legend','mapcredit','position']) {
+      const {left,top,right,bottom,width}=document.getElementById(id).getBoundingClientRect()
+      if(width)avoid.push([left-originBox.x-4,top-originBox.y-4,right-originBox.x+4,bottom-originBox.y+4])
+    }
+    dots=placePins(exact,w,h,avoid)
     for(const [i,[x,y]] of dots.entries()) {
       const [u,v]=exact[i]
       if(u===x&&v===y)continue
@@ -47,7 +54,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
         const text=anchor.stop.name, tw=ctx.measureText(text).width+20
         const a=clamp(px-tw/2,6,Math.max(7,w-tw-6))
         if(px<0||px>w||py<0||py>h)continue
-        const y=[py+19,py-43].find(y=> y>4 && y+24<h &&
+        const y=[py+19,py-43].find(y=> y>4 && y+24<h && !intersects([a,y,tw,24],avoid) &&
           !dots.some(([x,z])=>x>a-16&&x<a+tw+16&&z>y-15&&z<y+39) &&
           !labels.some(([x,z,width])=>x+width>a-4&&x<a+tw+4&&z+24>y-4&&z<y+28))
         if(y===undefined)continue
@@ -57,7 +64,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
         ctx.fillStyle='#1b3a39';ctx.fillText(text,a+tw/2,y+12)
       }
     }
-    if(!shade)streetNames(ctx,lines??=streetLines(map.roads),at,span,w,h,dots,labels)
+    if(!shade)streetNames(ctx,lines??=streetLines(map.roads),at,span,w,h,dots,labels,avoid)
     const length=[10,20,50,100,200,500,1000,2000,5000,10000].filter(m=>m*span<=94).at(-1)??5
     const bar=length*span,x=20,y=h-40
     ctx.fillStyle='#fbf8f0e8'

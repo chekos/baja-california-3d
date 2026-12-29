@@ -85,6 +85,19 @@ out.push('',
   link('Datos de entrada','../../sources/'+id+'/manifest.json')+' · '+
   link('Generador de modelos','../../models/'+id+'.mjs'),'',
   '## Adaptadores','')
+if(existsSync(join(folder,'screens.json'))) {
+  const report=read('screens')
+  assert.equal(report.sha256,q.offline.sha256)
+  const tests=report.screens[id]
+  for(const test of tests) {
+    assert.deepEqual(test.tour.fail,[])
+    assert.deepEqual(test.map.fail,[])
+    assert.equal(test.markers,area.stops.length)
+  }
+  out.splice(out.length-2,0,'En la '+link('prueba de pantallas pequeñas','screens.json')+
+    ' se abrió cada parada desde el mapa sin red en '+tests.map(t=>t.size.join(' × ')).join(', ')+
+    ' píxeles CSS. En las pantallas más bajas, la ficha puede desplazarse.','')
+}
 if(hasOC) {
   const c=read('opencities')
   out.push('El parche de OpenCities se genera con `npm run opencities -- '+area.id+'` sobre la revisión '+
@@ -122,7 +135,7 @@ if(hasOC) {
       })[k]).join(', ')+'.** ':'')+
       'Se usó renderizado por software y CPU ralentizada 4×. Se requiere una prueba completa con aceleración gráfica.','')
   }
-} else out.push('La clasificación regional requiere una decisión del proyecto OpenCities antes de preparar un parche.','')
+} else if(area.kind==='region')out.push('La clasificación regional requiere una decisión del proyecto OpenCities antes de preparar un parche.','')
 if(existsSync(join(folder,'compatibility.md')))out.push(link('Resultados y límites de la verificación externa','compatibility.md')+'.','')
 out.push('El '+link('borrador de registro para México 3D','../../contributions/mexico-3d/baja-'+id+'.draft.json')+
   ' reserva la dirección del visor hasta que se apruebe el alojamiento. '+
