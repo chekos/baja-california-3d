@@ -1,0 +1,132 @@
+// Local meter units. +Z points south. North is row zero in the elevation array.
+export const clamp = (x,a,b) => Math.min(b,Math.max(a,x))
+export const rad = angle => Math.PI*angle/180
+export const pretty = n => Number(n).toLocaleString('es-MX')
+export const heightKey = {
+  municipal:['Pisos × 3.5 m', '#b46b43'],
+  levels:['Pisos × 3.2 m', '#d39950'],
+  ml:['Modelo automático', '#7b6995'],
+  tag:['Altura en OSM', '#207277'],
+  unknown:['Sin altura', '#7e8487']
+}
+
+export function frame(area) {
+  const [lon,lat] = area.center
+  const xScale=111320*Math.cos(rad(lat))
+  function to([x,y]) { return [(x-lon)*xScale,(lat-y)*111320] }
+  function from(x,z) { return [lon+x/xScale,lat-z/111320] }
+  return {to,from}
+}
+
+export function sampler(h,field) {
+  const n=h.across, scale=(n-1)/(h.half*2)
+  return (x,z) => {
+    const a=clamp((x+h.half)*scale,0,n-1.0001), b=clamp((z+h.half)*scale,0,n-1.0001)
+    const u=Math.floor(a),v=Math.floor(b),du=a-u,dv=b-v, i=v*n+u
+    return (1-dv)*(field[i]+(field[i+1]-field[i])*du)+dv*(field[i+n]+(field[i+n+1]-field[i+n])*du)
+  }
+}
+
+export function terrain(map, area) {
+  const h=map.hills, n=h.across, step=2*h.half/(n-1)
+  let level=Math.round(10*h.low)
+  const original=Float32Array.from(h.steps,d=>(level+=d)/10)
+  const sample=sampler(h,original), {to,from}=frame(area)
+  const anchors=area.stops.map(stop=>{
+    const [x,z]=to(stop.at), y=sample(x,z)
+    return {x,y,z,stop}
+  })
+  const field=original.slice()
+  // Keep landmark foundations continuous at their sampled altitude. Fade into
+  // the original grid over two cells. Preserve the source array for inspection.
+  for(const {x,y,z,stop} of anchors) {
+    if(!stop.pad) continue
+    const [dx,dz,w,d,angle]=stop.pad, c=Math.cos(rad(angle)),s=Math.sin(rad(angle))
+    for(let j=0;j<n;j++) for(let i=0;i<n;i++) {
+      const a=i*step-h.half-x-dx, b=j*step-h.half-z-dz
+      const margin=Math.max(Math.abs(c*a-s*b)-w, Math.abs(s*a+c*b)-d)
+      const t=clamp((margin-step*1.43)/(step*2),0,1)
+      const k=i+j*n
+      field[k]=y+(field[k]-y)*t*t*(3-2*t)
+    }
+  }
+  const height=sampler(h,field)
+  return {n,original,field,height,sample,anchors,to,from,step}
+}
+
+export function path(ctx,coords) {
+  ctx.beginPath()
+  ctx.moveTo(coords[0]/2, -coords[1]/2)
+  for(let i=2;i<coords.length;i+=2) ctx.lineTo(coords[i]/2,-coords[i+1]/2)
+}
+
+const land={
+  wood:'#8da78a',scrub:'#bbc391',grassland:'#bbcb96',sand:'#f2dab0',wetland:'#9cbdae',
+  forest:'#84a285',grass:'#a4bd82',cemetery:'#c5c6aa',meadow:'#becb9c',garden:'#8dac76',
+  park:'#99b17d',recreation_ground:'#a6c390',pitch:'#6caa89',golf_course:'#8cb67a',
+  nature_reserve:'#a1b789',orchard:'#92ac68',vineyard:'#a4b364',farmland:'#dbc492',
+  beach:'#f0cf96',parking:'#c4bfb1',university:'#dac7b3',college:'#dac7b3',
+  water:'#64a6ad',swimming_pool:'#6eb3be',fountain:'#7ba7aa',dock:'#628e94',
+  pier:'#b7ad95',breakwater:'#999284',runway:'#b4ae9c',taxiway:'#bdb3a7'
+}
+const roads={motorway:12,trunk:11,primary:11,secondary:10,tertiary:9,residential:6.5,
+  unclassified:6,service:4,cycleway:2,path:1.6,footway:1.8,pedestrian:3.5,steps:1.5,track:3.5}
+
+function roadWidth(kind) { return kind.endsWith('_link') ? 5 : roads[kind] ?? 5 }
+export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach}={}) {
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=side
+  const ctx=canvas.getContext('2d'), pixel=2*extent/side
+  ctx.translate(side/2,side/2)
+  ctx.scale(1/pixel,1/pixel)
+  ctx.lineJoin='round'
+  ctx.lineCap='round'
+  ctx.save()
+  if(map.coverage) { path(ctx,map.coverage); ctx.closePath(); ctx.clip() }
+  ctx.fillStyle=flat?'#e6dfcd':'#d7c7ad'
+  ctx.fillRect(-extent,-extent,2*extent,2*extent)
+  for(const coast of map.sea??[]) {
+    path(ctx,coast); ctx.fillStyle=flat?'#8bc4ce':'#568f9b';ctx.fill()
+  }
+  for(const [,t,p] of map.ground) {
+    const group=t.natural||t.leisure||t.landuse||t.waterway||t.amenity||t.man_made||t.aeroway
+    const closes=p[0]===p.at(-2)&&p[1]===p.at(-1)
+    path(ctx,p)
+    if(closes && land[group]) {
+      ctx.fillStyle=land[group];ctx.fill()
+    } else if(t.waterway||t.railway||t.man_made||t.aeroway) {
+      ctx.lineWidth=t.railway?2.2:t.waterway?(group==='river'?24:group==='canal'?10:3.1):t.aeroway?26:6
+      ctx.strokeStyle=t.railway?'#847c78':t.waterway?'#669da6':'#b39c7b'
+      ctx.stroke()
+    }
+  }
+  const order=map.roads.slice().sort((a,b)=>a[4]-b[4]||roadWidth(a[1])-roadWidth(b[1]))
+  for(const [,kind,,points,elevated] of order) {
+    const width=roadWidth(kind)
+    path(ctx,points)
+    if(width>=5) {
+      ctx.lineWidth=width+(elevated?3.1:1.8)
+      ctx.strokeStyle=elevated?'#8d8e80':flat?'#bab4a8':'#b6ac99';ctx.stroke()
+    }
+    ctx.lineWidth=width
+    ctx.strokeStyle=width>=10?(flat?'#d6a568':'#e5c596'):width<4?'#e9ddc6':flat?'#fffdf6':'#f1e7d0'
+    ctx.stroke()
+  }
+  for(const [,h,method,,points] of map.buildings) {
+    path(ctx,points)
+    if(flat) {
+      ctx.fillStyle=color?heightKey[method][1]:h>210?'#897867':h>90?'#ab9987':'#c3b5a3'
+      ctx.fill()
+    } else if(!h) {
+      ctx.fillStyle=color?heightKey.unknown[1]:'#b4aa99'
+      ctx.fill()
+    } else {
+      ctx.strokeStyle='rgba(86,64,44,.23)';ctx.lineWidth=2.8;ctx.stroke()
+    }
+  }
+  ctx.restore()
+  if(map.coverage) {
+    path(ctx,map.coverage);ctx.lineWidth=2*pixel;ctx.strokeStyle='#a46e57';ctx.setLineDash([8*pixel,4*pixel]);ctx.stroke()
+  }
+  return canvas
+}

@@ -1,0 +1,356 @@
+import * as T from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { clamp, mapArtwork, rad } from './map.mjs'
+import { populate } from './buildings.mjs'
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const up=new T.Vector3(0,1,0)
+
+function stylize(root) {
+  root.traverse(item=>{
+    if(!item.isMesh) return
+    item.castShadow=item.receiveShadow=true
+    const m=item.material
+    // Subtle procedural grain, illumination at the footing and a scored plaza.
+    // This operates in real meter coordinates and uses no image textures.
+    const light=m.name==='Domo'
+    const pavement=m.name==='Explanada'
+    const brick=m.name==='Ladrillo'
+    const finish=light?1:pavement?2:brick?3:0
+    m.customProgramCacheKey=()=>String(finish)
+    m.onBeforeCompile=shader=>{
+      shader.vertexShader='varying vec3 localPos;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\n localPos=position;')
+      shader.fragmentShader=`
+        varying vec3 localPos;
+        float rand3(vec3 v) {
+          vec3 p=fract(v*.1031);
+          p+=dot(p,p.yzx+33.33);
+          return fract((p.x+p.y)*p.z);
+        }
+        float grain(vec3 v){
+          vec3 a=floor(v), f=fract(v);
+          f=f*f*(3.-2.*f);
+          return mix(mix(mix(rand3(a),rand3(a+vec3(1,0,0)),f.x),
+            mix(rand3(a+vec3(0,1,0)),rand3(a+vec3(1,1,0)),f.x),f.y),
+            mix(mix(rand3(a+vec3(0,0,1)),rand3(a+vec3(1,0,1)),f.x),
+            mix(rand3(a+vec3(0,1,1)),rand3(a+1.),f.x),f.y),f.z);
+        }
+        `+shader.fragmentShader.replace('#include <color_fragment>',`
+          #include <color_fragment>
+          diffuseColor.rgb *= .82+.18*smoothstep(0.,4.5,localPos.y);
+          #if FINISH == 1
+          vec3 p=localPos;
+          float stain=.68*grain(p*vec3(.8,.2,.8))+.32*grain(p*3.);
+          float speckle=rand3(floor(p*80.))-.5;
+          diffuseColor.rgb*=.82+.34*stain+.13*speckle;
+          diffuseColor.rgb*=mix(vec3(.66,.48,.41),vec3(1.),smoothstep(.2,11.,p.y));
+          #elif FINISH == 2
+          vec2 xy=localPos.xz*.69;
+          vec2 uv=abs(fract(xy+.5)-.5);
+          vec2 falloff=max(fwidth(xy),vec2(.0001));
+          vec2 lines=1.-smoothstep(vec2(0.),falloff+.008,uv);
+          float mortar=max(lines.x,lines.y);
+          diffuseColor.rgb*=.97+rand3(vec3(floor(xy),1.))*.085-.16*mortar;
+          #elif FINISH == 3
+          vec2 q=vec2(dot(localPos.xz,vec2(.682,.731))/.38,localPos.y/.14);
+          q.x+=mod(floor(q.y),2.)*.5;
+          float stone=rand3(vec3(floor(q),.1));
+          diffuseColor.rgb*=.81+.33*stone;
+          diffuseColor.rgb+=.046*(1.-smoothstep(0.,.13,fract(q.y)));
+          #endif
+        `)
+      shader.defines.FINISH=finish
+    }
+  })
+  return root
+}
+
+function geometryBytes(scene) {
+  const arrays=new Set()
+  scene.traverse(node=>{
+    if(!node.isMesh) return
+    const g=node.geometry
+    for(const attr of Object.values(g.attributes)) arrays.add(attr.array.buffer)
+    if(g.index) arrays.add(g.index.array.buffer)
+  })
+  return Array.from(arrays).reduce((sum,a)=>sum+a.byteLength,0)
+}
+
+export function createWorld({canvas,area,map,land,load,report,select,inspect,location}) {
+  const mobile=matchMedia('(max-width: 760px)').matches
+  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.35,28000)
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.7:1.55))
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.autoUpdate=false
+  renderer.shadowMap.type=T.PCFShadowMap
+  const sun=new T.DirectionalLight(0xffedd6,2.26)
+  sun.castShadow=true
+  sun.shadow.mapSize.setScalar(mobile?1024:2048)
+  sun.shadow.normalBias=.035
+  sun.shadow.bias=-.00012
+  sun.shadow.radius=2
+  const fill=new T.HemisphereLight(0xe6f4ff,0xf9dec8,1.86)
+  scene.add(sun,sun.target,fill)
+  scene.fog=new T.FogExp2(0xeddcc7,.001)
+  const city=new T.Group()
+  scene.add(city)
+  const controls=new OrbitControls(camera,canvas)
+  controls.screenSpacePanning=false
+  controls.minDistance=7
+  controls.maxDistance=area.reach*4.45
+  controls.maxPolarAngle=rad(102)
+  controls.minPolarAngle=rad(.01)
+  controls.rotateSpeed=.62
+  controls.zoomSpeed=.9
+  controls.panSpeed=.79
+  controls.enableDamping=false
+  const loader=new GLTFLoader()
+  const sites=land.anchors.map(({x,y,z,stop},i)=>{
+    const node=new T.Group()
+    node.name=stop.id
+    node.position.set(x,y+.045,z)
+    node.userData.stop=i
+    scene.add(node)
+    return {x,y,z,stop,node,lods:[],index:i}
+  })
+  const textures=[]
+  const textureSide=mobile?2048:3072
+  function surface(data) {
+    if(!textures[+data]) {
+      const art=mapArtwork(map,textureSide,{color:data})
+      const texture=new T.CanvasTexture(art)
+      texture.colorSpace=T.SRGBColorSpace
+      texture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4)
+      textures[+data]=texture
+    }
+    return textures[+data]
+  }
+  const n=land.n,h=map.hills
+  const ground=new T.PlaneGeometry(2*h.half,2*h.half,n-1,n-1).rotateX(-Math.PI/2)
+  for(let i=0;i<n*n;i++) {
+    ground.attributes.position.setY(i,land.field[i])
+    const x=ground.attributes.position.getX(i),z=ground.attributes.position.getZ(i)
+    ground.attributes.uv.setXY(i,.5+x/(2*map.reach),.5-z/(2*map.reach))
+  }
+  ground.computeVertexNormals()
+  const floor=new T.Mesh(ground,new T.MeshLambertMaterial({map:surface(false),alphaTest:.35}))
+  floor.receiveShadow=true
+  // Discard the 5% resampling margin, including partial cells.
+  floor.material.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+      '#include <map_fragment>\n if(any(lessThan(vMapUv,vec2(0.)))||any(greaterThan(vMapUv,vec2(1.))))discard;')
+  }
+  scene.add(floor)
+  let focus=0, mode='tour', colored=false, ready=false, dirty=false, playing=0, fixed=true
+  let modelBytes=0
+  const ray=new T.Raycaster(),pointer=new T.Vector2()
+  const change=()=>{
+    if(dirty) return
+    dirty=true
+    requestAnimationFrame(render)
+  }
+  function render() {
+    dirty=false
+    if(canvas.hidden || !canvas.clientWidth || !canvas.clientHeight) return
+    const range=camera.position.distanceTo(controls.target)
+    camera.near=clamp(range/430,.16,16)
+    camera.far=Math.max(area.reach*3+range,10000)
+    camera.updateProjectionMatrix()
+    scene.fog.density=.000032+.00104/(1+(range/430)**1.35)
+    const visible=Math.max(1500,range*2.2)
+    for(const tile of city.children) {
+      const sphere=tile.geometry.boundingSphere
+      tile.visible=controls.target.distanceTo(sphere.center)-sphere.radius<visible
+    }
+    renderer.render(scene,camera)
+    const point=land.from(controls.target.x,controls.target.z)
+    location(point,controls.getAzimuthalAngle(),range)
+  }
+  function setSun() {
+    const a=sites[focus]
+    const span=mode==='general'?map.reach:Math.max(52,a.stop.camera[1]*.61)
+    sun.target.position.copy(a.node.position)
+    sun.position.copy(sun.target.position).add(new T.Vector3(-1.05,1.26,.48).multiplyScalar(span*1.8))
+    Object.assign(sun.shadow.camera,{near:1,far:span*5,left:-span,right:span,top:span,bottom:-span})
+    sun.shadow.camera.updateProjectionMatrix()
+    sun.castShadow=mode!=='general'
+    for(const tile of city.children) {
+      const s=tile.geometry.boundingSphere
+      tile.castShadow=s.center.distanceTo(a.node.position)<span*1.9+s.radius
+    }
+    renderer.shadowMap.needsUpdate=true
+  }
+  function resize() {
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    if(!w||!h) return
+    renderer.setSize(w,h,false)
+    camera.aspect=w/h
+    camera.fov=w<h?50:43
+    camera.updateProjectionMatrix()
+    if(fixed) navigate(focus,mode,true)
+    else change()
+  }
+
+  function detail(site,lod) {
+    if(!site.stop.model) return Promise.resolve()
+    if(!site.lods[lod]) site.lods[lod]=(async()=>{
+      const buffer=await load(site.stop.id+'/lod'+lod+'.glb')
+      modelBytes+=buffer.byteLength
+      const {scene:mesh}=await loader.parseAsync(buffer,'')
+      mesh.name='lod'+lod
+      stylize(mesh)
+      site.node.add(mesh)
+      setLevels()
+      return mesh
+    })()
+    return site.lods[lod]
+  }
+  function setLevels() {
+    for(const site of sites) {
+      const detailed=site.node.getObjectByName('lod1'), low=site.node.getObjectByName('lod0')
+      if(detailed) detailed.visible=focus===site.index&&mode!=='general'
+      if(low) low.visible=!detailed?.visible
+    }
+    renderer.shadowMap.needsUpdate=true
+    change()
+  }
+  function sample(index,view) {
+    const {node,stop}=sites[index], street=view==='calle'&&stop.ground
+    const [bearing,distance,pitch]=street||stop.camera
+    const f=street?stop.groundFocus:stop.focus
+    const target=node.position.clone().add(new T.Vector3(...(f??[0,6,0])))
+    const fit=clamp((street?1:.99)/camera.aspect,.98,1.67)
+    const d=distance*fit
+    const delta=rad(bearing)
+    const eye=street?node.position.clone().add(new T.Vector3(Math.sin(delta)*d,pitch,-Math.cos(delta)*d)):
+      target.clone().add(new T.Vector3(Math.sin(delta)*Math.cos(rad(pitch)),Math.sin(rad(pitch)),-Math.cos(delta)*Math.cos(rad(pitch))).multiplyScalar(d))
+    if(view==='general') {
+      target.set(0,land.height(0,0),0)
+      eye.copy(target).add(new T.Vector3(.23,2.12,1.54).multiplyScalar(map.reach*fit))
+    }
+    return {target,eye}
+  }
+  function stopFlight() { if(playing) cancelAnimationFrame(playing);playing=0 }
+  function navigate(index,view,now=false) {
+    focus=index;mode=view;fixed=true
+    stopFlight()
+    setLevels()
+    const site=sites[index], {target,eye}=sample(index,view)
+    const origin=controls.target.clone(),start=camera.position.clone(),jump=origin.distanceTo(target)
+    const direct=now||!ready||reduced.matches
+    const duration=direct?0:jump>450?1150:650
+    const began=performance.now()
+    if(view!=='general') {
+      report('detail',false,index)
+      detail(site,1).then(()=>{if(index===focus&&mode!=='general')report('detail',true,index)})
+        .catch(e=>report('warning',e.message,index))
+    }
+    function step(time) {
+      const t=duration?clamp((time-began)/duration,0,1):1
+      const u=t*t*(3-2*t)
+      camera.position.lerpVectors(start,eye,u)
+      controls.target.lerpVectors(origin,target,u)
+      if(jump>120) camera.position.y+=Math.sin(u*pi)*Math.min(jump*.34,1800)
+      controls.update()
+      if(t<1) playing=requestAnimationFrame(step)
+      else {playing=0;setSun();change()}
+      report('moving',t<1)
+    }
+    step(began)
+  }
+  function dataView(v) {
+    colored=v
+    for(const tile of city.children) tile.userData.setColor(v)
+    floor.material.map=surface(v)
+    change()
+  }
+  function rotate(a) {
+    stopFlight();fixed=false
+    const p=camera.position.clone().sub(controls.target)
+    p.applyAxisAngle(up,a)
+    camera.position.copy(controls.target).add(p)
+    controls.update()
+  }
+  function zoom(factor) {
+    stopFlight();fixed=false
+    const p=camera.position.clone().sub(controls.target).multiplyScalar(factor)
+    camera.position.copy(controls.target).add(p)
+    controls.update()
+  }
+  function pan(dx,dz) {
+    stopFlight();fixed=false
+    const p=new T.Vector3(dx,0,dz).applyAxisAngle(up,controls.getAzimuthalAngle()).multiplyScalar(controls.getDistance()*.11)
+    controls.target.add(p);camera.position.add(p);controls.update()
+  }
+  function point(x,z) {
+    stopFlight();fixed=false
+    const v=new T.Vector3(x,land.height(x,z),z)
+    camera.position.copy(v).add(new T.Vector3(-85,250,380))
+    controls.target.copy(v);controls.update()
+  }
+  function pick(event) {
+    const rect=canvas.getBoundingClientRect()
+    pointer.set((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2)
+    ray.setFromCamera(pointer,camera)
+    const hits=ray.intersectObjects([...sites.map(s=>s.node),city,floor])
+    for(const hit of hits) {
+      if(!hit.object.visible)continue
+      let obj=hit.object,site=null,hidden=false
+      while(obj) {
+        if(!obj.visible)hidden=true
+        if(obj.userData.stop!==undefined)site=obj.userData.stop
+        obj=obj.parent
+      }
+      if(hidden)continue
+      if(site!==null) {select(site);return}
+      const row=hit.object.userData.lookup?.(hit.faceIndex)
+      const {x,z}=hit.point
+      if(row)inspect(row,x,z)
+      else if(hit.object===floor)inspect(null,x,z)
+      return
+    }
+  }
+  let press
+  canvas.addEventListener('pointerdown',e=>{press=e.isPrimary?[e.clientX,e.clientY]:null})
+  canvas.addEventListener('pointerup',e=>{
+    if(press&&Math.hypot(press[0]-e.clientX,press[1]-e.clientY)<5) pick(e)
+    press=null
+  })
+  controls.addEventListener('start',()=>{stopFlight();fixed=false;report('moving',false)})
+  controls.addEventListener('change',()=>{
+    if(!fixed) {
+      const t=controls.target
+      t.x=clamp(t.x,-area.reach,area.reach);t.z=clamp(t.z,-area.reach,area.reach)
+      const delta=land.height(t.x,t.z)
+      t.y=clamp(t.y,delta-.25,delta+110)
+      const p=camera.position
+      p.y=Math.max(p.y,land.height(p.x,p.z)+1.6)
+    }
+    change()
+  })
+  const observe=new ResizeObserver(resize)
+  const pi=Math.PI
+  async function start(index,view,shade) {
+    focus=index;mode=view
+    await Promise.all(sites.map(s=>detail(s,0)))
+    observe.observe(canvas)
+    resize()
+    if(canvas.hidden) navigate(index,view,true)
+    render()
+    report('first',performance.now())
+    await populate(map,land,city,change)
+    dataView(shade);setSun()
+    ready=true;change()
+    report('ready',performance.now())
+  }
+  return {start,resize,zoom,pan,point,rotate,north:()=>rotate(-controls.getAzimuthalAngle()),
+    navigate,dataView,draw:change,
+    metrics:()=>({geometryBytes:geometryBytes(scene),modelBytes,draws:renderer.info.render.calls,
+      triangles:renderer.info.render.triangles,textureCount:renderer.info.memory.textures,
+      sceneObjects:renderer.info.memory.geometries,materialPrograms:renderer.info.programs.length,
+      backingCanvas:[canvas.width,canvas.height],clip:mode,classified:colored,
+      detail:sites[focus].node.getObjectByName('lod1')?.visible??false})}
+}
