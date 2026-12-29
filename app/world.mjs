@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clamp, mapArtwork, rad } from './map.mjs'
 import { treeSymbols } from './trees.mjs'
 import { populate } from './buildings.mjs'
+import { terrainGeometry } from './terrain.mjs'
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const up=new T.Vector3(0,1,0)
@@ -131,14 +132,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     }
     return textures[+data]
   }
-  const n=land.n,h=map.hills
-  const ground=new T.PlaneGeometry(2*h.half,2*h.half,n-1,n-1).rotateX(-Math.PI/2)
-  for(let i=0;i<n*n;i++) {
-    ground.attributes.position.setY(i,land.field[i])
-    const x=ground.attributes.position.getX(i),z=ground.attributes.position.getZ(i)
-    ground.attributes.uv.setXY(i,.5+x/(2*map.reach),.5-z/(2*map.reach))
-  }
-  ground.computeVertexNormals()
+  const ground=terrainGeometry(map,land)
   const floor=new T.Mesh(ground,new T.MeshLambertMaterial({map:surface(false),alphaTest:.35}))
   floor.receiveShadow=true
   // Discard the 5% resampling margin, including partial cells.
