@@ -38,27 +38,29 @@ Una apertura en frío por zona y tamaño con Chromium 158, SwiftShader, servidor
 
 | Zona | MB iniciales | Dibujo ms | Escena ms | Tarea ms | Triángulos | Llamadas | JS MB | Geometría MB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Tijuana | 2.97 | 755 | 1071 | 425 | 237 822 | 71 | 60.76 | 41.36 |
-| Mexicali | 2.52 | 528 | 712 | 276 | 182 827 | 40 | 37.57 | 22.51 |
-| Ensenada | 2.29 | 456 | 697 | 188 | 142 629 | 61 | 30.82 | 15.87 |
-| Playas de Rosarito | 1.80 | 335 | 378 | 184 | 154 138 | 46 | 23.14 | 11.19 |
-| Valle de Guadalupe | 1.69 | 427 | 475 | 190 | 387 848 | 47 | 26.57 | 14.83 |
+| Tijuana | 2.97 | 682 | 990 | 217 | 237 822 | 71 | 60.61 | 41.36 |
+| Mexicali | 2.52 | 463 | 619 | 208 | 182 827 | 40 | 37.57 | 22.51 |
+| Ensenada | 2.29 | 514 | 626 | 174 | 142 629 | 61 | 30.79 | 15.87 |
+| Playas de Rosarito | 1.81 | 314 | 357 | 128 | 154 138 | 46 | 23.04 | 11.19 |
+| Valle de Guadalupe | 1.69 | 446 | 481 | 251 | 387 848 | 47 | 26.53 | 14.83 |
 
 **Escritorio de 1360 × 860**
 
 | Zona | MB iniciales | Dibujo ms | Escena ms | Tarea ms | Triángulos | Llamadas | JS MB | Geometría MB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Tijuana | 2.97 | 1090 | 2607 | 551 | 248 910 | 73 | 60.77 | 41.36 |
-| Mexicali | 2.52 | 1104 | 2398 | 618 | 187 302 | 46 | 37.58 | 22.51 |
-| Ensenada | 2.29 | 855 | 1006 | 452 | 148 540 | 63 | 30.79 | 15.87 |
-| Playas de Rosarito | 1.80 | 697 | 774 | 338 | 154 138 | 46 | 23.10 | 11.19 |
-| Valle de Guadalupe | 1.69 | 1275 | 1312 | 843 | 387 848 | 42 | 26.53 | 14.83 |
+| Tijuana | 2.97 | 1277 | 2750 | 519 | 248 910 | 73 | 60.70 | 41.36 |
+| Mexicali | 2.52 | 836 | 2401 | 436 | 187 302 | 46 | 37.54 | 22.51 |
+| Ensenada | 2.29 | 848 | 1001 | 506 | 148 540 | 63 | 30.76 | 15.87 |
+| Playas de Rosarito | 1.81 | 612 | 678 | 293 | 154 138 | 46 | 23.06 | 11.19 |
+| Valle de Guadalupe | 1.69 | 1028 | 1068 | 705 | 387 848 | 42 | 26.49 | 14.83 |
 
 El primer dibujo mide el envío a WebGL. La columna de escena mide la preparación de la geometría base. La tarea indica el periodo más largo de trabajo continuo del hilo principal durante la apertura. Las demás columnas muestran máximos de las cinco paradas. La memoria de JavaScript se leyó tras solicitar recolección de basura y puede incluir los búferes de geometría. Evita sumarlas. Faltan las texturas, la memoria del controlador y el resto del proceso.
 
-Las tareas largas de Tijuana, Mexicali y el Valle de Guadalupe merecen otra medición con aceleración gráfica. Las cifras locales no predicen el rendimiento de un teléfono físico ni el tiempo de descarga por red celular.
+Las tareas largas superaron 200 ms en tres zonas en la prueba de teléfono y en las cinco en computadora. Conviene repetir estas mediciones con aceleración gráfica. Las cifras locales no predicen el rendimiento de un teléfono físico ni el tiempo de descarga por red celular.
 
 - [Pruebas de los cinco recorridos](browser.json) con WebGL, mapa 2D, navegación por teclado y las 25 paradas animadas sin red. Axe comprobó recorrido, alturas y créditos con reglas automáticas WCAG 2.1 A y AA. Falta una evaluación manual con tecnología de asistencia.
+- [Apertura del archivo sin conexión](startup.md) con cuatro pares de pruebas por zona, CPU ralentizada, dos densidades de textura y controles de posición del mapa pequeño.
+- [Controles de teclado y pérdida de WebGL](resilience.json) con el mapa 2D activo después de perder el contexto 3D.
 - [Cien toques de prueba](layouts.json) sobre los 25 marcadores en cuatro tamaños, incluidos orientación horizontal y 320 × 568.
 - [Perfil de elevación](profile.json) y [guía visual](guide.json) con los identificadores de las capturas, los 30 destinos cartográficos y las sumas de verificación.
 - [Reproducir las pruebas](../../docs/collection.md) y [consultar las ramas de trabajo](checkpoints.json).

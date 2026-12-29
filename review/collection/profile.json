@@ -1,6 +1,6 @@
 {
   "chromium": "158.0.8127.0",
-  "offlineSHA256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+  "offlineSHA256": "e23236b1a493094e7013f2b5b78149b70e96f3de7d3e7d74d2f71efb1ebaaf7f",
   "mapSHA256": "1df87f543d97d22ae90f19d055044bd43d036ba10725c44ae22a138a623e2089",
   "desktop": {
     "samples": [
@@ -42,7 +42,7 @@
     ],
     "smallLayouts": [],
     "screenshot": "desktop-region.jpg",
-    "sha256": "bb7fcbc20204c2e5a3a9b7525a99b30c8258f2a2a076bac5e8728d131eda32f7",
+    "sha256": "0c6667acd66e5b80fa7ceff41a181958272f239415054bbcc16930e6e70f2895",
     "route": "valle-de-guadalupe",
     "offline": false,
     "axe21AA": "passed"
@@ -104,7 +104,7 @@
       ]
     ],
     "screenshot": "phone-region.jpg",
-    "sha256": "203cd7867e2b7090663a2f529fb144325c819e8b46ae9ee006524be7e8d14adb",
+    "sha256": "cb8a69b6cb7360ab25f2f080f9a1d16b7c3dc7488e58c034dd54842dcbe30432",
     "route": "valle-de-guadalupe",
     "offline": true,
     "axe21AA": "passed"

@@ -7,10 +7,10 @@
     "internalLinks": 155,
     "externalLinks": 140,
     "distinctURLs": 109,
-    "bytes": 3988988,
-    "sha256": "1dbefe910127927efafe29c5590901878c4f7985bc7d651df887274250235ac1"
+    "bytes": 3989045,
+    "sha256": "da714b7c78f89c049c0b46bad08aad7a2aa30f440f160963a9ecc506513a7a62"
   },
-  "offlineSha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+  "offlineSha256": "e23236b1a493094e7013f2b5b78149b70e96f3de7d3e7d74d2f71efb1ebaaf7f",
   "catalogSha256": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
   "browser": "158.0.8127.0",
   "networking": "disabled",
@@ -81,7 +81,7 @@
         908,
         512
       ],
-      "sha256": "21f486f6009ed508ac256e5891743d60a245be885aebec5b72fb053202b4e37c",
+      "sha256": "64fa8a844b6e9679a0077c4ec2a28604f8f6ce4a9a8b840107f579af0cc8facf",
       "mode": "tour",
       "stop": "cecut"
     },
@@ -99,7 +99,7 @@
         908,
         750
       ],
-      "sha256": "35411d0e2ba78722b86cec36af25b28daf4c97a5682a0b633812048f1155348b",
+      "sha256": "a7a8c568c2563154cedd361d1298af5481988722b636e784e08e6a3496142e5e",
       "mode": "tour",
       "stop": "casa-de-la-cultura"
     },
@@ -108,7 +108,7 @@
         908,
         750
       ],
-      "sha256": "741d260c10eef7af9489aa659dd2b6b1db87455a72c719e636372e41a265dbaf",
+      "sha256": "14d9de51eb398951d0066512e567cac7e2ea26bbd46bb410cc8ad1550e8d6210",
       "mode": "tour",
       "stop": "torre-agua-caliente"
     },
@@ -117,7 +117,7 @@
         908,
         750
       ],
-      "sha256": "1f2d23c8f940a1380b4764e44d6939bd1bd9791b67d70fc5615601572b2a8647",
+      "sha256": "47f86971bafe534fed4bb053849e63651465c767781a2a4747adc3fe661aba79",
       "mode": "tour",
       "stop": "las-torres"
     },
@@ -166,7 +166,7 @@
         908,
         512
       ],
-      "sha256": "45fcf7f08dd2437fd019db3194f2d5e6532553c06be2771e06746e49bd9f851a",
+      "sha256": "86ccb9736433e269c33652e3bc5c763a7237cbc062ff61679fea3b4a8c2b4a98",
       "mode": "tour",
       "stop": "arco"
     },
@@ -175,7 +175,7 @@
         908,
         512
       ],
-      "sha256": "bde4bcba192f7f3c54285bac0f5fd3c4c1789341ef6b0da3b3644c15e5d52d1f",
+      "sha256": "0ffcff24f8d24240715d79d913e312218ce765b521c85ed09c5e20b8a7a4bceb",
       "mode": "calle",
       "stop": "arco"
     },
@@ -184,7 +184,7 @@
         908,
         750
       ],
-      "sha256": "a6801da76f33e9f8950d1ecb6b1b1caeccd54e30e9f135113fa6823637aab6e2",
+      "sha256": "ae5f45346c21ecedd2fb0fd0b5e14886e97afafa415207b12aa6905b12ab3792",
       "mode": "tour",
       "stop": "catedral"
     },
@@ -202,7 +202,7 @@
         908,
         750
       ],
-      "sha256": "eb005a6f1cf035184235af3175cded301e451d7f41e72218221dc70a099364de",
+      "sha256": "ec60dd866bf8c4d7ae9d1f0b47258bfa7d79a5d0e0180cdfe50a61bd4623d399",
       "mode": "tour",
       "stop": "rectoria"
     },
@@ -211,7 +211,7 @@
         908,
         512
       ],
-      "sha256": "f630778fe1288d9e73146464a15300a8fcdb1bb5b528e7ba105eff0a87a6f720",
+      "sha256": "ae19fa065a2df7590b7b725c7389a723f8ff540e1a5bdce6a818efd42fb25888",
       "mode": "tour",
       "stop": "calafia"
     },
