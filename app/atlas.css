@@ -238,6 +238,10 @@ h1{font-size:24px}
 
 /* The northern overview loads only on demand. */
 #atlas-link{border-radius:8px}
+#show-region{font-size:14px;gap:7px;min-height:42px;border-radius:24px;padding:0 15px;color:var(--green);border:var(--border);margin-left:auto}
+#show-region .icon{width:17px;height:17px}
+@media(min-width:920px){#show-region:not([hidden])+#switcher{margin-left:0}}
+@media(max-width:919px){#show-region{display:none}}
 #region{width:min(1080px,96vw);max-width:96vw;max-height:94dvh;scrollbar-width:thin}
 #region .modal-head{justify-content:space-between;gap:12px;padding:16px 24px}
 #region-kicker{margin-bottom:4px;color:var(--accent)}

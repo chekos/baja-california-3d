@@ -33,6 +33,8 @@ Para crear un único archivo HTML con mapa, modelos, tipografía y avisos de lic
 
 | Acción | Pantalla o teclado |
 | --- | --- |
+| Ver el relieve del norte | Mapa regional en la lista de lugares o botón Baja California 3D |
+| Cambiar el perfil de elevación | Control de latitud o toque en el mapa regional |
 | Elegir parada | Lista, marcador del mapa o teclas 1 a 5 |
 | Girar | Arrastra la vista 3D o usa A y D con el visor enfocado |
 | Desplazarse | Flechas, dos dedos o botón derecho en 3D |
@@ -47,6 +49,7 @@ Para crear un único archivo HTML con mapa, modelos, tipografía y avisos de lic
 
 **Tijuana en OpenCities queda en pausa.** El [registro de trabajo #1291](https://github.com/william-wei-zhu/opencities/issues/1291) corresponde a otra contribución en curso. El recorrido de este atlas sigue disponible. Consulta el [estado de los cuatro parches](contributions/opencities/README.md) antes de preparar cualquier envío.
 
+- [Mapa regional, guía y pruebas del conjunto](docs/collection.md)
 - [Datos, geometría, pruebas y exportaciones](docs/pipeline.md)
 - [Fuentes y condiciones de uso](NOTICES.md). Los créditos también aparecen en la vista y en cada ficha.
 - [Código y modelos originales](LICENSE) bajo MIT. La cartografía de OpenStreetMap y sus bases derivadas mantienen la ODbL 1.0.

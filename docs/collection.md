@@ -1,0 +1,30 @@
+# Reviewing all five areas
+
+## Local and portable builds
+
+Use Node 24.24.0 and npm 11.21.3 to reproduce the recorded release candidate. Run the standard [build](../README.md#abrir-en-local), then `npm run offline`. The local viewer requests a single area plus the active level of each model. The single-file build embeds all areas, both levels of every model, styles, fonts, the northern profile and notices. It does not contact a service. Opening an external reference still needs a connection.
+
+In the viewer, open **Mapa regional** from the location selector, the desktop header, the help dialog or the wordmark. The local [direct link](http://127.0.0.1:4173/?lugar=tijuana&vista=region) also opens it. Moving the slider north or south changes the east-west section. Each nonempty row reports its minimum and maximum elevation. The terrain is sampled at a nominal 250 m spacing. Blank cells interrupt the line between separated land masses. Read the [metadata and data contract](../sources/norte/README.md) for coverage and projection. The red points are window centers. The three small reference labels are OSM nodes.
+
+## Browser review and guide
+
+The browser tests use the Python Playwright package and Chromium with WebGL 2 via SwiftShader. The PDF uses ReportLab with font subsets made from the same licensed local Fontsource packages. Use an isolated Python 3.12 environment. The tools here were checked with the versions in [requirements-review.txt](../requirements-review.txt).
+
+```sh
+python3 -m venv .review
+.review/bin/python -m pip install -r requirements-review.txt
+.review/bin/python -m playwright install chromium
+.review/bin/python pipeline/integration.py
+.review/bin/python pipeline/guide_frames.py
+.review/bin/python pipeline/guide.py
+```
+
+Both browser commands accept `--chromium /path/to/chromium`. The aggregate run visits the local build at two sizes and verifies that the combined file works offline. It checks marker hit targets for each area at four small sizes and switches between places inside a single, offline HTML file. The regional test covers the direct link, launcher, controls, external data credit, place selection and selected automated accessibility rules. It compares the displayed extrema to the original grid and checks for horizontal clipping. Run `pipeline/region_qa.py` separately for that test. Rerun `pipeline/integration.py --report-only` only after the browser runs. This compares recent receipts and asset hashes against the same build.
+
+The guide generator captures original, unedited map and WebGL views at the page's target aspect ratios with UI controls hidden. It places attribution in the page footer. No third-party photo, external texture or government document is embedded. The illustrations use the same camera parameters as the interactive atlas. The links allow comparison with the references. Chromium versions, graphics hardware and font rasterization can change screenshot bytes. Compare a new proof visually before replacing a prior one.
+
+Review output normally goes to `work/qa/`, `work/collection/`, `work/screen-review/` and `work/guide/`. Pass `--record` to the aggregate review and guide composition commands to deliberately refresh their repository receipts. The separate city branches preserve the earlier, individual-file measurements.
+
+## External checks
+
+See [OpenCities compatibility](../contributions/opencities/README.md) for the current hold and the local cross-branch check. With verified per-city preview trees present, `python3 pipeline/trials.py` launches the native SIZES script in a new browser for every sample. It performs three rounds through the four cities in order, one city at a time. The script verifies the patch hash, threshold counts and medians. It preserves the earlier single-run reports. Time measurements on this shared software renderer are diagnostic. Passing the file, size or camera checks does not certify the full upstream site. The [federated registry drafts](../contributions/mexico-3d) remain incomplete without an approved URL.

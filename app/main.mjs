@@ -75,6 +75,8 @@ async function init() {
     $('atlas-link').setAttribute('aria-label','Baja California 3D · Datos del recorrido')
   }
   $('atlas-link').onclick=showRegion
+  $('show-region').hidden=!multiple
+  $('show-region').onclick=showRegion
   $('places').onchange=e=>{
     const id=e.target.value
     if(id==='region') {
@@ -230,6 +232,7 @@ async function init() {
     row('p',area.description)
     stops.forEach((s,i)=>entry(s,i,content,true))
     row('button','Datos de la zona',content,'textbutton').onclick=scope
+    if(multiple)row('button','Mapa regional y perfiles de elevación',content,'textbutton').onclick=()=>{modal.close();showRegion()}
   })
   $('tour-mode').onclick=()=>go(active)
   $('street').onclick=()=>go(active,mode==='calle'?'tour':'calle')

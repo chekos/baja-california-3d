@@ -1,0 +1,6 @@
+playwright==1.62.0
+fonttools==4.61.1
+brotli==1.2.0
+reportlab==4.4.10
+pillow==13.0.0
+pypdf==6.21.4

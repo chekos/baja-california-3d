@@ -35,6 +35,8 @@ def walk(browser, profile, url, folder, local, meta, buf, areas):
     page.wait_for_selector('#region[open] #terrain', timeout=10000)
     frame(page)
     assert page.locator('#region-links button').count() == len(areas)
+    assert page.locator('#region-tour .credits a').get_attribute('href') == 'https://www.openstreetmap.org/copyright'
+    assert page.locator('#region-source').get_attribute('href').endswith('/sources/norte')
     assert page.locator('#relief').evaluate('img => img.naturalWidth') == meta['size'][0]
     assert page.locator('#region').evaluate('r=>r.scrollWidth<=r.clientWidth+1')
     assert page.locator('#region-links [aria-current]').get_attribute('data-area') == areas[0]['id']
@@ -84,7 +86,7 @@ def walk(browser, profile, url, folder, local, meta, buf, areas):
             assert page.locator('#latitude').is_visible()
             click(page,'close-region')
             tested.append([w,h])
-    click(page,'atlas-link')
+    click(page,'atlas-link' if local else 'show-region')
     last = page.locator('#region-links button').last
     last.tap() if local else last.click()
     page.wait_for_function("id=>window.atlasMetrics?.().id===id",arg=areas[-1]['id'], timeout=35000)
