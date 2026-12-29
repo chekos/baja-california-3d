@@ -116,6 +116,19 @@ const roads={motorway:12,trunk:11,primary:11,secondary:10,tertiary:9,residential
   unclassified:6,service:4,cycleway:2,path:1.6,footway:1.8,pedestrian:3.5,steps:1.5,track:3.5}
 
 function roadWidth(kind) { return kind.endsWith('_link') ? 5 : roads[kind] ?? 5 }
+// Draw pools inside parks and piers across water independently of source ID order.
+export const pierStrokeM=6
+export function groundLayers(features) {
+  const base=[], water=[], structures=[]
+  for(const row of features) {
+    const t=row[1]
+    if(t.man_made||t.railway||t.aeroway)structures.push(row)
+    else if(t.natural==='water'||t.waterway||t.amenity==='fountain'||t.leisure==='swimming_pool')water.push(row)
+    else base.push(row)
+  }
+  return [...base,...water,...structures]
+}
+
 export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach,center=null}={}) {
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=side
@@ -144,7 +157,7 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
   for(const coast of map.sea??[]) {
     path(ctx,coast); ctx.fillStyle=flat?'#8bc4ce':'#568f9b';ctx.fill()
   }
-  for(const [,t,p] of map.ground) {
+  for(const [,t,p] of groundLayers(map.ground)) {
     if(!inTile(p))continue
     const group=t.natural||t.leisure||t.landuse||t.waterway||t.amenity||t.man_made||t.aeroway
     const closes=p[0]===p.at(-2)&&p[1]===p.at(-1)
@@ -152,7 +165,7 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
     if(closes && land[group]) {
       ctx.fillStyle=land[group];ctx.fill()
     } else if(t.waterway||t.railway||t.man_made||t.aeroway) {
-      ctx.lineWidth=t.railway?2.2:t.waterway?(group==='river'?24:group==='canal'?10:3.1):t.aeroway?26:6
+      ctx.lineWidth=t.railway?2.2:t.waterway?(group==='river'?24:group==='canal'?10:3.1):t.aeroway?26:pierStrokeM
       ctx.strokeStyle=t.railway?'#847c78':t.waterway?'#669da6':'#b39c7b'
       ctx.stroke()
     }

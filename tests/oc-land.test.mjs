@@ -3,12 +3,21 @@ import { join } from 'node:path'
 import { root, digest, json, sortedAreas } from '../pipeline/data.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { terrainMask, keepTrees, modelGround, extraOutlines } from '../pipeline/opencities.mjs'
+import { linePier, pierStrokes, terrainMask, keepTrees, modelGround, extraOutlines } from '../pipeline/opencities.mjs'
 
 test('unidentified detections go into the anonymous house list without implied heights or fake OSM ids',()=>{
   const square=[0,0, 2,0, 2,2, 0,2, 0,0]
   const rows=[['w1',{height:8},square],['m2',{ml:true,height:7},square]]
   assert.deepEqual(extraOutlines({buildings:rows},xy=>xy),[{ring:[[0,0],[1,0],[1,1],[0,1]]}])
+})
+
+test('closed piers retain mapped widths and open pier segments share the cartographic stroke',()=>{
+  const pier=pts=>['w1',{man_made:'pier'},pts]
+  const square=pier([0,0,20,0,20,20,0,20,0,0])
+  assert.equal(linePier(square),false)
+  assert.deepEqual(pierStrokes([square,pier([0,0,40,0,40,0,40,18])],100),
+    [[0,-6,40,-6,40,6,0,6],[46,0,46,18,34,18,34,0]])
+  assert.ok(pierStrokes([pier([0,0,40,45])],23).flat().every(x=>Math.abs(x)<=46))
 })
 
 test('drape roads over an inland heightfield even without a coastline',()=>{

@@ -45,6 +45,8 @@ def run():
     scene = json.loads((preview/'places/mx'/args.area/'scene.json').read_text())
     assert scene['roads'] and scene['land']
     assert len(scene['roads']) == patch['ground']['roads']
+    if 'pierSegments' in patch['ground']:
+        assert len(scene['piers']) == patch['ground']['pierSegments'] + patch['ground']['pierPolygons']
     folder = ROOT/'work/oc-tour'/args.area
     folder.mkdir(exist_ok=True, parents=True)
     server = http.server.ThreadingHTTPServer(('127.0.0.1',0), functools.partial(Handler,directory=str(preview)))
@@ -80,7 +82,7 @@ def run():
             assert not errors,errors
             assert all(any(name in details for name in [s['id']+'.bin',s['id']+'-small.bin'])
                        for s in area['stops']), details
-            report=dict(mapLayers={name:len(scene[name]) for name in ['roads','green','land','water']},
+            report=dict(mapLayers={name:len(scene[name]) for name in ['roads','green','land','water','piers']},
                         place='mx/'+area['id'],engine='Chromium '+b.version+' · SwiftShader',
                         method='mountCity, tour, show, setCamera, complete, spotOf. No avatar or badge.',
                         viewport=[780,540],sights=sights,nearResponses=sorted(details),

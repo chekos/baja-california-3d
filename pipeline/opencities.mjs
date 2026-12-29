@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import assert from 'node:assert/strict'
-import { terrain, rad } from '../app/map.mjs'
+import { terrain, rad, pierStrokeM } from '../app/map.mjs'
 import { digest, project, relief, root, save, sortedAreas, source, validate, versions } from './data.mjs'
 
 const oc = join(root, 'work/oc')
@@ -76,6 +76,28 @@ export function extraOutlines(features,from) {
   return result
 }
 
+// The native painter accepts closed areas only. Keep real outlines intact.
+// Each open segment becomes a map stroke at the same width as the atlas.
+// Coordinates are half metres, so the half width in grid units is the width in metres.
+export const linePier = ([,t,p])=>t.man_made==='pier'&&(p[0]!==p.at(-2)||p[1]!==p.at(-1))
+export function pierStrokes(rows,reach) {
+  const strokes=[]
+  const point=v=>Math.max(-2*reach,Math.min(2*reach,Math.round(v)))
+  for(const row of rows) {
+    if(!linePier(row))continue
+    const p=row[2]
+    for(let i=2;i<p.length;i+=2) {
+      const x=p[i-2],y=p[i-1],u=p[i],v=p[i+1],len=Math.hypot(u-x,v-y)
+      if(!len)continue
+      const a=pierStrokeM*(v-y)/len,b=pierStrokeM*(x-u)/len
+      const q=[x+a,y+b,u+a,v+b,u-a,v-b,x-a,y-b].map(point)
+      const area=(q[2]-q[0])*(q[5]-q[1])-(q[3]-q[1])*(q[4]-q[0])
+      if(area>0)strokes.push(q)
+    }
+  }
+  return strokes
+}
+
 export async function exportPlace(area, input, models) {
   assert.equal(area.kind, 'city', 'A region needs explicit upstream review before a city or park classification')
   assert.equal(git(oc, ['rev-parse', 'HEAD']).toString().trim(), pin)
@@ -103,7 +125,7 @@ export async function exportPlace(area, input, models) {
   })
   const map = {
     buildings: features.buildings.filter(([id]) => id.startsWith('w')).map(way),
-    parts: [], ground: [...mapped, ...roads, ...features.ground.map(way), ...(area.coast ? features.coast.map(way) : [])],
+    parts: [], ground: [...mapped, ...roads, ...features.ground.filter(row=>!area.coast||!linePier(row)).map(way), ...(area.coast ? features.coast.map(way) : [])],
     beyond: !area.coast
   }
   const more = extraOutlines(features,from)
@@ -112,6 +134,9 @@ export async function exportPlace(area, input, models) {
   const { scene, half, trees:rawTrees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills:modelGround(hills,area,features.sea),
     more, most: Math.min(44200, Math.max(26000, map.buildings.length+more.length)), looked: area.stops.map(s => flip(s.at)) })
   terrainMask(scene,half,area.coast)
+  const pierLines=area.coast?features.ground.filter(linePier):[]
+  const strokes=pierStrokes(pierLines,reach)
+  scene.piers.push(...strokes)
   const trees=keepTrees(rawTrees,features.trees??[],area)
   counts.trees=trees.length/6
   const out = join(root, 'work/exports/opencities')
@@ -154,6 +179,7 @@ export async function exportPlace(area, input, models) {
     'USGS 3DEP, GMTED2010 and SRTM, NOAA ETOPO1. Terrain was resampled independently of INEGI.',
     'The display grid levels the foundations of authored models and blends into the original samples over two cells.',
     ...(area.coast?['The shoreline sets the display water surface to zero. Negative coastal land samples are shown at zero. No depths or tides are modeled.']:[]),
+    ...(pierLines.length?['OpenStreetMap supplies '+pierLines.length+' pier centerlines. Drawn as '+pierStrokeM+' m map strokes. Their widths are symbolic. Closed pier outlines retain their mapped widths.']:[]),
     'OSM tree points remain. Generated tree symbols are excluded from the modeled foundations.',
     '', '## Landmark references', '']
   for (const s of area.stops) {
@@ -188,7 +214,7 @@ export async function exportPlace(area, input, models) {
   const graphicsBytes = weightOfPlace(folder)
   const openingBytes = ['place.json', 'scene.json', 'facts.json', 'trees.bin']
     .reduce((sum, file) => sum + downloadOf(file, readFileSync(join(folder, file))), 0)
-  const result = { pin, path, counts, ground: { inland:!!scene.inland, masks:scene.land.length, roads:scene.roads.length, green:scene.green.length, water:scene.water.length }, graphicsBytes, graphicsLimit: MOST, openingBytes, patchBytes: patch.length, sha256: digest(patch),
+  const result = { pin, path, counts, ground: { inland:!!scene.inland, masks:scene.land.length, roads:scene.roads.length, green:scene.green.length, water:scene.water.length, ...(area.coast&&{pierLines:pierLines.length,pierSegments:strokes.length,pierPolygons:scene.piers.length-strokes.length}) }, graphicsBytes, graphicsLimit: MOST, openingBytes, patchBytes: patch.length, sha256: digest(patch),
     files: git(staging, ['ls-files']).toString().trim().split('\n'), check: 'passed', apply: 'passed' }
   console.log(checked.slice(0, 900))
   console.log('Patch ready for local review', patchFile, result.sha256)

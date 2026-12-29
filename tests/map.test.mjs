@@ -3,7 +3,13 @@ import assert from 'node:assert/strict'
 import { MeshLambertMaterial } from 'three'
 import { intersects, placePins, streetLines } from '../app/labels.mjs'
 import { block } from '../app/buildings.mjs'
-import { sampler, frame, terrain, contains, waterMask } from '../app/map.mjs'
+import { groundLayers, sampler, frame, terrain, contains, waterMask } from '../app/map.mjs'
+
+test('parks cannot obscure their pools and water cannot paint over piers',()=>{
+  const items=[['a',{man_made:'pier'}],['b',{natural:'water'}],['c',{leisure:'park'}]]
+  assert.deepEqual(groundLayers(items).map(r=>r[0]),['c','b','a'])
+  assert.equal(items[0][0],'a')
+})
 
 test('nearby stops spread into separate touch targets without reordering',()=>{
   const real=[[95,220],[95,210],[87,200],[210,212],[188,359]]
