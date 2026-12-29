@@ -159,7 +159,7 @@ export async function exportPlace(area, input, models) {
     if (!s.model) continue
     await addLandmark(folder, join(models, s.id, 'lod1.glb'), {
       id: s.id, building: s.osm, name: s.name, by: 'chekos', at: flip(s.at),
-      replaces: s.replace ?? [], plain: join(models, s.id, 'lod0.glb'),
+      replaces: s.replace ?? [], ...(s.open && {open:true}), plain: join(models, s.id, 'lod0.glb'),
       source: 'https://github.com/chekos/baja-california-3d/blob/' + area.branch + '/models/' + area.id + '.mjs',
       notes: s.notes, credit: 'Baja California 3D', license: 'MIT'
     }, console.log)

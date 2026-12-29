@@ -1,0 +1,321 @@
+{
+  "id": "mexicali",
+  "name": "Mexicali",
+  "kind": "city",
+  "order": 2,
+  "branch": "atlas/baja-03-mexicali",
+  "checked": "2026-12-29",
+  "center": [
+    -115.4713,
+    32.6443
+  ],
+  "reach": 3100,
+  "border": true,
+  "node": 213601095,
+  "population": 854186,
+  "wikidata": "Q199440",
+  "stops": [
+    {
+      "id": "arco",
+      "model": "arco",
+      "osm": "w1230836990",
+      "at": [
+        -115.4897137,
+        32.6615956
+      ],
+      "name": "Umbral de La Chinesca",
+      "district": "Centro Histórico",
+      "camera": [
+        109,
+        27,
+        17
+      ],
+      "focus": [
+        0,
+        5.3,
+        0
+      ],
+      "ground": [
+        91,
+        24.1,
+        1.72
+      ],
+      "groundFocus": [
+        0,
+        5.15,
+        0
+      ],
+      "groundLabel": "Desde Juárez",
+      "pad": [
+        0,
+        0,
+        2.8,
+        9.3,
+        0
+      ],
+      "text": "Tres aleros rematan la entrada a La Chinesca. Bajo la celosía roja, la avenida Benito Juárez se interna en el barrio chino de Mexicali.",
+      "credit": "Gobierno de Baja California, Ruta Centro Histórico. Fotografía de ProtoplasmaKid (CC BY 4.0), marzo de 2026.",
+      "notes": "Two columns leave the road open. The mapped footprint spans 17 m north to south and 4 m across. Three upturned eaves, two sign panels and a simplified screen follow the March 2026 frontal view. The gate faces east along Juárez. The lettering is redrawn in straight strokes. Height, roof structure, ridge ornaments and the reverse face are approximate. Low curb islands under the two piers indicate the edge of the crossing. The upstream walk layer treats the canopy as open.",
+      "evidence": "La ruta estatal distingue el Umbral de la Pagoda. La huella de unos 17 × 4 m cruza la avenida. La foto de 2026 permite contrastar aleros y celosía. Las placas son interpretaciones y falta una altura publicada.",
+      "sources": [
+        "https://www.bajacalifornia.gob.mx/rutacentrohistoricomexicali",
+        "https://commons.wikimedia.org/wiki/File:Arco_chino_en_La_Chinesca,_Mexicali.jpg"
+      ],
+      "open": true
+    },
+    {
+      "id": "catedral",
+      "model": "catedral",
+      "osm": "w558315991",
+      "at": [
+        -115.489506,
+        32.6632272
+      ],
+      "name": "Catedral de Guadalupe",
+      "district": "Centro Histórico",
+      "camera": [
+        108,
+        78,
+        16
+      ],
+      "focus": [
+        11,
+        10,
+        1.6
+      ],
+      "pad": [
+        0,
+        0,
+        23,
+        29,
+        0
+      ],
+      "text": "La portada de cantera enmarca el reloj. A su derecha, los arcos abiertos del campanario dejan pasar la luz bajo la pequeña cúpula.",
+      "credit": "Sistema de Información Cultural y Diócesis de Mexicali. Vistas de ProtoplasmaKid (CC BY 4.0) y Thelmadatter.",
+      "notes": "The east facade on Morelos uses the ochre finish and clock seen in March 2026. The 2008 view has a lighter finish. The north bell tower, its two arched stages and the dome are estimated from proportions. The lower annexes share the mapped outline. The devotional panel is indicated by its setting only. The roof behind the parapet and the side elevations are simplified.",
+      "evidence": "La dirección en Morelos y la fotografía frontal sitúan la torre al norte de la entrada. Se tomó el acabado ocre de 2026. El conjunto ocupa una sola huella y no hay una medición publicada del campanario.",
+      "sources": [
+        "https://sic.cultura.gob.mx/ficha.php?table=catedral&table_id=2",
+        "https://diocesisdemexicali.org/locations/catedral-de-nuestra-senora-de-guadalupe/",
+        "https://commons.wikimedia.org/wiki/File:Catedral_de_Mexicali_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:CdrlSraGdpeMexicali.JPG"
+      ]
+    },
+    {
+      "id": "cuauhtemoc",
+      "model": "cuauhtemoc",
+      "osm": "w373200189",
+      "at": [
+        -115.4909058,
+        32.6649415
+      ],
+      "name": "Escuela Cuauhtémoc",
+      "district": "Casa de Cultura",
+      "camera": [
+        229,
+        83,
+        20
+      ],
+      "focus": [
+        -8,
+        4.2,
+        1
+      ],
+      "pad": [
+        -3,
+        2,
+        31,
+        25,
+        4.25
+      ],
+      "text": "La antigua escuela es hoy la Casa de Cultura. Los dos pisos de aulas se abren al patio y una galería con columnas dobles da sombra al acceso.",
+      "credit": "Sistema de Información Cultural y Secretaría de Cultura de Baja California. Thelmadatter (dominio público) e Instituto Municipal de Arte y Cultura (CC BY-SA 3.0).",
+      "notes": "The historic view and the Madero photograph show two stories, paired veranda columns and the projecting classroom wings. The outline retains the western recess. OSM records 7 m and two levels. That height lacks an independent survey. The study allows about 9 m to the parapet and a slender mast above it. The low red sign and railings are approximate.",
+      "evidence": "Las fotos se comparan con la antigua escuela. La etiqueta de 7 m en OSM no identifica un levantamiento. El estudio representa dos plantas y una cornisa de unos 9 m. El mástil no forma parte de esa altura.",
+      "sources": [
+        "https://sic.gob.mx/ficha.php?table=centro_cultural&table_id=2603",
+        "https://bajacalifornia.gob.mx/Cultura/Secciones/PatrimonioCultural",
+        "https://commons.wikimedia.org/wiki/File:CasaCulturalMexicali.JPG",
+        "https://commons.wikimedia.org/wiki/File:EscuelaCuauhtemocMexicali.JPG"
+      ]
+    },
+    {
+      "id": "rectoria",
+      "model": "rectoria",
+      "osm": "w194026755",
+      "at": [
+        -115.4689155,
+        32.6634079
+      ],
+      "name": "Rectoría de la UABC",
+      "district": "Segunda Sección",
+      "camera": [
+        250,
+        74,
+        15
+      ],
+      "focus": [
+        -6,
+        6.4,
+        0
+      ],
+      "pad": [
+        0,
+        0,
+        23.5,
+        24.6,
+        4
+      ],
+      "text": "Antes de ser sede de Rectoría, este edificio alojó al gobierno del estado. Tres balcones curvos coronan los arcos de acceso frente al andador.",
+      "credit": "Universidad Autónoma de Baja California y Secretaría de Cultura de Baja California. Referencia de Armenta isai (CC BY-SA 4.0).",
+      "notes": "The path toward the Álvaro Obregón monument establishes a western entrance. The mapped block is rotated by roughly four degrees. A central pediment, three rounded balconies and recessed arch doors follow the public photograph. Window spacing, courtyard, shadows and flagpole height are schematic. The crest and flag artwork are omitted.",
+      "evidence": "Se usó la huella del edificio y el eje del andador al oeste. El pórtico y los balcones siguen la vista de fachada. La planta interior y la altura son aproximaciones.",
+      "sources": [
+        "https://bajacalifornia.gob.mx/Cultura/Secciones/PatrimonioCultural",
+        "https://www.uabc.mx/acerca-de-rectoria/",
+        "https://commons.wikimedia.org/wiki/File:Rectoria-uabc.JPG"
+      ]
+    },
+    {
+      "id": "calafia",
+      "model": "calafia",
+      "osm": "w194043382",
+      "at": [
+        -115.4722417,
+        32.6406915
+      ],
+      "replace": [
+        "w610293952"
+      ],
+      "name": "Plaza Calafia",
+      "district": "Centro Cívico",
+      "camera": [
+        224,
+        137,
+        32
+      ],
+      "focus": [
+        0,
+        6,
+        0
+      ],
+      "ground": [
+        214,
+        96,
+        1.77
+      ],
+      "groundFocus": [
+        0,
+        12,
+        0
+      ],
+      "groundLabel": "Desde la explanada",
+      "pad": [
+        0,
+        0,
+        45,
+        45,
+        0
+      ],
+      "text": "En el Centro Cívico, los arcos dejan a la vista la parte inferior de las gradas. El círculo de la arena mide unos 39 m de diámetro en el mapa.",
+      "credit": "Guía urbana municipal. Vistas exterior e interior de Sirbrajam y Mexicovisitor (CC BY-SA 4.0).",
+      "notes": "The stadium and pitch are separate OSM leisure ways. The mapped outer width is about 83 m and the inner ring is about 39 m across. The study retains the open concrete arcade, sloping stands, green lower seats and red barrier visible in the photographs. Arch spacing, seating rows, entrances, lights and heights are illustrative. The model does not represent current operating condition.",
+      "evidence": "La geometría parte de dos círculos del mapa. Los arcos y la barrera roja siguen las fotografías, con una distribución aproximada de las gradas. La maqueta no documenta el estado de conservación actual.",
+      "sources": [
+        "https://www.mexicali.gob.mx/24/pdf/CotucoGUM.pdf#page=46",
+        "https://commons.wikimedia.org/wiki/File:Plaza_de_Toros_Calafia.jpg",
+        "https://commons.wikimedia.org/wiki/File:Plazacalafia.jpg",
+        "https://www.elimparcial.com/mxl/mexicali/2025/11/16/el-almacen-del-fex-plaza-calafia-en-deterioro/"
+      ]
+    }
+  ],
+  "footprintTiles": [
+    "023013231"
+  ],
+  "dataSources": [
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+  ],
+  "extraCredits": [
+    {
+      "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "short": "Microsoft",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+      "short": "Open Buildings",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+    }
+  ],
+  "temporal": true,
+  "context": {
+    "center": [
+      -115.461,
+      32.637
+    ],
+    "sizeKm": [
+      13.5,
+      10.1
+    ],
+    "path": "review/mexicali/region.svg",
+    "alt": "La frontera corta la ventana al norte. Las tres primeras paradas se agrupan en el Centro Histórico. Al este, Rectoría, y al sur, la Plaza Calafia en el Centro Cívico.",
+    "points": [
+      [
+        "Nido de los Águilas",
+        -115.4443893,
+        32.6556817
+      ],
+      [
+        "Campus UABC",
+        -115.4450407,
+        32.6325127
+      ],
+      [
+        "Glorieta Cárdenas",
+        -115.443708,
+        32.6247735
+      ]
+    ],
+    "labels": [
+      [
+        "CALEXICO · EE. UU.",
+        153,
+        60
+      ],
+      [
+        "MEXICALI",
+        305,
+        410
+      ]
+    ],
+    "scaleKm": 2,
+    "spotLabels": {
+      "1": [
+        -14,
+        22
+      ],
+      "2": [
+        26,
+        1
+      ],
+      "3": [
+        -23,
+        -12
+      ]
+    }
+  },
+  "description": "El umbral de La Chinesca abre un recorrido por el Centro Histórico. Tres fachadas cuentan la historia de la capital antes de llegar a los arcos de la Plaza Calafia.",
+  "scope": "Ventana urbana de 6.2 km de lado, recortada en la frontera con Calexico. Abarca el Centro Histórico, la Segunda Sección y el Centro Cívico en la llanura del valle. El oriente y las zonas agrícolas quedan fuera.",
+  "lesson": "The border bends through a very flat section of the valley. Retain negative terrain samples. The three close landmarks in the historic core need calls to their actual coordinates on a locator. Keep the span of the Chinesca gate clear for the road. Supplement the sparse mapped footprints with separate open building detections. No estimated peak should replace a published observation.",
+  "view": {
+    "at": [
+      32.6615956,
+      -115.4897137
+    ],
+    "facing": 289,
+    "distance": 31,
+    "rise": 0.32,
+    "lookUp": 5
+  }
+}

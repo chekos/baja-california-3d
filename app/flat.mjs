@@ -1,7 +1,9 @@
 import { clamp,mapArtwork,contains } from './map.mjs'
+import { placePins, streetLines, streetNames } from './labels.mjs'
 
 // North-up overview and a usable tour on computers without WebGL 2.
 export function makeFlat({canvas,map,land,select,location,inspect}) {
+  let dots=[],lines
   const layers=[],ctx=canvas.getContext('2d',{willReadFrequently:true})
   let origin=[0,0],zoomLevel=1,focus=0,shade=false,extent=map.reach,span=0,w=0,h=0
   function artwork(color) {
@@ -22,10 +24,18 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     ctx.setTransform(ratio,0,0,ratio,0,0)
     ctx.clearRect(0,0,w,h)
     ctx.drawImage(artwork(shade),...at(-extent,-extent),extent*span*2,extent*span*2)
-    const labels=[],dots=land.anchors.map(({x,z})=>at(x,z))
+    const labels=[],exact=land.anchors.map(({x,z})=>at(x,z))
+    dots=placePins(exact,w,h)
+    for(const [i,[x,y]] of dots.entries()) {
+      const [u,v]=exact[i]
+      if(u===x&&v===y)continue
+      ctx.lineWidth=2;ctx.strokeStyle='#fffaf0';ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(x,y);ctx.stroke()
+      ctx.lineWidth=1;ctx.strokeStyle='#183d38';ctx.stroke()
+      ctx.fillStyle='#183d38';ctx.beginPath();ctx.arc(u,v,3.1,0,2*Math.PI);ctx.fill()
+    }
     for(let i of [...land.anchors.keys()].filter(i=>i!==focus).concat([focus])) {
       const anchor=land.anchors[i]
-      const [px,py]=at(anchor.x,anchor.z),picked=i===focus
+      const [px,py]=dots[i],picked=i===focus
       ctx.lineWidth=2
       ctx.strokeStyle='#f8f4e9'
       ctx.fillStyle=picked?'#b44728':'#184841'
@@ -47,6 +57,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
         ctx.fillStyle='#1b3a39';ctx.fillText(text,a+tw/2,y+12)
       }
     }
+    if(!shade)streetNames(ctx,lines??=streetLines(map.roads),at,span,w,h,dots,labels)
     const length=[10,20,50,100,200,500,1000,2000,5000,10000].filter(m=>m*span<=94).at(-1)??5
     const bar=length*span,x=20,y=h-40
     ctx.fillStyle='#fbf8f0e8'
@@ -77,13 +88,13 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     if(!click)return
     const rect=canvas.getBoundingClientRect()
     const [x,z]=from(e.clientX-rect.left,e.clientY-rect.top)
-    const closest=land.anchors.map((a,i)=>[Math.hypot(a.x-x,a.z-z)*span,i]).sort((a,b)=>a[0]-b[0])[0]
+    const closest=dots.map(([a,b],i)=>[Math.hypot(a-e.clientX+rect.left,b-e.clientY+rect.top),i]).sort((a,b)=>a[0]-b[0])[0]
     if(closest[0]<22)select(closest[1])
     else inspect(map.buildings.findLast(row=>contains(row[4],x,z)),x,z)
   })
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0018))},{passive:false})
   new ResizeObserver(render).observe(canvas)
-  return {draw:render,resize:render,zoom,artwork,pan:(x,z)=>move(origin[0]+x*w*.15/span,origin[1]+z*h*.15/span),
+  return {draw:render,resize:render,zoom,artwork,targets:()=>dots.map(p=>p.slice()),pan:(x,z)=>move(origin[0]+x*w*.15/span,origin[1]+z*h*.15/span),
     navigate(i,view) {
       focus=i
       if(view==='mapa'||view==='general'){origin=[0,0];zoomLevel=1}

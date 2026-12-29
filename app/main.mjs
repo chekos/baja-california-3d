@@ -304,7 +304,7 @@ async function init() {
   }
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();downgrade()})
   window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,classified:colored,
-    ...world?.metrics(),heapBytes:performance.memory?.usedJSHeapSize})
+    ...(onMap&&{mapTargets:plan.targets()}),...world?.metrics(),heapBytes:performance.memory?.usedJSHeapSize})
   if(fallback||!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))return downgrade()
   notice('Trazando calles y edificios…')
   world=createWorld({...shared,canvas})

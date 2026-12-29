@@ -174,6 +174,12 @@ def fallback(browser, url, area):
     idle(page)
     assert page.locator('#flat').is_visible()
     assert page.locator('#tour-mode').is_disabled()
+    for i, stop in enumerate(area['stops']):
+        click(page, 'map-mode')
+        page.wait_for_function("atlasMetrics().mode==='mapa'")
+        target = page.evaluate("i => atlasMetrics().mapTargets[i]", i)
+        page.locator('#flat').tap(position=dict(x=target[0], y=target[1]), timeout=4000)
+        assert page.evaluate("atlasMetrics().stop") == stop['id'], (i, target)
     click(page, 'tour-open')
     page.locator('#content .stop').last.tap()
     assert page.evaluate("atlasMetrics().stop") == area['stops'][-1]['id']
@@ -222,6 +228,7 @@ def run():
                 receipt[key] = walkthrough(browser, url, area, key, folder)
             fallback(browser, url, area)
             receipt['noWebGL'] = 'passed forced 2D'
+            receipt['phoneMapTargetsTapped'] = len(area['stops'])
             receipt['offline'] = standalone(browser, html.resolve(), area)
             browser.close()
         (folder / 'browser.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')

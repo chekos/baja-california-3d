@@ -1,8 +1,28 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { MeshLambertMaterial } from 'three'
+import { placePins, streetLines } from '../app/labels.mjs'
 import { block } from '../app/buildings.mjs'
 import { sampler, frame, terrain, contains } from '../app/map.mjs'
+
+test('nearby stops spread into separate touch targets without reordering',()=>{
+  const real=[[95,220],[95,210],[87,200],[210,212],[188,359]]
+  const dots=placePins(real,390,540)
+  assert.equal(dots.length,5)
+  for(const [i,[x,y]] of dots.entries()) {
+    assert.ok(dots.every(([u,v],j)=>j===i||Math.hypot(x-u,y-v)>=38))
+    assert.ok(Math.hypot(x-real[i][0],y-real[i][1])<45)
+  }
+  assert.deepEqual(dots[4],real[4])
+  const zoomed=[[90,180],[200,300]]
+  assert.deepEqual(placePins(zoomed,375,605),zoomed)
+})
+
+test('street text follows named straight segments in local meters',()=>{
+  const lines=streetLines([['w0','trunk','',[0,0,500,0]],
+    ['w1','secondary','Avenida Reforma',[0,0,500,0,500,300]]])
+  assert.deepEqual(lines.map(l=>[l.name,l.point]),[['Av. Reforma',[125,0]],['Av. Reforma',[250,-75]]])
+})
 
 test('north-first samples and world axes',()=>{
   const f=frame({center:[-117,32]})

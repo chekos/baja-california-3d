@@ -4,11 +4,14 @@ import {arch, bow, opening, spandrel, line, letters, cross} from './facade.mjs'
 // A gate spanning Juárez. Its two solid supports stand on opposite sides of the opening.
 // Proportions estimated from the mapped envelope and a front view dated March 2026.
 function arco(k) {
-  const [red,dark,roof,edge,gold,plaque,under]=paint(
+  const [red,dark,roof,edge,gold,plaque,under,walk,curb]=paint(
     ['Pilares',0xac2531],['Celosía',0x821a2b],['Tejas',0x1d4752,.26,.52],
-    ['Ménsulas',0x153440],['Latón',0xc89846,.42,.55],['Placas',0xfff3d6],['Alero',0xc98b4e])
+    ['Ménsulas',0x153440],['Latón',0xc89846,.42,.55],['Placas',0xfff3d6],['Alero',0xc98b4e],['Explanada',0xd8c4a6],['Guarnición',0xb52e2e])
   const {fine,T}=k, f=frame(k,rad(90))
   for(const side of sides) {
+    const footprint=[[5.41,-1.86],[7.74,-1.86],[7.74,1.52],[6.51,1.52],[5.82,1.28],[5.41,.74]]
+    f.prism(curb,footprint.map(([x,z])=>[side*x,z]),0,.175)
+    f.prism(walk,footprint.map(([x,z])=>[side*(x+.09),z-.08]),.174,.041)
     f.box(red,side*6.26,0,0,.76,6.78,.76)
     f.box(dark,side*6.26,0,0,.99,.88,1.01)
     f.box(red,side*6.26,.8,0,1.02,.14,1.03)
@@ -238,4 +241,243 @@ function catedral(k) {
   cross(b,lead,0,25.43,0,1.18,1.87,.103)
 }
 
-export default {arco, catedral}
+// Former Cuauhtémoc school. Projecting classroom wings and verandas face
+// both Madero and the western courtyard. OSM records two floors and a 7 m tag.
+function cuauhtemoc(k) {
+  const [cream,white,stone,glass,shade,roof,red,lawn,walk,iron]=paint(
+    ['Aplanado',0xe3d2b9],['Moldura',0xfff8e8],['Zócalo',0xb99e7d],
+    ['Vidrio',0x365360,.23,.35],['Puertas',0x534338],['Azotea',0xc0b09d],
+    ['Muro rojo',0xb83b2d],['Jardín',0x758553],['Explanada',0xd8c8ad],['Herrería',0x474942])
+  const a=frame(k,rad(4.25)), {fine}=k
+  a.box(walk,0,0,0,49,.11,44)
+  a.box(lawn,-26,0,2,18,.17,39.2)
+  a.box(walk,-19,.16,1.1,17,.09,5)
+  // Keep the notch in the north wall and the open southeast corner.
+  const plan=[[-24,-20.8],[-2.3,-20.8],[-2.3,-7.4],[12,-7.4],[12,-16.9],[23,-16.9],
+    [23,7.8],[1,7.8],[1,19.2],[-24,19.2],[-24,9.4],[-18.2,9.4],[-18.2,-12],[-24,-12]]
+  a.prism(cream,plan,.1,8.61)
+  a.prism(roof,plan,8.71,.36)
+  for(const [i,[x,z]] of plan.entries()) {
+    const [u,v]=plan[(i+1)%plan.length]
+    const d=Math.hypot(u-x,v-z),r=-Math.atan2(v-z,u-x)
+    const f=frame(a,r,(x+u)/2,(z+v)/2)
+    f.box(white,0,8.41,0,d+.39,.22,.53)
+    f.box(white,0,8.99,0,d+.2,.17,.25)
+    if(fine) {
+      f.box(white,0,4.49,0,d,.11,.12)
+      f.box(stone,0,.12,0,d,.54,.1)
+    }
+  }
+  function row(f,count,width,door=true) {
+    for(let i=0;i<count;i++) {
+      const x=((i+.5)/count-.5)*width
+      for (const level of [1.02,5.19]) {
+        const entry=door&&Math.abs(x)<1.6&&level<4
+        const w=entry?1.76:1.17
+        pane(f,entry?shade:glass,white,x,entry?.51:level,.036,w,entry?3.03:2.62,fine?2:1,fine?4:1)
+        if (fine)f.box(white,x,level+2.61,.12,w+.24,.12,.19)
+      }
+    }
+  }
+  function porch(f,width,d,upper) {
+    f.box(stone,0,0,d/2,width,.52,d)
+    f.box(white,0,4.06,d/2,width+.35,.4,d+.23)
+    for (let i=0;i<=4;i++) {
+      const x=width*(i/4-.5)*.91
+      for(const offset of [-.27,.27]) {
+        f.cylinder(white,x+offset,.49,d-.28,.148,.115,3.64,k.steps(6,12))
+        if(upper&&i>0&&i<4&&i!==2)f.cylinder(white,x+offset,4.4,d-.28,.128,.118,4.1,10)
+      }
+      f.box(stone,x,.46,d-.28,1,.88,.84)
+      f.box(white,x,1.27,d-.28,1.03,.12,.9)
+      f.box(white,x,4.41,d-.18,.49,.9,.41)
+    }
+    if(upper) f.box(white,0,8.47,d/2,width*.55,.56,d+.25)
+    f.box(white,0,5.28,d-.17,width+.17,.15,.24)
+    if(fine) for(let i=0;i<width/.28;i++) f.box(white,i*.28-width/2,4.39,d-.17,.09,.89,.11)
+    steps(f,walk,0,.09,d+1.7,width-.35,.46,1.72,k.steps(2,4))
+  }
+  const south=frame(a,0,-11.5,19.2)
+  row(south,9,22.4)
+  porch(south,22.1,3.29,false)
+  const west=frame(a,-pi/2,-18.2,-1.3)
+  row(west,9,19.81)
+  porch(west,16.74,3.8,true)
+  for(const z of [-16.4,14.3])row(frame(a,-pi/2,-24,z),2,8.41,false)
+  if(fine) {
+    row(frame(a,pi,-13.1,-20.8),8,20.6,false)
+    row(frame(a,pi/2,23,-4.6),9,22.6,false)
+    row(frame(a,0,12,7.8),8,20.3,false)
+    row(frame(a,pi/2,1,13.5),4,10.36,false)
+    row(frame(a,pi,4.85,-7.4),5,13.53,false)
+  }
+  // Reference view shows a low red sign and a narrow fence alongside the forecourt.
+  a.box(red,-32.7,.08,21.71,13.2,2.11,.41)
+  if(fine) {
+    letters(a,white,'CENTRO CULTURAL',-32.7,1.11,21.97,10.48,.59,.054)
+    for(let i=0;i<76;i++)a.box(white,-26+.29*i,.12,21.76,.053,1.39,.06)
+    a.box(iron,-15,.86,21.76,22,.047,.06)
+  }
+  a.cylinder(iron,-25,.21,3,.09,.065,11,10)
+}
+
+// Western entrance to the old government palace. The long approach aligns
+// with the monument and the two paths in front of the portico.
+function rectoria(k) {
+  const [plaster,bright,doric,glass,doors,sand,terrace,iron,roof]=paint(
+    ['Yeso',0xeecf97],['Relieves',0xffecc5],['Cornisa',0xb99562],['Herrería',0x344754,.2,.32],
+    ['Accesos',0x282529],['Muro bajo',0xd2b386],['Escalera',0xab674b],
+    ['Acero',0x52626b,.28,.46],['Azotea',0xd2bd9c])
+  const f=frame(k,rad(-86))
+  const {fine}=k
+  // Lower mass behind the portico surrounds a central courtyard.
+  f.box(plaster,0,0,14.69,44.8,11.82,11.9)
+  f.box(plaster,0,0,-15.52,44.8,11.84,11.9)
+  for(const s of sides)f.box(plaster,s*16.36,0,-.4,12.09,11.78,18.5)
+  for(const [x,z,w,d] of [[0,14.69,45,12.11],[0,-15.52,45,12.11],[-16.34,-.4,12.35,18.67],[16.34,-.4,12.35,18.67]]) {
+    f.box(roof,x,11.79,z,w,.139,d)
+    for(const s of sides)f.box(bright,x,11.91,z+s*(d/2-.1),w,.51,.2)
+  }
+  const front=frame(f,0,0,20.64)
+  function frontage(a,civic=false) {
+    const w=civic?44.8:41.8
+    a.box(sand,0,0,0,w,.91,.32)
+    for (const y of [5.14,10.64,11.72]) {
+      a.box(bright,0,y,0,w+.19,.197,.57)
+      if(fine)a.box(doric,0,y-.112,0,w,.106,.41)
+    }
+    for(const s of sides) {
+      for(let i=0;i<5;i++) {
+        const x=s*(8.68+i*2.81)
+        for(const j of [0,1]) {
+          const y=j?5.86:1.73,w=j?1.71:1.91,h=j?3.44:2.46
+          a.box(glass,x,y,.11,w,h,.17)
+          if(fine) {
+            a.box(bright,x,y+.74*h,.221,w,.082,.08)
+            a.box(bright,x,y+h+.34,.092,w+.42,.15,.17)
+            a.box(bright,x,y-.13,.14,w+.22,.15,.23)
+            for (const side of sides) {
+              a.box(bright,x+side*(w/2+.1),y,.112,.125,h+.42,.13)
+              a.beam(bright,[x+side*(w/2+.1),y+h+.06,.18],[x+side*.68,y+h+.31,.18],.099)
+            }
+          }
+        }
+      }
+      for(const u of [6.53,14.22,21.62]) {
+        if(u>w/2)continue
+        a.box(plaster,s*u,.74,.149,.78,10.75,.33)
+        a.box(bright,s*u,10.41,.284,.91,.31,.29)
+        a.box(bright,s*u,11.97,.06,1.09,.63,.32)
+      }
+    }
+  }
+  frontage(front,true)
+  if(fine) {
+    frontage(frame(f,pi,0,-21.48))
+    for(const s of sides)frontage(frame(f,s*pi/2,s*22.4,-.24))
+  }
+  const door=frame(front,0,0,.71)
+  door.box(plaster,0,0,-.55,13,12.63,1.26)
+  steps(door,terrace,0,0,2.69,13.48,.95,2.71,k.steps(4,6))
+  for(let i=-1;i<=1;i++) {
+    const a=frame(door,0,3.94*i,0)
+    opening(a,doors,0,.93,.135,2.39,3.65,.16)
+    arch(a,bright,0,3.39,.305,1.2,.215,.09)
+    pane(a,glass,bright,0,5.46,.156,2.06,3.98,2,2)
+    a.box(bright,0,9.64,.19,2.43,.195,.23)
+    // Three projecting balconies with rounded fronts.
+    a.arc(bright,.04,1.7,5.02,.36,-pi/2,pi/2,k.steps(7,20))
+    a.arc(bright,1.48,1.7,6.1,.145,-pi/2,pi/2,k.steps(7,20))
+    for(let j=0;j<=k.steps(5,17);j++) {
+      const t=pi*(j/k.steps(5,17)-.5)
+      a.box(bright,1.6*Math.sin(t),5.37,1.6*Math.cos(t),.115,.78,.15,t)
+    }
+    if(fine) for (const s of sides) {
+      a.box(bright,s*1.54,.79,.16,.27,9.71,.31)
+      a.box(doric,s*1.54,3.13,.23,.43,.12,.32)
+    }
+  }
+  door.box(bright,0,10.53,.02,13.36,.27,.45)
+  door.box(bright,0,12.44,.04,13.47,.25,.53)
+  door.face(plaster,[[-5.64,12.62],[-5.64,13.29],[0,14.88],[5.64,13.29],[5.64,12.62]],-.96,1.06)
+  line(door,bright,[[-5.72,13.3],[0,14.97],[5.72,13.3]],.107,.214)
+  if(fine) {
+    letters(door,doors,'UNIVERSIDAD AUTONOMA',0,11.79,.197,10.71,.42,.045)
+    letters(door,doors,'DE BAJA CALIFORNIA',0,11.04,.197,9.19,.42,.045)
+  }
+  door.cylinder(iron,0,14.18,-.51,.061,.04,6.13,8)
+}
+
+// Plaza Calafia. Both the 39 m central circle and 83 m outer ring come from
+// mapped outlines. The angular rhythm of the arcade is an approximation.
+function calafia(k) {
+  const {T,fine}=k
+  const [stone,pale,clay,earth,sand,red,green,blue,dark,metal]=paint(
+    ['Estructura de concreto',0xe4cfad],['Coronamiento',0xf6e8cd],['Explanada',0xb67a60],
+    ['Tendido',0xb99870],['Arena',0xcdac80],['Barrera',0xb03f2a],['Grada baja',0x778563],
+    ['Bocas de acceso',0x8bbed1],['Pasajes',0x423431],['Reflectores',0x6c746f,.25,.53])
+  const bays=24,n=k.steps(32,108)
+  const rim=(material,profile,turns=n)=>{
+    k.add(new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),turns),material)
+  }
+  k.cylinder(clay,0,0,0,45,45,.16,n)
+  k.cylinder(sand,0,.16,0,19.5,19.5,.13,n)
+  rim(red,[[19.49,1.51],[19.49,.23],[19.81,.23],[19.81,1.51],[19.49,1.51]])
+  k.ring(pale,0,1.49,0,19.54,.083,0,pi*2,n)
+  rim(stone,[[20.5,.15],[22,.15],[22,1.4],[20.51,1.4],[20.5,.15]])
+  function stand(material,r,y,run,rise,rows) {
+    const outline=[[r+run,y+rise]]
+    for(let step=rows-1;step>=0;step--) {
+      outline.push([r+run*step/rows,y+rise*(step+1)/rows],[r+run*step/rows,y+rise*step/rows])
+    }
+    outline.push([r+.7,y],[r+run+.46,y+rise-.81],[r+run+.46,y+rise],[r+run,y+rise])
+    rim(material,outline)
+  }
+  stand(green,21.2,1.14,4.91,4.36,k.steps(3,8))
+  stand(earth,25.94,6.72,8.31,5.17,k.steps(5,13))
+  stand(stone,34.1,12.6,6.75,5.59,k.steps(4,10))
+  // Concourses under the upper decks and the continuous rim.
+  for (const [r,w,y] of [[26.5,9,6.62],[34,6.9,12.38]]) {
+    rim(pale,[[r,y],[r,y-.52],[r+w,y-.52],[r+w,y],[r,y]])
+  }
+  rim(stone,[[40.7,18.46],[40.64,17.47],[40.96,16.14],[41.67,17.05],[41.67,18.46],[40.7,18.46]])
+  rim(earth,[[32.5,.1],[32.5,6.3],[31.88,6.3],[31.88,.1],[32.5,.1]])
+  for(let i=0;i<bays;i++) {
+    const az=i*2*pi/bays+rad(-32)
+    const a=frame(k,az), b=frame(k,az+pi/bays)
+    const r=40.37,w=2*r*Math.tan(pi/bays)
+    b.box(stone,0,.15,r/Math.cos(pi/bays),.79,11.57,1.01)
+    spandrel(a,stone,0,11.29,r-.39,w+.03,w/2-.42,.72,.91)
+    a.box(stone,0,8.44,r,w+.07,.65,.94)
+    if (fine) {
+      a.box(metal,0,10.01,r,w-.31,.093,.11)
+      for(let j=-7;j<=7;j++)a.box(metal,j*.615,9.05,r,.044,1.02,.046)
+      a.box(stone,0,8.48,37.2,w-1,.52,6.35)
+      b.box(stone,0,.18,33.8,.76,8.32,.72)
+      for(const [x,y] of [[0,6.34],[0,8.06]])a.box(stone,x,y,32.61,8.71,.28,.46)
+      if(i%2===0) {
+        a.box(dark,0,12.23,34.74,3.36,1.83,.76)
+        for(const side of sides)a.box(blue,side*1.79,11.86,34,.28,2.61,2.76)
+        a.box(dark,0,.36,32.67,2.84,3.49,.14)
+      }
+      for(const [r1,y1,r2,y2] of [[21.52,1.63,26.5,5.96],[26.07,7.09,34.84,12.36],[34.31,12.83,41.03,18.69]]) {
+        b.beam(pale,[0,y1,r1],[0,y2,r2],.78,.29)
+      }
+    }
+    if(fine||i%2===0) {
+      a.box(metal,0,18.41,41,.119,2.54,.12)
+      a.box(metal,0,20.81,41,1.71,.12,.153)
+      for(const s of sides) {
+        a.box(metal,s*.5,20.76,41,.62,.51,.52)
+        if(fine)a.box(pale,s*.5,20.81,40.71,.54,.4,.14)
+      }
+    }
+    if(i%6===1) {
+      a.box(stone,0,.16,38.21,6.93,3.41,3.69)
+      a.box(pale,0,3.49,38.41,7.29,.31,4.09)
+      if(fine)for(const s of sides) opening(a,dark,s*1.63,.23,40.055,2.36,2.67)
+    }
+  }
+}
+
+export default {arco, catedral, cuauhtemoc, rectoria, calafia}
