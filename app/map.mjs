@@ -145,6 +145,35 @@ export function groundLayers(features) {
   return [...base,...water,...structures]
 }
 
+// Directional hillshade from the original DEM. Shade strength and hypsometric
+// tints are cartographic choices. No elevation or geometry is changed.
+const hillshade=new WeakMap()
+export function reliefPixel(elevation,east,south) {
+  const light=clamp((east+south)*1.4/Math.hypot(1,east,south),-.8,.8)
+  const high=clamp((elevation-300)/800,0,1)
+  const rock=clamp(Math.hypot(east,south)*1.8,0,1)
+  return [231-rock*31-high*29+light*42,218-rock*30-high*24+light*47,192-rock*19-high*15+light*45,255]
+}
+function shadeGrid(h) {
+  if(hillshade.has(h))return hillshade.get(h)
+  const bitmap=document.createElement('canvas'), n=h.across
+  bitmap.width=bitmap.height=n
+  const ctx=bitmap.getContext('2d'), image=ctx.createImageData(n,n)
+  const cell=2*h.half/(n-1)
+  let z=Math.round(10*h.low)
+  const field=Float32Array.from(h.steps,d=>(z+=d)/10)
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++) {
+    const l=Math.max(0,i-1),r=Math.min(n-1,i+1),t=Math.max(0,j-1),b=Math.min(n-1,j+1)
+    const east=(field[j*n+r]-field[j*n+l])/((r-l)*cell)
+    const south=(field[b*n+i]-field[t*n+i])/((b-t)*cell)
+    const u=j*n+i
+    image.data.set(reliefPixel(field[u],east,south),u*4)
+  }
+  ctx.putImageData(image,0,0)
+  hillshade.set(h,bitmap)
+  return bitmap
+}
+
 export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach,center=null}={}) {
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=side
@@ -170,6 +199,14 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
   if(map.coverage) { path(ctx,map.coverage); ctx.closePath(); ctx.clip() }
   ctx.fillStyle=flat?'#e6dfcd':'#d7c7ad'
   ctx.fillRect(-map.reach,-map.reach,2*map.reach,2*map.reach)
+  if(map.sector) {
+    const half=map.hills.half*map.hills.across/(map.hills.across-1)
+    ctx.save()
+    ctx.beginPath();ctx.rect(-map.reach,-map.reach,2*map.reach,2*map.reach);ctx.clip()
+    ctx.globalAlpha=flat?.96:.68
+    ctx.drawImage(shadeGrid(map.hills),-half,-half,2*half,2*half)
+    ctx.restore()
+  }
   if(map.sea?.length) {
     ctx.beginPath()
     for(const coast of map.sea)path(ctx,coast,true)
@@ -185,13 +222,23 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
       if(t.intermittent==='yes')ctx.fillStyle='#a9c7c4'
       ctx.fill()
       if(map.sector&&group==='vineyard') {
+        // A conventional fill symbol. The pattern conveys no planting direction.
+        if(center) {
+          ctx.save();ctx.clip()
+          ctx.beginPath()
+          for(let d=Math.floor((x0-z1)/4)*4;d<x1-z0;d+=4) {
+            ctx.moveTo(z0+d,z0);ctx.lineTo(z1+d,z1)
+          }
+          ctx.strokeStyle='#58773679';ctx.lineWidth=.99;ctx.stroke()
+          ctx.restore();path(ctx,p)
+        }
         ctx.lineWidth=Math.max(.8,pixel*1.1);ctx.strokeStyle='#647f44';ctx.stroke()
       }
     } else if(t.waterway||t.railway||t.man_made||t.aeroway) {
       ctx.lineWidth=t.railway?2.2:t.waterway?(group==='river'?24:group==='canal'?10:3.1):t.aeroway?26:pierStrokeM
       ctx.strokeStyle=t.railway?'#847c78':t.waterway?'#669da6':'#b39c7b'
       if(map.sector&&t.waterway) {
-        ctx.lineWidth=Math.max(ctx.lineWidth,pixel*(group==='river'?3:1.6))
+        ctx.lineWidth=Math.max(ctx.lineWidth,pixel*(group==='river'?4.5:2.1))
         ctx.strokeStyle='#43899a'
         if(t.intermittent==='yes')ctx.setLineDash([Math.max(27,pixel*10),Math.max(16,pixel*6)])
       }
@@ -202,14 +249,14 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
   const order=map.roads.filter(r=>inTile(r[3])).sort((a,b)=>a[4]-b[4]||roadWidth(a[1])-roadWidth(b[1]))
   for(const [,kind,,points,elevated] of order) {
     const meters=roadWidth(kind)
-    const width=map.sector?Math.max(meters,pixel*(meters>=10?3.5:meters>5?1.45:.6)):meters
+    const width=map.sector?Math.max(meters,pixel*(meters>=10?5:meters>5?1.95:.8)):meters
     path(ctx,points)
     if(meters>=5) {
       ctx.lineWidth=width+(elevated?3.1:1.8)+(map.sector&&meters>=10?pixel*1.3:0)
       ctx.strokeStyle=elevated?'#8d8e80':flat?'#bab4a8':'#b6ac99';ctx.stroke()
     }
     ctx.lineWidth=width
-    ctx.strokeStyle=meters>=10?(flat?'#d6a568':'#e5c596'):meters<4?'#e9ddc6':flat?'#fffdf6':'#f1e7d0'
+    ctx.strokeStyle=meters>=10&&map.sector?'#b57e43':meters>=10?(flat?'#d6a568':'#e5c596'):meters<4?'#e9ddc6':flat?'#fffdf6':'#f1e7d0'
     ctx.stroke()
     if(center&&width>=9) {
       ctx.lineWidth=.38;ctx.strokeStyle='#fff4d7';ctx.stroke()

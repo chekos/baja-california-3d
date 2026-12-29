@@ -2,7 +2,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { sortedAreas, source } from '../pipeline/data.mjs'
 import { makeMap } from '../pipeline/compile.mjs'
-import { contains, frame, parcelAt } from '../app/map.mjs'
+import { contains, frame, parcelAt, reliefPixel } from '../app/map.mjs'
+
+test('northwest-facing slopes receive more hillshade light without changing the terrain',()=>{
+  const lit=reliefPixel(450,.35,.35)
+  const dark=reliefPixel(450,-.35,-.35)
+  assert.ok(lit.slice(0,3).every((v,i)=>v>dark[i]))
+  assert.equal(lit[3],255)
+  assert.deepEqual(reliefPixel(300,0,0),[231,218,192,255])
+})
 
 test('inspect mapped vineyards and orchards without implying other land is a parcel',()=>{
   const square=[0,0,400,0,400,-200,0,-200,0,0]

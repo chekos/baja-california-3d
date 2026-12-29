@@ -184,7 +184,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     camera.near=clamp(range/430,.16,16)
     camera.far=Math.max(area.reach*3+range,10000)
     camera.updateProjectionMatrix()
-    scene.fog.density=.000027+.00082/(1+(range/430)**1.35)
+    const haze=map.sector?Math.min(.000023,.28/range):.000027
+    scene.fog.density=haze+.00082/(1+(range/430)**1.35)
     const visible=Math.max(1500,range*2.2)
     greenery.visible=range<1250
     for(const cluster of greenery.children) {

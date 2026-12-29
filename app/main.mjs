@@ -245,7 +245,7 @@ async function init() {
         const names=match=>map.sector.settlements.filter(s=>s.within2018===match).map(s=>s.name)
         row('p','Localidades dentro del perímetro aproximado de '+map.sector.year+' según su punto en OSM. '+new Intl.ListFormat('es-MX').format(names(true))+'.')
         if(names(false).length)row('p','En el mapa, fuera del perímetro. '+new Intl.ListFormat('es-MX').format(names(false))+'.')
-        row('p','Toca un polígono verde de viñedo o huerta para ver su fuente. El uso de suelo cartografiado no indica propiedad, producción ni acceso público. La delimitación del programa es una referencia histórica sin efecto legal.')
+        row('p','Toca un polígono verde de viñedo o huerta para ver su fuente. El rayado es simbólico. El uso de suelo cartografiado no indica propiedad, producción ni acceso público. La delimitación del programa es una referencia histórica sin efecto legal.')
         url('Programa sectorial · tabla 1, sección 3.3.1',area.planning.source)
       }
       row('h3','Cómo leer las alturas')
