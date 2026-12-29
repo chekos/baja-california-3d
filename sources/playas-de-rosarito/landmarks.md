@@ -1,0 +1,31 @@
+# Playas de Rosarito · model studies
+
+[Regional view](../../review/playas-de-rosarito/region.svg) · [study window and source versions](README.md)
+
+These are original architectural studies. Materials, railings, roofs and details are procedural. Published material and licensed photos are references only. No photographs or signage graphics are bundled. All vertical dimensions are approximate.
+
+For the hotel grounds and park, compare the [pinned Microsoft release](manifest.json) with the mapped site. Detections inside those sites help check massing but stay out of the base layer to avoid duplicate roofs. The record key combines a regional quadkey with the one-based line number. See the [CDLA terms](../../licenses/CDLA-Permissive-2.0.txt).
+## Hotel Rosarito
+
+A study of the ocean side, with three named towers, stepped arcades, a seafront pavilion and the older entrance wing. The mapped hotel boundary and L-shaped footprint set the axis. Published room listings give 17 floors for Pacífico, eight for Coronado and three for Playas. The ten-floor OSM tag for the L is preserved separately. The northern volume uses the length and position of Microsoft detection m02301322300175704 in the pinned tile. Estimates cover all heights, gardens and secondary volumes. No logo or mural is reproduced. The map retains the historical pier line. The damaged outer span was closed in December 2026. No current access claim is made.
+
+Rosarito Beach Hotel, Semanario ZETA y Baja Times. Fotos de Los viajes del Cangrejo y tj scenes (CC BY 2.0), Kennybozzle y Roman Eugeniusz (CC BY-SA 3.0).
+
+- [Referencia 1](https://www.rosaritobeachhotel.com/100-years)
+- [Referencia 2](https://www.rosaritobeachhotel.com/rooms-suites)
+- [Referencia 3](https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel_and_Pier.jpg)
+- [Referencia 4](https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel.jpg)
+- [Referencia 5](https://commons.wikimedia.org/wiki/File:Rosarito_Beach,_Baja_California,_Mexico.jpg)
+- [Referencia 6](https://commons.wikimedia.org/wiki/File:Rosarito_Beach,B.C.Mexico._-_panoramio.jpg)
+- [Referencia 7](https://zetatijuana.com/2026/11/hotel-rosarito-demolera-75-de-su-muelle-por-danos-del-oleaje/)
+- [Referencia 8](https://www.bajatimes.com.mx/2026/12/04/rosarito-beach-hotel-to-keep-part-of-its-pier-open-to-the-public/)
+
+## Mercado de Artesanías
+
+The market outline and pedestrian ways w563960070, w563960072, w563960074, w563960076, w563960080, w563960083 and w563960085 establish a grid of walkable corridors. The eastern opening faces Boulevard Benito Juárez. Stall divisions, low roofs and placement of merchandise are illustrative. Mapped commercial buildings along the south edge stay in the base layer. All colors and textile details are original.
+
+Ecos de Rosarito, El Imparcial y Tijuana en Ruta. Disposición de las calles interiores según OpenStreetMap.
+
+- [Referencia 1](https://ecosderosarito.com/repuntan-ventas-en-mercado-de-artesanias/)
+- [Referencia 2](https://www.elimparcial.com/tij/rosarito/2022/09/23/disminuyen-ventas-de-mercado-de-artesanias-de-rosarito/)
+- [Referencia 3](https://tijuanaenruta.com/es/que-hacer/mercado-de-artesanias-rosarito)
