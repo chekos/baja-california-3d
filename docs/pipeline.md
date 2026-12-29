@@ -81,6 +81,8 @@ Two viewports complete the tour with reduced motion. A separate local-file test 
 
 For the four phone layouts, run `npm run offline -- mexicali` and `.venv/bin/python pipeline/screens.py "work/offline/Baja California 3D - Mexicali.html" --area mexicali`. The test checks controls in portrait and landscape, taps every marker and reports short panels that can scroll. To test the entire atlas, build it with `npm run offline`, pass `"work/offline/Baja California 3D.html"` and omit `--area`. That also tests the offline place selector through the catalog. View captures and the HTML file hash under `work/screen-review/`.
 
+Use `/usr/bin/python3 pipeline/profile.py places/ensenada.json riviera --turn -47 --reach 80 --grid` with the GDAL setup and pinned ranges. This prints local coordinates along the building axes and the nearest sampled cells in a 4 m grid. Avoid using these estimates to certify a tower, peak or façade. Omit `--grid` for a geometry-only check. Scanlines for the independent viewer use the original coast ways. Both it and the native export display the sea surface at zero while retaining the input Skadi elevations in the source snapshot.
+
 ## Branches and review
 
 Each numbered area branch starts at the previous verified checkpoint. Its `review/<id>/` folder contains the model sources, map references, numerical results and original viewer captures through relative links. The matching `atlas/oc-<id>` branch, when present, adds a compressed place-only patch in `contributions/opencities/` for review against the recorded upstream pin. Keep these generated patch branches separate from the atlas source. Revalidate a patch against the current upstream branch in a separate checkout before opening any pull request.
