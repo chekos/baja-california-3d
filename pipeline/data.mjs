@@ -1,0 +1,100 @@
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs'
+import { basename, join, resolve } from 'node:path'
+import { gunzipSync, gzipSync } from 'node:zlib'
+import assert from 'node:assert/strict'
+
+export const root = resolve(import.meta.dirname, '..')
+export const json = file => JSON.parse(readFileSync(file, 'utf8'))
+export const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+export const versions = json(join(root, 'pipeline/versions.json'))
+export const sortedAreas = () => readdirSync(join(root, 'places')).filter(x => x.endsWith('.json'))
+  .map(x => json(join(root, 'places', x))).sort((a, b) => a.order - b.order)
+export function save(file, data) {
+  mkdirSync(resolve(file, '..'), { recursive: true })
+  writeFileSync(file, Buffer.isBuffer(data) || typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n')
+}
+export function record(file) {
+  const bytes = readFileSync(file)
+  return { file: basename(file), bytes: bytes.length, sha256: digest(bytes) }
+}
+export const zip = data => gzipSync(JSON.stringify(data), { level: 9 })
+
+export function project([lon, lat]) {
+  const xScale = 111320 * Math.cos(lat * Math.PI / 180)
+  return {
+    to: ([x, y]) => [(x - lon) * xScale, (y - lat) * 111320],
+    from: ([x, y]) => [lon + x / xScale, lat + y / 111320]
+  }
+}
+
+export function source(area, folder = join(root, 'sources', area.id)) {
+  const manifest = json(join(folder, 'manifest.json'))
+  assert.equal(manifest.version, 1)
+  for (const key of ['center', 'reach', 'id']) assert.deepEqual(manifest[key], area[key], key)
+  assert.equal(manifest.osm.sha256, versions.osm.sha256)
+  for (const t of manifest.terrain) assert.equal(versions.terrain.sha256[t.tile], t.sha256)
+  const read = name => {
+    const file = join(folder, name + '.json.gz')
+    assert.deepEqual(record(file), manifest.artifacts.find(x => x.file === basename(file)))
+    return JSON.parse(gunzipSync(readFileSync(file)))
+  }
+  const features = read('osm'), hills = read('terrain')
+  assert.equal(hills.across ** 2, hills.steps.length)
+  assert.equal(hills.half, Math.round(1.05 * area.reach))
+  assert.ok(hills.steps.every(Number.isInteger) && Number.isFinite(hills.low))
+  assert.ok(features.buildings?.length && features.roads?.length, 'Empty capture')
+  return { features, hills, manifest }
+}
+
+export function validate(area, features) {
+  assert.match(area.id, /^[a-z][a-z0-9-]*$/)
+  assert.ok(Number.isInteger(area.order) && area.order > 0)
+  assert.ok(['city', 'region'].includes(area.kind))
+  assert.ok(area.center[0] < -110 && area.center[0] > -119 && area.center[1] >= 28 && area.center[1] < 33)
+  assert.ok(area.reach >= 1000 && area.reach <= 15000)
+  const { to } = project(area.center)
+  const known = new Set([...features.buildings, ...features.ground].map(row => row[0]))
+  assert.equal(area.stops.length, 5)
+  assert.equal(new Set(area.stops.map(s => s.id)).size, 5)
+  for (const stop of area.stops) {
+    assert.match(stop.id, /^[a-z0-9-]+$/)
+    assert.ok(known.has(stop.osm), 'Missing geometry for ' + stop.osm)
+    assert.ok(to(stop.at).every(x => Math.abs(x) < area.reach))
+    assert.ok(stop.name && stop.text && stop.sources?.length)
+    stop.sources.forEach(url => assert.match(url, /^https:\/\//))
+    assert.ok(stop.camera?.length === 3 && stop.camera.every(Number.isFinite))
+    if (stop.measuredHeight) {
+      assert.ok(stop.measuredHeight > 0 && stop.heightSource && stop.sources.includes(stop.heightSource))
+    }
+    if (stop.model) {
+      assert.ok(stop.notes && stop.credit && stop.model === stop.id)
+      for (const id of stop.replace ?? []) assert.ok(known.has(id), 'Unknown replaced feature ' + id)
+    }
+  }
+  if (area.border) assert.ok(features.coverage?.length > 8)
+  if (area.coast) assert.ok(features.sea?.length)
+}
+
+export function meters(tags) {
+  const m = /^([0-9]+(?:\.[0-9]+)?)(?:\s*m)?$/.exec(String(tags.height ?? '').trim())
+  return m && +m[1] > 0 && +m[1] < 500 ? +m[1] : null
+}
+
+// Classify a recorded tag independently of whether a survey ever took place.
+export function height(tags) {
+  const h = meters(tags), levels = Number(tags['building:levels'])
+  const floors = Number.isInteger(levels) && levels > 0 && levels <= 120
+  if (tags.ml && h) return [h, 'ml']
+  if (h && tags.municipal && floors && Math.abs(3.5 * levels - h) < .01) return [h, 'municipal']
+  if (h) return [h, 'tag']
+  if (floors) return [levels * 3.2, 'levels']
+  return [null, 'unknown']
+}
+
+export function relief(hills) {
+  let z = Math.round(10 * hills.low)
+  const values = hills.steps.map(step => (z += step) / 10).sort((a, b) => a - b)
+  const pick = p => values[Math.floor(p * (values.length - 1))]
+  return { min: pick(0), p02: pick(.02), median: pick(.5), p98: pick(.98), max: pick(1) }
+}
