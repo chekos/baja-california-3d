@@ -52,7 +52,8 @@ for(const [i,stop] of area.stops.entries()) {
 out.push('## Datos y rendimiento','',
   num(s.footprints)+' huellas en la capa base, '+num(s.roads)+' tramos de calle o camino y '+
   num(s.mappedTrees)+' árboles cartografiados. Relieve entre '+s.relief.min+' y '+s.relief.max+
-  ' m en la malla con margen de interpolación. Las copas de los árboles son símbolos.','',
+  ' m en la malla con margen de interpolación. Las copas de los árboles son símbolos.'+
+  (area.coast?' Los valores submarinos de la malla no indican profundidad. El agua se muestra a nivel cero según la costa cartografiada.':''),'',
   row('Fuente de la altura','Huellas'),row('---','---:'))
 for(const [k,v] of Object.entries(s.heights)) if(v) out.push(row({
   tag:'Etiqueta height en OSM, que también puede ser una estimación',

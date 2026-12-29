@@ -27,16 +27,47 @@ export function sampler(h,field) {
   }
 }
 
+// Scan only the coastline intersections for each row. Reuse the nearest
+// in-window classification over the DEM's interpolation margin.
+export function waterMask(h,sea,reach) {
+  const n=h.across, step=2*h.half/(n-1), wet=new Uint8Array(n*n)
+  const xy=i=>2*clamp(i*step-h.half,.01-reach,reach-.01)
+  for(let row=0;row<n;row++) {
+    const v=-xy(row)
+    for(const ring of sea) {
+      const hits=[]
+      for(let i=0,j=ring.length-2;i<ring.length;j=i,i+=2) {
+        const a=ring[i+1],b=ring[j+1]
+        if((a>v)!==(b>v))hits.push(ring[i]+(ring[j]-ring[i])*(v-a)/(b-a))
+      }
+      if(!hits.length)continue
+      hits.sort((a,b)=>a-b)
+      let k=0
+      for(let col=0;col<n;col++) {
+        const u=xy(col)
+        while(k<hits.length&&hits[k]<=u)k++
+        if(k%2)wet[row*n+col]=1
+      }
+    }
+  }
+  return wet
+}
+
 export function terrain(map, area) {
   const h=map.hills, n=h.across, step=2*h.half/(n-1)
   let level=Math.round(10*h.low)
   const original=Float32Array.from(h.steps,d=>(level+=d)/10)
   const sample=sampler(h,original), {to,from}=frame(area)
+  const field=original.slice()
+  const wet=map.sea?.length ? waterMask(h,map.sea,area.reach) : null
+  // Submerged grid cells are a surface at the datum, never a water depth.
+  // Keep low or negative readings in inland basins on non-coastal maps.
+  if(wet)for(let i=0;i<field.length;i++)field[i]=wet[i]?0:Math.max(0,field[i])
+  const ground=sampler(h,field)
   const anchors=area.stops.map(stop=>{
-    const [x,z]=to(stop.at), y=sample(x,z)
+    const [x,z]=to(stop.at), y=ground(x,z)
     return {x,y,z,stop}
   })
-  const field=original.slice()
   // Keep landmark foundations continuous at their sampled altitude. Fade into
   // the original grid over two cells. Preserve the source array for inspection.
   for(const {x,y,z,stop} of anchors) {
@@ -47,6 +78,7 @@ export function terrain(map, area) {
       const margin=Math.max(Math.abs(c*a-s*b)-w, Math.abs(s*a+c*b)-d)
       const t=clamp((margin-step*1.43)/(step*2),0,1)
       const k=i+j*n
+      if(wet?.[k])continue
       field[k]=y+(field[k]-y)*t*t*(3-2*t)
     }
   }

@@ -140,6 +140,7 @@ async function init() {
     } else {
       $('way').hidden=true
       desc=(Math.abs(x)>area.reach||Math.abs(z)>area.reach||map.coverage&&!contains(map.coverage,x,z))?'Fuera de la ventana del mapa':
+        map.sea?.some(ring=>contains(ring,x,z))?'Costa y mar · sin datos de profundidad':
         'Relieve de referencia · '+Math.round(land.sample(x,z))+' m s. n. m.'
     }
     $('kind').textContent=kind
@@ -234,6 +235,7 @@ async function init() {
         row('dt',heightKey[method][0],heights);row('dd',pretty(n),heights)
       }
       row('p','Las alturas registradas en OSM también pueden ser estimaciones. Una huella sin altura se muestra en planta. Las dimensiones de cada modelo son aproximadas salvo las que cuentan con una fuente publicada.')
+      if(map.sea?.length)row('p','La malla original incluye valores bajo el mar. En la vista, la superficie marina se lleva a cero y se conservan los muelles cartografiados. Las celdas costeras mezclan tierra y agua. La maqueta no representa mareas ni profundidades.')
       if(area.temporal) row('p','Open Buildings estima alturas sobre el terreno en 2023. Cada cifra es la mediana redondeada de las celdas de 4 m con señal suficiente dentro de la huella. La cobertura cambia entre fechas y puede omitir edificios o confundir techos vecinos.')
       if(area.footprintTiles) row('p','Las huellas de Microsoft complementan las del mapa colaborativo. Se descartan las detecciones que se cruzan con otras construcciones o con el eje de una calle.')
       row('p','La malla de elevación se suaviza en los cimientos para asentar los modelos. Usa la vista como guía visual. Los valores de relieve proceden de la malla original.')

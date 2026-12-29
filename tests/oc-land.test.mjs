@@ -35,6 +35,14 @@ test('ground a model in a delta-encoded grid and leave the source unchanged',()=
   assert.deepEqual(hills,raw)
 })
 
+test('encode sea cells as true zero in the native ground field',()=>{
+  const h={half:2,across:3,low:-2,steps:[0,40,0,0,0,0,0,0,0]}
+  const sea=[[-4,-4,-1,-4,-1,4,-4,4,-4,-4]]
+  const grid=modelGround(h,{center:[-116,32],reach:2,stops:[]},sea)
+  assert.equal(grid.low,0)
+  assert.deepEqual(grid.steps,[0,20,0,-20,20,0,-20,20,0])
+})
+
 test('remove synthetic crowns from foundations while preserving mapped points',()=>{
   const area={center:[-117,32],stops:[{at:[-117,32],pad:[0,0,8,9,0]}]}
   const bytes=Buffer.from(Int16Array.from([1,1,64, -2,4,36, 80,-40,66]).buffer)

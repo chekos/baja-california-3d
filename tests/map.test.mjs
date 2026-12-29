@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { MeshLambertMaterial } from 'three'
 import { intersects, placePins, streetLines } from '../app/labels.mjs'
 import { block } from '../app/buildings.mjs'
-import { sampler, frame, terrain, contains } from '../app/map.mjs'
+import { sampler, frame, terrain, contains, waterMask } from '../app/map.mjs'
 
 test('nearby stops spread into separate touch targets without reordering',()=>{
   const real=[[95,220],[95,210],[87,200],[210,212],[188,359]]
@@ -32,6 +32,23 @@ test('street text follows named straight segments in local meters',()=>{
   const lines=streetLines([['w0','trunk','',[0,0,500,0]],
     ['w1','secondary','Avenida Reforma',[0,0,500,0,500,300]]])
   assert.deepEqual(lines.map(l=>[l.name,l.point]),[['Av. Reforma',[125,0]],['Av. Reforma',[250,-75]]])
+})
+
+test('coastal cells use a level display datum without rewriting the DEM',()=>{
+  // The western half of the study square is water with one small inlet.
+  const h={half:5,across:11,low:-2,steps:[0,...Array(120).fill(1)]}
+  const area={reach:4,center:[-116,32],stops:[]}
+  const sea=[[-8,-8,0,-8,0,1,5,1,5,5,0,5,0,8,-8,8,-8,-8]]
+  const wet=waterMask(h,sea,area.reach),land=terrain({hills:h,sea},area)
+  for(let k=0;k<121;k++){
+    const x=k%11-5,z=Math.floor(k/11)-5
+    const inside=contains(sea[0],Math.sign(x)*Math.min(3.99,Math.abs(x)),Math.sign(z)*Math.min(3.99,Math.abs(z)))
+    assert.equal(wet[k],Number(inside))
+    assert.equal(land.field[k],inside?0:Math.max(0,land.original[k]))
+  }
+  assert.ok(land.sample(-3,2)>0)
+  assert.equal(land.height(-3,2),0)
+  assert.equal(land.original[0],-2)
 })
 
 test('north-first samples and world axes',()=>{

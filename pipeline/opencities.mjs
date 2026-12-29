@@ -23,17 +23,18 @@ export function terrainMask(scene,half,coastal) {
   scene.land=[[-edge,-edge, edge,-edge, edge,edge, -edge,edge]]
 }
 
-// The open map engine expects decimetre deltas. Grade only the documented
-// model foundations, exactly as in the independent viewer. Preserve the DEM.
-export function modelGround(hills,area) {
-  const { field }=terrain({hills},area)
-  let level=Math.round(hills.low*10)
+// The open map engine expects decimetre deltas relative to visual zero.
+// Water and model foundations use the independent viewer's display grid.
+export function modelGround(hills,area,sea) {
+  const { field }=terrain({hills,sea},area)
+  const low=sea?.length?0:hills.low
+  let level=Math.round(low*10)
   const steps=Array.from(field,y=>{
     const next=Math.round(y*10),d=next-level
     level=next
     return d
   })
-  return {...hills,steps}
+  return {...hills,low,steps}
 }
 
 // Generated tree symbols must stay off the modeled foundations. Keep every
@@ -103,12 +104,12 @@ export async function exportPlace(area, input, models) {
   const map = {
     buildings: features.buildings.filter(([id]) => id.startsWith('w')).map(way),
     parts: [], ground: [...mapped, ...roads, ...features.ground.map(way), ...(area.coast ? features.coast.map(way) : [])],
-    beyond: true
+    beyond: !area.coast
   }
   const more = extraOutlines(features,from)
   const id = 'mx/' + area.id
   const center = flip(area.center), reach = area.reach
-  const { scene, half, trees:rawTrees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills:modelGround(hills,area),
+  const { scene, half, trees:rawTrees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills:modelGround(hills,area,features.sea),
     more, most: Math.min(44200, Math.max(26000, map.buildings.length+more.length)), looked: area.stops.map(s => flip(s.at)) })
   terrainMask(scene,half,area.coast)
   const trees=keepTrees(rawTrees,features.trees??[],area)
@@ -152,6 +153,7 @@ export async function exportPlace(area, input, models) {
     'Terrain adapted from Mapzen Terrain Tiles via AWS. Fuente: INEGI, Relieve continental, 2016.',
     'USGS 3DEP, GMTED2010 and SRTM, NOAA ETOPO1. Terrain was resampled independently of INEGI.',
     'The display grid levels the foundations of authored models and blends into the original samples over two cells.',
+    ...(area.coast?['The shoreline sets the display water surface to zero. Negative coastal land samples are shown at zero. No depths or tides are modeled.']:[]),
     'OSM tree points remain. Generated tree symbols are excluded from the modeled foundations.',
     '', '## Landmark references', '']
   for (const s of area.stops) {
