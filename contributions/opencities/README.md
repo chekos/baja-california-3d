@@ -36,3 +36,20 @@ python3 pipeline/verify_patches.py
 ```
 
 This writes to `work/collection/`. The combined worktree is for compatibility checks only. It does not combine the four city changes into a contribution. Browser checks and speed trials use the original pin.
+
+## What ran in the sparse worktrees
+
+The [workspace record](../../review/collection/fixtures.json) covers the four patches together on `d01d83d`. The three upstream test suites ran unmodified. In the wider checkout, 340 upstream place entries plus four candidates supplied the catalog. To limit downloads, only 30 existing scenes and four candidate scenes were checked out.
+
+| Upstream workspace | Passed | Total | Limitation |
+| --- | ---: | ---: | --- |
+| Engine | 1,361 | 1,362 | The global elevation test tries every scene. It encountered the missing Bariloche file. |
+| Live service | 21 | 21 | Local tests only. |
+| Site | 650 | 652 | Two existence checks expect branded mail and translated link images outside the checkout. |
+| Site type checks | Pass | | Includes the site scripts. |
+
+A separate checkout containing only those 34 complete scenes passed all 11 unmodified grid tests, including elevation. These are repeated tests and are excluded from the sum above. We also verified the 21 expected image paths and blob IDs against the pinned Git tree without copying those images. The original results remain incomplete. No fixture was fabricated and no test was edited.
+
+With the dependencies and patches from the previous section present, `python3 pipeline/fixtures.py` creates two detached sparse worktrees, verifies the patch lists and hashes, and runs the workspaces independently. It also runs the grid file against the smaller catalog. The upstream tests use local Git repositories and one shallow read of a public pull request. The logs appear in `work/oc-suite/`. To refresh the result after inspection, use `--record`. This preserves failures and exits with a nonzero status for any incomplete check.
+
+This supplements the earlier per-city checks. The site badge tour still depends on hosted avatars outside the repository license. The open engine separately verified each of the twenty city stops. See [speed tests](../../review/collection/native.md) before preparing any submission.

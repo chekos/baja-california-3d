@@ -199,3 +199,29 @@ test('GIS stop points are ordered and carry the exact published heights, evidenc
   }
   assert.equal(index,layer.features.length)
 })
+
+test('Supplementary OpenCities checks preserve sparse failures separately from local grid results',()=>{
+  const f=read('fixtures')
+  assert.equal(f.revision,applied.secondTree)
+  for(const [key,p] of Object.entries(applied.cities)) {
+    assert.equal(f.patches[key],p.sha256)
+    assert.ok(f.scenes.includes('mx/'+key))
+  }
+  assert.ok(f.catalogEntries>f.scenes.length)
+  assert.equal(f.scenes.length,new Set(f.scenes).size)
+  for(const [group,item] of Object.entries(f.checks)) {
+    if(group==='typecheck') {
+      assert.equal(item.code,0)
+      continue
+    }
+    const c=item.counts
+    assert.equal(c.pass+c.fail+c.cancelled+c.skipped+c.todo,c.tests)
+    assert.equal(item.failures.length,c.fail)
+    assert.equal(item.code,c.fail?1:0)
+  }
+  assert.equal(f.checks.localGrid.counts.fail,0)
+  for (const [path,hash] of Object.entries(f.imagePathsInGitOnly)) {
+    assert.match(path,/^site\/public\/(?:share\/[a-zA-Z-]+\.jpg|brand\/(?:logo\.png|mail-banner\.jpg))$/)
+    assert.match(hash,/^[a-f0-9]{40}$/)
+  }
+})
