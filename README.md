@@ -2,7 +2,7 @@
 
 Recorre Baja California con mapas de datos abiertos y maquetas originales. Compara las fachadas con sus referencias, gira alrededor de los modelos o explora el mapa por procedencia de las alturas.
 
-[Guía para teléfono · 32 páginas](review/collection/guia-visual.pdf) · [Las 25 paradas en GeoJSON](review/collection/paradas.geojson) · [Datos y pruebas](review/collection/README.md)
+[Guía para teléfono · 32 páginas](review/collection/guia-visual.pdf) · [Las 25 paradas en GeoJSON](review/collection/paradas.geojson) · [Maquetas y huellas en planta](review/alignment/README.md) · [Datos y pruebas](review/collection/README.md)
 
 [![Vista oblicua del conjunto del CECUT](review/tijuana/desktop-cecut.jpg)](review/tijuana/README.md)
 
