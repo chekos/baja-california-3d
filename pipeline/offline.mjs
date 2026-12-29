@@ -10,6 +10,9 @@ const wanted = process.argv.slice(2)
 const catalog = JSON.parse(read('catalog.json')).filter(a => !wanted.length || wanted.includes(a.id))
 assert.ok(catalog.length && (!wanted.length || catalog.length === wanted.length), 'Unknown or duplicate place')
 const archive = { 'catalog.json': encode(Buffer.from(JSON.stringify(catalog))) }
+if (catalog.length > 1) for (const file of ['norte.bin','norte.svg','manifest.json']) {
+  archive['norte/'+file] = encode(read('norte/'+file))
+}
 for (const area of catalog) {
   if (area.context) archive[area.context.path] = encode(read(area.context.path))
   const directory = 'data/' + area.id + '/'

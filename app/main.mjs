@@ -1,4 +1,5 @@
 import { terrain, heightKey, pretty, clamp, contains, atSea, parcelAt } from './map.mjs'
+import { regional } from './region.mjs'
 import { makeFlat } from './flat.mjs'
 import { createWorld } from './world.mjs'
 
@@ -60,7 +61,27 @@ async function init() {
   const area=catalog.find(a=>a.id===args.get('lugar'))??catalog[0]
   for(const a of catalog) row('option',a.name,$('places')).value=a.id
   $('places').value=area.id
-  $('places').onchange=e=>{location.search='?lugar='+encodeURIComponent(e.target.value)}
+  const visit=id=>{location.search='?lugar='+encodeURIComponent(id)+(args.get('motor')==='2d'?'&motor=2d':'')}
+  const multiple=catalog.length>1
+  const openRegion=multiple?regional({catalog,area,file,read,visit}):()=>scope()
+  function showRegion() {
+    openRegion()
+    if(multiple) syncUrl()
+  }
+  $('region').onclose=()=>syncUrl()
+  if(multiple) row('option','Mapa regional',$('places')).value='region'
+  else {
+    $('atlas-link').title='Datos del recorrido'
+    $('atlas-link').setAttribute('aria-label','Baja California 3D · Datos del recorrido')
+  }
+  $('atlas-link').onclick=showRegion
+  $('places').onchange=e=>{
+    const id=e.target.value
+    if(id==='region') {
+      e.target.value=area.id
+      showRegion()
+    } else visit(id)
+  }
   $('places').disabled=catalog.length===1
   $('switch-title').textContent=catalog.length===1?'Recorrido':'Explorar'
   const {stats,stops}=area
@@ -116,11 +137,16 @@ async function init() {
     $('next').firstChild.textContent=active===4?'Volver al inicio ':'Siguiente parada '
     for(let i=0;i<entries.length;i++) entries[i].setAttribute('aria-current',String(i===active))
     $('panel').scrollTop=0
+    syncUrl()
+  }
+  function syncUrl() {
+    const s=stops[active]
     if(!archive||location.protocol!=='file:') {
       const u=new URL(location.href)
       u.searchParams.set('lugar',area.id)
       u.searchParams.set('parada',s.id)
-      if(mode==='tour') u.searchParams.delete('vista')
+      if($('region').open)u.searchParams.set('vista','region')
+      else if(mode==='tour') u.searchParams.delete('vista')
       else u.searchParams.set('vista',mode)
       if(colored)u.searchParams.set('alturas','1')
       else u.searchParams.delete('alturas')
@@ -289,6 +315,11 @@ async function init() {
     })
   }
   $('help').onclick=()=>modalPage('Cómo explorar',()=>{
+    if(multiple) {
+      row('h3','Compara los recorridos')
+      row('p','Toca el nombre Baja California 3D o selecciona Mapa regional en la lista de lugares. El perfil muestra el relieve de oeste a este.')
+      row('button','Abrir mapa regional',content,'textbutton').onclick=()=>{modal.close();showRegion()}
+    }
     row('h3','Gira y acerca')
     row('p','En 3D, arrastra para girar. Desliza con dos dedos o con el botón derecho para mover el centro. Usa la rueda, dos dedos o los botones de zoom para acercarte.')
     row('h3',map.sector?'Recorre la región':'Recorre la ciudad')
@@ -300,7 +331,7 @@ async function init() {
     row('button','Datos, fuentes y licencias',content,'textbutton').onclick=scope
   })
   document.addEventListener('keydown',e=>{
-    if(modal.open||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return
+    if(modal.open||$('region').open||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return
     if(e.key==='?')$('help').click()
     if(e.key==='Escape')$('unpick').click()
     if(/^[1-5]$/.test(e.key))go(Number(e.key)-1)
@@ -327,6 +358,7 @@ async function init() {
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();downgrade()})
   window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,classified:colored,
     ...(onMap&&{mapTargets:plan.targets()}),...world?.metrics(),heapBytes:performance.memory?.usedJSHeapSize})
+  if(multiple&&args.get('vista')==='region') showRegion()
   if(fallback||!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))return downgrade()
   notice('Trazando calles y edificios…')
   world=createWorld({...shared,canvas})

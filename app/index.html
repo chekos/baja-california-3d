@@ -26,10 +26,10 @@
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12M3 7l9 5 9-5"/></symbol>
 </svg>
 <header>
-  <div class="wordmark">
+  <button class="wordmark" id="atlas-link" aria-label="Baja California 3D · Mapa regional" title="Ver el mapa regional">
     <svg viewBox="0 0 42 33" aria-hidden="true" class="seal"><circle cx="27.5" cy="9" r="7" fill="#bc4a2e"/><path d="M1 24 13 9l11 14 7-7 10 10M2 29h38M5 24h14" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>
     <span>Baja California <em>3D</em></span>
-  </div>
+  </button>
   <label id="switcher"><span class="eyebrow" id="switch-title">Explorar</span>
     <span class="select"><select id="places" aria-label="Elegir lugar"></select><svg class="icon"><use href="#i-down"/></svg></span>
   </label>
@@ -94,6 +94,44 @@
     </div>
   </section>
 </main>
+<dialog id="region" aria-labelledby="region-title">
+  <div class="modal-head">
+    <div><p id="region-kicker" class="eyebrow"></p><h2 id="region-title">Norte de Baja California</h2></div>
+    <button class="iconbutton" id="close-region" aria-label="Cerrar mapa regional" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="region-body">
+    <section aria-label="Relieve regional" id="profile">
+      <p id="region-progress" role="status">Leyendo la malla de elevación…</p>
+      <div id="terrain" hidden>
+        <div id="relief-map">
+          <img id="relief" width="816" height="512" alt="Mapa del relieve. Tijuana y Playas de Rosarito al noroeste, Ensenada al sur del Valle de Guadalupe y Mexicali al noreste.">
+          <span id="cut" aria-hidden="true"></span>
+        </div>
+        <div class="profile-top"><label for="latitude">Perfil de oeste a este</label><span class="lat" id="current-lat"></span></div>
+        <div class="profile-slider">
+          <span>Sur</span><input type="range" id="latitude" step="1" aria-describedby="section-note"><span>Norte</span>
+        </div>
+        <div class="profile-chart">
+        <svg id="transect" viewBox="0 0 816 132" role="img" aria-label="Altitud a lo largo del perfil" preserveAspectRatio="none">
+          <path d="M0 7H816M0 62H816M0 117H816" fill="none" stroke="#948e7f" stroke-width="1" stroke-dasharray="4 4"/>
+          <path id="ridge-fill" fill="#b3c8ac"/>
+          <path id="ridge" fill="none" stroke="#15473d" stroke-width="1.7" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div aria-hidden="true"><span class="profile-tick top">2 000 m</span><span class="profile-tick mid">1 000 m</span><span class="profile-tick zero">0 m</span></div>
+        </div>
+        <div class="profile-baseline"><span>Oeste</span><output id="range" for="latitude"></output><span>Este</span></div>
+        <p id="section-note">Mueve el control o toca el mapa para cambiar la latitud. Cada muestra cubre un paso de 250 m. Los espacios en blanco quedan fuera de la malla terrestre.</p>
+      </div>
+    </section>
+    <section id="region-tour" aria-labelledby="region-nav">
+      <h3 id="region-nav">Elige un recorrido</h3>
+      <div id="region-links"></div>
+      <p>Los puntos rojos marcan el centro de cada recorte. El trazo oscuro sigue la zona de estudio.</p>
+      <p class="credits">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · ODbL<br>Mapzen · INEGI · USGS · NOAA</p>
+      <a id="region-source" href="https://github.com/chekos/baja-california-3d/tree/atlas/collection-preview/sources/norte" target="_blank" rel="noopener noreferrer">Datos del relieve</a>
+    </section>
+  </div>
+</dialog>
 <dialog id="details" aria-labelledby="details-head">
   <div class="modal-head"><h2 id="details-head"></h2><button class="iconbutton" id="done" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></button></div>
   <div id="content"></div>

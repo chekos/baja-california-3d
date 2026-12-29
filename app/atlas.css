@@ -235,3 +235,54 @@ h1{font-size:24px}
   .plan .group button:last-child{border-radius:0 23px 23px 0}
   .plan .group button+button{border-top:0;border-left:var(--border)}
 }
+
+/* The northern overview loads only on demand. */
+#atlas-link{border-radius:8px}
+#region{width:min(1080px,96vw);max-width:96vw;max-height:94dvh;scrollbar-width:thin}
+#region .modal-head{justify-content:space-between;gap:12px;padding:16px 24px}
+#region-kicker{margin-bottom:4px;color:var(--accent)}
+#region-title{font-size:clamp(23px,3vw,32px)}
+.region-body{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(235px,1fr);gap:28px;padding:20px 24px 26px}
+#region-progress{padding:16px 0;color:var(--mute)}
+#relief-map{position:relative;overflow:hidden;border-radius:12px;border:1px solid #c9c6b5;cursor:crosshair}
+#relief{display:block;width:100%;height:auto}
+#cut{position:absolute;left:0;right:0;border-top:2px solid #932c1b;box-shadow:0 0 0 1px #fff9eacc;pointer-events:none}
+#cut::before,#cut::after{content:'';position:absolute;top:-6px;width:10px;height:10px;background:#932c1b;border:1px solid #fff9ea;border-radius:100%}
+#cut::before{left:-4px}
+#cut::after{right:-4px}
+.profile-top,.profile-slider,.profile-baseline{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.profile-top{margin-top:12px;font-weight:750;font-size:15px}
+.lat,#range,.profile-tick{font-family:Plex,monospace}
+.lat{font-size:14px;color:var(--accent);white-space:nowrap}
+.profile-slider,.profile-baseline,#section-note{font-size:12px;color:var(--mute)}
+#latitude{flex:1;min-width:0;cursor:pointer;height:36px;margin:0;accent-color:var(--accent)}
+#latitude:focus-visible{outline:2px solid var(--accent)}
+.profile-chart{position:relative;margin-top:5px}
+#transect{width:100%;height:100px;display:block;overflow:visible}
+.profile-tick{position:absolute;right:0;transform:translateY(-50%);background:#faf7eeed;color:#29433b;font-size:10px;padding:0 3px}
+.profile-tick.top{top:5.3%}
+.profile-tick.mid{top:47%}
+.profile-tick.zero{top:88.6%}
+#range{color:var(--green);font-size:14px;font-weight:600}
+#section-note{margin-top:9px;text-wrap:pretty}
+#region-nav{font-family:Fraunces,serif;font-size:23px;font-weight:530;letter-spacing:-.045em;margin:0 0 8px}
+#region-links button{display:grid;grid-template-columns:1fr 21px;gap:4px 8px;align-items:center;width:100%;text-align:left;padding:15px 0;border-top:var(--border)}
+#region-links button:last-child{border-bottom:var(--border)}
+#region-links strong{font-weight:750;letter-spacing:-.03em;font-size:16px}
+#region-links i{font-size:21px;font-style:normal;grid-area:1 / 2 / 3 / 3}
+#region-links span{font-size:12px;font-weight:500;color:var(--mute)}
+#region-links [aria-current]{color:var(--accent)}
+#region-tour p{font-size:14px;color:var(--mute);margin:18px 0 0}
+#region-tour .credits,#region-source{font-size:12px}
+#region-source{display:inline-block;padding:6px 0}
+@media(max-width:760px){
+  #region .modal-head{padding:11px 14px}
+  .region-body{display:block;padding:12px 14px 16px}
+  #region-kicker{font-size:10px}
+  #region-tour{margin-top:16px}
+  #region-nav{font-size:20px}
+  #region-links button{padding:10px 0}
+  #transect{height:76px}
+  .profile-top{font-size:14px}
+  #range,.lat{font-size:12px}
+}
