@@ -91,6 +91,37 @@ if(hasOC) {
     link(c.pin.slice(0,10),'https://github.com/william-wei-zhu/opencities/tree/'+c.pin)+'. '+
     'La comprobación local de archivos y la aplicación de prueba pasaron. '+
     link('Inventario y SHA-256 del parche','opencities.json')+'.','')
+  if(existsSync(join(folder,'engine.json'))) {
+    const e=read('engine')
+    assert.equal(e.patchReceiptSha256,digest(readFileSync(join(folder,'opencities.json'))))
+    out.push('### Prueba con el motor de OpenCities','',
+      'El motor local ubicó las cinco obras y descargó sus cinco modelos de detalle. '+
+      'Esta prueba usa la cámara libre y las chinchetas de recorrido. '+
+      'El modo de avatar requiere recursos externos y queda pendiente. '+
+      link('Ubicaciones, identificadores y capturas','engine.json')+'.','')
+    for(const stop of area.stops) {
+      const file='opencities-'+stop.id+'.jpg'
+      assert.equal(e.captures[file],digest(readFileSync(join(folder,file))))
+      out.push(picture('OpenCities · '+stop.name,file),'')
+    }
+    out.push('Mapa de '+link('OpenCities','https://opencities.dev')+', © '+
+      link('OpenStreetMap contributors','https://www.openstreetmap.org/copyright')+' bajo ODbL 1.0. '+
+      'Relieve de Mapzen Terrain Tiles e INEGI. Texturas de ambientCG bajo CC0 en el motor de referencia. '+
+      link('Créditos del motor','https://github.com/william-wei-zhu/opencities/blob/'+c.pin+'/ATTRIBUTION.md')+'.','')
+  }
+  if(existsSync(join(folder,'speed.json'))) {
+    const d=read('speed'), m=d.diagnostic
+    assert.equal(d.patchReceiptSha256,digest(readFileSync(join(folder,'opencities.json'))))
+    out.push('El '+link('diagnóstico SIZES de OpenCities','speed.json')+
+      ' registró '+m['opens ms']+' ms de apertura, '+m['longest freeze ms']+' ms de pausa máxima, '+
+      m['shapes MB']+' MB de geometría, '+m['page MB']+' MB de memoria de página y '+
+      m['data to open MB']+' MB de datos iniciales. '+
+      (d.exceeded.length?'**Se excedieron los límites de '+d.exceeded.map(k=>({
+        'opens ms':'apertura','longest freeze ms':'pausa','shapes MB':'geometría',
+        'page MB':'memoria de página','data to open MB':'datos iniciales'
+      })[k]).join(', ')+'.** ':'')+
+      'Se usó renderizado por software y CPU ralentizada 4×. Se requiere una prueba completa con aceleración gráfica.','')
+  }
 } else out.push('La clasificación regional requiere una decisión del proyecto OpenCities antes de preparar un parche.','')
 if(existsSync(join(folder,'compatibility.md')))out.push(link('Resultados y límites de la verificación externa','compatibility.md')+'.','')
 out.push('El '+link('borrador de registro para México 3D','../../contributions/mexico-3d/baja-'+id+'.draft.json')+

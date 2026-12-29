@@ -1,6 +1,9 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { root, digest, json, sortedAreas } from '../pipeline/data.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { terrainMask } from '../pipeline/opencities.mjs'
+import { terrainMask, keepTrees, modelGround } from '../pipeline/opencities.mjs'
 
 test('drape roads over an inland heightfield even without a coastline',()=>{
   const scene={land:[],hills:{half:3360}}
@@ -17,3 +20,38 @@ test('keep the natural shore and never fill an unresolved coastline with land',(
   assert.equal(scene.inland,undefined)
   assert.throws(()=>terrainMask({land:[],hills:{}},120,true),/shoreline/)
 })
+
+test('ground a model in a delta-encoded grid and leave the source unchanged',()=>{
+  const hills={across:3,half:4,low:-2,steps:[0,10,10,10,10,10,10,10,10]}
+  const area={center:[-117,32],stops:[{at:[-117,32],pad:[0,0,2,2,0]}]}
+  const raw=structuredClone(hills)
+  assert.deepEqual(modelGround(hills,area).steps,[40,0,0,0,0,0,0,0,0])
+  assert.deepEqual(hills,raw)
+})
+
+test('remove synthetic crowns from foundations while preserving mapped points',()=>{
+  const area={center:[-117,32],stops:[{at:[-117,32],pad:[0,0,8,9,0]}]}
+  const bytes=Buffer.from(Int16Array.from([1,1,64, -2,4,36, 80,-40,66]).buffer)
+  const filtered=keepTrees(bytes,[[99,-2,4,false]],area)
+  assert.deepEqual(filtered,bytes.subarray(6))
+})
+
+for (const a of sortedAreas()) {
+  const dir=join(root,'review',a.id)
+  if (!existsSync(join(dir,'engine.json'))) continue
+  test(a.id+' native terrain, five locations and detailed models share one patch',()=>{
+    const patch=join(dir,'opencities.json')
+    const engine=json(join(dir,'engine.json'))
+    assert.equal(engine.patchReceiptSha256,digest(readFileSync(patch)))
+    const speed=join(dir,'speed.json')
+    if(existsSync(speed))assert.equal(json(speed).patchReceiptSha256,engine.patchReceiptSha256)
+    assert.ok(engine.mapLayers.roads && engine.mapLayers.land)
+    assert.deepEqual(engine.sights.map(s=>s.id),a.stops.map(s=>s.osm))
+    assert.ok(engine.sights.every(s=>s.centerDifferenceM<150))
+    for (const s of a.stops) {
+      assert.ok(engine.nearResponses.some(n=>[s.id+'.bin',s.id+'-small.bin'].includes(n)))
+      const file='opencities-'+s.id+'.jpg'
+      assert.equal(digest(readFileSync(join(dir,file))),engine.captures[file])
+    }
+  })
+}

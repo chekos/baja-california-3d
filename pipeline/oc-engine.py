@@ -87,6 +87,15 @@ def run():
                         patchReceiptSha256=signature(ROOT/'review'/args.area/'opencities.json'))
             b.close()
         output = (ROOT/'review'/args.area if args.record else folder) / 'engine.json'
+        captures={}
+        for stop in area['stops']:
+            photo=folder/(stop['id']+'.jpg')
+            name='opencities-'+stop['id']+'.jpg'
+            if args.record:
+                (output.parent/name).write_bytes(photo.read_bytes())
+                captures[name]=signature(photo)
+        if args.record:
+            report['captures']=captures
         output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         print('5/5 targets',sorted(details))
     finally:

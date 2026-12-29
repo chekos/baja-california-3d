@@ -8,8 +8,8 @@
     "floors": 28069,
     "guessed": 1288,
     "sections": 18,
-    "bridges": 465,
-    "trees": 5498,
+    "bridges": 464,
+    "trees": 5497,
     "mappedTrees": 2938
   },
   "ground": {
@@ -19,11 +19,11 @@
     "green": 625,
     "water": 26
   },
-  "graphicsBytes": 56558742,
+  "graphicsBytes": 56533606,
   "graphicsLimit": 250000000,
-  "openingBytes": 1258038,
-  "patchBytes": 4762175,
-  "sha256": "6c4f9f54e58d128d9ee50b95ea979eee8f81ece9d7aaacd2e0f362229f051421",
+  "openingBytes": 1257244,
+  "patchBytes": 4762005,
+  "sha256": "b59847d10b7f359c636351901c7f968e5b0250239605bd896f7ee4eade73215a",
   "files": [
     "places/mx/tijuana/LESSONS.md",
     "places/mx/tijuana/SOURCES.md",

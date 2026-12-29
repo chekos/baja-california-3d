@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import assert from 'node:assert/strict'
+import { terrain, rad } from '../app/map.mjs'
 import { digest, project, relief, root, save, sortedAreas, source, validate, versions } from './data.mjs'
 
 const oc = join(root, 'work/oc')
@@ -20,6 +21,44 @@ export function terrainMask(scene,half,coastal) {
   const edge=2*half
   scene.inland=true
   scene.land=[[-edge,-edge, edge,-edge, edge,edge, -edge,edge]]
+}
+
+// The open map engine expects decimetre deltas. Grade only the documented
+// model foundations, exactly as in the independent viewer. Preserve the DEM.
+export function modelGround(hills,area) {
+  const { field }=terrain({hills},area)
+  let level=Math.round(hills.low*10)
+  const steps=Array.from(field,y=>{
+    const next=Math.round(y*10),d=next-level
+    level=next
+    return d
+  })
+  return {...hills,steps}
+}
+
+// Generated tree symbols must stay off the modeled foundations. Keep every
+// mapped OSM position, including the trees of the CECUT and Altamira plazas.
+export function keepTrees(raw,points,area) {
+  const { to }=project(area.center)
+  const known=new Set(points.map(([,x,y])=>x+'/'+y))
+  const checks=area.stops.filter(s=>s.pad).map(stop=>{
+    const [east,north]=to(stop.at)
+    const [dx,dz,w,d,angle]=stop.pad,c=Math.cos(rad(angle)),s=Math.sin(rad(angle))
+    return (x,y)=>{
+      const a=x/2-east-dx,b=north-y/2-dz
+      return Math.abs(c*a-s*b)<w&&Math.abs(s*a+c*b)<d
+    }
+  })
+  const out=Buffer.alloc(raw.length)
+  let i=0
+  assert.equal(raw.length%6,0)
+  for(let j=0;j<raw.length;j+=6) {
+    const x=raw.readInt16LE(j),y=raw.readInt16LE(j+2)
+    if(!known.has(x+'/'+y)&&checks.some(on=>on(x,y))) continue
+    raw.copy(out,i,j,j+6)
+    i+=6
+  }
+  return out.subarray(0,i)
 }
 
 export async function exportPlace(area, input, models) {
@@ -54,9 +93,11 @@ export async function exportPlace(area, input, models) {
   }
   const id = 'mx/' + area.id
   const center = flip(area.center), reach = area.reach
-  const { scene, half, trees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills,
+  const { scene, half, trees:rawTrees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills:modelGround(hills,area),
     most: Math.min(44200, Math.max(26000, map.buildings.length)), looked: area.stops.map(s => flip(s.at)) })
   terrainMask(scene,half,area.coast)
+  const trees=keepTrees(rawTrees,features.trees??[],area)
+  counts.trees=trees.length/6
   const out = join(root, 'work/exports/opencities')
   mkdirSync(out, { recursive: true })
   const staging = mkdtempSync(join(out, area.id + '-'))
@@ -91,6 +132,8 @@ export async function exportPlace(area, input, models) {
     'Model dimensions are visual estimates unless the reference documents a height. Recorded OSM heights may also be estimates.',
     'Terrain adapted from Mapzen Terrain Tiles via AWS. Fuente: INEGI, Relieve continental, 2016.',
     'USGS 3DEP, GMTED2010 and SRTM, NOAA ETOPO1. Terrain was resampled independently of INEGI.',
+    'The display grid levels the foundations of authored models and blends into the original samples over two cells.',
+    'OSM tree points remain. Generated tree symbols are excluded from the modeled foundations.',
     '', '## Landmark references', '']
   for (const s of area.stops) {
     sources.push('### ' + s.name, '', ...(s.notes ? [s.notes, ''] : []), ...s.sources.map(u => '- ' + u + ' (checked ' + area.checked + ')'), '')

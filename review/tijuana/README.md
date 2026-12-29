@@ -114,6 +114,26 @@ Se recorrieron las cinco paradas en ambos tamaños, además de probar el mapa si
 
 El parche de OpenCities se genera con `npm run opencities -- tijuana` sobre la revisión [1fa64e24ff](https://github.com/william-wei-zhu/opencities/tree/1fa64e24ff311b095699b372ec57b5050f212b74). La comprobación local de archivos y la aplicación de prueba pasaron. [Inventario y SHA-256 del parche](opencities.json).
 
+### Prueba con el motor de OpenCities
+
+El motor local ubicó las cinco obras y descargó sus cinco modelos de detalle. Esta prueba usa la cámara libre y las chinchetas de recorrido. El modo de avatar requiere recursos externos y queda pendiente. [Ubicaciones, identificadores y capturas](engine.json).
+
+![OpenCities · La Bola del CECUT](opencities-cecut.jpg)
+
+![OpenCities · Casa de la Cultura](opencities-casa-de-la-cultura.jpg)
+
+![OpenCities · Torre de Agua Caliente](opencities-torre-agua-caliente.jpg)
+
+![OpenCities · Las Torres de Agua Caliente](opencities-las-torres.jpg)
+
+![OpenCities · Estadio Caliente](opencities-estadio-caliente.jpg)
+
+Mapa de [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL 1.0. Relieve de Mapzen Terrain Tiles e INEGI. Texturas de ambientCG bajo CC0 en el motor de referencia. [Créditos del motor](https://github.com/william-wei-zhu/opencities/blob/1fa64e24ff311b095699b372ec57b5050f212b74/ATTRIBUTION.md).
+
+El [diagnóstico SIZES de OpenCities](speed.json) registró 1101 ms de apertura, 223 ms de pausa máxima, 60 MB de geometría, 66 MB de memoria de página y 0.96 MB de datos iniciales. **Se excedieron los límites de pausa.** Se usó renderizado por software y CPU ralentizada 4×. Se requiere una prueba completa con aceleración gráfica.
+
+[Resultados y límites de la verificación externa](compatibility.md).
+
 El [borrador de registro para México 3D](../../contributions/mexico-3d/baja-tijuana.draft.json) reserva la dirección del visor hasta que se apruebe el alojamiento. Solo se empaquetan como monumentos para ese proyecto las obras con altura acreditada.
 
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. Mapzen Terrain Tiles, INEGI, USGS y NOAA. [Fuentes y condiciones de uso](../../NOTICES.md).
