@@ -1,0 +1,363 @@
+{
+  "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+  "chromium": "158.0.8127.0",
+  "screens": {
+    "tijuana": [
+      {
+        "size": [
+          320,
+          568
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 308.859375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 308.859375
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 535.328125
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 535.328125
+        },
+        "markers": 5
+      }
+    ],
+    "mexicali": [
+      {
+        "size": [
+          320,
+          568
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 325.859375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 325.859375
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": true,
+          "stageHeight": 346
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": true,
+          "stageHeight": 346
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "markers": 5
+      }
+    ],
+    "ensenada": [
+      {
+        "size": [
+          320,
+          568
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 308.859375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 308.859375
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "markers": 5
+      }
+    ],
+    "playas-de-rosarito": [
+      {
+        "size": [
+          320,
+          568
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 291.859375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 291.859375
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 535.328125
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 535.328125
+        },
+        "markers": 5
+      }
+    ],
+    "valle-de-guadalupe": [
+      {
+        "size": [
+          320,
+          568
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 308.859375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 308.859375
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": true,
+          "stageHeight": 346
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": true,
+          "stageHeight": 346
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 555.4375
+        },
+        "markers": 5
+      }
+    ]
+  },
+  "switches": [
+    "mexicali",
+    "ensenada",
+    "playas-de-rosarito",
+    "valle-de-guadalupe",
+    "tijuana"
+  ]
+}

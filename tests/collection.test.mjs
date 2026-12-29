@@ -57,3 +57,43 @@ test('Native time trials record every sample and threshold crossing',()=>{
     }
   }
 })
+
+test('One portable file covers all tours, transitions, selected accessibility checks and the regional profile',()=>{
+  const r=read('browser'), layout=read('layouts'), profile=read('profile')
+  assert.equal(hash(join(folder,'layouts.json')),r.layoutsSha256)
+  assert.equal(hash(join(folder,'profile.json')),r.regionalSha256)
+  assert.equal(r.sha256,layout.sha256)
+  assert.equal(r.sha256,profile.offlineSHA256)
+  assert.equal(profile.mapSHA256,hash(join(root,'sources/norte/norte.svg')))
+  assert.deepEqual(layout.switches,[...places.slice(1),places[0]].map(a=>a.id))
+  assert.deepEqual(Object.keys(r.reports),places.map(a=>a.id))
+  for(const key of ['desktop','phone']) {
+    assert.equal(profile[key].sha256,hash(join(folder,profile[key].screenshot)))
+    assert.equal(profile[key].axe21AA,'passed')
+    assert.equal(profile[key].route,places.at(-1).id)
+    assert.equal(profile[key].samples.length,5)
+    assert.equal(profile[key].samples[1].row,profile[key].samples[0].row-1)
+  }
+  let markers=0
+  for(const a of places) {
+    const data=r.reports[a.id]
+    assert.equal(data.offline.sha256,r.sha256)
+    assert.equal(data.offline.phoneAnimatedStops,a.stops.length)
+    assert.equal(data.offline.networking,'disabled')
+    assert.equal(data.noWebGL,'passed forced 2D')
+    assert.equal(hash(join(root,'review',a.id,'assets.json')),data.resourceSha256['data/'+a.id+'/receipt.json'])
+    for(const profile of [data.phone,data.desktop]) {
+      assert.deepEqual(profile.stops.map(s=>s.stop),a.stops.map(s=>s.id))
+      assert.equal(profile.axe21AA.length,3)
+      assert.deepEqual(profile.runtimeErrors,[])
+      assert.ok(profile.stops.every(s=>s.geometryBytes<250e6&&s.heapBytes<150e6))
+    }
+    assert.equal(layout.screens[a.id].length,4)
+    for(const screen of layout.screens[a.id]) {
+      assert.deepEqual([...screen.tour.fail,...screen.map.fail],[])
+      assert.equal(screen.markers,a.stops.length)
+      markers+=screen.markers
+    }
+  }
+  assert.equal(markers,r.markerTaps)
+})

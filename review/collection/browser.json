@@ -1,0 +1,980 @@
+{
+  "file": "Baja California 3D.html",
+  "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+  "bytes": 14677340,
+  "layoutsSha256": "98509eb9d812810a39aea73ab345a8d6bf77f729815a78e2080a6560c14f532b",
+  "markerTaps": 100,
+  "regionalSha256": "eda7a4b42989f456877f7c2b998f3284d383a980a0375c315ce65dd1b61f6ef0",
+  "reports": {
+    "tijuana": {
+      "area": "tijuana",
+      "engine": "Chromium 158.0.8127.0 · SwiftShader",
+      "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+      "resourceSha256": {
+        "index.html": "72d57ade9da6c43dd6641ffdb7b1ae8d2b59e126dc2dc166e8c3794058fb4a2b",
+        "atlas.js": "b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112",
+        "atlas.css": "75298bd44d5103e7ef21430badd411e932ffb41ed8f3fbfa62b20e6c20d47d1b",
+        "catalog.json": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+        "data/tijuana/receipt.json": "a6242aae93f90ea89bf577cd5ec54364d08f7ef372befa14be99d03ed05aa069"
+      },
+      "desktop": {
+        "viewport": [
+          1360,
+          860
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 1090,
+          "sceneReadyMs": 2607,
+          "decodedMapMs": 193,
+          "longestStartupTaskMs": 551,
+          "responseBodyBytes": 2970781
+        },
+        "stops": [
+          {
+            "stop": "cecut",
+            "triangles": 248910,
+            "draws": 73,
+            "geometryBytes": 39211557,
+            "modelBytes": 1607064,
+            "heapBytes": 56728756,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "casa-de-la-cultura",
+            "triangles": 219913,
+            "draws": 44,
+            "geometryBytes": 39787693,
+            "modelBytes": 2191684,
+            "heapBytes": 57888870,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "torre-agua-caliente",
+            "triangles": 220109,
+            "draws": 47,
+            "geometryBytes": 40353133,
+            "modelBytes": 2765600,
+            "heapBytes": 58845629,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "las-torres",
+            "triangles": 186859,
+            "draws": 48,
+            "geometryBytes": 40967869,
+            "modelBytes": 3388764,
+            "heapBytes": 59852694,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "estadio-caliente",
+            "triangles": 156590,
+            "draws": 47,
+            "geometryBytes": 41355237,
+            "modelBytes": 3785436,
+            "heapBytes": 60765663,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "phone": {
+        "viewport": [
+          390,
+          844
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 755,
+          "sceneReadyMs": 1071,
+          "decodedMapMs": 156,
+          "longestStartupTaskMs": 425,
+          "responseBodyBytes": 2970781
+        },
+        "stops": [
+          {
+            "stop": "cecut",
+            "triangles": 237822,
+            "draws": 71,
+            "geometryBytes": 39211557,
+            "modelBytes": 1607064,
+            "heapBytes": 56713300,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              535
+            ]
+          },
+          {
+            "stop": "casa-de-la-cultura",
+            "triangles": 215404,
+            "draws": 42,
+            "geometryBytes": 39787693,
+            "modelBytes": 2191684,
+            "heapBytes": 57926638,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "torre-agua-caliente",
+            "triangles": 218873,
+            "draws": 46,
+            "geometryBytes": 40353133,
+            "modelBytes": 2765600,
+            "heapBytes": 58909525,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "las-torres",
+            "triangles": 183919,
+            "draws": 46,
+            "geometryBytes": 40967869,
+            "modelBytes": 3388764,
+            "heapBytes": 59902742,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "estadio-caliente",
+            "triangles": 153943,
+            "draws": 44,
+            "geometryBytes": 41355237,
+            "modelBytes": 3785436,
+            "heapBytes": 60764743,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "noWebGL": "passed forced 2D",
+      "phoneMapTargetsTapped": 5,
+      "offline": {
+        "bytes": 14677340,
+        "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+        "phoneAnimatedStops": 5,
+        "networking": "disabled"
+      }
+    },
+    "mexicali": {
+      "area": "mexicali",
+      "engine": "Chromium 158.0.8127.0 · SwiftShader",
+      "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+      "resourceSha256": {
+        "index.html": "72d57ade9da6c43dd6641ffdb7b1ae8d2b59e126dc2dc166e8c3794058fb4a2b",
+        "atlas.js": "b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112",
+        "atlas.css": "75298bd44d5103e7ef21430badd411e932ffb41ed8f3fbfa62b20e6c20d47d1b",
+        "catalog.json": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+        "data/mexicali/receipt.json": "d8db47451724cbd11542ff8dffb3d294455b923db9e77e9ed04ce2e7429dc693"
+      },
+      "desktop": {
+        "viewport": [
+          1360,
+          860
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 1104,
+          "sceneReadyMs": 2398,
+          "decodedMapMs": 134,
+          "longestStartupTaskMs": 618,
+          "responseBodyBytes": 2519169
+        },
+        "stops": [
+          {
+            "stop": "arco",
+            "triangles": 137196,
+            "draws": 31,
+            "geometryBytes": 18654191,
+            "modelBytes": 2057692,
+            "heapBytes": 32078265,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "catedral",
+            "triangles": 110383,
+            "draws": 46,
+            "geometryBytes": 19068115,
+            "modelBytes": 2482740,
+            "heapBytes": 33202751,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "cuauhtemoc",
+            "triangles": 125609,
+            "draws": 25,
+            "geometryBytes": 20254187,
+            "modelBytes": 3678228,
+            "heapBytes": 34615369,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "rectoria",
+            "triangles": 135368,
+            "draws": 35,
+            "geometryBytes": 21146331,
+            "modelBytes": 4578868,
+            "heapBytes": 35836864,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "calafia",
+            "triangles": 187302,
+            "draws": 43,
+            "geometryBytes": 22505035,
+            "modelBytes": 5946964,
+            "heapBytes": 37577157,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "phone": {
+        "viewport": [
+          390,
+          844
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 528,
+          "sceneReadyMs": 712,
+          "decodedMapMs": 143,
+          "longestStartupTaskMs": 276,
+          "responseBodyBytes": 2519169
+        },
+        "stops": [
+          {
+            "stop": "arco",
+            "triangles": 137196,
+            "draws": 31,
+            "geometryBytes": 18654191,
+            "modelBytes": 2057692,
+            "heapBytes": 32089301,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "catedral",
+            "triangles": 105718,
+            "draws": 36,
+            "geometryBytes": 19068115,
+            "modelBytes": 2482740,
+            "heapBytes": 33128539,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "cuauhtemoc",
+            "triangles": 124887,
+            "draws": 24,
+            "geometryBytes": 20254187,
+            "modelBytes": 3678228,
+            "heapBytes": 34632609,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "rectoria",
+            "triangles": 130084,
+            "draws": 33,
+            "geometryBytes": 21146331,
+            "modelBytes": 4578868,
+            "heapBytes": 35857832,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "calafia",
+            "triangles": 182827,
+            "draws": 40,
+            "geometryBytes": 22505035,
+            "modelBytes": 5946964,
+            "heapBytes": 37572521,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "noWebGL": "passed forced 2D",
+      "phoneMapTargetsTapped": 5,
+      "offline": {
+        "bytes": 14677340,
+        "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+        "phoneAnimatedStops": 5,
+        "networking": "disabled"
+      }
+    },
+    "ensenada": {
+      "area": "ensenada",
+      "engine": "Chromium 158.0.8127.0 · SwiftShader",
+      "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+      "resourceSha256": {
+        "index.html": "72d57ade9da6c43dd6641ffdb7b1ae8d2b59e126dc2dc166e8c3794058fb4a2b",
+        "atlas.js": "b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112",
+        "atlas.css": "75298bd44d5103e7ef21430badd411e932ffb41ed8f3fbfa62b20e6c20d47d1b",
+        "catalog.json": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+        "data/ensenada/receipt.json": "40ca539126759472ea7ce00270372eb4d4bd0e3fec42a973df208fc170bac7e5"
+      },
+      "desktop": {
+        "viewport": [
+          1360,
+          860
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 855,
+          "sceneReadyMs": 1006,
+          "decodedMapMs": 161,
+          "longestStartupTaskMs": 452,
+          "responseBodyBytes": 2294047
+        },
+        "stops": [
+          {
+            "stop": "riviera",
+            "triangles": 148540,
+            "draws": 59,
+            "geometryBytes": 14155339,
+            "modelBytes": 1395920,
+            "heapBytes": 27254018,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "caracol",
+            "triangles": 142438,
+            "draws": 63,
+            "geometryBytes": 14795091,
+            "modelBytes": 2046036,
+            "heapBytes": 28371789,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "asta",
+            "triangles": 125850,
+            "draws": 36,
+            "geometryBytes": 14999395,
+            "modelBytes": 2257876,
+            "heapBytes": 29032779,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "mercado",
+            "triangles": 143113,
+            "draws": 51,
+            "geometryBytes": 15489019,
+            "modelBytes": 2760576,
+            "heapBytes": 29974398,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "aduana",
+            "triangles": 130764,
+            "draws": 39,
+            "geometryBytes": 15871243,
+            "modelBytes": 3153136,
+            "heapBytes": 30789649,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "phone": {
+        "viewport": [
+          390,
+          844
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 456,
+          "sceneReadyMs": 697,
+          "decodedMapMs": 151,
+          "longestStartupTaskMs": 188,
+          "responseBodyBytes": 2294047
+        },
+        "stops": [
+          {
+            "stop": "riviera",
+            "triangles": 142629,
+            "draws": 54,
+            "geometryBytes": 14155339,
+            "modelBytes": 1395920,
+            "heapBytes": 27271338,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "caracol",
+            "triangles": 140450,
+            "draws": 61,
+            "geometryBytes": 14795091,
+            "modelBytes": 2046036,
+            "heapBytes": 28399457,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "asta",
+            "triangles": 126123,
+            "draws": 36,
+            "geometryBytes": 14999395,
+            "modelBytes": 2257876,
+            "heapBytes": 29052135,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "mercado",
+            "triangles": 141228,
+            "draws": 49,
+            "geometryBytes": 15489019,
+            "modelBytes": 2760576,
+            "heapBytes": 30004350,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "aduana",
+            "triangles": 129869,
+            "draws": 38,
+            "geometryBytes": 15871243,
+            "modelBytes": 3153136,
+            "heapBytes": 30817849,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "noWebGL": "passed forced 2D",
+      "phoneMapTargetsTapped": 5,
+      "offline": {
+        "bytes": 14677340,
+        "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+        "phoneAnimatedStops": 5,
+        "networking": "disabled"
+      }
+    },
+    "playas-de-rosarito": {
+      "area": "playas-de-rosarito",
+      "engine": "Chromium 158.0.8127.0 · SwiftShader",
+      "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+      "resourceSha256": {
+        "index.html": "72d57ade9da6c43dd6641ffdb7b1ae8d2b59e126dc2dc166e8c3794058fb4a2b",
+        "atlas.js": "b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112",
+        "atlas.css": "75298bd44d5103e7ef21430badd411e932ffb41ed8f3fbfa62b20e6c20d47d1b",
+        "catalog.json": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+        "data/playas-de-rosarito/receipt.json": "8951b66993436a522dcefbf86b2a5f6c8662f0e8998c933623449e2151aa23a2"
+      },
+      "desktop": {
+        "viewport": [
+          1360,
+          860
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 697,
+          "sceneReadyMs": 774,
+          "decodedMapMs": 129,
+          "longestStartupTaskMs": 338,
+          "responseBodyBytes": 1804757
+        },
+        "stops": [
+          {
+            "stop": "hotel",
+            "triangles": 149995,
+            "draws": 46,
+            "geometryBytes": 7730252,
+            "modelBytes": 2028528,
+            "heapBytes": 17473212,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "mercado",
+            "triangles": 154138,
+            "draws": 35,
+            "geometryBytes": 9096148,
+            "modelBytes": 3407576,
+            "heapBytes": 19469374,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "parque",
+            "triangles": 122448,
+            "draws": 37,
+            "geometryBytes": 9554668,
+            "modelBytes": 3880112,
+            "heapBytes": 20439201,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "palacio",
+            "triangles": 140335,
+            "draws": 44,
+            "geometryBytes": 10324868,
+            "modelBytes": 4662520,
+            "heapBytes": 21805842,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "acuatico",
+            "triangles": 134604,
+            "draws": 36,
+            "geometryBytes": 11193324,
+            "modelBytes": 5544068,
+            "heapBytes": 23095275,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "phone": {
+        "viewport": [
+          390,
+          844
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 335,
+          "sceneReadyMs": 378,
+          "decodedMapMs": 113,
+          "longestStartupTaskMs": 184,
+          "responseBodyBytes": 1804757
+        },
+        "stops": [
+          {
+            "stop": "hotel",
+            "triangles": 149995,
+            "draws": 46,
+            "geometryBytes": 7730252,
+            "modelBytes": 2028528,
+            "heapBytes": 17516256,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              535
+            ]
+          },
+          {
+            "stop": "mercado",
+            "triangles": 154138,
+            "draws": 35,
+            "geometryBytes": 9096148,
+            "modelBytes": 3407576,
+            "heapBytes": 19526110,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "parque",
+            "triangles": 124500,
+            "draws": 39,
+            "geometryBytes": 9554668,
+            "modelBytes": 3880112,
+            "heapBytes": 20496153,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              527
+            ]
+          },
+          {
+            "stop": "palacio",
+            "triangles": 138290,
+            "draws": 42,
+            "geometryBytes": 10324868,
+            "modelBytes": 4662520,
+            "heapBytes": 21787602,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "acuatico",
+            "triangles": 134604,
+            "draws": 36,
+            "geometryBytes": 11193324,
+            "modelBytes": 5544068,
+            "heapBytes": 23136615,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": []
+      },
+      "noWebGL": "passed forced 2D",
+      "phoneMapTargetsTapped": 5,
+      "offline": {
+        "bytes": 14677340,
+        "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+        "phoneAnimatedStops": 5,
+        "networking": "disabled"
+      }
+    },
+    "valle-de-guadalupe": {
+      "area": "valle-de-guadalupe",
+      "engine": "Chromium 158.0.8127.0 · SwiftShader",
+      "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+      "resourceSha256": {
+        "index.html": "72d57ade9da6c43dd6641ffdb7b1ae8d2b59e126dc2dc166e8c3794058fb4a2b",
+        "atlas.js": "b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112",
+        "atlas.css": "75298bd44d5103e7ef21430badd411e932ffb41ed8f3fbfa62b20e6c20d47d1b",
+        "catalog.json": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+        "data/valle-de-guadalupe/receipt.json": "83069ea902b07c2bc40620f78b40a79d8ccc4386cbfe9291ef9b562c88005475"
+      },
+      "desktop": {
+        "viewport": [
+          1360,
+          860
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 1275,
+          "sceneReadyMs": 1312,
+          "decodedMapMs": 148,
+          "longestStartupTaskMs": 843,
+          "responseBodyBytes": 1690239
+        },
+        "stops": [
+          {
+            "stop": "museo",
+            "triangles": 382028,
+            "draws": 29,
+            "geometryBytes": 13290253,
+            "modelBytes": 976008,
+            "heapBytes": 23304071,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "liceaga",
+            "triangles": 384054,
+            "draws": 30,
+            "geometryBytes": 13740521,
+            "modelBytes": 1437544,
+            "heapBytes": 24437218,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "porvenir",
+            "triangles": 379764,
+            "draws": 21,
+            "geometryBytes": 13921941,
+            "modelBytes": 1625624,
+            "heapBytes": 24844238,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "ruso",
+            "triangles": 380359,
+            "draws": 42,
+            "geometryBytes": 14063253,
+            "modelBytes": 1775388,
+            "heapBytes": 25347758,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          },
+          {
+            "stop": "cetto",
+            "triangles": 387848,
+            "draws": 27,
+            "geometryBytes": 14833173,
+            "modelBytes": 2555656,
+            "heapBytes": 26534739,
+            "textureCount": 5,
+            "backingCanvas": [
+              966,
+              784
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": [],
+        "inspection": {
+          "layer": "Viñedo",
+          "way": "w714943108",
+          "href": "https://www.openstreetmap.org/way/714943108"
+        }
+      },
+      "phone": {
+        "viewport": [
+          390,
+          844
+        ],
+        "startup": {
+          "firstRenderSubmissionMs": 427,
+          "sceneReadyMs": 475,
+          "decodedMapMs": 118,
+          "longestStartupTaskMs": 190,
+          "responseBodyBytes": 1690239
+        },
+        "stops": [
+          {
+            "stop": "museo",
+            "triangles": 377754,
+            "draws": 28,
+            "geometryBytes": 13290253,
+            "modelBytes": 976008,
+            "heapBytes": 23436979,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "liceaga",
+            "triangles": 384054,
+            "draws": 30,
+            "geometryBytes": 13740521,
+            "modelBytes": 1437544,
+            "heapBytes": 24519206,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "porvenir",
+            "triangles": 380492,
+            "draws": 22,
+            "geometryBytes": 13921941,
+            "modelBytes": 1625624,
+            "heapBytes": 24981642,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "ruso",
+            "triangles": 380883,
+            "draws": 47,
+            "geometryBytes": 14063253,
+            "modelBytes": 1775388,
+            "heapBytes": 25432874,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          },
+          {
+            "stop": "cetto",
+            "triangles": 387848,
+            "draws": 27,
+            "geometryBytes": 14833173,
+            "modelBytes": 2555656,
+            "heapBytes": 26570899,
+            "textureCount": 5,
+            "backingCanvas": [
+              390,
+              555
+            ]
+          }
+        ],
+        "axe21AA": [
+          "tour",
+          "map with height classification",
+          "credits"
+        ],
+        "runtimeErrors": [],
+        "inspection": {
+          "layer": "Viñedo",
+          "way": "w714943108",
+          "href": "https://www.openstreetmap.org/way/714943108"
+        }
+      },
+      "noWebGL": "passed forced 2D",
+      "phoneMapTargetsTapped": 5,
+      "offline": {
+        "bytes": 14677340,
+        "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+        "phoneAnimatedStops": 5,
+        "networking": "disabled"
+      }
+    }
+  }
+}
