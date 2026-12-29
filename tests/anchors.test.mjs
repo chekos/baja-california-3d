@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -6,7 +5,6 @@ import { root, json, sortedAreas, versions } from '../pipeline/data.mjs'
 
 for (const area of sortedAreas()) {
   const path = join(root, 'sources', area.id, 'anchors.json')
-  if (!existsSync(path)) continue
   test(area.id + ' anchors are tied to source versions', () => {
     const check = json(path)
     assert.equal(check.area, area.id)

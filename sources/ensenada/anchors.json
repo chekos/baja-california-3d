@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "area": "ensenada",
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
+  "stops": {
+    "riviera": [
+      "w706510983",
+      "w706511004",
+      "w706511005",
+      "w706511006"
+    ],
+    "caracol": [
+      "w1072389353"
+    ],
+    "asta": [
+      "n122124940"
+    ],
+    "mercado": [
+      "w393302887"
+    ],
+    "aduana": [
+      "w662505609"
+    ]
+  },
+  "objects": {
+    "n122124940": {
+      "version": 12,
+      "edited": "2026-07-21T18:21:21Z"
+    },
+    "w1072389353": {
+      "version": 3,
+      "edited": "2026-07-10T18:59:29Z"
+    },
+    "w393302887": {
+      "version": 1,
+      "edited": "2016-01-25T03:39:24Z"
+    },
+    "w662505609": {
+      "version": 1,
+      "edited": "2019-01-11T21:54:45Z"
+    },
+    "w706510983": {
+      "version": 2,
+      "edited": "2025-12-23T18:52:25Z"
+    },
+    "w706511004": {
+      "version": 2,
+      "edited": "2022-11-01T00:26:15Z"
+    },
+    "w706511005": {
+      "version": 2,
+      "edited": "2022-11-01T00:26:15Z"
+    },
+    "w706511006": {
+      "version": 2,
+      "edited": "2022-11-01T00:26:15Z"
+    }
+  }
+}
