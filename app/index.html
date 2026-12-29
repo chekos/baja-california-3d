@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f6ec">
+<title>Baja California 3D · Atlas independiente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%23173332'/%3E%3Ccircle cx='20' cy='10' r='5' fill='%23f59c68'/%3E%3Cpath d='M4 21L12 12L20 20H28M4 25H28' fill='none' stroke='%23fff3d8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./atlas.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11.9 11v5m0-9v.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m2.5 5 6-2 7 2 6-2v16l-6 2-7-2-6 2zm6-2v16m7 2V5"/></symbol>
+  <symbol id="i-levels" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-detail" viewBox="0 0 24 24"><path d="M5 5h14l3 5v9H2v-9l3-5zm4 14v-6h6v6M2 10h20M9 5l-1 5m7-5 1 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .35-1 1.67M12 17v.1"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12M3 7l9 5 9-5"/></symbol>
+</svg>
+<header>
+  <div class="wordmark">
+    <svg viewBox="0 0 42 33" aria-hidden="true" class="seal"><circle cx="27.5" cy="9" r="7" fill="#bc4a2e"/><path d="M1 24 13 9l11 14 7-7 10 10M2 29h38M5 24h14" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>
+    <span>Baja California <em>3D</em></span>
+  </div>
+  <label id="switcher"><span class="eyebrow" id="switch-title">Explorar</span>
+    <span class="select"><select id="places" aria-label="Elegir lugar"></select><svg class="icon"><use href="#i-down"/></svg></span>
+  </label>
+  <button id="help" class="iconbutton" title="Ayuda y teclado" aria-label="Ayuda y teclado"><svg class="icon"><use href="#i-help"/></svg></button>
+</header>
+<main>
+  <section id="panel" aria-label="Recorrido">
+    <div id="summary">
+      <div class="smallrow">
+        <span id="district" class="eyebrow"></span>
+        <button class="textbutton" id="sources">Fuentes <svg class="icon"><use href="#i-external"/></svg></button>
+      </div>
+      <h1 id="title" aria-live="polite">Baja California</h1>
+      <p id="story"></p>
+      <div class="meta" id="measure"></div>
+    </div>
+    <div class="nav">
+      <button id="back" title="Parada anterior" aria-label="Parada anterior" class="iconbutton"><svg class="icon reverse"><use href="#i-next"/></svg></button>
+      <button id="tour-open" class="iconbutton" aria-label="Todas las paradas"><svg class="icon"><use href="#i-list"/></svg></button>
+      <button id="next" class="primary">Siguiente parada <svg class="icon"><use href="#i-next"/></svg></button>
+    </div>
+    <nav id="tour" aria-label="Cinco paradas">
+      <div class="smallrow eyebrow"><span>Recorrido</span><span id="counter"></span></div>
+      <div id="tour-list"></div>
+    </nav>
+    <button id="scope"><svg class="icon"><use href="#i-info"/></svg><span id="scope-label">Datos de la zona</span></button>
+  </section>
+  <section id="stage" aria-label="Explorador geográfico">
+    <canvas id="world" tabindex="0" aria-label="Escena tridimensional. Usa las flechas para recorrer y los signos más y menos para ajustar el zoom." aria-describedby="instructions"></canvas>
+    <canvas id="flat" tabindex="0" hidden aria-label="Mapa de las cinco paradas. Usa las flechas y los signos más y menos." aria-describedby="instructions"></canvas>
+    <div id="switches" class="glass" aria-label="Vistas" role="group">
+      <button id="tour-mode" aria-pressed="true"><svg class="icon"><use href="#i-box"/></svg>3D</button>
+      <button id="map-mode" aria-pressed="false"><svg class="icon"><use href="#i-map"/></svg>Mapa</button>
+      <button id="data-mode" aria-pressed="false"><svg class="icon"><use href="#i-levels"/></svg>Alturas</button>
+    </div>
+    <button id="street" class="glass" hidden><svg class="icon"><use href="#i-detail"/></svg><span>Desde la plaza</span></button>
+    <div id="legend" class="glass" hidden></div>
+    <div id="tools">
+      <button id="north" class="glass iconbutton" title="Orientar al norte" aria-label="Orientar al norte">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g id="needle"><path d="m16 7 6 19-6-4-6 4Z" fill="currentColor"/><path d="M16 7v15l-6 4Z" fill="#be5434"/></g></svg>
+      </button>
+      <div class="glass group">
+        <button id="plus" class="iconbutton" title="Acercar" aria-label="Acercar"><svg class="icon"><use href="#i-plus"/></svg></button>
+        <button id="minus" class="iconbutton" title="Alejar" aria-label="Alejar"><svg class="icon"><use href="#i-minus"/></svg></button>
+        <button id="center" class="iconbutton" title="Volver al inicio de la vista" aria-label="Volver al inicio de la vista"><svg class="icon"><use href="#i-center"/></svg></button>
+      </div>
+    </div>
+    <button class="glass" id="overview" title="Vista general en 3D" aria-label="Vista general en 3D">
+      <canvas id="inset" width="300" height="200"></canvas><span>Vista general <svg class="icon"><use href="#i-external"/></svg></span>
+    </button>
+    <span id="position" class="glass"></span>
+    <div id="inspection" class="glass" hidden>
+      <strong id="kind"></strong>
+      <p id="property"></p>
+      <a id="way" target="_blank" rel="noopener noreferrer" hidden>Ver en OpenStreetMap</a>
+      <button class="iconbutton" id="unpick" aria-label="Cerrar ficha"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="status" role="status">Preparando el relieve…</div>
+    <div id="mapcredit">
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap · ODbL</a>
+      <button id="credits">INEGI · Mapzen</button>
+    </div>
+  </section>
+</main>
+<dialog id="details" aria-labelledby="details-head">
+  <div class="modal-head"><h2 id="details-head"></h2><button class="iconbutton" id="done" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div id="content"></div>
+</dialog>
+<div hidden id="instructions">Usa los botones de recorrido para cambiar de parada. Pulsa la interrogación para leer las instrucciones de navegación.</div>
+<noscript>Activa JavaScript para recorrer el atlas. El repositorio contiene las imágenes de cada parada.</noscript>
+<script defer src="./atlas.js"></script>
+</body>
+</html>

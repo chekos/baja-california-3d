@@ -1,0 +1,80 @@
+import { clamp,mapArtwork } from './map.mjs'
+
+// North-up overview and a usable tour on computers without WebGL 2.
+export function makeFlat({canvas,map,land,select,location,inspect}) {
+  const layers=[],ctx=canvas.getContext('2d',{willReadFrequently:true})
+  let origin=[0,0],zoomLevel=1,focus=0,shade=false,extent=map.reach,span=0,w=0,h=0
+  function artwork(color) {
+    if(!layers[+color]) layers[+color]=mapArtwork(map,2048,{flat:true,color})
+    return layers[+color]
+  }
+  function at(x,z) {return [w/2+(x-origin[0])*span,h/2+(z-origin[1])*span]}
+  function from(x,y) {return [origin[0]+(x-w/2)/span,origin[1]+(y-h/2)/span]}
+  function render() {
+    if(canvas.hidden) return
+    w=canvas.clientWidth;h=canvas.clientHeight
+    if(!w || !h)return
+    const ratio=Math.min(2,devicePixelRatio)
+    if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)) {
+      canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+    }
+    span=Math.min(w,h)*.93*zoomLevel/(extent*2)
+    ctx.setTransform(ratio,0,0,ratio,0,0)
+    ctx.clearRect(0,0,w,h)
+    ctx.drawImage(artwork(shade),...at(-extent,-extent),extent*span*2,extent*span*2)
+    for(let i of [...land.anchors.keys()].filter(i=>i!==focus).concat([focus])) {
+      const anchor=land.anchors[i]
+      const [px,py]=at(anchor.x,anchor.z),picked=i===focus
+      ctx.lineWidth=2
+      ctx.strokeStyle='#f8f4e9'
+      ctx.fillStyle=picked?'#b44728':'#184841'
+      ctx.beginPath();ctx.arc(px,py,picked?15:12,0,Math.PI*2);ctx.fill();ctx.stroke()
+      ctx.fillStyle='white';ctx.textBaseline='middle';ctx.textAlign='center'
+      ctx.font='800 12px Manrope, sans-serif';ctx.fillText(String(i+1),px,py+.5)
+      if(picked||w>820) {
+        ctx.font='750 12px Manrope, sans-serif'
+        const text=anchor.stop.name, tw=ctx.measureText(text).width+20
+        const a=clamp(px-tw/2,6,Math.max(7,w-tw-6))
+        if(px<0||px>w||py<0||py>h)continue
+        ctx.fillStyle='#fffaf0'
+        ctx.beginPath();ctx.roundRect(a,py+19,tw,24,5);ctx.fill()
+        ctx.fillStyle='#1b3a39';ctx.fillText(text,a+tw/2,py+31)
+      }
+    }
+    location(land.from(...origin),0,1/span)
+  }
+  function move(x,z) {
+    origin=[clamp(x,-extent,extent),clamp(z,-extent,extent)];render()
+  }
+  function zoom(r) {zoomLevel=clamp(zoomLevel/r,.9,18);render()}
+  let press
+  canvas.addEventListener('pointerdown',event=>{
+    press={x:event.clientX,y:event.clientY,start:origin}
+    canvas.setPointerCapture(event.pointerId)
+  })
+  canvas.addEventListener('pointermove',e=>{
+    if(press) move(press.start[0]-(e.clientX-press.x)/span,press.start[1]-(e.clientY-press.y)/span)
+  })
+  canvas.addEventListener('pointercancel',()=>{press=null})
+  canvas.addEventListener('pointerup',e=>{
+    const click=press&&Math.hypot(press.x-e.clientX,press.y-e.clientY)<5
+    press=null
+    if(!click)return
+    const rect=canvas.getBoundingClientRect()
+    const [x,z]=from(e.clientX-rect.left,e.clientY-rect.top)
+    const closest=land.anchors.map((a,i)=>[Math.hypot(a.x-x,a.z-z)*span,i]).sort((a,b)=>a[0]-b[0])[0]
+    if(closest[0]<22)select(closest[1])
+    else inspect(null,x,z)
+  })
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0018))},{passive:false})
+  new ResizeObserver(render).observe(canvas)
+  return {draw:render,resize:render,zoom,artwork,pan:(x,z)=>move(origin[0]+x*w*.15/span,origin[1]+z*h*.15/span),
+    navigate(i,view) {
+      focus=i
+      if(view==='mapa'||view==='general'){origin=[0,0];zoomLevel=1}
+      else { const a=land.anchors[i]; origin=[a.x,a.z];zoomLevel=5 }
+      render()
+    },
+    dataView(v) {shade=v;render()}
+  }
+}

@@ -76,7 +76,7 @@ function roadWidth(kind) { return kind.endsWith('_link') ? 5 : roads[kind] ?? 5 
 export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach}={}) {
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=side
-  const ctx=canvas.getContext('2d'), pixel=2*extent/side
+  const ctx=canvas.getContext('2d',{willReadFrequently:true}), pixel=2*extent/side
   ctx.translate(side/2,side/2)
   ctx.scale(1/pixel,1/pixel)
   ctx.lineJoin='round'

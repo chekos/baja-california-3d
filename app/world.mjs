@@ -86,13 +86,13 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   renderer.shadowMap.enabled=true
   renderer.shadowMap.autoUpdate=false
   renderer.shadowMap.type=T.PCFShadowMap
-  const sun=new T.DirectionalLight(0xffedd6,2.26)
+  const sun=new T.DirectionalLight(0xffeedb,2.65)
   sun.castShadow=true
   sun.shadow.mapSize.setScalar(mobile?1024:2048)
   sun.shadow.normalBias=.035
-  sun.shadow.bias=-.00012
+  sun.shadow.bias=-.00016
   sun.shadow.radius=2
-  const fill=new T.HemisphereLight(0xe6f4ff,0xf9dec8,1.86)
+  const fill=new T.HemisphereLight(0xe3f1ff,0xecd3b2,1.46)
   scene.add(sun,sun.target,fill)
   scene.fog=new T.FogExp2(0xeddcc7,.001)
   const city=new T.Group()
@@ -159,7 +159,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     camera.near=clamp(range/430,.16,16)
     camera.far=Math.max(area.reach*3+range,10000)
     camera.updateProjectionMatrix()
-    scene.fog.density=.000032+.00104/(1+(range/430)**1.35)
+    scene.fog.density=.000027+.00082/(1+(range/430)**1.35)
     const visible=Math.max(1500,range*2.2)
     for(const tile of city.children) {
       const sphere=tile.geometry.boundingSphere
@@ -173,7 +173,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const a=sites[focus]
     const span=mode==='general'?map.reach:Math.max(52,a.stop.camera[1]*.61)
     sun.target.position.copy(a.node.position)
-    sun.position.copy(sun.target.position).add(new T.Vector3(-1.05,1.26,.48).multiplyScalar(span*1.8))
+    sun.position.copy(sun.target.position).add(new T.Vector3(-.7,1.07,1.17).multiplyScalar(span*1.8))
     Object.assign(sun.shadow.camera,{near:1,far:span*5,left:-span,right:span,top:span,bottom:-span})
     sun.shadow.camera.updateProjectionMatrix()
     sun.castShadow=mode!=='general'
