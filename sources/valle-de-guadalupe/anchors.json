@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "area": "valle-de-guadalupe",
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
+  "stops": {
+    "museo": [
+      "w715064988",
+      "w109994538"
+    ],
+    "liceaga": [
+      "w543891110",
+      "w337483709",
+      "w673279987"
+    ],
+    "porvenir": [
+      "w626968006",
+      "w626967649"
+    ],
+    "ruso": [
+      "n4931599778"
+    ],
+    "cetto": [
+      "w313453484",
+      "w314277697"
+    ]
+  },
+  "objects": {
+    "n4931599778": {
+      "version": 2,
+      "edited": "2026-07-21T18:21:21Z"
+    },
+    "w109994538": {
+      "version": 16,
+      "edited": "2026-04-21T04:10:56Z"
+    },
+    "w313453484": {
+      "version": 1,
+      "edited": "2014-11-18T19:15:29Z"
+    },
+    "w314277697": {
+      "version": 5,
+      "edited": "2020-12-29T15:27:53Z"
+    },
+    "w337483709": {
+      "version": 4,
+      "edited": "2020-11-05T08:55:54Z"
+    },
+    "w543891110": {
+      "version": 2,
+      "edited": "2020-11-05T09:03:15Z"
+    },
+    "w626967649": {
+      "version": 1,
+      "edited": "2018-09-20T17:06:42Z"
+    },
+    "w626968006": {
+      "version": 1,
+      "edited": "2018-09-20T17:09:08Z"
+    },
+    "w673279987": {
+      "version": 5,
+      "edited": "2025-06-10T23:01:03Z"
+    },
+    "w715064988": {
+      "version": 3,
+      "edited": "2023-10-06T02:24:29Z"
+    }
+  }
+}

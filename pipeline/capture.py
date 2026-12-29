@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import osmium
-from shapely.geometry import LineString, Point, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.prepared import prep
 from shapely.ops import polygonize, unary_union
 
@@ -153,6 +153,11 @@ def extract(path, place):
         if min(xs) > bound or max(xs) < -bound or min(ys) > bound or max(ys) < -bound:
             continue
         safe = {k: v for k, v in tags if k in KEYS}
+        if place.get("kind") == "region":
+            if tags.get("intermittent") == "yes" and ("waterway" in tags or tags.get("natural") == "water"):
+                safe["intermittent"] = "yes"
+            if tags.get("landuse") == "vineyard" and tags.get("crop") in {"grape", "grapes"}:
+                safe["crop"] = tags["crop"]
         # No addresses, personal names, contacts, links or mapper metadata in a snapshot.
         if kind == "roads" or wid in named:
             if "name" in tags:
@@ -203,6 +208,20 @@ def extract(path, place):
         _, sea = clip_faces(rows["coast"], reach, inland)
         rows["sea"] = [flat(g.exterior.coords) for g in sea]
     prepared = prep(coverage)
+    if place.get("kind") == "region":
+        # The broad capture buffer can include coast or arroyos wholly outside
+        # a rural window. Keep full source ways that touch the rendered extent.
+        for group in ("ground", "coast"):
+            visible = []
+            for row in rows.get(group, []):
+                pts = pairs(row[2])
+                shape = Polygon(pts) if len(pts) > 3 and pts[0] == pts[-1] else LineString(pts)
+                if prepared.intersects(shape):
+                    visible.append(row)
+            if visible:
+                rows[group] = visible
+            else:
+                rows.pop(group, None)
     pool = [(score, row) for score, row in pool if prepared.covers(Point(*row[2][:2]))]
     # Keep whole buildings at the edge. Clip crossing road segments using the same mask.
     clipped = []
