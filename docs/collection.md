@@ -31,6 +31,12 @@ Download the [Spanish phone guide](../review/collection/guia-visual.pdf) and ope
 
 For a new proof, regenerate the frames and review every page of `work/guide/Baja California 3D - Guia visual.pdf`. Composition checks the page count and every link destination, including URL query strings and coordinates of the 30 map links. Run the same guide composition command with `--record` after review to write `guide.json`. Replace `review/collection/guia-visual.pdf` with that reviewed PDF and run `node --test tests/collection.test.mjs` to check the hashes, camera list, target bounds and coverage of the entire catalog.
 
+### Reduced motion and loss of WebGL
+
+Run `python3 pipeline/resilience.py --chromium /path/to/chromium` after the combined offline build. The [additional offline test](../review/collection/resilience.json) uses a fresh context for each place, networking disabled, Chromium's 4× CPU slowdown, a device pixel ratio of 2 and a 390 × 844 viewport. The canvas uses the atlas's own density cap. This test opens the portable file, while the unthrottled times in the [comparison](../review/collection/README.md) measure local HTTP responses. Neither emulation establishes physical device performance.
+
+The test follows all 25 stops by number, checks focus return from help, the menu and every source dialog, compares source URLs, and audits these views with axe. It then uses the browser's WebGL context loss extension. The real loss event must retain the last stop, preserve keyboard and touch navigation in 2D, and allow classification to be turned on. Use `--record` to refresh the checked-in receipt after review.
+
 ## External checks
 
 See [OpenCities compatibility](../contributions/opencities/README.md) for the current hold and the local cross-branch check. With verified per-city preview trees present, `python3 pipeline/trials.py` launches the native SIZES script in a new browser for every sample. It performs three rounds through the four cities in order, one city at a time. The script verifies the patch hash, threshold counts and medians. It preserves the earlier single-run reports. Time measurements on this shared software renderer are diagnostic. Passing the file, size or camera checks does not certify the full upstream site. The [federated registry drafts](../contributions/mexico-3d) remain incomplete without an approved URL.

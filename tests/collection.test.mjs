@@ -225,3 +225,23 @@ test('Supplementary OpenCities checks preserve sparse failures separately from l
     assert.match(hash,/^[a-f0-9]{40}$/)
   }
 })
+
+test('The denser, throttled offline simulation verified the 2D fallback after losing WebGL',()=>{
+  const session=read('resilience')
+  assert.equal(session.sha256,read('browser').sha256)
+  assert.equal(session.networking,'disabled')
+  assert.equal(session.cpuSlowdown,4)
+  assert.equal(session.deviceScale,2)
+  for(const a of places) {
+    const report=session.areas[a.id]
+    assert.deepEqual(report.stops,a.stops.map(s=>s.id))
+    assert.deepEqual(report.errors,[])
+    assert.equal(report.startup.renderer,'WebGL2')
+    assert.ok(report.startup.deviceScale===2 && report.startup.firstSubmissionMs>0)
+    assert.ok(report.startup.baseReadyMs>=report.startup.firstSubmissionMs)
+    assert.ok(report.startup.backingCanvas[0]>session.viewport.width)
+    assert.ok(report.focusReturned && report.reducedMotion)
+    assert.match(report.contextLoss,/classified in 2D/)
+    assert.ok(report.sourceLinks>=a.stops.reduce((sum,s)=>sum+s.sources.length,0))
+  }
+})

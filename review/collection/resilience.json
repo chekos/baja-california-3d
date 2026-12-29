@@ -1,0 +1,170 @@
+{
+  "sha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+  "chromium": "158.0.8127.0",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScale": 2,
+  "cpuSlowdown": 4,
+  "networking": "disabled",
+  "renderer": "SwiftShader",
+  "sample": "One file open per fresh browser context. No physical device.",
+  "areas": {
+    "tijuana": {
+      "startup": {
+        "firstSubmissionMs": 5457,
+        "baseReadyMs": 7084,
+        "longestStartupTaskMs": 1611,
+        "backingCanvas": [
+          663,
+          909
+        ],
+        "deviceScale": 2,
+        "renderer": "WebGL2"
+      },
+      "stops": [
+        "cecut",
+        "casa-de-la-cultura",
+        "torre-agua-caliente",
+        "las-torres",
+        "estadio-caliente"
+      ],
+      "sourceLinks": 26,
+      "focusReturned": true,
+      "reducedMotion": true,
+      "contextLoss": "retained stop, wrapped to first and classified in 2D",
+      "axe": [
+        "help",
+        "menu",
+        "all source dialogs",
+        "2D after context loss"
+      ],
+      "errors": []
+    },
+    "mexicali": {
+      "startup": {
+        "firstSubmissionMs": 3090,
+        "baseReadyMs": 3925,
+        "longestStartupTaskMs": 1138,
+        "backingCanvas": [
+          663,
+          943
+        ],
+        "deviceScale": 2,
+        "renderer": "WebGL2"
+      },
+      "stops": [
+        "arco",
+        "catedral",
+        "cuauhtemoc",
+        "rectoria",
+        "calafia"
+      ],
+      "sourceLinks": 27,
+      "focusReturned": true,
+      "reducedMotion": true,
+      "contextLoss": "retained stop, wrapped to first and classified in 2D",
+      "axe": [
+        "help",
+        "menu",
+        "all source dialogs",
+        "2D after context loss"
+      ],
+      "errors": []
+    },
+    "ensenada": {
+      "startup": {
+        "firstSubmissionMs": 2837,
+        "baseReadyMs": 3390,
+        "longestStartupTaskMs": 663,
+        "backingCanvas": [
+          663,
+          943
+        ],
+        "deviceScale": 2,
+        "renderer": "WebGL2"
+      },
+      "stops": [
+        "riviera",
+        "caracol",
+        "asta",
+        "mercado",
+        "aduana"
+      ],
+      "sourceLinks": 29,
+      "focusReturned": true,
+      "reducedMotion": true,
+      "contextLoss": "retained stop, wrapped to first and classified in 2D",
+      "axe": [
+        "help",
+        "menu",
+        "all source dialogs",
+        "2D after context loss"
+      ],
+      "errors": []
+    },
+    "playas-de-rosarito": {
+      "startup": {
+        "firstSubmissionMs": 2388,
+        "baseReadyMs": 2640,
+        "longestStartupTaskMs": 436,
+        "backingCanvas": [
+          663,
+          909
+        ],
+        "deviceScale": 2,
+        "renderer": "WebGL2"
+      },
+      "stops": [
+        "hotel",
+        "mercado",
+        "parque",
+        "palacio",
+        "acuatico"
+      ],
+      "sourceLinks": 31,
+      "focusReturned": true,
+      "reducedMotion": true,
+      "contextLoss": "retained stop, wrapped to first and classified in 2D",
+      "axe": [
+        "help",
+        "menu",
+        "all source dialogs",
+        "2D after context loss"
+      ],
+      "errors": []
+    },
+    "valle-de-guadalupe": {
+      "startup": {
+        "firstSubmissionMs": 2304,
+        "baseReadyMs": 2495,
+        "longestStartupTaskMs": 750,
+        "backingCanvas": [
+          663,
+          943
+        ],
+        "deviceScale": 2,
+        "renderer": "WebGL2"
+      },
+      "stops": [
+        "museo",
+        "liceaga",
+        "porvenir",
+        "ruso",
+        "cetto"
+      ],
+      "sourceLinks": 47,
+      "focusReturned": true,
+      "reducedMotion": true,
+      "contextLoss": "retained stop, wrapped to first and classified in 2D",
+      "axe": [
+        "help",
+        "menu",
+        "all source dialogs",
+        "2D after context loss"
+      ],
+      "errors": []
+    }
+  }
+}
