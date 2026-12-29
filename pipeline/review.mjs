@@ -35,6 +35,18 @@ const out=['# '+area.name+' · Baja California 3D','',area.description,'',area.s
   '## Recorrido','',
   'Cada imagen se capturó en el visor. Los enlaces de referencia abren las fuentes y sus créditos. '+
   'La maqueta usa geometría y materiales propios. Las fotografías se consultaron por separado.','']
+if(area.kind==='region'&&s.landscape) {
+  const l=s.landscape
+  out.splice(out.indexOf('## Recorrido'),0,'## Paisaje y alcance','',
+    link('Cómo se eligió el perímetro de 2018','../../sources/'+id+'/README.md')+' · '+
+    link('Perímetro y localidades en GeoJSON','../../sources/'+id+'/sector.geojson'),'',
+    num(l.vineyards)+' polígonos de viñedo, '+num(l.orchards)+' de huerta y '+l.streams+
+    ' tramos de arroyo intermitente. Los polígonos indican el uso de suelo que registró OSM. '+
+    'El rayado es simbólico. Las coordenadas de las localidades no indican sus límites o derechos territoriales.','',
+    link('Consulta de un viñedo en teléfono','phone-parcel.jpg')+' · '+
+    link('En escritorio','desktop-parcel.jpg')+' · '+
+    link('Comprobación de las alturas modeladas','../../sources/'+id+'/mass-check.json'),'')
+}
 for(const [i,stop] of area.stops.entries()) {
   const images=[['', 'Vista oblicua']]
   if(stop.ground)images.push(['-ground',stop.groundLabel??'Desde la plaza'])
@@ -136,7 +148,7 @@ if(hasOC) {
       })[k]).join(', ')+'.** ':'')+
       'Se usó renderizado por software y CPU ralentizada 4×. Se requiere una prueba completa con aceleración gráfica.','')
   }
-} else if(area.kind==='region')out.push('La clasificación regional requiere una decisión del proyecto OpenCities antes de preparar un parche.','')
+} else if(area.kind==='region')out.push('La revisión fijada de OpenCities no acepta regiones vitivinícolas. Consulta la [prueba de elegibilidad](../../contributions/opencities/valle-de-guadalupe.md).','')
 if(existsSync(join(folder,'compatibility.md')))out.push(link('Resultados y límites de la verificación externa','compatibility.md')+'.','')
 out.push('El '+link('borrador de registro para México 3D','../../contributions/mexico-3d/baja-'+id+'.draft.json')+
   ' reserva la dirección del visor hasta que se apruebe el alojamiento. '+

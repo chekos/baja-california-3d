@@ -249,10 +249,11 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
   const order=map.roads.filter(r=>inTile(r[3])).sort((a,b)=>a[4]-b[4]||roadWidth(a[1])-roadWidth(b[1]))
   for(const [,kind,,points,elevated] of order) {
     const meters=roadWidth(kind)
-    const width=map.sector?Math.max(meters,pixel*(meters>=10?5:meters>5?1.95:.8)):meters
+    const minPixels=flat?(meters>=10?5:meters>5?1.95:.8):(meters>=10?1.35:meters>5?.65:.35)
+    const width=map.sector?Math.max(meters,pixel*minPixels):meters
     path(ctx,points)
     if(meters>=5) {
-      ctx.lineWidth=width+(elevated?3.1:1.8)+(map.sector&&meters>=10?pixel*1.3:0)
+      ctx.lineWidth=width+(elevated?3.1:1.8)+(map.sector&&meters>=10?pixel*(flat?1.3:.33):0)
       ctx.strokeStyle=elevated?'#8d8e80':flat?'#bab4a8':'#b6ac99';ctx.stroke()
     }
     ctx.lineWidth=width

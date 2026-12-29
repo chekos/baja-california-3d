@@ -143,6 +143,26 @@ def walkthrough(browser, url, area, profile, folder):
     click(page, 'map-mode')
     assert page.locator('#flat').is_visible()
     shot('map')
+    parcel = {}
+    if area.get('inspectionCheck'):
+        check = area['inspectionCheck']
+        for _ in range(check['zoom']):
+            click(page, 'plus')
+        frame(page)
+        canvas = page.locator('#flat')
+        if profile == 'phone':
+            canvas.tap()
+        else:
+            canvas.click()
+        link = page.locator('#way')
+        assert link.is_visible()
+        assert link.get_attribute('href') == 'https://www.openstreetmap.org/way/' + check['way'][1:]
+        assert page.locator('#kind').inner_text().startswith(check['label'])
+        parcel['inspection'] = dict(layer=check['label'], way=check['way'], href=link.get_attribute('href'))
+        shot('parcel')
+        page.keyboard.press('Escape')
+        assert not page.locator('#inspection').is_visible()
+        click(page, 'center')
     page.locator('#flat').focus()
     for key in ['+', 'ArrowUp', '0']:
         page.keyboard.press(key)
@@ -166,7 +186,7 @@ def walkthrough(browser, url, area, profile, folder):
     assert not errors, errors
     page.close()
     return dict(viewport=PROFILES[profile], startup=first, stops=samples, captures=shots,
-                axe21AA=['tour', 'map with height classification', 'credits'], runtimeErrors=errors)
+                axe21AA=['tour', 'map with height classification', 'credits'], runtimeErrors=errors, **parcel)
 
 
 def fallback(browser, url, area):

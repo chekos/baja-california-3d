@@ -291,7 +291,8 @@ async function init() {
   $('help').onclick=()=>modalPage('Cómo explorar',()=>{
     row('h3','Gira y acerca')
     row('p','En 3D, arrastra para girar. Desliza con dos dedos o con el botón derecho para mover el centro. Usa la rueda, dos dedos o los botones de zoom para acercarte.')
-    row('h3','Recorre la ciudad')
+    row('h3',map.sector?'Recorre la región':'Recorre la ciudad')
+    if(map.sector)row('p','El mapa marca el sector de 2018 con una línea discontinua color vino. Las áreas verdes incluyen los viñedos. Acércate y toca una parcela para consultar el uso de suelo de OSM.')
     row('p','Elige una parada en el recorrido. En el mapa, toca un número para abrir la vista correspondiente. Toca un edificio para consultar su altura o el suelo para conocer su elevación.')
     row('h3','Teclado')
     row('p','Con el mapa enfocado, usa las flechas para moverte, A y D para girar, + y − para acercar o alejar y 0 para volver al encuadre. Las teclas 1 a 5 eligen una parada. Esc cierra una ficha.')

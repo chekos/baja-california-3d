@@ -29,11 +29,11 @@ function museo(k) {
   f.box(deep,0,.01,11.08,7.1,2.15,.23)
   f.box(sand,0,2.05,11.11,7.7,.92,.4)
   if(k.fine)letters(f,deep,'MUSEO',0,2.28,11.37,3.65,.49,.041)
-  f.box(light,0,2.84,5.2,.55,5.66,.55)
+  f.box(light,0,2.84,5.2,.55,6.31,.55)
   for(const s of sides) {
     const q=frame(f,-s*pi/6,0,4.6)
     for(const [j,[x0,w,back,front,yl,yr]] of [
-      [0,10,-30,0,8.28,11.25],[10.2,10,-27,2.3,7.36,9.1],[20.4,9,-23,1,6,7.8]
+      [0,10,-30,0,8.91,12.4],[10.2,10,-27,2.3,7.93,9.75],[20.4,9,-23,1,6.5,8.2]
     ].entries()) {
       const d=front-back,x=s*(x0+w/2),z=(front+back)/2
       q.box(rock,x,0,z,w,2.9,d)
@@ -62,7 +62,7 @@ function museo(k) {
       if(j===2) {
         const side=frame(q,s*pi/2,s*(x0+w),z)
         side.box(sand,0,0,.07,d,3.3,.17)
-        for(let u=-d/2+.5;u<=d/2;u+=3.82)side.box(rock,u,3.22,.06,.57,4.49,.38)
+        for(let u=-d/2+.5;u<=d/2;u+=3.82)side.box(rock,u,3.22,.06,.57,4.93,.38)
       }
     }
     steps(f,step,s*9.15,0,18.3,10.45,2.85,7.35,k.steps(9,17))
@@ -178,4 +178,146 @@ function liceaga(k) {
   oak(f,oakwood,green,lime,-12,27,7.5)
   if(k.fine)oak(f,oakwood,green,lime,13,3,7.4)
 }
-export default {museo, liceaga}
+
+// Six spokes. The two diagonal walks in this snapshot extend to the east.
+// Keep the western half open. A detected roof is shown as a simple canopy.
+function porvenir(k) {
+  const [green,ochre,limestone,curb,tile,metal,wood]=paint(
+    ['Superficie del parque',0x9aa967],['Camino',0xd4ac7f],['Plaza',0xe9cf9f],
+    ['Borde',0x966f53],['Cubierta indicativa',0xa6573a],['Apoyos',0x3f4f44],['Madera',0x866344])
+  const f=frame(k,rad(24.8))
+  f.prism(green,[[-49.7,49.2],[50.3,48.6],[50.9,-48.1],[-50.7,-48.8]],0,.06)
+  const q=frame(f,0,-1.52,3.42)
+  q.cylinder(curb,0,.06,0,11.35,11.35,.048,k.steps(32,64))
+  q.cylinder(ochre,0,.106,0,11.17,11.17,.055,k.steps(32,64))
+  q.cylinder(curb,0,.158,0,9,9,.041,k.steps(32,64))
+  q.cylinder(limestone,0,.198,0,8.82,8.82,.041,k.steps(32,64))
+  for(const [x,z,u,v] of [[5.5,-3.5,50.9,-48.1],[8.4,4.4,50.45,4.08],[-1.3,-6.7,-.57,-48.4],
+    [5.3,11.2,50.3,48.6],[-.7,13.4,-1.45,48.9],[-11.5,3.5,-50.2,3.1]]) {
+    const l=Math.hypot(u-x,v-z),a=Math.atan2(u-x,v-z)
+    const g=frame(f,a,(u+x)/2,(v+z)/2)
+    g.box(ochre,0,.06,0,2.12,.074,l)
+    for(const s of sides)g.box(curb,s*1.11,.06,0,.11,.082,l)
+    if(k.fine)for(let at=-l/2+2;at<l/2;at+=2)
+      g.box(curb,0,.133,at,2.12,.003,.025)
+  }
+  const r=frame(f,rad(-8.4),-3,5.18)
+  r.box(ochre,0,.239,0,8.78,.2,7.23)
+  for(const s of sides)for(const t of [-1,0,1]) {
+    r.box(metal,s*3.89,.44,t*3.01,.18,2.83,.18)
+    if(k.fine)r.beam(wood,[s*3.89,2.35,t*3.01],[s*3.02,3.11,t*3.01],.1)
+  }
+  r.box(wood,0,3.11,0,8.18,.19,6.56)
+  hip(r,tile,0,3.38,0,8.91,7.22,1.03,2.28,.18)
+}
+
+function ruso(k) {
+  const [lime,clay,shadow,wood,trim,eave,tin,glass,stone]=paint(
+    ['Cal sobre adobe',0xf8f1e4],['Adobe',0xc4aa8d],['Umbral',0x283237],
+    ['Madera',0x725040],['Carpintería',0x4e665e],['Alero',0x473a34],
+    ['Cubierta',0x71625a],['Cristal',0x46575e,.14,.31],['Escalón',0xd2c2ad])
+  const q=frame(k,rad(-158.5))
+  q.box(lime,1.96,0,-3.41,12.76,3.46,13.18)
+  q.box(clay,1.96,0,-3.41,12.86,.41,13.28)
+  const ridge=frame(q,pi/2,1.96,-3.41)
+  gable(ridge,lime,tin,0,3.45,0,13.2,12.82,2.34,.55,eave)
+  q.box(lime,-.52,0,-13.17,7.8,3.02,6.54)
+  q.box(clay,-.52,0,-13.16,7.89,.36,6.65)
+  gable(q,lime,wood,-.52,3,-13.14,7.8,6.64,1.42,.24,eave)
+  // Deep, framed openings and a simple sill on the street side.
+  function window(f,x,z) {
+    f.box(wood,x,.91,z,1.39,1.76,.15)
+    pane(f,glass,trim,x,1.01,z+.065,1.19,1.56,3,3,.105)
+    f.box(trim,x,.85,z+.071,1.54,.13,.28)
+    f.box(trim,x,2.61,z+.043,1.51,.15,.19)
+  }
+  for(const s of sides) {
+    window(q,1.96+s*3.75,3.21)
+    const side=frame(q,s*pi/2,1.96+s*6.37,-3.41)
+    for(const x of [-4.18,0,4.18])window(side,x,0)
+    side.box(eave,0,3.38,0,13.47,.16,.19)
+    q.box(eave,1.96,3.31,-3.41+s*7.04,13.9,.18,.16)
+  }
+  q.box(shadow,1.96,.11,3.22,1.63,2.68,.12)
+  q.box(wood,1.96,.11,3.29,1.37,2.51,.11)
+  q.box(trim,1.96,2.77,3.3,1.95,.18,.24)
+  for(const s of sides) {
+    q.box(trim,1.96+.8*s,.14,3.31,.15,2.63,.18)
+    if(k.fine)for(let i=0;i<3;i++)
+      q.box(eave,1.96+s*.35,.32+i*.74,3.35,.48,.57,.024)
+  }
+  steps(q,stone,1.96,0,3.98,2.26,.24,.7,2)
+  if(k.fine)for(let i=0;i<=20;i++) {
+    const x=-4.71+i*.666
+    q.beam(wood,[x,3.22,3.7],[x,3.26,3.16],.084)
+    for(const s of sides)q.beam(eave,[x,5.94,-3.41],[x,3.42,-3.41+s*7.1],.023)
+  }
+}
+
+function cetto(k) {
+  const [yard,lime,wall,roof,stone,door,glass,frameSteel,tank,seam,metal]=paint(
+    ['Patio',0xc3af95],['Muro',0xe6d9c0],['Nave',0xd8c5aa],
+    ['Lámina',0xb7b9b6,.14,.64],['Zócalo',0x90867a],['Portones',0x607071],
+    ['Ventana',0x35454a],['Acero pintado',0x424748,.15,.55],
+    ['Acero inoxidable',0xc1cbd0,.29,.33],['Juntas',0x7c8793,.21,.48],['Aluminio',0xe2e1d8,.17,.45])
+  const f=frame(k,rad(27.25))
+  f.box(yard,0,0,0,155,.09,144.3)
+  f.box(yard,-22,0,86,63,.09,35)
+  function hall(x,z,w,d,h,n,cladding) {
+    const q=frame(f,0,x,z)
+    q.box(cladding,0,.08,0,w,h-.08,d)
+    q.box(stone,0,.09,0,w+.13,.88,d+.13)
+    for(let i=0;i<n;i++) {
+      const a=w*((i+.5)/n-.5)
+      gable(q,cladding,roof,a,h,0,w/n,d,Math.min(2.17,h*.14),.33,metal)
+      q.box(door,a,.09,d/2+.06,w/n*.46,Math.min(5.35,h*.68),.18)
+      q.box(frameSteel,a,Math.min(5.35,h*.68)+.05,d/2+.45,w/n*.51,.23,1.04)
+      if(k.fine) {
+        for(let j=0;j<9;j++) {
+          const u=(j-4)/9*w/n
+          q.box(metal,a+u,h+.15+Math.min(2.17,h*.14)*(1-Math.abs(u)/(w/n/2)),0,.076,.077,d+.57)
+        }
+        for(let j=1;j<10;j++)q.box(seam,a,.09+Math.min(5.35,h*.68)*j/10,d/2+.17,w/n*.46,.048,.04)
+      }
+    }
+    for(const s of sides) {
+      const wing=frame(q,s*pi/2,s*w/2,0),bays=Math.ceil(d/9)
+      wing.box(stone,0,h-.34,.05,d,.38,.23)
+      for(let i=0;i<bays;i++) {
+        const v=d*((i+.5)/bays-.5)
+        wing.box(glass,v,h*.73,.027,d/bays*.68,h*.128,.11)
+        if(k.fine)wing.box(lime,v-d/(2*bays),.15,.036,.24,h-.24,.23)
+      }
+    }
+  }
+  // The older OSM rectangle covers several disjoint clusters.
+  hall(-43,-1,49,76,13.81,3,lime)
+  hall(-46,42,55,11,8,3,wall)
+  hall(-50,-67.2,35,16.9,7.1,2,wall)
+  hall(-22,87,59,29,9,3,lime)
+  hall(42,-64,23,14,3.9,1,wall)
+  hall(38,22.5,33,61,5.35,2,wall)
+  hall(62,38,15,40,4.8,1,lime)
+  // Historic photographs show a row of stainless tanks facing the vines.
+  // Their exact capacity, orientation and current location are unknown.
+  const q=frame(f,-pi/2,-73.8,0)
+  q.box(stone,0,.09,0,55,.36,11.72)
+  for(let i=0;i<5;i++) {
+    const x=(i-2)*10.61,r=4.87,h=13.77,n=k.steps(14,30)
+    q.cylinder(tank,x,.45,0,r,r,h,n)
+    q.cylinder(metal,x,h+.45,0,r,r*.1,.88,n)
+    q.cylinder(seam,x,h+1.31,0,.46,.46,.24,10)
+    for(let j=0;j<=k.steps(3,8);j++) {
+      const y=.53+j*(h-.16)/k.steps(3,8)
+      q.cylinder(seam,x,y,0,r+.055,r+.055,.101,n)
+    }
+    if(k.fine) {
+      q.cylinder(metal,x-r-.16,.51,.25,.09,.09,h+.51,7)
+      q.beam(metal,[x-r-.16,h+.99,.25],[x-1,h+1.45,.25],.12)
+      const face=new k.T.CylinderGeometry(.71,.71,.32,16).rotateX(pi/2)
+      q.add(face,seam,[x,1.79,r])
+      q.add(new k.T.CylinderGeometry(.56,.56,.35,16).rotateX(pi/2),metal,[x,1.79,r+.02])
+    }
+  }
+}
+export default {museo, liceaga, porvenir, ruso, cetto}

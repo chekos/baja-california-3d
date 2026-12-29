@@ -204,6 +204,12 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const a=sites[focus]
     textureAt(a,colored)
     const span=mode==='general'?map.reach:Math.max(52,a.stop.camera[1]*.61)
+    if(map.sector) {
+      const texel=2*span/sun.shadow.mapSize.x
+      sun.shadow.normalBias=Math.min(.32,Math.max(.035,texel*.95))
+      sun.shadow.bias=-.00033
+      sun.shadow.radius=1.23
+    }
     sun.target.position.copy(a.node.position)
     sun.position.copy(sun.target.position).add(new T.Vector3(-.7,1.07,1.17).multiplyScalar(span*1.8))
     Object.assign(sun.shadow.camera,{near:1,far:span*5,left:-span,right:span,top:span,bottom:-span})

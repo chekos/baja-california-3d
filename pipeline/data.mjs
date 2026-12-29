@@ -79,6 +79,24 @@ export function source(area, folder = join(root, 'sources', area.id)) {
     features.heightEstimates=heights
     manifest.extraLayers=[...(manifest.extraLayers??[]),layer]
   }
+  if (area.massCheck) {
+    const file=join(folder,'mass-check.json'), receipt=record(file), check=json(file)
+    assert.equal(area.massCheck,receipt.sha256)
+    assert.equal(check.ranges,record(join(folder,'height-ranges.json')).sha256)
+    assert.equal(check.license,versions.openBuildings.license)
+    assert.equal(check.source,versions.openBuildings.name)
+    assert.equal(check.date,versions.openBuildings.date)
+    assert.deepEqual(check.sites.map(s=>s.id),area.stops.map(s=>s.id))
+    for(const [i,s] of check.sites.entries()) {
+      const stop=area.stops[i]
+      assert.deepEqual(s.anchor,stop.at)
+      assert.equal(s.turn,stop.pad[4])
+      assert.deepEqual(Object.fromEntries(s.windows.map(w=>[w.window,w.bounds])),stop.profileWindows)
+      assert.ok(s.windows.every(w=>w.cells>=2&&w.p10MedianP90.length===3))
+    }
+    manifest.extraLayers.push({name:'Landmark context estimates',source:check.source,
+      attribution:check.attribution,license:check.license,note:check.note,date:check.date,receipt})
+  }
   if (area.context) {
     const context=json(join(folder,'context.json'))
     assert.equal(context.osm.sha256,manifest.osm.sha256)
