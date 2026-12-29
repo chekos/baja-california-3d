@@ -263,19 +263,28 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
       ctx.lineWidth=.38;ctx.strokeStyle='#fff4d7';ctx.stroke()
     }
   }
+  // Group short runs of 3D footprint outlines on the overview texture.
+  // The zoom tiles and both 2D maps retain their individual paint operations.
+  let outlines=0
+  function flushOutlines() {
+    if(!outlines)return
+    ctx.strokeStyle='rgba(86,64,44,.23)';ctx.lineWidth=2.8;ctx.stroke()
+    outlines=0
+  }
   for(const [,h,method,,points] of map.buildings) {
     if(!inTile(points))continue
-    path(ctx,points)
-    if(flat) {
-      ctx.fillStyle=color?heightKey[method][1]:h>210?'#897867':h>90?'#ab9987':'#c3b5a3'
-      ctx.fill()
-    } else if(!h) {
-      ctx.fillStyle=color?heightKey.unknown[1]:'#b4aa99'
-      ctx.fill()
-    } else {
-      ctx.strokeStyle='rgba(86,64,44,.23)';ctx.lineWidth=2.8;ctx.stroke()
+    if(!flat&&h) {
+      path(ctx,points,outlines>0)
+      if(++outlines===24||center)flushOutlines()
+      continue
     }
+    flushOutlines()
+    path(ctx,points)
+    ctx.fillStyle=flat?(color?heightKey[method][1]:h>210?'#897867':h>90?'#ab9987':'#c3b5a3')
+      :(color?heightKey.unknown[1]:'#b4aa99')
+    ctx.fill()
   }
+  flushOutlines()
   if(flat) {
     ctx.fillStyle='#738e56'
     for(const [,x,y] of map.trees??[])ctx.fillRect(x/2-1.9,-y/2-1.9,3.8,3.8)

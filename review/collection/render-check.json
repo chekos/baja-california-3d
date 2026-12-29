@@ -1,0 +1,754 @@
+{
+  "base": "0cd8301983380bdc3af1bb14b3cc451f9b761e17",
+  "baseSha256": "04ccb82cb28ecf77dba9fea75b8394e3b9d7adf4ac15266c8c7e0089d20eab6b",
+  "newSha256": "432c51aba530000e08b53a44e64b11dd9225744e3967332671f8ca09b5a0a97e",
+  "engine": "158.0.8127.0",
+  "catalogSha256": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+  "areas": {
+    "tijuana": {
+      "mapSha256": "0d20c718f4aaf2ae6133bdf6211952e558742600b9b357beb70410fa7c6a0493",
+      "layers": {
+        "phone": {
+          "pixels": 2359296,
+          "changed": 49028,
+          "opaque": 49028,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 8,
+          "meanMaxChannelChange": 0.029921
+        },
+        "desktop": {
+          "pixels": 4194304,
+          "changed": 56604,
+          "opaque": 56604,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 8,
+          "meanMaxChannelChange": 0.017708
+        },
+        "phoneHeight": {
+          "pixels": 2359296,
+          "changed": 49027,
+          "opaque": 49027,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 8,
+          "meanMaxChannelChange": 0.02992
+        },
+        "desktopHeight": {
+          "pixels": 4194304,
+          "changed": 56605,
+          "opaque": 56605,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 8,
+          "meanMaxChannelChange": 0.017708
+        },
+        "flat": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "classified": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "cecut-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "cecut-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "casa-de-la-cultura-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "casa-de-la-cultura-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "torre-agua-caliente-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "torre-agua-caliente-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "las-torres-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "las-torres-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "estadio-caliente-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "estadio-caliente-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        }
+      }
+    },
+    "mexicali": {
+      "mapSha256": "c4c8e3e85624a565859ce4771f2c377f839c085c14cdb8f7508cffeb04cb34b1",
+      "layers": {
+        "phone": {
+          "pixels": 2359296,
+          "changed": 60315,
+          "opaque": 60315,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 5,
+          "meanMaxChannelChange": 0.029416
+        },
+        "desktop": {
+          "pixels": 4194304,
+          "changed": 72492,
+          "opaque": 72492,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 4,
+          "meanMaxChannelChange": 0.018997
+        },
+        "phoneHeight": {
+          "pixels": 2359296,
+          "changed": 60341,
+          "opaque": 60341,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 5,
+          "meanMaxChannelChange": 0.029418
+        },
+        "desktopHeight": {
+          "pixels": 4194304,
+          "changed": 72524,
+          "opaque": 72524,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 4,
+          "meanMaxChannelChange": 0.019004
+        },
+        "flat": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "classified": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "arco-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "arco-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "catedral-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "catedral-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "cuauhtemoc-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "cuauhtemoc-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "rectoria-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "rectoria-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "calafia-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "calafia-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        }
+      }
+    },
+    "ensenada": {
+      "mapSha256": "c6cefec757eaf7476bdf25249e7f0436dd4532ca12fedbe8fa96f82ffc6a6125",
+      "layers": {
+        "phone": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "desktop": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "phoneHeight": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "desktopHeight": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "flat": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "classified": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "riviera-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "riviera-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "caracol-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "caracol-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "asta-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "asta-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "mercado-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "mercado-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "aduana-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "aduana-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        }
+      }
+    },
+    "playas-de-rosarito": {
+      "mapSha256": "e695b961e8d3421490ed0e18fb8351a4c834fa44a93e3aafa1cf1a45c85009c6",
+      "layers": {
+        "phone": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "desktop": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "phoneHeight": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "desktopHeight": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "flat": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "classified": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "hotel-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "hotel-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "mercado-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "mercado-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "parque-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "parque-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "palacio-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "palacio-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "acuatico-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "acuatico-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        }
+      }
+    },
+    "valle-de-guadalupe": {
+      "mapSha256": "14a9d42c7fea8db5776ee2d386761004e6820cc987f6671d6ba3ffc70fce57f9",
+      "layers": {
+        "phone": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "desktop": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "phoneHeight": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "desktopHeight": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "flat": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "classified": {
+          "pixels": 4194304,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "museo-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "museo-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "liceaga-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "liceaga-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "porvenir-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "porvenir-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "ruso-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "ruso-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "cetto-phone": {
+          "pixels": 1048576,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        },
+        "cetto-desktop": {
+          "pixels": 2359296,
+          "changed": 0,
+          "opaque": 0,
+          "exposed": 0,
+          "alpha": 0,
+          "max": 0,
+          "meanMaxChannelChange": 0
+        }
+      }
+    }
+  }
+}
