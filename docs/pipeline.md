@@ -29,6 +29,8 @@ Fetch optional upstream tools with `.venv/bin/python pipeline/setup.py oc mx`. T
 
 ### Refresh an area
 
+Use `.venv/bin/python pipeline/anchors.py places/<id>.json --record` to capture the source versions of the mapped anchors, replacements and named related objects. Run again without `--record` to verify. The ledger dates edits to ways and nodes, not construction or survey work. Record significant discrepancies with published sources in the local notes.
+
 In areas with sparse building coverage, `footprintTiles` selects Mexico's zoom 9 quadkeys from the [Microsoft open dataset](https://github.com/microsoft/GlobalMLBuildingFootprints). Each versioned release file is pinned in `pipeline/versions.json`. The capture uses full OSM building coverage before adding this layer. It skips multi-ring and invalid detections, areas below 12 m², offshore or cross-window polygons, overlaps with mapped buildings, field and fountain exclusions, road centerlines, and duplicate detections. Where two detections overlap it prefers the larger one. The `localExclusions` field counts failures inside a coarse 500 m margin, with the first applicable exclusion recorded.
 
 `ml.json.gz` preserves its own layer. IDs starting with `m` concatenate a nine-digit quadkey with a one-based eight-digit row number in the precise pinned Mexican release. Look up licenses per layer in the manifest and retain the complete [data agreement](../licenses/CDLA-Permissive-2.0.txt). A negative or absent source height supplies no value.

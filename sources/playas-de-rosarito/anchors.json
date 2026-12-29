@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "area": "playas-de-rosarito",
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
+  "stops": {
+    "hotel": [
+      "w892985276",
+      "w561630241",
+      "w563942702",
+      "w563942704",
+      "w563942707",
+      "w443094828",
+      "w39644535"
+    ],
+    "mercado": [
+      "w561628755",
+      "w563960070",
+      "w563960072",
+      "w563960074",
+      "w563960076",
+      "w563960080",
+      "w563960083",
+      "w563960085"
+    ],
+    "parque": [
+      "w285604273",
+      "w561626201",
+      "w561390089",
+      "w561390091"
+    ],
+    "palacio": [
+      "w558301231"
+    ],
+    "acuatico": [
+      "w559596428"
+    ]
+  },
+  "objects": {
+    "w285604273": {
+      "version": 3,
+      "edited": "2020-11-12T20:50:31Z"
+    },
+    "w39644535": {
+      "version": 6,
+      "edited": "2022-08-25T23:21:45Z"
+    },
+    "w443094828": {
+      "version": 2,
+      "edited": "2023-04-05T02:56:38Z"
+    },
+    "w558301231": {
+      "version": 3,
+      "edited": "2020-11-17T10:52:31Z"
+    },
+    "w559596428": {
+      "version": 2,
+      "edited": "2018-10-26T23:00:10Z"
+    },
+    "w561390089": {
+      "version": 1,
+      "edited": "2018-02-15T01:10:27Z"
+    },
+    "w561390091": {
+      "version": 1,
+      "edited": "2018-02-15T01:10:27Z"
+    },
+    "w561626201": {
+      "version": 3,
+      "edited": "2018-02-24T23:54:57Z"
+    },
+    "w561628755": {
+      "version": 4,
+      "edited": "2025-12-01T22:45:57Z"
+    },
+    "w561630241": {
+      "version": 1,
+      "edited": "2018-02-15T22:00:19Z"
+    },
+    "w563942702": {
+      "version": 2,
+      "edited": "2018-05-18T14:38:39Z"
+    },
+    "w563942704": {
+      "version": 2,
+      "edited": "2018-05-18T14:38:39Z"
+    },
+    "w563942707": {
+      "version": 1,
+      "edited": "2018-02-24T21:01:23Z"
+    },
+    "w563960070": {
+      "version": 1,
+      "edited": "2018-02-24T23:54:47Z"
+    },
+    "w563960072": {
+      "version": 1,
+      "edited": "2018-02-24T23:54:47Z"
+    },
+    "w563960074": {
+      "version": 1,
+      "edited": "2018-02-24T23:54:47Z"
+    },
+    "w563960076": {
+      "version": 1,
+      "edited": "2018-02-24T23:54:47Z"
+    },
+    "w563960080": {
+      "version": 2,
+      "edited": "2019-08-08T04:33:13Z"
+    },
+    "w563960083": {
+      "version": 2,
+      "edited": "2019-08-08T04:33:13Z"
+    },
+    "w563960085": {
+      "version": 1,
+      "edited": "2018-02-24T23:54:47Z"
+    },
+    "w892985276": {
+      "version": 1,
+      "edited": "2021-01-07T10:23:08Z"
+    }
+  }
+}
