@@ -33,6 +33,7 @@ The checked-in snapshots are the durable input. The statewide PBF rotates. `pipe
 
 ```sh
 .venv/bin/python pipeline/capture.py places/tijuana.json
+.venv/bin/python pipeline/context.py places/tijuana.json
 npm run receipts
 ```
 
@@ -44,8 +45,32 @@ Each authoring module exports a dictionary of model constructors indexed by stop
 
 ## Contributions
 
-Run `npm run opencities -- tijuana --receipt` after `npm run data`. The adapter sends only OSM ways and terrain through the pinned upstream scene builder, then runs its GLB importer and per-place checker. It removes municipality-derived height multiples before that builder classifies floors. The builder can generate its own approximations, including unmeasured heights and trees. The generated `work/exports/opencities/<id>.patch` is a binary-safe Git diff restricted to one place. The command tests application against the pinned index without changing it. The Git tree of this atlas, receipts and build commands reproduce the diff. Running with the same OS, Git, Node and dependency versions avoids compression differences.
+Run `npm run opencities -- tijuana --receipt` after `npm run data`. The adapter sends only OSM ways, mapped tree nodes and terrain through the pinned upstream scene builder, then runs its GLB importer and per-place checker. It removes municipality-derived height multiples before that builder classifies floors. The builder can generate its own approximations, including unmeasured heights and trees. The generated `work/exports/opencities/<id>.patch` is a binary-safe Git diff restricted to one place. The command tests application against the pinned index without changing it. The Git tree of this atlas, receipts and build commands reproduce the diff. Running with the same OS, Git, Node and dependency versions avoids compression differences.
 
 For a region, get agreement on an appropriate classification first. A cluster of settlements does not automatically satisfy the single-city rule. For any prospective submission, recheck the live directory, branches, open issues and pull requests, confirm approval to contact the project, update the tool pin if needed, review the tour and run the current upstream `npm run ready -- mx/<id>`. A successful file check alone does not establish page speed or visual fidelity.
 
 The México 3D adapter produces small drafts with a deliberately null `live_url`. Check a draft with `.venv/bin/python pipeline/registry.py tijuana`. It fails if any other field violates the pinned schema. Once a live viewer has been approved, use `--approved-url` with its exact HTTPS deep link, including `?lugar=tijuana`. The script writes a schema-validated file for review under `work/exports/mexico-3d/cities/`. Verify that it opens and run the upstream registry and portal tests in a separate review checkout before submission. Do not submit a draft or a fabricated link.
+
+## Viewer and review evidence
+
+After installing the Node dependencies, run `npm run build` to write the static viewer in `dist/` and `npm run preview` for a server bound to loopback. Each place shares the same renderer. A query can specify `?lugar=tijuana&parada=cecut&vista=calle`. The map view accepts `vista=mapa` and `alturas=1`. Force a WebGL-free run with `motor=2d`. The viewer reads only its local bundle. It opens source pages only when a reader follows a reference.
+
+The area receipt reports both portable GLB sizes and web sizes. Portable models remain uncompressed. The browser requests their gzip variants with the suffix `.glb.bin`. Serve both these files and `map.bin` as opaque binary bytes. The viewer runs `DecompressionStream` itself. Keep the notices with any copy of the build. The downloadable HTML produced by `npm run offline -- tijuana` includes the same data, model files, fonts and licensing texts, without an HTTP dependency.
+
+The rendered terrain flattens foundations inside each documented pad and blends into the surrounding samples. Readouts on the ground use the original elevation grid. Mapped trees are instanced symbols. The `context` stage builds a regional locator from a larger clip of the same OSM extract to make edges and excluded neighborhoods visible. Tree arrays are [node ID, half meters east, half meters north, palm flag]. These positions are individually tagged, with generic heights and canopy shapes.
+
+Reproduce a browser review after building the viewer and offline HTML. Use a fresh virtual environment or install the review dependency alongside the capture tools.
+
+```sh
+.venv/bin/python -m pip install -r requirements-qa.txt
+.venv/bin/python -m playwright install chromium
+.venv/bin/python pipeline/qa.py tijuana
+```
+
+Pass `--chromium /path/to/chromium` to use a compatible local browser. By default the test writes into `work/qa/<id>/`. Append `--record` only to replace the tracked screenshots and then run `node pipeline/review.mjs tijuana` to regenerate the illustrated review. The report checks hashes against the screenshots and the compiled asset receipt. Browser captures are tied to the project revision that made them. Revisit that place's branch for the corresponding CSS, JavaScript, catalog and HTML. Later branches can add new places to the catalog.
+
+Two viewports complete the tour with reduced motion. A separate local-file test completes it with motion on and networking disabled. Timings record map decode, the first render command and completion of the background building batches. The largest startup task is observed through the Long Tasks API. Measurements exclude display latency and the operating system's graphics allocations. Heap and geometry buffers can overlap. Treat results as local diagnostic measurements. Inspect all views manually, including on a physical phone, before any public launch.
+
+## Branches and review
+
+Each numbered area branch starts at the previous verified checkpoint. Its `review/<id>/` folder contains the model sources, map references, numerical results and original viewer captures through relative links. The matching `atlas/oc-<id>` branch, when present, adds a compressed place-only patch in `contributions/opencities/` for review against the recorded upstream pin. Keep these generated patch branches separate from the atlas source. Revalidate a patch against the current upstream branch in a separate checkout before opening any pull request.
