@@ -93,12 +93,16 @@ export function validate(area, features) {
   assert.ok(area.center[0] < -110 && area.center[0] > -119 && area.center[1] >= 28 && area.center[1] < 33)
   assert.ok(area.reach >= 1000 && area.reach <= 15000)
   const { to } = project(area.center)
-  const known = new Set([...features.buildings, ...features.ground].map(row => row[0]))
+  const known = new Set([...features.buildings, ...features.ground, ...(features.points??[])].map(row => row[0]))
   assert.equal(area.stops.length, 5)
   assert.equal(new Set(area.stops.map(s => s.id)).size, 5)
   for (const stop of area.stops) {
     assert.match(stop.id, /^[a-z0-9-]+$/)
     assert.ok(known.has(stop.osm), 'Missing geometry for ' + stop.osm)
+    if (stop.osm.startsWith('n')) {
+      const [,,xy] = features.points.find(([key])=>key===stop.osm)
+      assert.deepEqual(to(stop.at).map(v=>Math.round(v*2)),xy,'Point landmark anchor mismatch')
+    }
     assert.ok(to(stop.at).every(x => Math.abs(x) < area.reach))
     assert.ok(stop.name && stop.text && stop.sources?.length)
     stop.sources.forEach(url => assert.match(url, /^https:\/\//))

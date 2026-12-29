@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "ensenada",
+  "center": [
+    -116.615,
+    31.861
+  ],
+  "reach": 3400,
+  "bbox": [
+    -116.6509607,
+    31.8304574,
+    -116.5790393,
+    31.8915426
+  ],
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N31W117",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31W117.hgt.gz",
+      "sha256": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4"
+    }
+  ],
+  "candidates": 1022,
+  "features": {
+    "roads": 3576,
+    "coast": 11,
+    "ground": 451,
+    "points": 1,
+    "sea": 1,
+    "buildings": 1022
+  },
+  "artifacts": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 209908,
+      "sha256": "31deb130b3f7ea2863a912564e7c24edead3f880cf838fd7d72f562ea6b1337e"
+    },
+    {
+      "file": "terrain.json.gz",
+      "bytes": 45589,
+      "sha256": "06b7f481387089f41a2cf5f17d973f07d4d5d465e984025c36d8ec338dcfde57"
+    },
+    {
+      "file": "ml.json.gz",
+      "bytes": 908926,
+      "sha256": "0ae6605efa603abff571fb15487568a84919e3dcbefd5b0c64a03ad6e0fcfe27"
+    }
+  ],
+  "extraLayers": [
+    {
+      "name": "Supplementary building outlines",
+      "source": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0",
+      "agreement": "licenses/CDLA-Permissive-2.0.txt",
+      "releaseFiles": [
+        {
+          "quadkey": "023031010",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031010/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "329da862e5761bcc79083de65f1582679936cf309da200fc00b90e475203b25a"
+        }
+      ],
+      "count": 25503,
+      "positiveHeights": 0,
+      "localExclusions": {
+        "detectionOverlap": 1234,
+        "osmOverlap": 939,
+        "outside": 6166,
+        "smallOrInvalid": 143,
+        "street": 390
+      }
+    }
+  ]
+}

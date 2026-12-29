@@ -177,6 +177,21 @@ def extract(path, place):
         score = (wid in wanted, focal < 210, not safe.get("municipal"),
                  area**0.62 * (1 + min(high, 140) / 22) * (1 + 3 / (1 + (focal / 500)**2)))
         pool.append((score, item))
+    # Keep explicitly requested point landmarks distinct from outlines. The
+    # source may map a flagpole, viewpoint or monument as one point.
+    requested = {key for key in named if key.startswith("n")}
+    if requested:
+        ids = [int(key[1:]) for key in sorted(requested)]
+        proc = osmium.FileProcessor(path, osmium.osm.NODE).with_filter(osmium.filter.IdFilter(ids))
+        for node in proc:
+            key = "n" + str(node.id)
+            x, y = to(node.location.lon, node.location.lat)
+            if max(abs(x), abs(y)) > core:
+                raise ValueError("Point landmark outside the study window")
+            tags = {k: v for k, v in node.tags if k in KEYS or k == "name"}
+            rows["points"].append([key, tags, [x, y]])
+        if requested != {key for key, *_ in rows["points"]}:
+            raise ValueError("Point landmark absent from extract")
     inland = to(*place.get("inland", place["center"]))
     coverage = box(-core, -core, core, core)
     if place.get("border"):

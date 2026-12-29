@@ -257,7 +257,7 @@ async function init() {
       row('p',published(s))
       row('p',s.evidence??'La posición proviene de la cartografía abierta. El modelo recrea volúmenes y acabados a partir de referencias públicas. Las fotos se enlazan para comparar.')
       row('p',s.credit)
-      url('Geometría de referencia · '+s.osm,'https://www.openstreetmap.org/way/'+s.osm.slice(1))
+      url('Geometría de referencia · '+s.osm,'https://www.openstreetmap.org/'+(s.osm.startsWith('n')?'node':'way')+'/'+s.osm.slice(1))
       for(const a of s.sources) {
         const u=new URL(a)
         const name=decodeURIComponent(u.pathname.split('/').at(-1)).replaceAll('_',' ').replace(/^File:/,'')

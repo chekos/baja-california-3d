@@ -40,7 +40,8 @@
     "sha256": {
       "N32W118": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b",
       "N32W117": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159",
-      "N32W116": "36225a561457be53bf4f69ed6d9c087f9a66583801c93e71c0906a3fc9461895"
+      "N32W116": "36225a561457be53bf4f69ed6d9c087f9a66583801c93e71c0906a3fc9461895",
+      "N31W117": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4"
     }
   },
   "microsoft": {
@@ -51,6 +52,11 @@
         "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013231/part-00145-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
         "uploadDate": "2026-02-23",
         "sha256": "69b90fb21e7155620c9e571342362fcdf4430f09a566b3da74ce7f60933b7511"
+      },
+      "023031010": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031010/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "329da862e5761bcc79083de65f1582679936cf309da200fc00b90e475203b25a"
       }
     }
   },

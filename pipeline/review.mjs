@@ -46,7 +46,7 @@ for(const [i,stop] of area.stops.entries()) {
       link(title+' en teléfono','phone-'+stop.id+k+'.jpg'),'')
   }
   out.push(stop.credit,'',
-    [link('Ancla cartográfica','https://www.openstreetmap.org/way/'+stop.osm.slice(1)),
+    [link('Ancla cartográfica','https://www.openstreetmap.org/'+(stop.osm.startsWith('n')?'node':'way')+'/'+stop.osm.slice(1)),
       ...stop.sources.map((u,i)=>link(sourceTitle(u,i),u))].join(' · '),'')
 }
 out.push('## Datos y rendimiento','',
