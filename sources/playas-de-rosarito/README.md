@@ -1,0 +1,15 @@
+# Playas de Rosarito · mainland and Pacific coast
+
+The [6.9 km study square](../../review/playas-de-rosarito/region.svg) includes the hotel district, the historic market, Parque Abelardo L. Rodríguez, the municipal seat and Unidad Deportiva Andrés Luna. The northern edge is at 32.3864917° N. The southern edge of the [Tijuana window](../tijuana/manifest.json) is at 32.492854° N. The gap is approximately 11.84 km, so the two study windows do not overlap. Neither represents a municipal boundary. The [population node](https://www.openstreetmap.org/node/3602376339) is the urban locality named Rosarito.
+
+## Coastline and topography
+
+Eight mapped coast ways and eight beach areas meet the square. A small closed [coastline](https://www.openstreetmap.org/way/1203169782) near the hotel pier encloses about 836 m² of land. The ocean mask uses alternating interior and exterior rings to preserve the island and covers approximately 14.13 km². All five anchors are on land. The source grid includes an interpolation margin and samples from −40 to 212.7 m. Land samples inside the study square rise to about 204 m. Mixed shore cells and offshore samples do not establish water depth or tide.
+
+The [hotel pier](https://www.openstreetmap.org/way/39644535) is a historical cartographic alignment including the turn at the end. Its 6 m stroke is symbolic. The [hotel history](https://www.rosaritobeachhotel.com/100-years) and [fishing pier description](https://www.rosaritobeachhotel.com/sportfishing-pier) predate the reported changes. The [November 2026 account](https://zetatijuana.com/2026/11/hotel-rosarito-demolera-75-de-su-muelle-por-danos-del-oleaje/) and [December clarification](https://www.bajatimes.com.mx/2026/12/04/rosarito-beach-hotel-to-keep-part-of-its-pier-open-to-the-public/) describe damage and plans to remove the outer section. The available area figures do not establish the exact limit on the map. No access, current length or completion of that work is implied.
+
+## Selection and evidence
+
+The [federal cultural directory](https://sic.gob.mx/ficha.php?table=centro_cultural&table_id=3422) and [theater listing](https://sic.cultura.gob.mx/ficha.php?disciplina=&table=teatro&table_id=873) locate CEART on Paseo de la Cascada. Its wider context label uses the [street](https://www.openstreetmap.org/way/314476878) as a reference south of the window. The culture office near City Hall is a different site. The [aquatic center](https://www.rosarito.gob.mx/archivo_nuevo/2023-08/informe-del-programa-de-obra-al-segundo-trimestre-2023.pptx.pdf#page=6) has a mapped footprint and documented interior.
+
+The [source manifest](manifest.json) records 1,874 mapped buildings, 9,608 additional Microsoft detections, 2,752 street and path segments and 344 ground features. The [context capture](context.json) found no mapped individual tree nodes. Trees in authored scenes are illustrative. The [2023 height layer](heights.json) has 4,606 estimates before landmark replacements. Four [overview windows](height-ranges.json) used 5,879,694 bytes. See [the capture commands](../../docs/pipeline.md) and [source terms](../../NOTICES.md).
