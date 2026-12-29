@@ -1,6 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { height, project, relief, zip } from '../pipeline/data.mjs'
+import { height, project, relief, zip, terrainHalf } from '../pipeline/data.mjs'
+
+test('grid extent agrees with Python on both half-meter ties', () => {
+  assert.equal(terrainHalf(3450), 3622)
+  assert.equal(terrainHalf(3470), 3644)
+  assert.equal(terrainHalf(3451), 3624)
+  assert.equal(terrainHalf(3200), 3360)
+})
 
 test('projection stays in meters and uses [longitude, latitude]', () => {
   const p = project([-117, 32])

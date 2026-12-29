@@ -28,6 +28,12 @@ export function project([lon, lat]) {
   }
 }
 
+// The terrain producer in capture.py uses Python round(), which breaks ties to even.
+export function terrainHalf(reach) {
+  const raw = reach * 1.05, lower = Math.floor(raw)
+  return raw - lower === .5 && lower % 2 === 0 ? lower : Math.round(raw)
+}
+
 export function source(area, folder = join(root, 'sources', area.id)) {
   const manifest = json(join(folder, 'manifest.json'))
   assert.equal(manifest.version, 1)
@@ -41,7 +47,7 @@ export function source(area, folder = join(root, 'sources', area.id)) {
   }
   const features = read('osm'), hills = read('terrain')
   assert.equal(hills.across ** 2, hills.steps.length)
-  assert.equal(hills.half, Math.round(1.05 * area.reach))
+  assert.equal(hills.half, terrainHalf(area.reach))
   assert.ok(hills.steps.every(Number.isInteger) && Number.isFinite(hills.low))
   assert.ok(features.buildings?.length && features.roads?.length, 'Empty capture')
   assert.equal(features.buildings.length,manifest.features.buildings)
