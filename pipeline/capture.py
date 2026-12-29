@@ -105,6 +105,7 @@ def extract(path, place):
     core = 2 * reach
     limit = place.get("maxBuildings", 30000)
     focuses = [to(*p["at"]) for p in place["stops"]]
+    named = {wid for p in place["stops"] for wid in [p["osm"], *p.get("named", [])]}
     wanted = {wid for p in place["stops"] for wid in [p["osm"], *p.get("replace", [])]}
     rows = collections.defaultdict(list)
     pool = []
@@ -153,7 +154,7 @@ def extract(path, place):
             continue
         safe = {k: v for k, v in tags if k in KEYS}
         # No addresses, personal names, contacts, links or mapper metadata in a snapshot.
-        if kind == "roads" or wid in wanted:
+        if kind == "roads" or wid in named:
             if "name" in tags:
                 safe["name"] = tags["name"]
         if tags.get("source", "").startswith("Ayuntamiento de Tijuana"):

@@ -1,0 +1,237 @@
+{
+  "id": "tijuana",
+  "name": "Tijuana",
+  "kind": "city",
+  "order": 1,
+  "branch": "atlas/baja-02-tijuana",
+  "checked": "2026-12-29",
+  "description": "De la explanada del CECUT a las tribunas de Caliente, cinco paradas entre la canalización del río, el Centro y los cerros de Tijuana.",
+  "scope": "Recorte urbano de 6.4 km de lado. La frontera limita la escena al norte. Playas, el extremo este y buena parte del municipio quedan fuera.",
+  "center": [
+    -117.0229,
+    32.5216
+  ],
+  "reach": 3200,
+  "border": true,
+  "node": 4145201092,
+  "population": 1810645,
+  "wikidata": "Q124739",
+  "lesson": "The city centre is close to the international boundary. Clip the street lines before simplifying them. Budget for the hillside footprints near each stop. OpenStreetMap has a single outline over several separate museum volumes. The fountain quadrants locate the entrance to the dome, while the footprint of El Cubo fixes the far end of the campus.",
+  "stops": [
+    {
+      "id": "cecut",
+      "name": "La Bola del CECUT",
+      "district": "Zona Río",
+      "osm": "w32455876",
+      "at": [
+        -117.0238672,
+        32.5300896
+      ],
+      "replace": [
+        "w511176426",
+        "w685729073",
+        "w685729074",
+        "w546464907",
+        "w546464908"
+      ],
+      "camera": [
+        239,
+        172,
+        29
+      ],
+      "focus": [
+        16,
+        10,
+        4
+      ],
+      "ground": [
+        262,
+        57,
+        2
+      ],
+      "groundFocus": [
+        0,
+        11.2,
+        0
+      ],
+      "pad": [
+        32,
+        -1,
+        90,
+        88,
+        8
+      ],
+      "text": "Desde la explanada, dos tramos de fuente enmarcan el acceso al Domo IMAX. A su espalda se extiende el Museo de las Californias. El Cubo rojo cierra el conjunto al sur.",
+      "credit": "CECUT, plano y memoria de instalaciones. Referencias visuales de El Randy y Omar Bárcena (CC BY 2.0), Chiko elektriko (CC BY-SA 4.0).",
+      "notes": "The model distinguishes the dome, its two arc-shaped fountain basins, lateral stairs, the hall, Museo de las Californias and El Cubo. Footprints and basin orientation follow OSM, spatial relationships follow the CECUT plan. The estimated shell spans about 36 m within a 44 m mapped footprint. The theatre screen is smaller. Heights and finishes are visual approximations. Still basin surfaces do not indicate active water jets.",
+      "sources": [
+        "https://www.cecut.gob.mx/pdf/cartelera/febrero_2025.pdf#page=3",
+        "https://www.cecut.gob.mx/oit/pdf/rendicioncuentas_etapa1.pdf#page=75",
+        "https://commons.wikimedia.org/wiki/File:Cecut.jpg",
+        "https://commons.wikimedia.org/wiki/File:CECUT_9_-_Flickr_-_Arquitecto_Defecto.jpg",
+        "https://commons.wikimedia.org/wiki/File:El_Cubo_Tijuana_II.jpg",
+        "https://www.jornada.com.mx/2022/08/02/cultura/a04n1cul"
+      ],
+      "model": "cecut",
+      "named": [
+        "w685729073",
+        "w685729074"
+      ]
+    },
+    {
+      "id": "casa-de-la-cultura",
+      "name": "Casa de la Cultura",
+      "district": "Altamira",
+      "osm": "w743075883",
+      "at": [
+        -117.0521083,
+        32.5318439
+      ],
+      "camera": [
+        28,
+        91,
+        15
+      ],
+      "focus": [
+        2,
+        7,
+        -3
+      ],
+      "pad": [
+        1,
+        -1,
+        34,
+        18,
+        -47
+      ],
+      "text": "En lo alto de Altamira, la antigua escuela Álvaro Obregón abrió en 1930. La escalinata lleva al pórtico de columnas claras que destaca sobre el ladrillo.",
+      "credit": "Sistema de Información Cultural, Secretaría de Cultura. Referencia visual de CesarBojorquez (CC BY-SA 4.0).",
+      "notes": "The former school in Altamira has an entrance facing the mapped north-east footpath. Brick wings, pale cornices, stairs and a central colonnade follow the frontal photograph. Heights, window grids and rear elevation are illustrative.",
+      "sources": [
+        "https://sic.cultura.gob.mx/ficha.php?estado_id=2&table=centro_cultural&table_id=876",
+        "https://commons.wikimedia.org/wiki/File:Casa_de_la_Cultura_en_Tijuana..jpg"
+      ],
+      "model": "casa-de-la-cultura"
+    },
+    {
+      "id": "torre-agua-caliente",
+      "name": "Torre de Agua Caliente",
+      "district": "Zona Centro",
+      "osm": "w972113425",
+      "at": [
+        -117.0329709,
+        32.5225077
+      ],
+      "camera": [
+        151,
+        49,
+        13
+      ],
+      "focus": [
+        0,
+        9,
+        0
+      ],
+      "pad": [
+        0,
+        0,
+        13,
+        13,
+        0
+      ],
+      "text": "Bajo los balcones de la torre se abre un arco entre cuatro apoyos curvos. Esta réplica, inaugurada en 1988, alberga el Salón de la Fama del Deporte.",
+      "credit": "Agencia Fronteriza de Noticias y Semanario ZETA. Referencia visual de Chiko elektriko (CC BY-SA 4.0).",
+      "notes": "This is the 1988 replica at the sports hall of fame, distinct from the Minarete. The base follows the four arms of the mapped plan. Curved supports, arches, painted frieze, balconies and stepped eaves are visual estimates, including overall height.",
+      "sources": [
+        "https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana",
+        "https://zetatijuana.com/2017/06/el-salon-de-la-fama/",
+        "https://commons.wikimedia.org/wiki/File:Torre_de_Agua_Caliente.jpg"
+      ],
+      "model": "torre-agua-caliente"
+    },
+    {
+      "id": "las-torres",
+      "name": "Las Torres de Agua Caliente",
+      "district": "Agua Caliente",
+      "osm": "w484667407",
+      "at": [
+        -117.0076986,
+        32.5128115
+      ],
+      "replace": [
+        "w413771906",
+        "w60788236"
+      ],
+      "camera": [
+        193,
+        224,
+        19
+      ],
+      "focus": [
+        45,
+        40,
+        11
+      ],
+      "pad": [
+        48,
+        9,
+        127,
+        29,
+        -13
+      ],
+      "text": "Dos torres con esquinas recortadas comparten una base sobre el bulevar Agua Caliente. Las fichas arquitectónicas publican 89.9 m para cada una.",
+      "measuredHeight": 89.9,
+      "heightSource": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+      "credit": "The Skyscraper Center, fichas 49076 y 49075. Referencia visual de Scalif (CC BY-SA 3.0).",
+      "notes": "Both buildings have a published architectural height of 89.9 m. This overrides conflicting 110 m tags on the two OSM ways. The western Grand Hotel anchors the model. The shared podium, faceted crowns, vertical fins and glazing are approximate. Only the two overall heights are documented.",
+      "sources": [
+        "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+        "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
+        "https://commons.wikimedia.org/wiki/File:Tijuana_Twin_Towers.jpg"
+      ],
+      "model": "las-torres"
+    },
+    {
+      "id": "estadio-caliente",
+      "name": "Estadio Caliente",
+      "district": "Hipódromo",
+      "osm": "w415386530",
+      "at": [
+        -116.9932234,
+        32.5062006
+      ],
+      "replace": [
+        "w685700132",
+        "w1067732003",
+        "w1067732004",
+        "w224519515",
+        "w1067728914"
+      ],
+      "camera": [
+        213,
+        350,
+        39
+      ],
+      "focus": [
+        4,
+        7,
+        6
+      ],
+      "pad": [
+        5,
+        5,
+        98,
+        103,
+        0
+      ],
+      "text": "La casa de los Xoloitzcuintles se reconoce desde arriba por el campo orientado casi de norte a sur y la tribuna que se prolonga detrás de la portería norte.",
+      "credit": "Club Tijuana. Referencia visual de AnakTianshi (CC BY-SA 3.0).",
+      "notes": "The field alignment, asymmetric stands and extended northern end follow separate OSM pitch, stadium and grandstand ways. Seat banks, light masts, aisles and stand heights are illustrative. No advertising or team insignia are reproduced.",
+      "sources": [
+        "https://www.xolos.com.mx/mas/club/estadio",
+        "https://commons.wikimedia.org/wiki/File:Estadio_Caliente.JPG"
+      ],
+      "model": "estadio-caliente"
+    }
+  ]
+}
