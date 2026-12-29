@@ -1,5 +1,6 @@
-import { terrain, heightKey, pretty, clamp, contains, atSea, parcelAt } from './map.mjs'
+import { terrain, heightKey, pretty, contains, atSea, parcelAt } from './map.mjs'
 import { regional } from './region.mjs'
+import { makeLocator } from './locator.mjs'
 import { makeFlat } from './flat.mjs'
 import { createWorld } from './world.mjs'
 
@@ -194,18 +195,8 @@ async function init() {
   }
   const shared={land,map,area,report,select:i=>go(i),inspect,location:position,load:asset}
   const plan=makeFlat({...shared,canvas:flat})
-  function inset() {
-    const c=$('inset'),ctx=c.getContext('2d',{willReadFrequently:true})
-    const x=land.anchors[active].x,z=land.anchors[active].z
-    const unit=143/area.reach
-    ctx.fillStyle='#b4ccc8'
-    ctx.fillRect(0,0,300,200)
-    // North up. A uniform transform keeps the footprint aspect ratio intact.
-    ctx.drawImage(plan.artwork(false),7,-43,286,286)
-    const dx=150+x*unit,dz=100+z*unit
-    ctx.fillStyle='#aa3e24';ctx.strokeStyle='white';ctx.lineWidth=4
-    ctx.beginPath();ctx.arc(clamp(dx,12,288),clamp(dz,12,188),10,0,Math.PI*2);ctx.fill();ctx.stroke()
-  }
+  const locator=makeLocator($('inset'),map)
+  const inset=()=>locator(land.anchors[active])
   function setView() {
     onMap=mode==='mapa'||!world
     canvas.hidden=onMap;flat.hidden=!onMap
