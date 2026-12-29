@@ -49,6 +49,10 @@ npm run receipts
 
 The optional capture downloads only missing, pinned terrain tiles. The default cache path is `.cache/`. Updating a source pin requires refreshing affected snapshots together. The scripts do not download commercial imagery.
 
+For a region that exceeds 40 million 4 m cells, `pipeline/temporal.py` processes horizontal strips. Each outline belongs to the strip containing its southern edge. Overlap extends far enough north to include the entire building. Version 2 of the range receipt lists the sub-windows in order. The 85 MB cap still applies to their combined reads. The program releases each grid before opening the next.
+
+The Valle snapshot uses [a separately documented 2018 sector](../sources/valle-de-guadalupe/README.md). The map reads only its checked geographic coordinates, label points and date. Its color ramp and northwest hillshade come from the unmodified elevation grid. Road strokes expand to stay legible at regional scales. Vineyard hatching is symbolic and does not record row direction, parcel ownership or operating status. The inspector links the mapped land use to its OSM way.
+
 ## Landmarks
 
 Each authoring module exports a dictionary of model constructors indexed by stop id. `pipeline/geometry.mjs` emits uncompressed, indexed GLB 2.0 with baked meter coordinates (+X east, +Y up, -Z north), a grade anchor at y=0 and stable integer material panels. Its two mesh resolutions share one origin. The generator enforces the 300,000 byte base level budget, validates both levels with Khronos glTF Validator and checks any published height against the highest vertex. Source notes distinguish spatial control from estimated proportions. An independently documented physical height is required for the México 3D landmark manifest. A study can still be inspected and improved.

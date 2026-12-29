@@ -112,14 +112,14 @@ def ranges(ds, window):
                 yield start, end-start
 
 
-def crop(tile, reviewed, budget):
+def crop(tile, reviewed, budget, limit=MAX_TRANSFER):
     url = tile["url"]
     cached = {(s, n): digest for s, n, digest in (reviewed or {}).get("ranges", [])}
     receipt = {**tile, "ranges": []}
 
     def add(stream, start, length):
         budget[0] += length
-        if budget[0] > MAX_TRANSFER:
+        if budget[0] > limit:
             raise ValueError("Reduce the area or split into bounded settlement windows")
         path, item = download(url, start, length, Path(url).stem, cached[(start, length)] if reviewed else None)
         receipt["ranges"].append(item)
@@ -144,7 +144,7 @@ def crop(tile, reviewed, budget):
     return receipt, data
 
 
-def raster(bounds, reviewed):
+def raster(bounds, reviewed, limit=MAX_TRANSFER):
     west, south, east, north = bounds
     columns = math.ceil((east-west)/CELL)
     rows = math.ceil((north-south)/CELL)
@@ -155,7 +155,7 @@ def raster(bounds, reviewed):
     pieces = []
     for tile in windows(bounds):
         prior = reviewed[len(pieces)] if reviewed else None
-        receipt, fragment = crop(tile, prior, budget)
+        receipt, fragment = crop(tile, prior, budget, limit)
         pieces.append(receipt)
         x, y, w, h = tile["window"]
         left, top = tile["origin"]
@@ -203,17 +203,25 @@ def estimate(polygon, grid):
     return int(np.rint(np.median(h[keep]))), "estimated"
 
 
+def strips(bounds):
+    """Split wider rural captures without cutting through an outline or growing the in-memory grid."""
+    w, s, e, n = bounds
+    max_rows = 40_000_000 // math.ceil((e-w)/CELL)
+    if max_rows < 1:
+        raise ValueError("Area too wide")
+    if n-s > max_rows*CELL:
+        # Equal groups leave room for the overlap.
+        max_rows = math.ceil((n-s) / (CELL * math.ceil((n-s)/(max_rows*CELL))))
+    for bottom in range(s, n, max_rows*CELL):
+        yield [w, bottom, e, min(n, bottom + max_rows*CELL)]
+
+
 def capture(folder, record=False):
     receipt = json.loads((folder / "manifest.json").read_text())
     coords = projection()
     bounds = bbox(receipt["bbox"], coords)
     location = folder / "height-ranges.json"
     prior = None if record else json.loads(location.read_text())
-    fragments, data, size = raster(bounds, prior["pieces"] if prior else None)
-    ranges_used = {"version": 1, "dataset": CFG, "grid": "EPSG:32611", "cellMeters": CELL,
-                   "bounds": bounds, "bands": list(BANDS.values()), "pieces": fragments, "sourceBytes": size}
-    if prior is not None and prior != ranges_used:
-        raise ValueError("Review new ranges explicitly")
     inputs = [a for a in receipt["artifacts"] if a["file"] in {"osm.json.gz", "ml.json.gz"}]
     for f in inputs:
         if sha(folder / f["file"]) != f["sha256"]:
@@ -225,16 +233,46 @@ def capture(folder, record=False):
     k = 222640 * math.cos(math.radians(oy))
     heights = {}
     counts = Counter()
+    parts = list(strips(bounds))
+    groups = [[] for _ in parts]
     for key, tags, p in raw:
         if any(tag in tags for tag in ("height", "building:levels")):
             counts["alreadyTagged"] += 1
             continue
         wgs = [(ox+x/k, oy+y/222640) for x, y in zip(p[::2], p[1::2])]
-        ring = [((x-bounds[0])/CELL, (bounds[3]-y)/CELL) for x, y, _ in coords.TransformPoints(wgs)]
-        h, reason = estimate(ring, data)
-        counts[reason] += 1
-        if h is not None:
-            heights[key] = h
+        poly = coords.TransformPoints(wgs)
+        low = min(y for _, y, _ in poly)
+        idx = next((i for i, a in enumerate(parts) if low < a[3]), len(parts)-1)
+        groups[idx].append((key, poly))
+
+    fragments = []
+    size = 0
+    for i, (part, group) in enumerate(zip(parts, groups)):
+        # A building belongs to the strip of its south edge. Extend that strip
+        # just enough to keep all interior cells across the seam together.
+        if len(parts) > 1 and group:
+            high = max(y for _, poly in group for _, y, _ in poly)
+            part[3] = max(part[3], min(bounds[3], math.ceil(high/CELL)*CELL))
+        saved = prior["pieces"] if prior else None
+        if prior and len(parts) > 1:
+            saved = saved[i]["pieces"]
+        items, data, used = raster(part, saved, MAX_TRANSFER - size)
+        size += used
+        if len(parts) == 1:
+            fragments = items
+        else:
+            fragments.append({"bounds": part, "pieces": items})
+        for key, poly in group:
+            ring = [((x-part[0])/CELL, (part[3]-y)/CELL) for x, y, _ in poly]
+            h, reason = estimate(ring, data)
+            counts[reason] += 1
+            if h is not None:
+                heights[key] = h
+        del data
+    ranges_used = {"version": 2 if len(parts) > 1 else 1, "dataset": CFG, "grid": "EPSG:32611", "cellMeters": CELL,
+                   "bounds": bounds, "bands": list(BANDS.values()), "pieces": fragments, "sourceBytes": size}
+    if prior is not None and prior != ranges_used:
+        raise ValueError("Review new ranges explicitly")
     if not heights:
         raise ValueError("No height observations meet the inclusion criteria")
     # The raw outlines stay unchanged so the upstream exporter can use its own classifications.
