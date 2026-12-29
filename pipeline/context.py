@@ -96,7 +96,11 @@ def make_svg(path, area, base):
                 raise ValueError("National border crossing missing at coast")
             limit_y = crossing.bounds[1]
             ocean = ocean.intersection(box(-width/2, -height/2, width/2, limit_y))
-        svg.append('<path fill="#93c2cb" d="' + line(ocean.exterior.simplify(15).coords) + 'Z"/>')
+        shape = line(ocean.exterior.simplify(15).coords) + "Z"
+        for inner in ocean.interiors:
+            shape += line(inner.simplify(4).coords) + "Z"
+        rule = ' fill-rule="evenodd"' if ocean.interiors else ''
+        svg.append('<path fill="#93c2cb"' + rule + ' d="' + shape + '"/>')
     for key, color, weight in [("street", "#c2bcac", 1.3), ("main", "#faf9f2", 2.5),
                                ("river", "#6da7be", 2.3), ("coast", "#397d89", 2), ("border", "#4b5153", 2)]:
         if lines[key]:

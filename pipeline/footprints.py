@@ -41,8 +41,12 @@ def select(stream, area, paths, to):
 
     size = area["reach"] * 2
     window = Polygon(pairs(paths["coverage"])) if paths.get("coverage") else box(-size, -size, size, size)
-    for water in paths.get("sea", []):
-        window = window.difference(Polygon(pairs(water)))
+    # Alternate wet and dry faces so a closed island inside the ocean stays dry.
+    water = Polygon()
+    for ring in paths.get("sea", []):
+        water = water.symmetric_difference(Polygon(pairs(ring)))
+    if not water.is_empty:
+        window = window.difference(water)
     valid = prep(window)
     footprints = [Polygon(pairs(p)) for _, _, p in paths["buildings"]]
     # Prevent a detection replacing a known field, fountain, pond, landmark or a roadway.

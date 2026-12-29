@@ -3,7 +3,15 @@ import assert from 'node:assert/strict'
 import { MeshLambertMaterial } from 'three'
 import { intersects, placePins, streetLines } from '../app/labels.mjs'
 import { block } from '../app/buildings.mjs'
-import { groundLayers, sampler, frame, terrain, contains, waterMask } from '../app/map.mjs'
+import { atSea, groundLayers, sampler, frame, terrain, contains, waterMask } from '../app/map.mjs'
+
+test('map queries and the terrain grid both keep an island inside the water',()=>{
+  const rings=[[-8,-8,8,-8,8,8,-8,8,-8,-8],[-2,-2,2,-2,2,2,-2,2,-2,-2]]
+  assert.equal(atSea(rings,0,0),false)
+  assert.equal(atSea(rings,2,0),true)
+  const grid=waterMask({across:3,half:3},rings,4)
+  assert.deepEqual([...grid],[1,1,1,1,0,1,1,1,1])
+})
 
 test('parks cannot obscure their pools and water cannot paint over piers',()=>{
   const items=[['a',{man_made:'pier'}],['b',{natural:'water'}],['c',{leisure:'park'}]]

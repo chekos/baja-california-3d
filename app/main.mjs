@@ -1,4 +1,4 @@
-import { terrain, heightKey, pretty, clamp, contains } from './map.mjs'
+import { terrain, heightKey, pretty, clamp, contains, atSea } from './map.mjs'
 import { makeFlat } from './flat.mjs'
 import { createWorld } from './world.mjs'
 
@@ -140,7 +140,7 @@ async function init() {
     } else {
       $('way').hidden=true
       desc=(Math.abs(x)>area.reach||Math.abs(z)>area.reach||map.coverage&&!contains(map.coverage,x,z))?'Fuera de la ventana del mapa':
-        map.sea?.some(ring=>contains(ring,x,z))?'Costa y mar · sin datos de profundidad':
+        atSea(map.sea,x,z)?'Costa y mar · sin datos de profundidad':
         'Relieve de referencia · '+Math.round(land.sample(x,z))+' m s. n. m.'
     }
     $('kind').textContent=kind

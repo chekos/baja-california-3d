@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { source, sortedAreas, root, validate, relief } from '../pipeline/data.mjs'
 import { makeMap } from '../pipeline/compile.mjs'
-import { contains, frame, terrain } from '../app/map.mjs'
+import { atSea, frame, terrain } from '../app/map.mjs'
 
 const areas = existsSync(join(root, 'places')) ? sortedAreas() : []
 for (const area of areas) {
@@ -18,7 +18,7 @@ for (const area of areas) {
     assert.equal(manifest.features.roads, stats.roads)
     if (area.coast) {
       assert.ok(features.coast.length)
-      const wet = p=>features.sea.some(ring=>contains(ring,...frame(area).to(p)))
+      const wet = p=>atSea(features.sea,...frame(area).to(p))
       assert.equal(wet(area.inland),false)
       for (const s of area.stops) assert.equal(wet(s.at),false,s.id)
       const view=terrain({hills,sea:features.sea},area)

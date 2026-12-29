@@ -57,6 +57,11 @@
         "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031010/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
         "uploadDate": "2026-02-23",
         "sha256": "329da862e5761bcc79083de65f1582679936cf309da200fc00b90e475203b25a"
+      },
+      "023013223": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013223/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f"
       }
     }
   },

@@ -46,7 +46,7 @@ export function waterMask(h,sea,reach) {
       for(let col=0;col<n;col++) {
         const u=xy(col)
         while(k<hits.length&&hits[k]<=u)k++
-        if(k%2)wet[row*n+col]=1
+        if(k%2)wet[row*n+col]^=1
       }
     }
   }
@@ -97,8 +97,16 @@ export function contains(pts,x,z) {
   return inside
 }
 
-export function path(ctx,coords) {
-  ctx.beginPath()
+// Rings come from a planar partition of the clipped coast. A ring nested
+// inside the ocean (for example the rock off Rosarito) exposes land.
+export function atSea(rings,x,z) {
+  let wet=false
+  for(const ring of rings??[])if(contains(ring,x,z))wet=!wet
+  return wet
+}
+
+export function path(ctx,coords,append=false) {
+  if(!append)ctx.beginPath()
   ctx.moveTo(coords[0]/2, -coords[1]/2)
   for(let i=2;i<coords.length;i+=2) ctx.lineTo(coords[i]/2,-coords[i+1]/2)
 }
@@ -154,8 +162,10 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
   if(map.coverage) { path(ctx,map.coverage); ctx.closePath(); ctx.clip() }
   ctx.fillStyle=flat?'#e6dfcd':'#d7c7ad'
   ctx.fillRect(-map.reach,-map.reach,2*map.reach,2*map.reach)
-  for(const coast of map.sea??[]) {
-    path(ctx,coast); ctx.fillStyle=flat?'#8bc4ce':'#568f9b';ctx.fill()
+  if(map.sea?.length) {
+    ctx.beginPath()
+    for(const coast of map.sea)path(ctx,coast,true)
+    ctx.fillStyle=flat?'#8bc4ce':'#568f9b';ctx.fill('evenodd')
   }
   for(const [,t,p] of groundLayers(map.ground)) {
     if(!inTile(p))continue
