@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "upstream": {
+    "oc": {
+      "repository": "https://github.com/william-wei-zhu/opencities.git",
+      "revision": "1fa64e24ff311b095699b372ec57b5050f212b74",
+      "paths": [
+        "/packages/opencities/",
+        "/site/",
+        "!/site/public/",
+        "!/site/assets/",
+        "/live/",
+        "/places/*/*/place.json",
+        "/.agents/skills/submit-pr/"
+      ]
+    },
+    "mx": {
+      "repository": "https://github.com/CoyStan/mexico-3d.git",
+      "revision": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "paths": [
+        "/spec/",
+        "/cities/*.json",
+        "/starter/README.md",
+        "/scripts/",
+        "/web/",
+        "!/web/public/"
+      ]
+    }
+  },
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/{row}/{tile}.hgt.gz",
+    "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "datum": "EGM96",
+    "sha256": {
+      "N32W118": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b",
+      "N32W117": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159"
+    }
+  }
+}

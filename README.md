@@ -9,3 +9,5 @@ Use openly licensed geospatial sources with provenance and visible attribution. 
 - [México 3D](https://github.com/CoyStan/mexico-3d): separately hosted project registry.
 
 Public repository with incremental feature branches and reproducible checkpoints. Preview review comes first; public hosting, public claims and upstream PRs follow Sergio's approval. No credentials, personal details, private datasets or closed imagery in this repository.
+
+See [source credits and license terms](NOTICES.md).

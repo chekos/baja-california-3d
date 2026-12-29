@@ -1,0 +1,36 @@
+# Attribution and reuse
+
+## Vector data
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+OSM extracts and adapted databases in this project are offered under the
+[Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Use the source snapshots and transformation scripts in this repository to
+obtain the corresponding data. State extract via
+[OpenStreetMap France](https://download.openstreetmap.fr/extracts/north-america/mexico/).
+The replication timestamp and checksum in [versions.json](pipeline/versions.json)
+identify the input. The distributor rotates its latest URL.
+
+The export for [OpenCities](https://opencities.dev) uses its MIT builder.
+When using that export retain the following visible credit, along with the
+terrain and other sources listed with the place.
+
+Map: [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), data under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## Terrain
+
+[Mapzen Terrain Tiles, Skadi](https://github.com/tilezen/joerd/blob/master/docs/formats.md)
+via AWS. [Source and licensing details](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+Fuente: INEGI, Relieve continental, 2016. [Libre uso de la información del INEGI](https://www.inegi.org.mx/inegi/terminos.html).
+United States 3DEP and global GMTED2010 and SRTM courtesy of the U.S.
+Geological Survey. Global ETOPO1 terrain data from NOAA.
+The atlas crops, resamples and rounds the grid. These transformations are
+ours. INEGI does not endorse this atlas. Elevations are for visual context.
+
+## Software and original models
+
+Original software and independently authored model geometry use the MIT
+license in [LICENSE](LICENSE). Data licenses remain separate. There is no
+licence here to reuse third-party photography, branding, audio or imagery.
+The optional build tools run from pinned, separate checkouts. Their notices
+are preserved in [licenses](licenses).
