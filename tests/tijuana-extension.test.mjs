@@ -4,6 +4,8 @@ import { validateBytes } from 'gltf-validator'
 import { assemble } from '../pipeline/geometry.mjs'
 import { controls, edges, outline, way } from '../models/tijuana-sites.mjs'
 import plaza from '../models/plaza-rio.mjs'
+import toreo from '../models/toreo.mjs'
+import { historical, monumental } from '../models/tijuana-arenas.mjs'
 import market from '../models/mercado-hidalgo.mjs'
 
 test('the mapped walk has an exact join and stays on the selected two paths', () => {
@@ -31,7 +33,19 @@ test('Plaza Río distinguishes the retail lot, its twelve structures and fountai
   assert.equal(way(546459818).properties.building, undefined)
 })
 
-for (const [name,make] of Object.entries({market,plaza})) {
+test('the 1957 interpretation and the surviving Monumental have separate origins and sizes', () => {
+  const coast = way(15584519)
+  assert.equal(coast.properties.zone, 'playas')
+  assert.equal(way(60323586).properties.zone, 'toreo')
+  assert.ok(coast.geometry.coordinates[0][0][0]<-117.12)
+  assert.ok(way(60323586).geometry.coordinates[0][0][0]>-117.02)
+  const width = fn => { const { box } = assemble(fn); return box[1][0]-box[0][0] }
+  assert.ok(Math.abs(width(monumental)-109)<1)
+  assert.ok(Math.abs(width(historical)-86)<1)
+  assert.ok(Math.abs(assemble(toreo).box[1][1] - Number(way(1173602709).properties.height))<.001)
+})
+
+for (const [name,make] of Object.entries({market,plaza,toreo,historical,monumental})) {
   test(name + ' has two valid meter-scale models and a small initial download', async () => {
     const levels = [assemble(make), assemble(make,true)]
     assert.ok(levels[0].bytes.length < 300000)
