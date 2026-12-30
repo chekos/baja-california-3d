@@ -14,3 +14,5 @@ Deployed source/social assets at commit 18024a678b571cbbab0f176da4bc18a302397fa9
 ## Editorial revision, v2
 
 Owner observed the first card at actual Twitter feed size: type and URL too small, low accent contrast and unnecessary colored footer. Black-and-white editorial layout, oversized title and URL (40 px at source), bigger Tijuana label, closer crop of authentic CECUT scene. Reviewed at 588 px width. Retain v1 for caches, serve versioned v2 image for new previews. Source: card-v2.html and app/social/atlas-cecut-v2.png; updated release manifest web-v2.sha256. No other assets or page body changed.
+
+V2 commit 869b2b880daacd0f56b1c3104441e43ab26c4792 deployed to existing public Worker version a261b6d7-0134-4889-b6f0-5adb794d3b8f. Two static files uploaded (index.html, share-v2), 97 already present. Twitterbot on root and new exact `?lugar=tijuana&parada=cecut&v=2` returned v2 image metadata; image HTTP 200 image/png, 486440 bytes, exact byte equality. The old query URL still showed v1 on an edge cache HIT immediately following deployment; share v2 URL to avoid this and X's own cache. Previous image stays available; private atlas still HTTP 302. No post sent.
