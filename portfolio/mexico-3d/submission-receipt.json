@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-30T15:15:00Z",
+  "origin": "https://atlas.bns.studio/",
+  "public_assets": 89,
+  "anonymous_https": "200 each of five city routes with valid TLS via public DNS-resolved edge",
+  "official_validation": "25 projects per isolated addition; exact proof registry-verification.json",
+  "not_verified": [
+    "fresh normal-resolver browser screenshots",
+    "full portal build"
+  ],
+  "pull_requests": [
+    {
+      "baseRefOid": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "files": [
+        {
+          "path": "cities/baja-tijuana.json",
+          "additions": 30,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "headRefName": "registro/baja-tijuana",
+      "headRefOid": "340d7308c822463e89cd21fc7fb6ec1058830097",
+      "isDraft": false,
+      "number": 32,
+      "state": "OPEN",
+      "url": "https://github.com/CoyStan/mexico-3d/pull/32"
+    },
+    {
+      "baseRefOid": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "files": [
+        {
+          "path": "cities/baja-mexicali.json",
+          "additions": 32,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "headRefName": "registro/baja-mexicali",
+      "headRefOid": "7d0718d86929958fedc23969d6b83d20c5746eb3",
+      "isDraft": false,
+      "number": 33,
+      "state": "OPEN",
+      "url": "https://github.com/CoyStan/mexico-3d/pull/33"
+    },
+    {
+      "baseRefOid": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "files": [
+        {
+          "path": "cities/baja-ensenada.json",
+          "additions": 32,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "headRefName": "registro/baja-ensenada",
+      "headRefOid": "6c57d367e7bfb8174eb36cf8130cbf85ee0c2c2e",
+      "isDraft": false,
+      "number": 34,
+      "state": "OPEN",
+      "url": "https://github.com/CoyStan/mexico-3d/pull/34"
+    },
+    {
+      "baseRefOid": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "files": [
+        {
+          "path": "cities/baja-playas-de-rosarito.json",
+          "additions": 32,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "headRefName": "registro/baja-playas-de-rosarito",
+      "headRefOid": "662d84efd7753b014625049c9b46a0781447d26d",
+      "isDraft": false,
+      "number": 35,
+      "state": "OPEN",
+      "url": "https://github.com/CoyStan/mexico-3d/pull/35"
+    },
+    {
+      "baseRefOid": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "files": [
+        {
+          "path": "cities/baja-valle-de-guadalupe.json",
+          "additions": 33,
+          "deletions": 0,
+          "changeType": "ADDED"
+        }
+      ],
+      "headRefName": "registro/baja-valle-de-guadalupe",
+      "headRefOid": "13ebbea92ecead3a035a4319eef5b9af7b173762",
+      "isDraft": false,
+      "number": 36,
+      "state": "OPEN",
+      "url": "https://github.com/CoyStan/mexico-3d/pull/36"
+    }
+  ]
+}
