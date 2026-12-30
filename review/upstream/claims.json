@@ -1,0 +1,125 @@
+{
+  "verifiedAt": "2026-12-30T07:14:16Z",
+  "basis": "1b7cf19a7caaabf9c0b4712fd3b295e173f21d89",
+  "openCities": {
+    "target": "https://github.com/william-wei-zhu/opencities/tree/main",
+    "inspected": "b3b11cbc8953e5a284d753a5877be00e0fa471e0",
+    "index": {
+      "url": "https://opencities.dev/places/index.json",
+      "readAt": "2026-12-30T07:06Z",
+      "sha256": "ac73b7d5bb1575d6f098de6c10a452f3b56695fe5e7571bf33071d2e2edba625",
+      "entries": 348,
+      "upstreamPlaces": 349,
+      "onlyOnMain": [
+        "de/berlin"
+      ],
+      "mexico": [
+        "mx/mexico-city"
+      ]
+    },
+    "beforeSubmissions": {
+      "search": [
+        "(Tijuana OR Mexicali OR Ensenada OR Rosarito OR \"Valle de Guadalupe\")",
+        "(\"Francisco Zarco\" OR \"Villa de Juárez\" OR \"Baja California\" OR \"El Porvenir\" OR \"Guadalupe Valley\")"
+      ],
+      "matchingOtherClaims": [
+        1291
+      ],
+      "openPRsInspected": 115,
+      "matchingPRs": [],
+      "matchingBranchSubstrings": [],
+      "branchQueries": [
+        "tijuana",
+        "mexicali",
+        "ensenada",
+        "rosarito",
+        "guadalupe",
+        "baja"
+      ]
+    },
+    "candidates": [
+      {
+        "id": "mx/mexicali",
+        "issue": "https://github.com/william-wei-zhu/opencities/issues/1404",
+        "opened": "2026-12-30T07:10:02Z",
+        "issueState": "open",
+        "candidateBranch": "baja/mexicali",
+        "archiveBranch": "atlas/oc-mexicali",
+        "archiveCommit": "40b74e0d902839ed75f72f84eb99cfe4bb57aa30",
+        "archive": "contributions/opencities/mexicali.patch.gz",
+        "source": "01ec4238f4f61dea5f27dab58c05866b0e015bc6",
+        "patchBase": "1fa64e24ff311b095699b372ec57b5050f212b74",
+        "patchSha256": "9db9c8771ac524fb941bc718239d600fa6dc2873a4cf697f9057f488cda212a6",
+        "gzipSha256": "37df389dbaad533fd005839caa8b59d0ff9d8e89e8ae039a99adeb61d850d7b6",
+        "bytes": 1750018
+      },
+      {
+        "id": "mx/ensenada",
+        "issue": "https://github.com/william-wei-zhu/opencities/issues/1405",
+        "opened": "2026-12-30T07:10:05Z",
+        "issueState": "open",
+        "candidateBranch": "baja/ensenada",
+        "archiveBranch": "atlas/oc-ensenada",
+        "archiveCommit": "c437c40c520f223cb21a3132b3cdc768fad71aba",
+        "archive": "contributions/opencities/ensenada.patch.gz",
+        "source": "efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5",
+        "patchBase": "1fa64e24ff311b095699b372ec57b5050f212b74",
+        "patchSha256": "94f9eb4e0290e8be0e401255e84c7602055f11487f295ee6cf374a88f9e842bd",
+        "gzipSha256": "021ac5827fbe3c005e5521d276fdd95747fb4cb9538ac4e1e61ec46951b2fb16",
+        "bytes": 1401160
+      },
+      {
+        "id": "mx/playas-de-rosarito",
+        "issue": "https://github.com/william-wei-zhu/opencities/issues/1406",
+        "opened": "2026-12-30T07:10:08Z",
+        "issueState": "open",
+        "candidateBranch": "baja/playas-de-rosarito",
+        "archiveBranch": "atlas/oc-playas-de-rosarito",
+        "archiveCommit": "eec4a1ad4088e11a69ed4c06fd49d0d60098c7ca",
+        "archive": "contributions/opencities/playas-de-rosarito.patch.gz",
+        "source": "3b47d6b9585772e1a0bbe9cb7c372253eeac8386",
+        "patchBase": "1fa64e24ff311b095699b372ec57b5050f212b74",
+        "patchSha256": "520c6ff1ee67f6acb2dc1c06e8f531a7e9122ff0a3a3a2b5487f3afebd709dd5",
+        "gzipSha256": "377d0e18ce9d21cf21773730febd3a34e375ebd285cab37e093533f236d3724b",
+        "bytes": 1083545
+      },
+      {
+        "id": "mx/tijuana",
+        "issue": "https://github.com/william-wei-zhu/opencities/issues/1411",
+        "opened": "2026-12-30T07:13:26Z",
+        "issueState": "open",
+        "candidateBranch": "baja/tijuana",
+        "archiveBranch": "atlas/oc-tijuana-refinements",
+        "archiveCommit": "59042253730cce77bce669fca2d89888b03ea874",
+        "archive": "contributions/opencities/tijuana-refinements.patch.gz",
+        "overlap": "https://github.com/william-wei-zhu/opencities/issues/1291",
+        "overlapState": "open",
+        "firstPublicPatch": "64c155c4f198502ebd6c705698f4a569061d93d1",
+        "firstPublicPatchAt": "2026-12-29T19:31:56Z",
+        "otherClaimAt": "2026-12-29T20:45:43Z",
+        "source": "1b7cf19a7caaabf9c0b4712fd3b295e173f21d89",
+        "patchBase": "1fa64e24ff311b095699b372ec57b5050f212b74",
+        "patchSha256": "81c9919bbe5d2c351887c9d75be84f402ea4ed9746b35f6c26cc532c712db9d7",
+        "gzipSha256": "73fea85dfbe44be634e050da48998bf4a590d11956206ba9090b0f44d04be868",
+        "bytes": 1879252
+      }
+    ]
+  },
+  "mexico3D": {
+    "target": "https://github.com/CoyStan/mexico-3d/tree/main/cities",
+    "inspected": "10317389e51ce548bdc5648c9814126e31ce130b",
+    "live": "https://coystan.github.io/mexico-3d/",
+    "entryScript": "./assets/index-OKmWPQUb.js",
+    "entryScriptSha256": "cc72dce32b1ef30ac09983e1128cabbc75894ce861112a6f9ed71b802fec8b2e",
+    "validEntries": 24,
+    "idsFoundOnPortal": 24,
+    "matchingEntries": [],
+    "openPRsInspected": 9,
+    "matchingPRs": [],
+    "draftSchemaErrors": {
+      "allFive": [
+        "live_url"
+      ]
+    }
+  }
+}

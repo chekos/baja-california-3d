@@ -1,8 +1,16 @@
 # OpenCities review candidates
 
-**Tijuana is on hold.** [Issue #1291](https://github.com/william-wei-zhu/opencities/issues/1291) was opened on 29 December 2026 at 20:45 UTC by another contributor to build `mx/tijuana`. It remained open at the 00:00 UTC check on 30 December 2026. The independent Tijuana study and its local export remain available here. Do not open a competing claim or pull request. After the existing work lands, compare the result and identify whether any independently verified corrections or separate landmark improvements would be useful.
+## Current claims · 30 December 2026
 
-The [revised Tijuana study](https://github.com/chekos/baja-california-3d/tree/68a4e591ccacba8575da8c8716f4b09d5f2e9cf9/review/alignment) changes the positions of four tower supports and three stadium buildings. The historical patches and measurements below remain tied to their original commits. Rebuilding Tijuana now uses the [corrected model source](https://github.com/chekos/baja-california-3d/blob/5e82310c990ddfd53638c0f4e93708fc92f4a16e/models/tijuana.mjs). The exporter checks seven input files against their pinned digests before attaching that link. The upstream hold applies to both versions.
+The four independent candidate issues are [Mexicali #1404](https://github.com/william-wei-zhu/opencities/issues/1404), [Ensenada #1405](https://github.com/william-wei-zhu/opencities/issues/1405), [Playas de Rosarito #1406](https://github.com/william-wei-zhu/opencities/issues/1406) and [Tijuana #1411](https://github.com/william-wei-zhu/opencities/issues/1411). The [claim ledger](../../review/upstream/claims.json) pins the source, archive and checksums for each. No issue is evidence that a PR has passed review.
+
+Tijuana has an existing independent claim. Our first public archive predates it, but we missed the upstream step of filing an issue before building. Our separate issue discloses the overlap. It gives us no exclusive right to the city. Respect any maintainer decision. Use the [revised archive](https://github.com/chekos/baja-california-3d/blob/59042253730cce77bce669fca2d89888b03ea874/contributions/opencities/tijuana-refinements.patch.gz) for this candidate.
+
+## Historical preflight · superseded by the claim ledger
+
+[Issue #1291](https://github.com/william-wei-zhu/opencities/issues/1291) was opened on 29 December 2026 at 20:45 UTC by another contributor to build `mx/tijuana`. It remained open at the 00:00 UTC check on 30 December 2026. The independent Tijuana study and its local export remain available here. After the existing work lands, compare the result and identify whether any independently verified corrections or separate landmark improvements would be useful.
+
+The [revised Tijuana study](https://github.com/chekos/baja-california-3d/tree/68a4e591ccacba8575da8c8716f4b09d5f2e9cf9/review/alignment) changes the positions of four tower supports and three stadium buildings. The historical patches and measurements below remain tied to their original commits. Rebuilding Tijuana now uses the [corrected model source](https://github.com/chekos/baja-california-3d/blob/5e82310c990ddfd53638c0f4e93708fc92f4a16e/models/tijuana.mjs). The exporter checks seven input files against their pinned digests before attaching that link. The current issue covers the revised geometry.
 
 ## Review files
 
@@ -10,7 +18,7 @@ These links are immutable checkpoints in this repository. Each compressed patch 
 
 | Place | Atlas review | Native export | Local status |
 | --- | --- | --- | --- |
-| Tijuana | [7268f15](https://github.com/chekos/baja-california-3d/tree/7268f1509826d5faacc543a3cb3a1fd308165eb9/review/tijuana) | [64c155c](https://github.com/chekos/baja-california-3d/blob/64c155c4f198502ebd6c705698f4a569061d93d1/contributions/opencities/tijuana.patch.gz) | Hold for #1291 |
+| Tijuana | [7268f15](https://github.com/chekos/baja-california-3d/tree/7268f1509826d5faacc543a3cb3a1fd308165eb9/review/tijuana) | [64c155c](https://github.com/chekos/baja-california-3d/blob/64c155c4f198502ebd6c705698f4a569061d93d1/contributions/opencities/tijuana.patch.gz) | Original export, superseded |
 | Mexicali | [01ec423](https://github.com/chekos/baja-california-3d/tree/01ec4238f4f61dea5f27dab58c05866b0e015bc6/review/mexicali) | [40b74e0](https://github.com/chekos/baja-california-3d/blob/40b74e0d902839ed75f72f84eb99cfe4bb57aa30/contributions/opencities/mexicali.patch.gz) | Review only |
 | Ensenada | [efea52e](https://github.com/chekos/baja-california-3d/tree/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/review/ensenada) | [c437c40](https://github.com/chekos/baja-california-3d/blob/c437c40c520f223cb21a3132b3cdc768fad71aba/contributions/opencities/ensenada.patch.gz) | Review only |
 | Playas de Rosarito | [3b47d6b](https://github.com/chekos/baja-california-3d/tree/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/review/playas-de-rosarito) | [eec4a1a](https://github.com/chekos/baja-california-3d/blob/eec4a1ad4088e11a69ed4c06fd49d0d60098c7ca/contributions/opencities/playas-de-rosarito.patch.gz) | Review only |
