@@ -125,4 +125,8 @@ Tijuana `#1411` was staged on the same `bd4f234d` base. The exact 22-file tree `
 
 ## Ensenada
 
-Ensenada `#1405` was staged on `da902143` after the packet `AGENTS.md` blob was refreshed. The exact 22-file tree `1c485983053bc065fe501be1a0c45de85d18e791` printed Ready: freeze 105 ms. The visible tour reached 5/5 and the badge. Receipts are in `ensenada-9d880bce/`. Rosarito was not started before this checkpoint.
+Ensenada `#1405` was staged on `da902143` after the packet `AGENTS.md` blob was refreshed. The exact 22-file tree `1c485983053bc065fe501be1a0c45de85d18e791` printed Ready: freeze 105 ms. The visible tour reached 5/5 and the badge. Receipts are in `ensenada-9d880bce/`.
+
+## Playas de Rosarito
+
+Rosarito `#1406` was staged on the same `da902143` base. The exact 22-file tree `68b1c6894962e3501d5422e27a3d168cd9ee4d2a` printed Ready: freeze 134 ms. The visible tour reached 5/5 and the badge. Receipts are in `rosarito-cdb17572/`. No upstream pull request was opened.

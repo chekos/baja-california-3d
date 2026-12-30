@@ -1,0 +1,24 @@
+ GET /api/makers/mx/playas-de-rosarito 200 in 19ms (next.js: 1.7ms, application-
+code: 18ms)
+ GET /api/contributors 200 in 593ms (next.js: 0.4ms, application-code: 593ms)
+ GET /api/contributors 200 in 116ms (next.js: 0.4ms, application-code: 116ms)
+ GET /places/mx/playas-de-rosarito/street.json 404 in 328ms (next.js: 325ms, app
+lication-code: 4ms)
+ GET /api/more?place=mx%2Fplayas-de-rosarito&building=w892985276&language=en 503
+ in 2ms (next.js: 0.5ms, application-code: 1.6ms)
+ GET /api/explorers 200 in 3ms (next.js: 0.8ms, application-code: 1.9ms)
+ GET /api/explorers 200 in 19ms (next.js: 0.6ms, application-code: 18ms)
+ GET /api/more?place=mx%2Fplayas-de-rosarito&building=w561628755&language=en 503
+ in 1.9ms (next.js: 0.4ms, application-code: 1.5ms)
+ GET /api/more?place=mx%2Fplayas-de-rosarito&building=w285604273&language=en 503
+ in 1.5ms (next.js: 0.3ms, application-code: 1.2ms)
+ GET /api/more?place=mx%2Fplayas-de-rosarito&building=w558301231&language=en 503
+ in 5ms (next.js: 0.8ms, application-code: 5ms)
+ GET /api/explorers 200 in 4ms (next.js: 0.6ms, application-code: 3ms)
+ GET /api/explorers 200 in 9ms (next.js: 0.5ms, application-code: 8ms)
+ GET /api/more?place=mx%2Fplayas-de-rosarito&building=w559596428&language=en 503
+ in 2ms (next.js: 0.4ms, application-code: 1.7ms)
+Fontconfig error: Cannot load default config file: File not found
+ GET /badges/playas-de-rosarito.jpg 200 in 1154ms (next.js: 381ms, application-c
+ode: 773ms)
+
