@@ -1,0 +1,234 @@
+{
+  "day": "2026-12-30",
+  "place": "mx/mexicali",
+  "issue": "https://github.com/william-wei-zhu/opencities/issues/1404",
+  "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "tree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+  "patchSha256": "efafb51ffbab2beb24c8f2546c491ce14efb186830a59e6d79415bb22e5e3424",
+  "node": "v24.24.0",
+  "openCitiesBlobs": {
+    "AGENTS.md": "bda4ac350f982fd4b6352d8a6d86abc996b0d262",
+    "CONTRIBUTING.md": "3338df14f589e1e659f47aed17dd48b83b6658cb",
+    "BUILDING.md": "42a599e946091fce21cf06ae5441012cf5f8773e",
+    ".agents/skills/submit-pr/SKILL.md": "123ba267eafe5db19c2d2c431d9e23747714ba17",
+    "packages/opencities/src/check.mjs": "28774c222eeb2705b8e61f2cd1034fdb397a9d36",
+    "site/scripts/ready.mjs": "94d3b84c2cb449af752b6f2417270bc297c53d60",
+    "site/scripts/pull-request.mjs": "09f2327a98c7dc9d9b471958bfadbeb7cde1e90d",
+    "site/scripts/speed.mjs": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4"
+  },
+  "commands": [
+    "npm run check -- places/mx/mexicali",
+    "npm run neighbors -- mx/mexicali",
+    "npm run ready -- mx/mexicali"
+  ],
+  "officialReady": {
+    "exit": 1,
+    "lines": [
+      "✓ places/mx/mexicali (5 contributed)",
+      "✓ names in every language",
+      "✓ neighbors mx/mexicali",
+      "✓ check mx/mexicali",
+      "✓ typecheck",
+      "✓ tests",
+      "✗ speed",
+      "✗ speed",
+      "✗ mx/mexicali is over the limit: longest freeze ms 4572, at most 200"
+    ],
+    "speed": {
+      "opensMs": 1618,
+      "allInMs": 139598,
+      "freezeMs": 4572,
+      "shapesMB": 47,
+      "pageMB": 49,
+      "openingMB": 0.16,
+      "millionTriangles": 0.29,
+      "draws": 23
+    },
+    "thresholdMs": 200,
+    "speedTable": [
+      "┌─────────┬───────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐",
+      "│ (index) │ place         │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │",
+      "├─────────┼───────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤",
+      "│ 0       │ 'mx/mexicali' │ 1618     │ 139598    │ 4572              │ 47        │ 49      │ 0.16            │ 0.29        │ 23    │",
+      "└─────────┴───────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘",
+      "Measured on AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "✗ mx/mexicali is over the limit: longest freeze ms 4572, at most 200"
+    ],
+    "advisories": [
+      "! Umbral de La Chinesca has no \"wikidata\" number, so its name can't be translated",
+      "! Catedral de Guadalupe has no \"wikidata\" number, so its name can't be translated",
+      "! Umbral de La Chinesca and Catedral de Guadalupe are 183 m apart, so arriving at one may check off both",
+      "! Escuela Cuauhtémoc has no \"wikidata\" number, so its name can't be translated",
+      "! Rectoría de la UABC has no \"wikidata\" number, so its name can't be translated",
+      "! Plaza Calafia has no \"wikidata\" number, so its name can't be translated"
+    ]
+  },
+  "renderer": "Chromium with SwiftShader on Linux, Playwright phone profile 390 x 844 CSS, DPR 2, 4x CPU slowdown. No physical device.",
+  "browserScript": "2c23a8be8d4b936fce37697cf3fc5fdb6d554e78b533d7d2959e8a3b402f6be8",
+  "siteTour": {
+    "id": "mx/mexicali",
+    "scenario": "desktop site tour, anonymous local assets only, external media and avatars blocked",
+    "runner": "site/scripts/pull-request.mjs tour()",
+    "viewport": [
+      1200,
+      750
+    ],
+    "ok": false,
+    "seen": 0,
+    "problem": "page.waitForFunction: Timeout 45000ms exceeded.",
+    "trail": [],
+    "uiErrors": [],
+    "missing": [
+      "404 /places/mx/mexicali/street.json"
+    ],
+    "blocked": [
+      "_next",
+      "avatars"
+    ]
+  },
+  "nativeCamera": {
+    "place": "mx/mexicali",
+    "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+    "tree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+    "runner": "mountCity, tour, show, select, setCamera",
+    "mode": "Native engine, free camera, motion reduced. No walking badge.",
+    "camera": [
+      {
+        "id": "w1230836990",
+        "name": "Umbral de La Chinesca",
+        "facing": 289,
+        "at": [
+          32.661596,
+          -115.489714
+        ],
+        "spot": [
+          32.66159608336328,
+          -115.48971353416157
+        ],
+        "camera": {
+          "angle": -5.044001538263612,
+          "rise": 0.4,
+          "distance": 80,
+          "at": [
+            32.66159608336328,
+            -115.48971353416157
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w558315991",
+        "name": "Catedral de Guadalupe",
+        "facing": 288,
+        "at": [
+          32.663221,
+          -115.489324
+        ],
+        "spot": [
+          32.66322786561265,
+          -115.48950016760118
+        ],
+        "camera": {
+          "angle": -5.026548245743669,
+          "rise": 0.4,
+          "distance": 89.70331724635375,
+          "at": [
+            32.66322786561265,
+            -115.48950016760118
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w373200189",
+        "name": "Escuela Cuauhtémoc",
+        "facing": 49,
+        "at": [
+          32.664876,
+          -115.491056
+        ],
+        "spot": [
+          32.6649324110672,
+          -115.49096759612024
+        ],
+        "camera": {
+          "angle": -0.8552113334772216,
+          "rise": 0.4,
+          "distance": 93.78036708181513,
+          "at": [
+            32.6649324110672,
+            -115.49096759612024
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w194026755",
+        "name": "Rectoría de la UABC",
+        "facing": 70,
+        "at": [
+          32.663395,
+          -115.469118
+        ],
+        "spot": [
+          32.663408426158824,
+          -115.46892202968446
+        ],
+        "camera": {
+          "angle": -1.2217304763960306,
+          "rise": 0.4,
+          "distance": 81.19138454910109,
+          "at": [
+            32.663408426158824,
+            -115.46892202968446
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w194043382",
+        "name": "Plaza Calafia",
+        "facing": 44,
+        "at": [
+          32.640693,
+          -115.472242
+        ],
+        "spot": [
+          32.640696424721526,
+          -115.47224201336411
+        ],
+        "camera": {
+          "angle": -0.767944870877505,
+          "rise": 0.4,
+          "distance": 147.74421080028816,
+          "at": [
+            32.640696424721526,
+            -115.47224201336411
+          ]
+        },
+        "centerDifferenceM": 0
+      }
+    ],
+    "fetched": [
+      "arco.bin",
+      "calafia.bin",
+      "catedral.bin",
+      "cuauhtemoc.bin",
+      "rectoria.bin"
+    ],
+    "missed": [],
+    "errors": []
+  },
+  "pictureSha256": {
+    "site.jpg": "57ad3da6fa3092471ed8393362898d75330105782e52cc2b912c56c09b0a7566",
+    "native.jpg": "7ee4de97990edf45ee3947b9f687a8ea323bd9d28df5173e0e37ca81d5a5654d"
+  },
+  "officialImages": {
+    "0.jpg": "c05fa0a211970b8f89e468d606974333bcd6099bbaf9cf8f904ba0a1458bd0a9",
+    "1.jpg": "e2385e03f23a44cf0c9fdca9633987ef9b1914a3316bed10246c78c77bfce67a",
+    "2.jpg": "cb0d1a759832fe2d90bdeb659c31be2681bb127ef859f25077d54f7c3e6fae79",
+    "3.jpg": "b89ed043231dfb47b0bc8c8f69fceb0509cde7f8086302632a5cbdd8ece5fd16",
+    "4.jpg": "45b993e74797891b17a0ce73b6d9c8443a6a6809e5583fd238b520f44fdc125b",
+    "5.jpg": "87967b8d749a6427999c63950b4dc59ba8fb0a06de628b856754d2783c96482a"
+  }
+}
