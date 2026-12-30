@@ -1,0 +1,24 @@
+
+> ready
+> node site/scripts/ready.mjs mx/ensenada
+
+Reading the newest rules...
+✓ names in every language
+✓ neighbors mx/ensenada
+✓ check mx/ensenada
+✓ typecheck
+✓ tests
+Using the site that is already running at http://localhost:3517. If you changed the place since, start it again first.
+✓ speed
+  Drawn by ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)
+
+Worth a look:
+    ! Riviera de Ensenada has no "wikidata" number, so its name can't be translated
+    ! Caracol Museo de Ciencias has no "wikidata" number, so its name can't be translated
+    ! Riviera de Ensenada and Caracol Museo de Ciencias are 171 m apart, so arriving at one may check off both
+    ! Asta de Ventana al Mar has no "wikidata" number, so its name can't be translated
+    ! Mercado Negro has no "wikidata" number, so its name can't be translated
+    ! Antigua Aduana Marítima has no "wikidata" number, so its name can't be translated
+
+Ready. Take the tour once yourself, then open the pull request.
+Pictures and description: /Users/lume/gate/oc-ensenada/.cache/ready/mx-ensenada

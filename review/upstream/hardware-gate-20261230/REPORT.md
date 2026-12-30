@@ -121,4 +121,8 @@ A separate candidate, `6bbcb8c271be2c8035f2613dc5d442495a3b44a7`, keeps the same
 
 ## Tijuana
 
-Tijuana `#1411` was staged on the same `bd4f234d` base. The exact 22-file tree `179dd644b456fb4fe4c1b74291b5c9ac51257e66` printed Ready: freeze 147 ms. The visible tour reached 5/5 and the badge. Receipts are in `tijuana-826e4907/`. Issue `#1291` remains a separate claim. Ensenada and Rosarito were not started before this checkpoint. After the Tijuana tour, main moved to `da902143`.
+Tijuana `#1411` was staged on the same `bd4f234d` base. The exact 22-file tree `179dd644b456fb4fe4c1b74291b5c9ac51257e66` printed Ready: freeze 147 ms. The visible tour reached 5/5 and the badge. Receipts are in `tijuana-826e4907/`. Issue `#1291` remains a separate claim. After the Tijuana tour, main moved to `da902143`.
+
+## Ensenada
+
+Ensenada `#1405` was staged on `da902143` after the packet `AGENTS.md` blob was refreshed. The exact 22-file tree `1c485983053bc065fe501be1a0c45de85d18e791` printed Ready: freeze 105 ms. The visible tour reached 5/5 and the badge. Receipts are in `ensenada-9d880bce/`. Rosarito was not started before this checkpoint.

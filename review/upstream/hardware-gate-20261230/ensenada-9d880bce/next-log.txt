@@ -1,0 +1,24 @@
+ GET /ensenada 200 in 35ms (next.js: 0.5ms, generate-params: 1.3ms, application-
+code: 33ms)
+ GET /ensenada?building=w1072389353 200 in 37ms (next.js: 0.8ms, generate-params
+: 1.3ms, application-code: 35ms)
+ GET /api/explorers 200 in 16ms (next.js: 0.8ms, application-code: 16ms)
+ GET /api/makers/mx/ensenada 200 in 11ms (next.js: 2ms, application-code: 9ms)
+ GET /api/explorers 200 in 4ms (next.js: 0.4ms, application-code: 4ms)
+ GET /api/contributors 200 in 742ms (next.js: 0.6ms, application-code: 742ms)
+ GET /api/contributors 200 in 99ms (next.js: 0.4ms, application-code: 99ms)
+ GET /api/more?place=mx%2Fensenada&building=w1072389353&language=en 503 in 1.8ms
+ (next.js: 0.5ms, application-code: 1.3ms)
+ GET /ensenada?building=w393302887 200 in 41ms (next.js: 0.5ms, generate-params:
+ 1.1ms, application-code: 39ms)
+ GET /api/explorers 200 in 10ms (next.js: 0.7ms, application-code: 10ms)
+ GET /api/explorers 200 in 13ms (next.js: 0.7ms, application-code: 12ms)
+ GET /api/makers/mx/ensenada 200 in 19ms (next.js: 1.9ms, application-code: 17ms
+)
+ GET /api/contributors 200 in 706ms (next.js: 0.4ms, application-code: 705ms)
+ GET /api/contributors 200 in 170ms (next.js: 0.4ms, application-code: 169ms)
+ GET /api/more?place=mx%2Fensenada&building=w393302887&language=en 503 in 1.5ms
+(next.js: 0.4ms, application-code: 1.1ms)
+ GET /ensenada 200 in 38ms (next.js: 0.6ms, generate-params: 1.4ms, application-
+code: 36ms)
+
