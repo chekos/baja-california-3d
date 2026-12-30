@@ -1,0 +1,151 @@
+{
+  "place": "mexicali",
+  "source": {
+    "pr": "https://github.com/william-wei-zhu/opencities/pull/1484",
+    "submitted": "60b61947887251ceec74986555dfc3a069960411",
+    "candidate": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+    "branch": "atlas/revision-mexicali-20261230",
+    "base": "604651ec9a70b02e906e12b404e0994760fe3e29",
+    "placeTree": "0d78bfdff0c4fa63fecee3172aad63a6702e20e8",
+    "localIntegration": "8664218979656b2ee2e1da752f0949c3b4f8e18c",
+    "integratedTree": "0ed5534b572092ce29f70ad8479cf90983fbc571",
+    "changedFiles": 13
+  },
+  "gate": {
+    "start": "2026-12-30T17:51:21+00:00",
+    "end": "2026-12-30T17:55:37+00:00",
+    "exit": 0
+  },
+  "readyStatement": true,
+  "first": {
+    "start": "2026-12-30T17:55:43+00:00",
+    "end": "2026-12-30T17:55:54+00:00",
+    "exit": 0
+  },
+  "checksPassed": [
+    "names in every language",
+    "check mx/mexicali",
+    "neighbors mx/mexicali",
+    "tests",
+    "typecheck"
+  ],
+  "limits": {
+    "opensMs": 2000,
+    "longestFreezeMs": 200,
+    "shapesMB": 250,
+    "pageMB": 150,
+    "openingMB": 2.5
+  },
+  "speeds": {
+    "ready": {
+      "mx/mexicali": {
+        "result": {
+          "opensMs": 659,
+          "allInMs": 1671,
+          "longestFreezeMs": 84,
+          "shapesMB": 45,
+          "pageMB": 21,
+          "openingMB": 0.19,
+          "millionTriangles": 0.27,
+          "draws": 21
+        },
+        "mobileExceeded": []
+      }
+    },
+    "comparison": {
+      "mx/mexicali": {
+        "result": {
+          "opensMs": 502,
+          "allInMs": 1313,
+          "longestFreezeMs": 82,
+          "shapesMB": 45,
+          "pageMB": 21,
+          "openingMB": 0.19,
+          "millionTriangles": 0.27,
+          "draws": 21
+        },
+        "mobileExceeded": []
+      },
+      "gb/london": {
+        "result": {
+          "opensMs": 1179,
+          "allInMs": 8331,
+          "longestFreezeMs": 127,
+          "shapesMB": 204,
+          "pageMB": 118,
+          "openingMB": 1.72,
+          "millionTriangles": 2.98,
+          "draws": 164
+        },
+        "mobileExceeded": []
+      }
+    },
+    "phonePins": {
+      "mx/mexicali": {
+        "result": {
+          "opensMs": 504,
+          "allInMs": 1315,
+          "longestFreezeMs": 85,
+          "shapesMB": 45,
+          "pageMB": 22,
+          "openingMB": 0.19,
+          "millionTriangles": 0.27,
+          "draws": 21
+        },
+        "mobileExceeded": []
+      }
+    },
+    "desktopPins": {
+      "mx/mexicali": {
+        "result": {
+          "opensMs": 178,
+          "allInMs": 513,
+          "longestFreezeMs": 0,
+          "shapesMB": 45,
+          "pageMB": 24,
+          "openingMB": 0.19,
+          "millionTriangles": 0.5,
+          "draws": 38
+        },
+        "mobileExceeded": null
+      }
+    },
+    "first": {
+      "mx/mexicali": {
+        "result": {
+          "opensMs": 684,
+          "allInMs": 1798,
+          "longestFreezeMs": 82,
+          "shapesMB": 45,
+          "pageMB": 21,
+          "openingMB": 0.19,
+          "millionTriangles": 0.27,
+          "draws": 21
+        },
+        "mobileExceeded": []
+      }
+    }
+  },
+  "officialTour": {
+    "start": "2026-12-30T17:55:58+00:00",
+    "end": "2026-12-30T17:56:25+00:00",
+    "exit": 0,
+    "ok": true,
+    "seen": 5
+  },
+  "namesQueue": {
+    "sha256": "3fa3fdbdd3661d7bc3b2b801bf33a7cce331017488680fc6967f8172afa37922",
+    "count": 258
+  },
+  "officialPictures": {
+    "sha256": {
+      "0.jpg": "b6660c78ed7affdda7fc2bafb1e7c4444150ecff948f5d312927a78cc56b5f3c",
+      "1.jpg": "0e88e9802bbb6203d14a3fcf3a853817adf50b0cbbbe1fd3f50fc1bf83a28371",
+      "2.jpg": "51f27242073f62db64c39ee6fd511b18e1ff25089b149992ad48fc5ac86a1486",
+      "3.jpg": "095fb5b4c593488bc722c3d09341177d62600a19f6cf4f2155198e165eb858c9",
+      "4.jpg": "a40d9698b8695eeaad390bbaddef7f2d5b2e14be07519f5438ed90a3d8f928dc",
+      "5.jpg": "f9346ee80802a7139038979f0111d3f5df59e0085ccdaa13a13b83ae794495a4"
+    },
+    "sheetSHA256": "e0b9fd385f6f1348002a342b0de140b06ce10cc97bfce86daf12763a25b4cd25"
+  }
+}

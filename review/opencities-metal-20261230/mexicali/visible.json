@@ -1,0 +1,486 @@
+{
+  "desktop": {
+    "viewport": [
+      1200,
+      750
+    ],
+    "dpr": 1,
+    "input": "mouse",
+    "phoneHardware": false,
+    "started": "2026-12-30T17:56:31.164Z",
+    "ended": "2026-12-30T17:57:46.686Z",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "jsErrors": 0,
+    "responses400Plus": 10,
+    "failedResponseGroups": [
+      "503 api"
+    ],
+    "horizontalOverflowMax": 0,
+    "visibleThroughout": true,
+    "detailPages": 5,
+    "returned": 5,
+    "zoomIn": 4,
+    "zoomOut": 2,
+    "visits": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "badge": true,
+    "frames": [
+      {
+        "action": "open",
+        "at": "2026-12-30T17:56:34.586Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "f9799340d393325d1632a07483fbaf4cac043cf1956560d04f2d2c12e8fca2d7",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T17:56:40.069Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "d2464bd60f7c879e160460ced958077d1747db4ca4e8245111c73a3ec0af7258",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T17:56:41.177Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "f1963e2807752c374e6e63673e1e90311906270e85a3d06835c1ab95d3f74396",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:56:42.299Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "394b4d53337c21c5597651d27b29ca0842c990aefdb5f1c1715347916ad4936d",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:56:43.418Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "93d6c08c653331cfa85c3264c0adf742a81c56bc1cee65e77f7519a6bce3513c",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:56:44.539Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "54f8fa6cad6def1b3c0ea6a902f99bf73b465089f3ddf431e4dbe6152338dcbb",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:56:45.658Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "7c61d17d9267bcf5dad29cc0461ca9a1ca9600af2b28565729443fdfeec2edb0",
+        "announcements": []
+      },
+      {
+        "action": "detail 1",
+        "at": "2026-12-30T17:56:48.363Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w1230836990",
+        "sha256": "3b14de64d2a52b9d739c54291234e7252e6b3a0be4379fd0c5f57a5c0a48e05f",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:56:49.542Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "963ccd7d715e6c341b5c909a8eff2bebe7f0045f11e292fa1c149d16e3fbbb96",
+        "announcements": []
+      },
+      {
+        "action": "detail 2",
+        "at": "2026-12-30T17:56:52.223Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w558315991",
+        "sha256": "160ddc0a131eb001527bbac97f23562aa611c9098097bf8bbd02ad84483b8780",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:56:53.380Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "8be81f35e4ca70190972904ef49120f5bdb2c141724b32ead04f599c550935c6",
+        "announcements": []
+      },
+      {
+        "action": "detail 3",
+        "at": "2026-12-30T17:56:56.055Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w373200189",
+        "sha256": "dcf6c39cbec7a98190f91a286ef0824bf316ee832535d2ad70e53a5370e3a653",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:56:57.207Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "bf7bee9244fd6bfcdd403cbbee9b69442ed753315e13b830074253203b4d401c",
+        "announcements": []
+      },
+      {
+        "action": "detail 4",
+        "at": "2026-12-30T17:56:59.871Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w194026755",
+        "sha256": "7d9f94349ba9b73d23fb1cb852fdffaafe06df885eecf5848f92b80e588da0f5",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:57:01.020Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "f67ada00605cc9594ab13e232e58a407d81d948805479ce965a16d16d5ab89e8",
+        "announcements": []
+      },
+      {
+        "action": "detail 5",
+        "at": "2026-12-30T17:57:03.664Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w194043382",
+        "sha256": "c2839edc73d9db56fc50a8354f26dd61ca5fa1ee5e928ca999c6117a3b87a950",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:57:04.822Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "81a864c79b8b9008244c79b3d7c49dfe84b610a6175e0250cf4b5e5be3a8cd75",
+        "announcements": []
+      },
+      {
+        "action": "begin",
+        "at": "2026-12-30T17:57:09.504Z",
+        "seen": 1,
+        "badge": false,
+        "path": "/mexicali?building=w1230836990",
+        "sha256": "5e869e601cdedad7b1af396e564b5d87a274f0581437300d778638d33d4c5e6f",
+        "announcements": [
+          "✓ Umbral de La Chinesca visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:57:12.086Z",
+        "seen": 2,
+        "badge": false,
+        "path": "/mexicali?building=w558315991",
+        "sha256": "959d20daf2a8f18418c62aeaec865055f95085a5888622f07be2e3efd5e43abb",
+        "announcements": [
+          "✓ Catedral de Guadalupe visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:57:15.896Z",
+        "seen": 3,
+        "badge": false,
+        "path": "/mexicali?building=w373200189",
+        "sha256": "db205c820a09d032e62f1d04975d2b4b6e636c2e15af911e1221e8b427202070",
+        "announcements": [
+          "✓ Escuela Cuauhtémoc visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:57:23.896Z",
+        "seen": 4,
+        "badge": false,
+        "path": "/mexicali?building=w194026755",
+        "sha256": "500e102b055b2f2637fc996244eaf15b017bcc87312b50e472dcc125e7326a30",
+        "announcements": [
+          "✓ Rectoría de la UABC visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:57:32.490Z",
+        "seen": 5,
+        "badge": true,
+        "path": "/mexicali?building=w194043382",
+        "sha256": "65ea06789dbd1000f800fceb64d8ef47bdf4b8960b8f651ac9074ff27994c11c",
+        "announcements": [
+          "✓ Plaza Calafia visited"
+        ]
+      }
+    ]
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "input": "touch emulation",
+    "phoneHardware": false,
+    "started": "2026-12-30T17:57:52.957Z",
+    "ended": "2026-12-30T17:59:06.864Z",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "jsErrors": 0,
+    "responses400Plus": 10,
+    "failedResponseGroups": [
+      "503 api"
+    ],
+    "horizontalOverflowMax": 0,
+    "visibleThroughout": true,
+    "detailPages": 5,
+    "returned": 5,
+    "zoomIn": 4,
+    "zoomOut": 2,
+    "visits": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "badge": true,
+    "frames": [
+      {
+        "action": "open",
+        "at": "2026-12-30T17:57:56.425Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "2ba1ed308a9e401502a121c481ce644318cd54851ed39473ba11df72f68b82fe",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T17:58:01.939Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "effa411cf8b9ed091163ab4772fd937142664465f3a25f4e792b7593ad191850",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T17:58:03.138Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "2b1f892873cce4729e3dfc2cf31fd7ce5c15d6689cdc5d078b87e5ed6f3da219",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:58:04.339Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "78406fd946e5b489614cd7b31f48584f32a0bf0b227cd53841a8f1a0d56bc8bb",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:58:05.539Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "70d15632b2d9d9b4cf73c16ea7cfe86114306b7e5f1640d3033283e4ccf0b0fd",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:58:06.738Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "4e6e9c6543a84c8482346aaaf518f1bbe02f9733060a6a05266a2bc53a8cd085",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T17:58:07.939Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "84d7171923811668f7dfaba04f8dd49d903bd546c2de882d4aabce5a04abc753",
+        "announcements": []
+      },
+      {
+        "action": "detail 1",
+        "at": "2026-12-30T17:58:10.602Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w1230836990",
+        "sha256": "73a589dd2f471e7fc67cf73b099ad7c0290e2c3c50f05e5b710ae87f52cd2ee6",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:58:11.765Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "e1aa33150cf802ed50aa31838e9fa5cb64ff73d7162c0cfe255d9d68fa236b8e",
+        "announcements": []
+      },
+      {
+        "action": "detail 2",
+        "at": "2026-12-30T17:58:14.509Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w558315991",
+        "sha256": "75b3153686874554e757999c21cf8ab5705d16821903c908503568a80df69e5c",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:58:15.664Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "ee5a5750b484130ca02e9d0dd1f06b9c84460933869c559707fcacfb5eaa3e68",
+        "announcements": []
+      },
+      {
+        "action": "detail 3",
+        "at": "2026-12-30T17:58:18.308Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w373200189",
+        "sha256": "f9b9a56f05fc82d1529c56cd94cbd543f86c3399b28ccefcde304529562dcdd5",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:58:19.466Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "1753efafd8c4d85a794c9de4ae3d71c900f8fec2da37ba7ae171417c89667ab4",
+        "announcements": []
+      },
+      {
+        "action": "detail 4",
+        "at": "2026-12-30T17:58:22.189Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w194026755",
+        "sha256": "5d8883cd11e55f182946022c7c571dbdec1337cefec403f948e452ca07c70c87",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:58:23.349Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "3c8c201763be0dcc775711f917c02aa8deeeb33e95a374b4c500322db6248f9a",
+        "announcements": []
+      },
+      {
+        "action": "detail 5",
+        "at": "2026-12-30T17:58:25.965Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali?building=w194043382",
+        "sha256": "5635c8be9267b04c03f74f60e25868646c7e5039fab1c35455dd33bdff4429a7",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T17:58:27.121Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/mexicali",
+        "sha256": "a2c8c0650e1d9c62ce85b29de8ff3851dbb4339b60956166371da2245ca8d0f0",
+        "announcements": []
+      },
+      {
+        "action": "begin",
+        "at": "2026-12-30T17:58:31.813Z",
+        "seen": 1,
+        "badge": false,
+        "path": "/mexicali?building=w1230836990",
+        "sha256": "7f0deb603bfc7962987f8f621739cb065fcb4a4a222034ec1c37e451099fc706",
+        "announcements": [
+          "✓ Umbral de La Chinesca visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:58:34.380Z",
+        "seen": 2,
+        "badge": false,
+        "path": "/mexicali?building=w558315991",
+        "sha256": "e94947cc2b9f3c9ee4314ddcca57bb396769de67f969fa6641c3d6ae8539d3fe",
+        "announcements": [
+          "✓ Catedral de Guadalupe visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:58:38.388Z",
+        "seen": 3,
+        "badge": false,
+        "path": "/mexicali?building=w373200189",
+        "sha256": "7c67a7531e89b58bc8a419afc828afae4dd06b840a940a53b8f91fbdb48942fc",
+        "announcements": [
+          "✓ Escuela Cuauhtémoc visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:58:46.389Z",
+        "seen": 4,
+        "badge": false,
+        "path": "/mexicali?building=w194026755",
+        "sha256": "f8a8dbdd65ffcf6cecac66efcd60305b94658f0a65b6a05a27df4a6dee359a94",
+        "announcements": [
+          "✓ Rectoría de la UABC visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T17:58:54.987Z",
+        "seen": 5,
+        "badge": true,
+        "path": "/mexicali?building=w194043382",
+        "sha256": "ad4c998e44f6a4bb879606aed87f56db64ab6bf2a655a15e0d013aec2361be9a",
+        "announcements": [
+          "✓ Plaza Calafia visited"
+        ]
+      }
+    ]
+  }
+}

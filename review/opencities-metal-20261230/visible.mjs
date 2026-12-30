@@ -110,7 +110,7 @@ async function step(action){
     await use(fly)
     await page.waitForTimeout(4500)
   }
-  else if(action==='close')await use(button(/^Close/))
+  else if(action==='close')await use(page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).first())
   else if(action==='in'||action==='out'){
    const zoom=button(action==='in'?/^Zoom in/:/^Zoom out/)
    if(!await zoom.isVisible())await use(page.locator('[aria-controls="map-tools"]'))
@@ -131,6 +131,7 @@ try{
  console.log('ready')
  for await(const line of rl){
   if(line.trim()==='done')break
+  if(line.trim()==='next' && (await badge()||await count()===5)){console.log('badge reached');continue}
   await step(line.trim())
   console.log('ready')
  }

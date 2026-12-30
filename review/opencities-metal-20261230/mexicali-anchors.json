@@ -1,0 +1,18 @@
+{
+  "builtPlaceSHA256": "91cff1c1bf3af4900c1f35882bbe17e19bab9744b096725311aceae8e602ec11",
+  "center": [
+    32.6615956,
+    -115.4897137
+  ],
+  "gate": [
+    32.661525,
+    -115.489716
+  ],
+  "cathedral": [
+    32.663265,
+    -115.489526
+  ],
+  "method": "Haversine, 6371000 m radius",
+  "metersFromOpeningCenter": 186.5,
+  "metersFromTourGate": 194.3
+}

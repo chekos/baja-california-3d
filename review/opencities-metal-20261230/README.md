@@ -4,6 +4,24 @@
 
 30 December 2026. The tests use Chrome 159 on an Apple M1 Pro with hardware WebGL 2 via Metal, Node 24.23.0 and a separate public checkout. The phone layout uses Chromium touch emulation at 390 × 844, DPR 2. The desktop layout uses 1200 × 750, DPR 1. No physical phone was used.
 
+## Current release
+
+[OpenCities 604651ec](https://github.com/william-wei-zhu/opencities/tree/604651ec9a70b02e906e12b404e0994760fe3e29) is the first build here to incorporate [#1520](https://github.com/william-wei-zhu/opencities/pull/1520). City directories are identical to the [three candidate trees](../opencities-revision/candidate-checks.json). The renderer, nearby streets and weather controls changed. Test fixtures also changed. Each run below is independent, with the candidate and London served together.
+
+| City | Ready ms | Pause ms | First visit ms | First pause ms | With London ms | London ms | Tours with badge |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Mexicali | 659 | 84 | 684 | 82 | 502 | 1179 | 3 / 3 |
+
+Ready and first visit report the time to open and the longest pause. The comparison times measure opening in the same process as London. Each tour had five stops. The three tours are the official test, a desktop visit and a touch-emulated phone visit.
+
+### Mexicali
+
+[2dd7e06f](https://github.com/chekos/opencities/tree/2dd7e06f3acd37fc1794ae2a8b338eee4801cf99/places/mx/mexicali) · [Desktop](mexicali/views.jpg) · [Phone](mexicali/phone.jpg) · [Badge](mexicali/badge.jpg) · [Measurements](mexicali/measurements.txt) · [Gate](mexicali/gate.json) · [Visible tours](mexicali/visible.json)
+
+The opening shows the two red supports and the clearance under the gate. The cathedral has a low nave and one tower. The school lies beside the northern edge of the extract. The Rectoría is a plain block, and Plaza Calafia has an open center. All five detail pages opened and returned to the map in both layouts. All 258 entries in the privacy review matched the earlier queue and were checked again.
+
+The gate and the cathedral registered as separate stops. The earlier distance estimate used the opening camera's center. The [actual tour anchors](mexicali-anchors.json) are 194.3 m apart. The opening center is 186.5 m from the cathedral. Both estimates use a spherical Earth radius of 6,371 km.
+
 ## First Tijuana check
 
 Candidate [6d76e473](https://github.com/chekos/opencities/tree/6d76e4732d159df442de710e84727b5d35ba7450/places/mx/tijuana) on [9e3ae367](https://github.com/william-wei-zhu/opencities/tree/9e3ae367a0b1a82c7aedb1844ef552551fb32e06) kept the 29,840 original dense rows. With 12 newly exposed outlines and 19 groups, it draws 29,871 structures. The official ready check passed. The separate automated tour and both visible tours each recorded five visits and the badge. All five detail pages and their return controls worked in both layouts. All 634 flagged names were read individually. The SHA-256 matches the [reviewed list](../opencities-revision/name-review.json).
