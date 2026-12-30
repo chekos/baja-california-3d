@@ -1,0 +1,2430 @@
+[
+  {
+    "id": "tijuana",
+    "name": "Tijuana",
+    "kind": "city",
+    "order": 1,
+    "branch": "atlas/tijuana-cuatro",
+    "checked": "2026-12-29",
+    "description": "Ocho paradas entre el Centro, la Zona Río y Agua Caliente. Cambia al mapa de Playas para caminar junto al Pacífico.",
+    "scope": "Ventana urbana de 6.4 km de lado, recortada en la frontera. Playas está en una ventana costera separada. La zona este y gran parte del municipio quedan fuera.",
+    "center": [
+      -117.0229,
+      32.5216
+    ],
+    "reach": 3200,
+    "view": {
+      "at": [
+        32.5299728,
+        -117.0235263
+      ],
+      "facing": 57,
+      "distance": 266,
+      "rise": 0.53,
+      "lookUp": 10
+    },
+    "border": true,
+    "node": 4145201092,
+    "population": 1810645,
+    "wikidata": "Q124739",
+    "lesson": "The city centre is close to the international boundary. Clip the street lines before simplifying them. Budget for the hillside footprints near each stop. OpenStreetMap has a single outline over several separate museum volumes. The fountain quadrants locate the entrance to the dome, while the footprint of El Cubo fixes the far end of the campus.",
+    "stops": [
+      {
+        "id": "cecut",
+        "name": "La Bola del CECUT",
+        "district": "Zona Río",
+        "osm": "w32455876",
+        "at": [
+          -117.0238672,
+          32.5300896
+        ],
+        "replace": [
+          "w511176426",
+          "w685729073",
+          "w685729074",
+          "w546464907",
+          "w546464908"
+        ],
+        "camera": [
+          237,
+          226,
+          31
+        ],
+        "focus": [
+          32,
+          10,
+          13
+        ],
+        "ground": [
+          241,
+          60.5,
+          2.3
+        ],
+        "groundFocus": [
+          0,
+          12,
+          2
+        ],
+        "pad": [
+          32,
+          -1,
+          90,
+          88,
+          8
+        ],
+        "text": "Desde la explanada, dos tramos de fuente enmarcan el acceso al Domo IMAX. A su espalda se extiende el Museo de las Californias. El Cubo rojo cierra el conjunto al sur.",
+        "credit": "CECUT, plano y memoria de instalaciones. Referencias visuales de El Randy y Omar Bárcena (CC BY 2.0), Chiko elektriko (CC BY-SA 4.0).",
+        "notes": "The model distinguishes the dome, its two arc-shaped fountain basins, lateral stairs, the hall, Museo de las Californias and El Cubo. Footprints and basin orientation follow OSM, spatial relationships follow the CECUT plan. The estimated shell spans about 36 m within a 44 m mapped footprint. The theatre screen is smaller. Heights and finishes are visual approximations. Still basin surfaces do not indicate active water jets.",
+        "sources": [
+          "https://www.cecut.gob.mx/pdf/cartelera/febrero_2025.pdf#page=3",
+          "https://www.cecut.gob.mx/oit/pdf/rendicioncuentas_etapa1.pdf#page=75",
+          "https://commons.wikimedia.org/wiki/File:Cecut.jpg",
+          "https://commons.wikimedia.org/wiki/File:CECUT_9_-_Flickr_-_Arquitecto_Defecto.jpg",
+          "https://commons.wikimedia.org/wiki/File:El_Cubo_Tijuana_II.jpg",
+          "https://www.jornada.com.mx/2022/08/02/cultura/a04n1cul"
+        ],
+        "model": "cecut",
+        "named": [
+          "w685729073",
+          "w685729074"
+        ],
+        "evidence": "Las huellas ubican el edificio, los dos vasos de la fuente y El Cubo. El plano del CECUT ayuda a situar las salas. El diámetro exterior de 36 m es una aproximación visual dentro de la huella de 44 m. No se ha verificado la altura ni el funcionamiento actual de la fuente."
+      },
+      {
+        "id": "casa-de-la-cultura",
+        "name": "Casa de la Cultura",
+        "district": "Altamira",
+        "osm": "w743075883",
+        "at": [
+          -117.0521083,
+          32.5318439
+        ],
+        "camera": [
+          28,
+          91,
+          15
+        ],
+        "focus": [
+          2,
+          7,
+          -3
+        ],
+        "pad": [
+          1,
+          -1,
+          34,
+          18,
+          -47
+        ],
+        "text": "En lo alto de Altamira, la antigua escuela Álvaro Obregón abrió en 1930. La escalinata lleva al pórtico de columnas claras que destaca sobre el ladrillo.",
+        "credit": "Sistema de Información Cultural, Secretaría de Cultura. Referencia visual de CesarBojorquez (CC BY-SA 4.0).",
+        "notes": "The former school in Altamira has an entrance facing the mapped north-east footpath. Brick wings, pale cornices, stairs and a central colonnade follow the frontal photograph. Heights, window grids and rear elevation are illustrative.",
+        "sources": [
+          "https://sic.cultura.gob.mx/ficha.php?estado_id=2&table=centro_cultural&table_id=876",
+          "https://commons.wikimedia.org/wiki/File:Casa_de_la_Cultura_en_Tijuana..jpg"
+        ],
+        "model": "casa-de-la-cultura"
+      },
+      {
+        "id": "torre-agua-caliente",
+        "name": "Torre de Agua Caliente",
+        "district": "Zona Centro",
+        "osm": "w972113425",
+        "at": [
+          -117.0329709,
+          32.5225077
+        ],
+        "camera": [
+          151,
+          49,
+          13
+        ],
+        "focus": [
+          0,
+          9,
+          0
+        ],
+        "pad": [
+          0,
+          0,
+          13,
+          13,
+          0
+        ],
+        "text": "Bajo los balcones de la torre se abre un arco entre cuatro apoyos curvos. Esta réplica, inaugurada en 1988, alberga el Salón de la Fama del Deporte.",
+        "credit": "Agencia Fronteriza de Noticias y Semanario ZETA. Referencia visual de Chiko elektriko (CC BY-SA 4.0).",
+        "notes": "This is the 1988 replica at the sports hall of fame, distinct from the Minarete. The lantern orientation and four arm ends follow the mapped outline (© OpenStreetMap contributors, ODbL 1.0). Curved supports, arches, painted frieze, balconies and stepped eaves are visual estimates, including overall height.",
+        "sources": [
+          "https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana",
+          "https://zetatijuana.com/2017/06/el-salon-de-la-fama/",
+          "https://commons.wikimedia.org/wiki/File:Torre_de_Agua_Caliente.jpg"
+        ],
+        "model": "torre-agua-caliente"
+      },
+      {
+        "id": "las-torres",
+        "name": "Las Torres de Agua Caliente",
+        "district": "Agua Caliente",
+        "osm": "w484667407",
+        "at": [
+          -117.0071777,
+          32.5127157
+        ],
+        "replace": [
+          "w413771906",
+          "w60788236"
+        ],
+        "camera": [
+          193,
+          224,
+          19
+        ],
+        "focus": [
+          -3.65,
+          40,
+          0.6
+        ],
+        "pad": [
+          -0.75,
+          -1.5,
+          127,
+          30,
+          -13
+        ],
+        "text": "Dos torres con esquinas recortadas comparten una base sobre el bulevar Agua Caliente. Las fichas arquitectónicas publican 89.9 m para cada una.",
+        "measuredHeight": 89.9,
+        "heightSource": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+        "credit": "The Skyscraper Center, fichas 49076 y 49075. Referencia visual de Scalif (CC BY-SA 3.0).",
+        "notes": "Both buildings have a published architectural height of 89.9 m. This overrides conflicting 110 m tags on the two OSM ways. The center of the shared base bounds anchors both towers. The shared podium, faceted crowns, vertical fins and glazing are approximate. Only the two overall heights are documented.",
+        "sources": [
+          "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+          "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
+          "https://commons.wikimedia.org/wiki/File:Tijuana_Twin_Towers.jpg"
+        ],
+        "model": "las-torres",
+        "sample": [
+          -117.0076986,
+          32.5128115
+        ],
+        "evidence": "Las dos fichas de The Skyscraper Center indican 89.9 m de altura arquitectónica, incluida la corona. Los 110 m etiquetados en OSM discrepan de esa cifra. La base y los acabados son aproximaciones."
+      },
+      {
+        "id": "estadio-caliente",
+        "name": "Estadio Caliente",
+        "district": "Hipódromo",
+        "osm": "w415386530",
+        "at": [
+          -116.9932234,
+          32.5062006
+        ],
+        "replace": [
+          "w685700132",
+          "w1067732003",
+          "w1067732004",
+          "w224519515",
+          "w1067728914"
+        ],
+        "camera": [
+          213,
+          350,
+          39
+        ],
+        "focus": [
+          4,
+          7,
+          6
+        ],
+        "pad": [
+          5,
+          5,
+          98,
+          103,
+          0
+        ],
+        "text": "La casa de los Xoloitzcuintles se reconoce desde arriba por el campo orientado casi de norte a sur y la tribuna que se prolonga detrás de la portería norte.",
+        "credit": "Club Tijuana. Referencia visual de AnakTianshi (CC BY-SA 3.0).",
+        "notes": "The field and stands use separate local origins. Three side buildings use mapped outlines (© OpenStreetMap contributors, ODbL 1.0). Seat banks, light masts, aisles and stand heights are illustrative. No advertising or team insignia are reproduced.",
+        "sources": [
+          "https://www.xolos.com.mx/mas/club/estadio",
+          "https://commons.wikimedia.org/wiki/File:Estadio_Caliente.JPG"
+        ],
+        "model": "estadio-caliente"
+      },
+      {
+        "id": "plaza-rio",
+        "name": "Plaza Río",
+        "district": "Zona Río · Centro comercial",
+        "osm": "w546459818",
+        "model": "plaza-rio",
+        "replace": [
+          "w32612496",
+          "w415355075",
+          "w473944920",
+          "w473944921",
+          "w473944922",
+          "w473944923",
+          "w473944924",
+          "w473944925",
+          "w474945091",
+          "w474947810",
+          "w546456746",
+          "w960718952",
+          "w546456744"
+        ],
+        "at": [
+          -117.0194981,
+          32.52785
+        ],
+        "camera": [
+          245,
+          774,
+          42
+        ],
+        "focus": [
+          -26,
+          7,
+          -18
+        ],
+        "ground": [
+          325.78,
+          92.35,
+          1.92
+        ],
+        "groundFocus": [
+          -73.2,
+          2.74,
+          -92
+        ],
+        "groundLabel": "Desde el pasaje",
+        "pad": [
+          20,
+          -25,
+          166,
+          322,
+          37
+        ],
+        "text": "El centro comercial está abierto al cielo. Sus pasajes diagonales rodean una fuente y enlazan las tiendas con los estacionamientos. Hacia el noroeste se levanta el CECUT.",
+        "credit": "OpenStreetMap y Plaza Río Tijuana. Fotos de Keizers y PedroEmiliano (CC BY-SA 4.0).",
+        "evidence": "Doce estructuras se distinguen del terreno comercial. Los pisos proceden de OSM cuando están registrados. Los arcos y voladizos retoman fotos de época. No están verificados los alzados, los giros interiores ni la actividad de la fuente.",
+        "notes": "The outer retail boundary is not a building. Twelve mapped structures and the separate circular fountain preserve sight lines between the volumes. Parking decks and upper storeys use mapped counts where present. Wall heights, cornices, door rhythms, the water level and current occupancy are unknown. Diagonal joints and masonry details take cues from the DAX arcade reference. The repetition across the court is illustrative. No signs copied.",
+        "sources": [
+          "https://www.plazariotijuana.com.mx/index.html",
+          "https://commons.wikimedia.org/wiki/File:DAX_Plaza_R%C3%ADo_Tijuana_nov_2023.png",
+          "https://commons.wikimedia.org/wiki/File:Dorian%27s.jpg",
+          "https://www.openstreetmap.org/way/546456744"
+        ],
+        "fixedEye": true
+      },
+      {
+        "id": "mercado-hidalgo",
+        "name": "Mercado Hidalgo",
+        "district": "Zona Río · Mercado",
+        "model": "mercado-hidalgo",
+        "osm": "w439652905",
+        "at": [
+          -117.0254978,
+          32.5276237
+        ],
+        "replace": [
+          "w475552614",
+          "w475552615",
+          "w475552616",
+          "w475552617",
+          "w545612517",
+          "w547778839"
+        ],
+        "camera": [
+          249,
+          286,
+          42
+        ],
+        "focus": [
+          0,
+          4,
+          -4
+        ],
+        "ground": [
+          257,
+          26,
+          2.1
+        ],
+        "groundFocus": [
+          14,
+          5,
+          12
+        ],
+        "groundLabel": "Desde el patio",
+        "pad": [
+          0,
+          0,
+          73,
+          108,
+          37
+        ],
+        "text": "Cuatro naves de dos plantas se abren a un patio. Entre sus toldos de colores asoma la pequeña cúpula azul de la capilla de Guadalupe.",
+        "credit": "OpenStreetMap. Foto de VitaleBaby (dominio público). Descripciones de San Diego Reader y Gustavo Arellano para Alta.",
+        "notes": "Open rings and mapped wings, not a single block. The four primary outlines carry two levels. The small chapel is placed over the mapped unit closest to the public toilets. The 2000 account documents its blue dome. Its current finish and exact footprint, display colors, crate count, pennants, stall spacing and all heights are estimates. No business names or original signage reproduced.",
+        "evidence": "OSM registra dos niveles en las cuatro naves. La crónica de 2000 describe la capilla sobre los sanitarios. Su posición es aproximada, junto al nodo de baños. La foto orienta los toldos, no el inventario de puestos ni sus colores actuales.",
+        "sources": [
+          "https://commons.wikimedia.org/wiki/File:MercadoHidalgoTJ.JPG",
+          "https://www.sandiegoreader.com/news/2000/dec/28/best-2000-best-market-square-tj/",
+          "https://www.altaonline.com/culture/food-drink/a45977027/tijuana-mexico-market-mercado-hidalgo-gustavo-arellano/",
+          "https://www.openstreetmap.org/node/5861422389"
+        ]
+      },
+      {
+        "id": "toreo",
+        "name": "El Toreo",
+        "district": "Agua Caliente · Calete",
+        "osm": "w60323586",
+        "model": "toreo",
+        "at": [
+          -117.01845,
+          32.5177
+        ],
+        "replace": [
+          "w743061710",
+          "w997536519",
+          "w997536520",
+          "w997536521",
+          "w997536522",
+          "w997536523",
+          "w1026869903",
+          "w1173602709",
+          "w1045100686"
+        ],
+        "camera": [
+          316,
+          307,
+          32
+        ],
+        "focus": [
+          1,
+          32,
+          -2
+        ],
+        "ground": [
+          332,
+          117,
+          2.2
+        ],
+        "groundLabel": "Desde el bulevar",
+        "groundFocus": [
+          -12,
+          22,
+          -32
+        ],
+        "pad": [
+          14,
+          0,
+          68,
+          96,
+          -5
+        ],
+        "text": "En este sector estuvo El Toreo, demolido en 2007. Hoy lo ocupan torres, un hotel y locales. La Plaza Monumental, junto al mar, es otra plaza.",
+        "credit": "OpenStreetMap y fotografía aérea de Urbaner44 (CC BY-SA 4.0). Historia del recinto en Redalyc, AFN y SOHO. Ubicación aproximada contrastada en la hoja de USGS.",
+        "notes": "Modern buildings use OSM footprints. Torre heights tagged 44.8, 60, 55, 55 and 98 m are unverified OSM values. The hotel, hall, common base, field of glass colors, facade subdivisions and storey rhythms are schematic. The historical scene is a separate interpretation. Neither variant is a surveyed record.",
+        "evidence": "OSM registra 44.8, 60, 55, 55 y 98 m en cinco torres, sin certificación de obra. En las demás piezas las alturas son de estudio. La foto aérea muestra fachadas verdes, oscuras y claras, no acredita la asignación de cada acabado.",
+        "sources": [
+          "https://commons.wikimedia.org/wiki/File:Zona_Rio_Agua_Caliente.jpg",
+          "https://www.redalyc.org/pdf/1934/193435584002.pdf#page=10",
+          "https://afntijuana.info/fotos_historicas/166188_fotos_historicas_primera_plaza_de_toros_en_tijuana",
+          "https://www.sohosandiego.org/endangered/mel2007/bullring.htm",
+          "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CA/24000/CA_Imperial%20Beach_291531_1967_24000_geo.pdf"
+        ],
+        "past": {
+          "id": "toreo-historico",
+          "model": "toreo-historico",
+          "name": "El Toreo · 1957–2007",
+          "camera": [
+            318,
+            185,
+            40
+          ],
+          "focus": [
+            0,
+            6,
+            0
+          ],
+          "text": "Reconstrucción aproximada de la plaza metálica, demolida en 2007. El entorno es actual. La primera estructura, de madera, abrió en 1938.",
+          "credit": "SOHO, San Diego, y cronología de Redalyc. Ubicación contrastada con la hoja de USGS, sección de CETENAL de 1974.",
+          "notes": "Optional conceptual study of the metal ring after 1957, not the original timber stand or a documented as-built elevation. The site is approximate. The modeled diameter of 86 m, seat profile, capacity implied by the tiers and all vertical dimensions are illustrative. No historical imagery is redistributed.",
+          "evidence": "El mapa histórico sitúa una plaza en esta manzana. Su signo no determina medidas. La forma, el diámetro ilustrativo de 86 m, la estructura y las gradas son de estudio. Los edificios circundantes son contemporáneos."
+        }
+      }
+    ],
+    "context": {
+      "path": "review/tijuana/region.svg",
+      "alt": "Sector del atlas al sur de la línea internacional. Playas de Tijuana y el Pacífico se sitúan al oeste del recorte detallado.",
+      "center": [
+        -117.045,
+        32.521
+      ],
+      "sizeKm": [
+        20,
+        11
+      ],
+      "ocean": [
+        -117.146,
+        32.51
+      ],
+      "points": [
+        [
+          "Playas de Tijuana",
+          -117.1198087,
+          32.5209242
+        ]
+      ],
+      "labels": [
+        [
+          "ESTADOS UNIDOS",
+          322,
+          45
+        ],
+        [
+          "TIJUANA",
+          400,
+          395
+        ],
+        [
+          "PACÍFICO",
+          16,
+          329
+        ]
+      ]
+    },
+    "extension": true,
+    "assetReceipt": "review/tijuana-extension/tijuana.json",
+    "stats": {
+      "footprints": 29962,
+      "roads": 8798,
+      "mappedTrees": 2938,
+      "heights": {
+        "tag": 513,
+        "levels": 175,
+        "municipal": 27933,
+        "ml": 0,
+        "unknown": 1341
+      },
+      "measuredBaseHeights": 0,
+      "models": 8,
+      "relief": {
+        "min": 9.9,
+        "p02": 14.2,
+        "median": 85.6,
+        "p98": 246,
+        "max": 288.5
+      }
+    },
+    "bbox": [
+      -117.056992,
+      32.492854,
+      -116.988808,
+      32.550346
+    ],
+    "revision": "13a5c307de7c",
+    "dataBytes": 1937091,
+    "date": "2026-12-23",
+    "districts": [
+      {
+        "id": "tijuana-playas",
+        "name": "Playas de Tijuana",
+        "parent": "tijuana",
+        "kind": "district",
+        "order": 1,
+        "branch": "atlas/tijuana-cuatro",
+        "checked": "2026-12-30",
+        "description": "Del ruedo de la Monumental al acantilado del malecón. Sigue el sendero cartografiado junto al Pacífico.",
+        "scope": "Ventana de 2.2 km al oeste de Tijuana. La línea internacional recorta el norte. Las obras pueden afectar al paso peatonal. Este recorrido es virtual.",
+        "center": [
+          -117.1215,
+          32.5283
+        ],
+        "reach": 1100,
+        "border": true,
+        "coast": true,
+        "stops": [
+          {
+            "id": "monumental",
+            "name": "Plaza Monumental",
+            "osm": "w15584519",
+            "at": [
+              -117.1215805,
+              32.5335291
+            ],
+            "district": "Playas · Monumental",
+            "model": "monumental",
+            "camera": [
+              320,
+              219,
+              39
+            ],
+            "focus": [
+              0,
+              8,
+              0
+            ],
+            "ground": [
+              337,
+              90,
+              3
+            ],
+            "groundFocus": [
+              0,
+              10,
+              0
+            ],
+            "groundLabel": "Desde el acceso",
+            "pad": [
+              0,
+              0,
+              57,
+              57,
+              0
+            ],
+            "text": "El gran anillo frente al mar queda junto a la frontera. Sus gradas se abren en dos niveles sobre una estructura de columnas. El antiguo Toreo de Agua Caliente estaba en otro punto de la ciudad.",
+            "credit": "OpenStreetMap y vista aérea de Phil Konstantin (CC BY-SA 3.0).",
+            "notes": "Approximate 109 m mapped diameter. Aerial evidence supports two seating bands, an open frame and radial aisles. The height, bowl profile, tier count and concourses are visual estimates.",
+            "evidence": "La huella de OSM mide unos 109 m de diámetro. La foto aérea muestra los dos graderíos, escaleras y apoyos abiertos. El perfil, la altura y la cantidad de filas son aproximaciones.",
+            "sources": [
+              "https://www.openstreetmap.org/way/15584519",
+              "https://commons.wikimedia.org/wiki/File:TijuanaPlazaDeTorosByPhilKonstantin.JPG"
+            ]
+          },
+          {
+            "id": "malecon",
+            "name": "Malecón de Playas",
+            "osm": "w461310898",
+            "at": [
+              -117.1236008,
+              32.5336276
+            ],
+            "district": "Paseo Costero · Norte",
+            "camera": [
+              315,
+              180,
+              27
+            ],
+            "focus": [
+              0,
+              0,
+              42
+            ],
+            "text": "Aquí empieza la caminata virtual hacia el sur. El Pacífico queda al oeste, a tu derecha al avanzar. Las obras pueden cerrar tramos del malecón.",
+            "credit": "© OpenStreetMap, Paseo Costero y Malecón. Chiko elektriko (CC BY-SA 4.0) y Anthony Albright (CC BY-SA 2.0), vía Wikimedia Commons. Tijuana Diario, 28 de diciembre de 2026.",
+            "evidence": "La ruta une dos líneas peatonales de OSM. El norte indica 2 m de ancho. El entablado, la baranda, los postes y el ancho en el sur son aproximaciones visuales a partir de fotos anteriores a las obras. La pendiente procede de datos regionales. Los trabajos pueden cambiar el acceso y el aspecto actual.",
+            "sources": [
+              "https://www.openstreetmap.org/way/461310898",
+              "https://www.openstreetmap.org/way/1072083567",
+              "https://commons.wikimedia.org/wiki/File:Malec%C3%B3n_Playas_de_Tijuana.jpg",
+              "https://commons.wikimedia.org/wiki/File:Playas_de_Tijuana_%2825904035161%29.jpg",
+              "https://tijuanadiario.com.mx/2026/12/28/boletin-b956-playas-diciembre-2026-tijuana/"
+            ]
+          },
+          {
+            "id": "mondragon",
+            "name": "Pasaje Mondragón",
+            "osm": "w541794481",
+            "at": [
+              -117.1236777,
+              32.528769
+            ],
+            "district": "Paseo Costero · Escaleras",
+            "camera": [
+              267,
+              168,
+              30
+            ],
+            "focus": [
+              21,
+              1,
+              0
+            ],
+            "text": "Estas escaleras conectan la calle con la costa. La línea de la caminata sigue el sendero costero y deja la escalinata al lado. No supone que haya un acceso sin escalones.",
+            "credit": "OpenStreetMap, Pasaje Mondragón de Valle y Paseo Costero.",
+            "evidence": "El trazo lateral mide aproximadamente 56 m. La etiqueta de OSM identifica escaleras. Las pendientes y los peldaños son ilustrativos. No se conoce su número ni su medida.",
+            "sources": [
+              "https://www.openstreetmap.org/way/541794481",
+              "https://www.openstreetmap.org/way/461310898"
+            ]
+          },
+          {
+            "id": "parque-mexico",
+            "name": "Parque México",
+            "osm": "w276418826",
+            "at": [
+              -117.1217704,
+              32.5272586
+            ],
+            "district": "Playas · Frente al mar",
+            "camera": [
+              250,
+              330,
+              46
+            ],
+            "focus": [
+              0,
+              1,
+              0
+            ],
+            "text": "El parque ocupa una franja larga frente al océano. Se ve la profundidad de la manzana y cómo cambian de altura las calles al separarse de la costa.",
+            "credit": "OpenStreetMap, Parque México. Elevación de Mapzen Terrain Tiles.",
+            "evidence": "Se respeta el contorno cartografiado. La malla de terreno describe la pendiente general. No se han inventariado árboles ni equipamiento.",
+            "sources": [
+              "https://www.openstreetmap.org/way/276418826",
+              "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+            ]
+          },
+          {
+            "id": "acantilado",
+            "name": "Malecón sur",
+            "osm": "w1072083567",
+            "at": [
+              -117.1239328,
+              32.5258878
+            ],
+            "named": [
+              "w1072083568"
+            ],
+            "district": "Malecón · Acantilado",
+            "camera": [
+              320,
+              224,
+              32
+            ],
+            "focus": [
+              0,
+              1,
+              57
+            ],
+            "text": "El Paseo Costero y el malecón comparten un punto junto al talud. La caminata continúa unos 320 metros por la línea del sur. La costa sigue más allá del tramo documentado.",
+            "credit": "OpenStreetMap, Malecón de Tijuana y acantilado.",
+            "evidence": "El sendero y el borde del talud son trazos distintos. El relieve regional no identifica derrumbes, protecciones ni el estado del paso. No es una guía de navegación.",
+            "sources": [
+              "https://www.openstreetmap.org/way/1072083567",
+              "https://www.openstreetmap.org/way/1072083568"
+            ]
+          }
+        ],
+        "extension": true,
+        "assetReceipt": "review/tijuana-extension/tijuana-playas.json",
+        "stats": {
+          "footprints": 8979,
+          "roads": 788,
+          "mappedTrees": 0,
+          "heights": {
+            "tag": 15,
+            "levels": 0,
+            "municipal": 8841,
+            "ml": 0,
+            "unknown": 123
+          },
+          "measuredBaseHeights": 0,
+          "models": 1,
+          "relief": {
+            "min": -11.2,
+            "p02": -10,
+            "median": 9.6,
+            "p98": 48.9,
+            "max": 64.8
+          }
+        },
+        "bbox": [
+          -117.13322,
+          32.5184186,
+          -117.10978,
+          32.5381814
+        ],
+        "revision": "1aad4eeba651",
+        "dataBytes": 338085,
+        "date": "2026-12-23"
+      }
+    ]
+  },
+  {
+    "id": "mexicali",
+    "name": "Mexicali",
+    "kind": "city",
+    "order": 2,
+    "branch": "atlas/baja-03-mexicali",
+    "checked": "2026-12-29",
+    "center": [
+      -115.4713,
+      32.6443
+    ],
+    "reach": 3100,
+    "border": true,
+    "node": 213601095,
+    "population": 854186,
+    "wikidata": "Q199440",
+    "stops": [
+      {
+        "id": "arco",
+        "model": "arco",
+        "osm": "w1230836990",
+        "at": [
+          -115.4897137,
+          32.6615956
+        ],
+        "name": "Umbral de La Chinesca",
+        "district": "Centro Histórico",
+        "camera": [
+          109,
+          27,
+          17
+        ],
+        "focus": [
+          0,
+          5.3,
+          0
+        ],
+        "ground": [
+          91,
+          24.1,
+          1.72
+        ],
+        "groundFocus": [
+          0,
+          5.15,
+          0
+        ],
+        "groundLabel": "Desde Juárez",
+        "pad": [
+          0,
+          0,
+          2.8,
+          9.3,
+          0
+        ],
+        "text": "Tres aleros rematan la entrada a La Chinesca. Bajo la celosía roja, la avenida Benito Juárez se interna en el barrio chino de Mexicali.",
+        "credit": "Gobierno de Baja California, Ruta Centro Histórico. Fotografía de ProtoplasmaKid (CC BY 4.0), marzo de 2026.",
+        "notes": "Two columns leave the road open. The mapped footprint spans 17 m north to south and 4 m across. Three upturned eaves, two sign panels and a simplified screen follow the March 2026 frontal view. The gate faces east along Juárez. The lettering is redrawn in straight strokes. Height, roof structure, ridge ornaments and the reverse face are approximate. Low curb islands under the two piers indicate the edge of the crossing. The upstream walk layer treats the canopy as open.",
+        "evidence": "La ruta estatal distingue el Umbral de la Pagoda. La huella de unos 17 × 4 m cruza la avenida. La foto de 2026 permite contrastar aleros y celosía. Las placas son interpretaciones y falta una altura publicada.",
+        "sources": [
+          "https://www.bajacalifornia.gob.mx/rutacentrohistoricomexicali",
+          "https://commons.wikimedia.org/wiki/File:Arco_chino_en_La_Chinesca,_Mexicali.jpg"
+        ],
+        "open": true
+      },
+      {
+        "id": "catedral",
+        "model": "catedral",
+        "osm": "w558315991",
+        "at": [
+          -115.489506,
+          32.6632272
+        ],
+        "name": "Catedral de Guadalupe",
+        "district": "Centro Histórico",
+        "camera": [
+          108,
+          78,
+          16
+        ],
+        "focus": [
+          11,
+          10,
+          1.6
+        ],
+        "pad": [
+          0,
+          0,
+          23,
+          29,
+          0
+        ],
+        "text": "La portada de cantera enmarca el reloj. A su derecha, los arcos abiertos del campanario dejan pasar la luz bajo la pequeña cúpula.",
+        "credit": "Sistema de Información Cultural y Diócesis de Mexicali. Vistas de ProtoplasmaKid (CC BY 4.0) y Thelmadatter.",
+        "notes": "The east facade on Morelos uses the ochre finish and clock seen in March 2026. The 2008 view has a lighter finish. The north bell tower, its two arched stages and the dome are estimated from proportions. The lower annexes share the mapped outline. The devotional panel is indicated by its setting only. The roof behind the parapet and the side elevations are simplified.",
+        "evidence": "La dirección en Morelos y la fotografía frontal sitúan la torre al norte de la entrada. Se tomó el acabado ocre de 2026. El conjunto ocupa una sola huella y no hay una medición publicada del campanario.",
+        "sources": [
+          "https://sic.cultura.gob.mx/ficha.php?table=catedral&table_id=2",
+          "https://diocesisdemexicali.org/locations/catedral-de-nuestra-senora-de-guadalupe/",
+          "https://commons.wikimedia.org/wiki/File:Catedral_de_Mexicali_01.jpg",
+          "https://commons.wikimedia.org/wiki/File:CdrlSraGdpeMexicali.JPG"
+        ]
+      },
+      {
+        "id": "cuauhtemoc",
+        "model": "cuauhtemoc",
+        "osm": "w373200189",
+        "at": [
+          -115.4909058,
+          32.6649415
+        ],
+        "name": "Escuela Cuauhtémoc",
+        "district": "Casa de Cultura",
+        "camera": [
+          229,
+          83,
+          20
+        ],
+        "focus": [
+          -8,
+          4.2,
+          1
+        ],
+        "pad": [
+          -3,
+          2,
+          31,
+          25,
+          4.25
+        ],
+        "text": "La antigua escuela es hoy la Casa de Cultura. Los dos pisos de aulas se abren al patio y una galería con columnas dobles da sombra al acceso.",
+        "credit": "Sistema de Información Cultural y Secretaría de Cultura de Baja California. Thelmadatter (dominio público) e Instituto Municipal de Arte y Cultura (CC BY-SA 3.0).",
+        "notes": "The historic view and the Madero photograph show two stories, paired veranda columns and the projecting classroom wings. The outline retains the western recess. OSM records 7 m and two levels. That height lacks an independent survey. The study allows about 9 m to the parapet and a slender mast above it. The low red sign and railings are approximate.",
+        "evidence": "Las fotos se comparan con la antigua escuela. La etiqueta de 7 m en OSM no identifica un levantamiento. El estudio representa dos plantas y una cornisa de unos 9 m. El mástil no forma parte de esa altura.",
+        "sources": [
+          "https://sic.gob.mx/ficha.php?table=centro_cultural&table_id=2603",
+          "https://bajacalifornia.gob.mx/Cultura/Secciones/PatrimonioCultural",
+          "https://commons.wikimedia.org/wiki/File:CasaCulturalMexicali.JPG",
+          "https://commons.wikimedia.org/wiki/File:EscuelaCuauhtemocMexicali.JPG"
+        ]
+      },
+      {
+        "id": "rectoria",
+        "model": "rectoria",
+        "osm": "w194026755",
+        "at": [
+          -115.4689155,
+          32.6634079
+        ],
+        "name": "Rectoría de la UABC",
+        "district": "Segunda Sección",
+        "camera": [
+          250,
+          74,
+          15
+        ],
+        "focus": [
+          -6,
+          6.4,
+          0
+        ],
+        "pad": [
+          0,
+          0,
+          23.5,
+          24.6,
+          4
+        ],
+        "text": "Antes de ser sede de Rectoría, este edificio alojó al gobierno del estado. Tres balcones curvos coronan los arcos de acceso frente al andador.",
+        "credit": "Universidad Autónoma de Baja California y Secretaría de Cultura de Baja California. Referencia de Armenta isai (CC BY-SA 4.0).",
+        "notes": "The path toward the Álvaro Obregón monument establishes a western entrance. The mapped block is rotated by roughly four degrees. A central pediment, three rounded balconies and recessed arch doors follow the public photograph. Window spacing, courtyard, shadows and flagpole height are schematic. The crest and flag artwork are omitted.",
+        "evidence": "Se usó la huella del edificio y el eje del andador al oeste. El pórtico y los balcones siguen la vista de fachada. La planta interior y la altura son aproximaciones.",
+        "sources": [
+          "https://bajacalifornia.gob.mx/Cultura/Secciones/PatrimonioCultural",
+          "https://www.uabc.mx/acerca-de-rectoria/",
+          "https://commons.wikimedia.org/wiki/File:Rectoria-uabc.JPG"
+        ]
+      },
+      {
+        "id": "calafia",
+        "model": "calafia",
+        "osm": "w194043382",
+        "at": [
+          -115.4722417,
+          32.6406915
+        ],
+        "replace": [
+          "w610293952"
+        ],
+        "name": "Plaza Calafia",
+        "district": "Centro Cívico",
+        "camera": [
+          224,
+          137,
+          32
+        ],
+        "focus": [
+          0,
+          6,
+          0
+        ],
+        "ground": [
+          214,
+          96,
+          1.77
+        ],
+        "groundFocus": [
+          0,
+          12,
+          0
+        ],
+        "groundLabel": "Desde la explanada",
+        "pad": [
+          0,
+          0,
+          45,
+          45,
+          0
+        ],
+        "text": "En el Centro Cívico, los arcos dejan a la vista la parte inferior de las gradas. El círculo de la arena mide unos 39 m de diámetro en el mapa.",
+        "credit": "Guía urbana municipal. Vistas exterior e interior de Sirbrajam y Mexicovisitor (CC BY-SA 4.0).",
+        "notes": "The stadium and pitch are separate OSM leisure ways. The mapped outer width is about 83 m and the inner ring is about 39 m across. The study retains the open concrete arcade, sloping stands, green lower seats and red barrier visible in the photographs. Arch spacing, seating rows, entrances, lights and heights are illustrative. The model does not represent current operating condition.",
+        "evidence": "La geometría parte de dos círculos del mapa. Los arcos y la barrera roja siguen las fotografías, con una distribución aproximada de las gradas. La maqueta no documenta el estado de conservación actual.",
+        "sources": [
+          "https://www.mexicali.gob.mx/24/pdf/CotucoGUM.pdf#page=46",
+          "https://commons.wikimedia.org/wiki/File:Plaza_de_Toros_Calafia.jpg",
+          "https://commons.wikimedia.org/wiki/File:Plazacalafia.jpg",
+          "https://www.elimparcial.com/mxl/mexicali/2025/11/16/el-almacen-del-fex-plaza-calafia-en-deterioro/"
+        ]
+      }
+    ],
+    "footprintTiles": [
+      "023013231"
+    ],
+    "dataSources": [
+      "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+    ],
+    "extraCredits": [
+      {
+        "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+        "short": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+      },
+      {
+        "name": "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+        "short": "Open Buildings",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+      }
+    ],
+    "temporal": true,
+    "context": {
+      "center": [
+        -115.461,
+        32.637
+      ],
+      "sizeKm": [
+        13.5,
+        10.1
+      ],
+      "path": "review/mexicali/region.svg",
+      "alt": "La frontera corta la ventana al norte. Las tres primeras paradas se agrupan en el Centro Histórico. Al este, Rectoría, y al sur, la Plaza Calafia en el Centro Cívico.",
+      "points": [
+        [
+          "Nido de los Águilas",
+          -115.4443893,
+          32.6556817
+        ],
+        [
+          "Campus UABC",
+          -115.4450407,
+          32.6325127
+        ],
+        [
+          "Glorieta Cárdenas",
+          -115.443708,
+          32.6247735
+        ]
+      ],
+      "labels": [
+        [
+          "CALEXICO · EE. UU.",
+          153,
+          60
+        ],
+        [
+          "MEXICALI",
+          305,
+          410
+        ]
+      ],
+      "scaleKm": 2,
+      "spotLabels": {
+        "1": [
+          -14,
+          22
+        ],
+        "2": [
+          26,
+          1
+        ],
+        "3": [
+          -23,
+          -12
+        ]
+      }
+    },
+    "description": "El umbral de La Chinesca abre un recorrido por el Centro Histórico. Tres fachadas cuentan la historia de la capital antes de llegar a los arcos de la Plaza Calafia.",
+    "scope": "Ventana urbana de 6.2 km de lado, recortada en la frontera con Calexico. Abarca el Centro Histórico, la Segunda Sección y el Centro Cívico en la llanura del valle. El oriente y las zonas agrícolas quedan fuera.",
+    "lesson": "The border bends through a very flat section of the valley. Retain negative terrain samples. The three close landmarks in the historic core need calls to their actual coordinates on a locator. Keep the span of the Chinesca gate clear for the road. Supplement the sparse mapped footprints with separate open building detections. No estimated peak should replace a published observation.",
+    "view": {
+      "at": [
+        32.6615956,
+        -115.4897137
+      ],
+      "facing": 289,
+      "distance": 31,
+      "rise": 0.32,
+      "lookUp": 5
+    },
+    "stats": {
+      "footprints": 26391,
+      "roads": 4378,
+      "mappedTrees": 29,
+      "heights": {
+        "tag": 0,
+        "levels": 26,
+        "municipal": 0,
+        "ml": 14721,
+        "unknown": 11644
+      },
+      "measuredBaseHeights": 0,
+      "models": 5,
+      "relief": {
+        "min": -6.7,
+        "p02": 0,
+        "median": 3,
+        "p98": 5.7,
+        "max": 12.9
+      }
+    },
+    "bbox": [
+      -115.5043718,
+      32.6164524,
+      -115.4382282,
+      32.6721476
+    ],
+    "revision": "c4c8e3e85624",
+    "dataBytes": 1350248,
+    "date": "2026-12-23"
+  },
+  {
+    "id": "ensenada",
+    "name": "Ensenada",
+    "kind": "city",
+    "order": 3,
+    "branch": "atlas/baja-04-ensenada",
+    "checked": "2026-12-29",
+    "center": [
+      -116.615,
+      31.861
+    ],
+    "reach": 3400,
+    "node": 122136160,
+    "population": 330652,
+    "wikidata": "Q656189",
+    "stops": [
+      {
+        "id": "riviera",
+        "name": "Riviera de Ensenada",
+        "osm": "w706510983",
+        "at": [
+          -116.6193387,
+          31.8584917
+        ],
+        "model": "riviera",
+        "district": "Zona Centro",
+        "camera": [
+          205,
+          143,
+          26
+        ],
+        "focus": [
+          -4.45,
+          6,
+          3.44
+        ],
+        "ground": [
+          258,
+          63,
+          1.73
+        ],
+        "groundFocus": [
+          -44.3,
+          4.92,
+          -5.48
+        ],
+        "groundLabel": "Desde Costero",
+        "pad": [
+          1.8,
+          7.4,
+          64,
+          31,
+          -47
+        ],
+        "text": "Desde el bulevar Costero se distinguen los techos de teja y la torre del antiguo hotel. El Salón Casino ocupa el cuerpo octagonal del Riviera de 1930.",
+        "credit": "Centro Social, Cívico y Cultural Riviera, INBAL y Sistema de Información Cultural. Vistas de Jorge Dominguez Marenco y Tony the Marine (CC BY-SA 3.0) y Adam Jones (CC BY-SA 2.0).",
+        "evidence": "El octágono del Salón Casino coincide con una huella interior. La declaratoria de 2011 describe la sucesión de tres arcos del acceso. La torre y la arquería se contrastaron con fotos. No se verificaron alturas.",
+        "notes": "Mapped compound rotated 47 degrees toward the waterfront. The historical hotel block detached from the main center is absent. White stucco, the square belvedere, tile roofs, ironwork and arches follow the external views. The arcade count, door positions, service wings, interior courtyards and heights are schematic. The Teatro Riviera is a separate structure. Three nested outlines are modeled as part of the whole. The eight-sided hall and three nested arches are described in the 2011 heritage declaration. The 2023 profile is a check on relative massing only.",
+        "sources": [
+          "https://rivieradeensenada.com.mx/espacios/",
+          "https://inba.gob.mx/multimedia/transparencia/inmuebles/36/36-ARCH-36_antiguo_hotel_playa.pdf#page=1",
+          "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=600",
+          "https://commons.wikimedia.org/wiki/File:Ex_Hotel_Riviera.jpg",
+          "https://commons.wikimedia.org/wiki/File:Facade_of_Cultural_Center_-_Former_Hotel_Riviera_-_Ensenada,_BC_-_Mexico_(6778846050).jpg",
+          "https://commons.wikimedia.org/wiki/File:Mexico-Ensenada-Riviera_del_Pacifico_Cultural_and_Convention_Center.jpg"
+        ],
+        "replace": [
+          "w706511004",
+          "w706511005",
+          "w706511006"
+        ]
+      },
+      {
+        "id": "caracol",
+        "name": "Caracol Museo de Ciencias",
+        "osm": "w1072389353",
+        "at": [
+          -116.6203832,
+          31.8571886
+        ],
+        "model": "caracol",
+        "district": "Club Rotario",
+        "camera": [
+          211,
+          210,
+          25
+        ],
+        "focus": [
+          0,
+          7,
+          0
+        ],
+        "ground": [
+          253,
+          35.7,
+          1.76
+        ],
+        "groundFocus": [
+          -9.12,
+          5.94,
+          0.42
+        ],
+        "groundLabel": "Desde la escalera",
+        "pad": [
+          -13.2,
+          -1.42,
+          96,
+          24,
+          -54
+        ],
+        "text": "Frente al puerto, el Caracol dedica sus salas al cielo, la tierra y el mar. Una escalera ancha sube al vestíbulo acristalado entre las dos alas.",
+        "evidence": "La huella sigue un eje de 187 m. Un estudio de la Universidad de Sonora describe el acceso, el vidrio y la distribución de las salas. El ritmo de la fachada, las rampas y los niveles son esquemáticos.",
+        "credit": "Sistema de Información Cultural, Universidad de Sonora y Gobierno de Baja California. Referencias de arquitectura y materiales. Sin imágenes incorporadas.",
+        "notes": "The long axis follows the mapped polygon at Club Rotario. Building massing, the bow at the northwest end and contrasting hall widths use the outline. Stairs, metal screens, glazing and stepped roof levels are informed by the published architecture study and public facilities description. The study includes a conceptual rendering. The plans were not traced. Curtain walls, ramps, doors and heights are approximate. The 2023 estimates are contextual and cannot establish the height of the museum.",
+        "sources": [
+          "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=620",
+          "https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2780/1/mendozacoronadodanithl.pdf#page=71",
+          "https://www.bajacalifornia.gob.mx/Documentos/coplade/planeacion/historico/2008-2013/Segundo_Informe_de_Gobierno_2009.pdf#page=236"
+        ]
+      },
+      {
+        "id": "asta",
+        "name": "Asta de Ventana al Mar",
+        "osm": "n122124940",
+        "at": [
+          -116.6241639,
+          31.8593503
+        ],
+        "model": "asta",
+        "district": "Malecón",
+        "camera": [
+          74,
+          168,
+          26
+        ],
+        "focus": [
+          0,
+          49,
+          0
+        ],
+        "pad": [
+          0,
+          0,
+          14.1,
+          15.1,
+          -35
+        ],
+        "text": "El asta se alza entre la ciudad y el agua. Desde la explanada de Ventana al Mar se ven las dársenas, los muelles y los brazos del puerto.",
+        "evidence": "ASIPONA publica 105 m. La etiqueta del mapa indica 100 m. El estudio representa el asta sin bandera, como en la vista desde el puerto de mayo de 2014. El diámetro y la base son aproximaciones.",
+        "credit": "ASIPONA Ensenada. Fotos de Michael Boyd (CC BY 3.0), Isaacmoon (CC BY-SA 3.0) e Isaacvp (CC BY-SA 4.0).",
+        "notes": "The port authority gives the mast height as 105 m. OSM node 122124940 records 100 m. The pole terminates at the published height above local grade. The May 2014 harbor view documents it without a flag. Diameter, joint spacing, base, halyard and paving are schematic. Only the small central apron is modeled. The wider esplanade and pier alignments use the map.",
+        "heightSource": "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar",
+        "measuredHeight": 105,
+        "sources": [
+          "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar",
+          "https://commons.wikimedia.org/wiki/File:Cruiseport_Village,_Bahia_Ensenada,_Ensenada,_B.C.,_Mexico_-_panoramio_(cropped).jpg",
+          "https://commons.wikimedia.org/wiki/File:Malecón_en_Ensenada,_Baja_California.JPG",
+          "https://commons.wikimedia.org/wiki/File:Asta_Bandera_en_Ensenada,_Baja_California_02.jpg"
+        ]
+      },
+      {
+        "id": "mercado",
+        "name": "Mercado Negro",
+        "osm": "w393302887",
+        "at": [
+          -116.6281059,
+          31.8613027
+        ],
+        "model": "mercado",
+        "district": "Recinto portuario",
+        "camera": [
+          220,
+          39,
+          22
+        ],
+        "focus": [
+          0,
+          2.5,
+          0
+        ],
+        "ground": [
+          198,
+          10.7,
+          1.67
+        ],
+        "groundFocus": [
+          3.93,
+          1.61,
+          -7.9
+        ],
+        "groundLabel": "En el pasillo",
+        "pad": [
+          0,
+          0,
+          8.7,
+          15.5,
+          -18
+        ],
+        "text": "Frente al puerto, el Mercado Negro reúne pescaderías bajo un mismo techo. Entra al pasillo para ver los mostradores y las cajas junto al hielo.",
+        "evidence": "El color azul y amarillo procede de una foto del exterior de 2010. Las fotos interiores muestran cajas y mostradores. Se representó un pasillo abierto. El acomodo de los puestos es ilustrativo.",
+        "credit": "Exterior de wisley y mostrador de Hernán García Crespo (CC BY 2.0). Mercado de mariscos de Tomás Castelazo (CC BY-SA 2.5).",
+        "notes": "A roughly 16 × 30 m hall aligned to the OSM market outline. The blue walls, yellow base and roll-up door follow the 2010 public exterior view. The counters and crates reflect the reference photographs. The roof, stall arrangement, product shapes and height are schematic. No named vendor or price is represented. The open interior can be viewed down the aisle.",
+        "sources": [
+          "https://commons.wikimedia.org/wiki/File:Outside_the_fish_market_(4371531454).jpg",
+          "https://commons.wikimedia.org/wiki/File:Mercado_negro,_Ensenada_(11863835083).jpg",
+          "https://commons.wikimedia.org/wiki/File:Mercado_de_mariscos.jpg"
+        ],
+        "open": true
+      },
+      {
+        "id": "aduana",
+        "name": "Antigua Aduana Marítima",
+        "osm": "w662505609",
+        "at": [
+          -116.6301333,
+          31.864111
+        ],
+        "model": "aduana",
+        "district": "Ryerson",
+        "camera": [
+          132,
+          49,
+          19
+        ],
+        "focus": [
+          2.22,
+          5.64,
+          0.84
+        ],
+        "ground": [
+          110,
+          34,
+          1.69
+        ],
+        "groundFocus": [
+          5.54,
+          6,
+          2.22
+        ],
+        "groundLabel": "Desde Ryerson",
+        "pad": [
+          0,
+          0,
+          15.7,
+          18.9,
+          69
+        ],
+        "text": "Dos escaleras suben al pórtico de la antigua aduana. La casa de madera se armó en Ensenada en 1887. El frontón y los ventanales miran a Ryerson.",
+        "evidence": "El polígono abarca el predio. El edificio ocupa solo parte de él. Las fotos orientan la escalera doble, el pórtico, el ático y los remates ondulados. La altura, los jardines y la planta posterior requieren verificación.",
+        "credit": "Sistema de Información Cultural y fotografías de Lizet1825 y Javiermkn (CC BY-SA 4.0).",
+        "notes": "The OSM envelope is treated as the site. The timber structure is narrower than this polygon. Paired stair flights, a blue-trimmed gable, a columned porch and the undulating wall face Ryerson. The original photographs determine the front proportions. Side and rear dimensions, terrace level and height are estimated. The ground study simplifies the slope.",
+        "sources": [
+          "https://sic.gob.mx/ficha.php?table=museo&table_id=1281",
+          "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Maritima.JPG",
+          "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Marítima_Ensenada.jpg"
+        ]
+      }
+    ],
+    "footprintTiles": [
+      "023031010"
+    ],
+    "dataSources": [
+      "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+    ],
+    "extraCredits": [
+      {
+        "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+        "short": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+      },
+      {
+        "name": "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+        "short": "Open Buildings",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+      }
+    ],
+    "temporal": true,
+    "context": {
+      "center": [
+        -116.616,
+        31.856
+      ],
+      "sizeKm": [
+        13.4,
+        10.9
+      ],
+      "ocean": [
+        -116.651,
+        31.836
+      ],
+      "path": "review/ensenada/region.svg",
+      "alt": "El puerto y el malecón quedan en la ribera norte de la bahía. Las cinco paradas acompañan la línea de costa entre la Antigua Aduana y el Caracol.",
+      "points": [
+        [
+          "UABC",
+          -116.66281,
+          31.865722
+        ],
+        [
+          "Parque Keki",
+          -116.6233292,
+          31.8767479
+        ],
+        [
+          "Estadio Municipal",
+          -116.596362,
+          31.826349
+        ]
+      ],
+      "labels": [
+        [
+          "BAHÍA DE TODOS SANTOS",
+          106,
+          575
+        ],
+        [
+          "ENSENADA",
+          529,
+          183
+        ]
+      ],
+      "scaleKm": 2,
+      "spotLabels": {
+        "1": [
+          18,
+          -10
+        ],
+        "2": [
+          11,
+          22
+        ],
+        "3": [
+          -8,
+          18
+        ],
+        "4": [
+          -15,
+          4
+        ],
+        "5": [
+          -17,
+          -10
+        ]
+      }
+    },
+    "description": "Dos museos abren la ruta junto al puerto. La explanada de Ventana al Mar, las pescaderías y la Antigua Aduana siguen la orilla hasta el casco histórico.",
+    "scope": "Ventana de 6.8 km de lado en la bahía de Todos Santos. Incluye el puerto, la zona centro, el inicio de Playa Hermosa y las laderas al norte. La Bufadora y los valles agrícolas quedan fuera.",
+    "lesson": "The shoreline is the limit between land and open water. Preserve the mapped piers over the harbor. Never infer maritime depths from the low-resolution elevation grid. Use the pin on the civic esplanade for the mast itself. The port authority gives 105 m for the pole. OSM reports 100 m. Heights of neighboring buildings are independent estimates.",
+    "view": {
+      "at": [
+        31.8584917,
+        -116.6193387
+      ],
+      "facing": 52,
+      "distance": 159,
+      "rise": 0.42,
+      "lookUp": 7
+    },
+    "coast": true,
+    "inland": [
+      -116.61933,
+      31.85849
+    ],
+    "stats": {
+      "footprints": 26518,
+      "roads": 3576,
+      "mappedTrees": 236,
+      "heights": {
+        "tag": 5,
+        "levels": 18,
+        "municipal": 0,
+        "ml": 13368,
+        "unknown": 13127
+      },
+      "measuredBaseHeights": 0,
+      "models": 5,
+      "relief": {
+        "min": -20,
+        "p02": -17,
+        "median": 26.4,
+        "p98": 224.5,
+        "max": 300.1
+      }
+    },
+    "bbox": [
+      -116.6509607,
+      31.8304574,
+      -116.5790393,
+      31.8915426
+    ],
+    "revision": "c6cefec757ea",
+    "dataBytes": 1270226,
+    "date": "2026-12-23"
+  },
+  {
+    "id": "playas-de-rosarito",
+    "name": "Playas de Rosarito",
+    "kind": "city",
+    "order": 4,
+    "branch": "atlas/baja-05-playas-de-rosarito",
+    "checked": "2026-12-29",
+    "center": [
+      -117.053,
+      32.3555
+    ],
+    "reach": 3450,
+    "node": 3602376339,
+    "population": 100660,
+    "wikidata": "Q1020753",
+    "stops": [
+      {
+        "id": "hotel",
+        "name": "Hotel Rosarito",
+        "osm": "w892985276",
+        "at": [
+          -117.0553244,
+          32.3353358
+        ],
+        "model": "hotel",
+        "named": [
+          "w39644535"
+        ],
+        "replace": [
+          "w561630241",
+          "w563942702",
+          "w563942704",
+          "w563942707",
+          "w443094828"
+        ],
+        "district": "Playa Centro",
+        "camera": [
+          227,
+          297,
+          22
+        ],
+        "focus": [
+          -7,
+          18,
+          4
+        ],
+        "ground": [
+          269,
+          123,
+          1.74
+        ],
+        "groundFocus": [
+          -52.6,
+          11.1,
+          -58.8
+        ],
+        "groundLabel": "Desde la playa",
+        "pad": [
+          2,
+          -6,
+          127,
+          111,
+          -68
+        ],
+        "text": "Sobre la arena se distinguen las torres Coronado y Pacífico. Entre ellas asoma el pabellón circular. El plano conserva el trazo histórico del muelle, con su tramo exterior dañado.",
+        "evidence": "El hotel describe 17 pisos en Pacífico, ocho en Coronado y tres en Playas. La huella en L tiene diez en OSM. Se usaron los pisos del hotel y alturas aproximadas. En diciembre de 2026 seguía restringido el extremo del muelle. Su trazo no indica acceso.",
+        "credit": "Rosarito Beach Hotel, Semanario ZETA y Baja Times. Fotos de Los viajes del Cangrejo y tj scenes (CC BY 2.0), Kennybozzle y Roman Eugeniusz (CC BY-SA 3.0).",
+        "notes": "A study of the ocean side, with three named towers, stepped arcades, a seafront pavilion and the older entrance wing. The mapped hotel boundary and L-shaped footprint set the axis. Published room listings give 17 floors for Pacífico, eight for Coronado and three for Playas. The ten-floor OSM tag for the L is preserved separately. The northern volume uses the length and position of Microsoft detection m02301322300175704 in the pinned tile. Estimates cover all heights, gardens and secondary volumes. No logo or mural is reproduced. The map retains the historical pier line. The damaged outer span was closed in December 2026. No current access claim is made.",
+        "sources": [
+          "https://www.rosaritobeachhotel.com/100-years",
+          "https://www.rosaritobeachhotel.com/rooms-suites",
+          "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel_and_Pier.jpg",
+          "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel.jpg",
+          "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,_Baja_California,_Mexico.jpg",
+          "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,B.C.Mexico._-_panoramio.jpg",
+          "https://zetatijuana.com/2026/11/hotel-rosarito-demolera-75-de-su-muelle-por-danos-del-oleaje/",
+          "https://www.bajatimes.com.mx/2026/12/04/rosarito-beach-hotel-to-keep-part-of-its-pier-open-to-the-public/"
+        ]
+      },
+      {
+        "id": "mercado",
+        "name": "Mercado de Artesanías",
+        "osm": "w561628755",
+        "at": [
+          -117.0563332,
+          32.3391706
+        ],
+        "model": "mercado",
+        "district": "Zona Centro",
+        "camera": [
+          63,
+          129,
+          32
+        ],
+        "focus": [
+          -3.4,
+          2.8,
+          -7.22
+        ],
+        "pad": [
+          0,
+          0,
+          36,
+          62,
+          25
+        ],
+        "ground": [
+          37.5,
+          31.58,
+          1.68
+        ],
+        "groundFocus": [
+          -6.75,
+          2.06,
+          -14.44
+        ],
+        "groundLabel": "Entre los puestos",
+        "open": true,
+        "text": "Del bulevar Benito Juárez salen los pasillos del mercado. Desde el acceso se ven sarapes, sombreros y piezas de barro a ambos lados del corredor.",
+        "evidence": "La huella y los cruces de los pasillos siguen el mapa. Los módulos interiores, las cubiertas y la mercancía son una interpretación de los relatos locales.",
+        "sources": [
+          "https://ecosderosarito.com/repuntan-ventas-en-mercado-de-artesanias/",
+          "https://www.elimparcial.com/tij/rosarito/2022/09/23/disminuyen-ventas-de-mercado-de-artesanias-de-rosarito/",
+          "https://tijuanaenruta.com/es/que-hacer/mercado-de-artesanias-rosarito"
+        ],
+        "credit": "Ecos de Rosarito, El Imparcial y Tijuana en Ruta. Disposición de las calles interiores según OpenStreetMap.",
+        "notes": "The market outline and pedestrian ways w563960070, w563960072, w563960074, w563960076, w563960080, w563960083 and w563960085 establish a grid of walkable corridors. The eastern opening faces Boulevard Benito Juárez. Stall divisions, low roofs and placement of merchandise are illustrative. Mapped commercial buildings along the south edge stay in the base layer. All colors and textile details are original.",
+        "named": [
+          "w563960070",
+          "w563960072",
+          "w563960074",
+          "w563960076",
+          "w563960080",
+          "w563960083",
+          "w563960085"
+        ]
+      },
+      {
+        "id": "parque",
+        "name": "Parque Abelardo L. Rodríguez",
+        "osm": "w285604273",
+        "at": [
+          -117.0587111,
+          32.3416517
+        ],
+        "model": "parque",
+        "named": [
+          "w561626201",
+          "w561390091"
+        ],
+        "replace": [
+          "w561626201",
+          "w561390089",
+          "w561390091"
+        ],
+        "district": "Zona Centro",
+        "camera": [
+          132,
+          114,
+          37
+        ],
+        "focus": [
+          0,
+          3,
+          0
+        ],
+        "pad": [
+          0,
+          0,
+          45,
+          46,
+          25
+        ],
+        "text": "Rodea el Teatro del Pueblo y mira hacia el antiguo centro de cultura. Esta vista interpreta las huellas de 2018, anteriores a la remodelación.",
+        "evidence": "Vista histórica aproximada. Las tres huellas tienen ediciones de 2018 y el proyecto del nuevo centro cultural es posterior. Falta revisar la remodelación en sitio.",
+        "credit": "Archivo Histórico de Playas de Rosarito, Ayuntamiento y Ecos de Rosarito. Huellas y andadores de OpenStreetMap.",
+        "notes": "A study of the earlier arrangement. The three OSM building ways were edited in February 2018. The old Centro cultural, Teatro del pueblo and the unnamed northern wing appear here as simple massing. Twelve mapped walks (w561346038 through w561346049) define the garden beds. Detections m02301322300087948 and m02301322300196330 reinforce the location of the theater and cultural wing. The positions of benches, trees and open stage furnishings are illustrative. Heights, the theater opening and all elevations are inferred. A recent cultural center project affects this site. Site review is needed before representing the new buildings or their uses.",
+        "sources": [
+          "https://imacrosarito.wixsite.com/archivorosarito/post/cemac-un-antecedente-del-desarrollo-art%C3%ADstico-y-cultural-de-playas-de-rosarito",
+          "https://www.rosarito.gob.mx/archivo_nuevo/2026-04/06-enero-2026%2C-1120058826000004%2C-informacion-del-parque-abelardo-l.-rodriguez..pdf#page=4",
+          "https://ecosderosarito.com/reactivan-biblioteca-del-parque-abelardo-l-rodriguez/",
+          "https://ecosderosarito.com/prepara-ayuntamiento-festival-cultural-de-apertura-del-nuevo-centro-cultural-rosarito/"
+        ]
+      },
+      {
+        "id": "palacio",
+        "name": "Palacio Municipal",
+        "osm": "w558301231",
+        "at": [
+          -117.05439,
+          32.3636999
+        ],
+        "model": "palacio",
+        "district": "Villa Turística",
+        "camera": [
+          323,
+          76,
+          21
+        ],
+        "focus": [
+          -0.9,
+          6.5,
+          -6
+        ],
+        "ground": [
+          351,
+          68,
+          1.73
+        ],
+        "groundFocus": [
+          -3.45,
+          6.75,
+          -24.99
+        ],
+        "groundLabel": "Frente a la Casa Municipal",
+        "pad": [
+          0,
+          0,
+          25,
+          28,
+          -171
+        ],
+        "text": "El frente de la Casa Municipal se reconoce por la serie de arcos rebajados, los marcos color vino y la espadaña que asoma sobre la plaza.",
+        "evidence": "Huella de OpenStreetMap, frente interpretado según una fotografía de 2021 y la descripción de 2026. El medallón es liso. La altura, el acceso, la parte posterior y su orientación son aproximados.",
+        "credit": "Fotografía de José González Peña (2021, CC BY-SA 4.0). Ayuntamiento de Playas de Rosarito y Ecos de Rosarito.",
+        "sources": [
+          "https://commons.wikimedia.org/wiki/File:Palacio_municipal_Playas_de_Rosarito.png",
+          "https://www.rosarito.gob.mx/archivo_nuevo/2022-02/22-de-octubre-del-2021%2C-020058821000038%2C-informacion-de-oficialia-mayor.pdf#page=7",
+          "https://ecosderosarito.com/wp/wp-content/uploads/2026/04/ECOS-2038.pdf#page=1"
+        ],
+        "notes": "The six shallow arches on the projecting central front and the offset arched window follow the open 2021 view. The indexed April 2026 cover description identifies blue glass, wine trim, an entrance ramp, palms and the lettering. The institutional emblem is omitted. The modeled entrance faces the larger parking setback next to Calle Páramo. Its orientation, the hidden entrance area, rear, wings, roof and all vertical dimensions need verification. The source estimate for the building is not a surveyed height."
+      },
+      {
+        "id": "acuatico",
+        "name": "Centro Acuático Rosarito",
+        "osm": "w559596428",
+        "at": [
+          -117.0584085,
+          32.382604
+        ],
+        "model": "acuatico",
+        "district": "Deportiva Andrés Luna",
+        "camera": [
+          217,
+          85,
+          24
+        ],
+        "focus": [
+          0,
+          4.2,
+          0
+        ],
+        "pad": [
+          0,
+          0,
+          34,
+          21,
+          -1
+        ],
+        "ground": [
+          94,
+          16.7,
+          2.12
+        ],
+        "groundFocus": [
+          -6,
+          1.89,
+          0.75
+        ],
+        "groundLabel": "Al borde de la alberca",
+        "open": true,
+        "text": "Bajo la estructura de acero, los banderines cruzan los seis carriles de la alberca de 25 metros. A un lado queda el chapoteadero.",
+        "evidence": "El informe de rehabilitación documenta la estructura y las dos albercas. La longitud aparece también en la prensa local y Places2Swim, que registra seis carriles. Esquema interior sin planos ni altura verificada.",
+        "credit": "Ayuntamiento de Playas de Rosarito, RTNoticias y Places2Swim.",
+        "sources": [
+          "https://www.rosarito.gob.mx/archivo_nuevo/2023-08/informe-del-programa-de-obra-al-segundo-trimestre-2023.pptx.pdf#page=6",
+          "https://rosaritoenlanoticia.blogspot.com/2010/09/",
+          "https://www.places2swim.com/locations/centro-acuatico-rosarito-in-rosarito-mexico/ce484976-d2b0-482f-b3f0-e18d2b7f2e4f"
+        ],
+        "notes": "The semi-Olympic pool, wading pool and service areas are listed in the municipal works report. Its indexed photo descriptions identify triangular trusses, translucent strips, flags, blue tile, starting platforms and bleachers. The 2010 report and directory support 25 m. The directory reports six lanes. Lane width, water depth, the axes and spacing of the pools, entrance location, exterior materials, roof pitch, interior details and total height are display estimates. No club insignia, personal or contact information, or reference image is included."
+      }
+    ],
+    "footprintTiles": [
+      "023013223"
+    ],
+    "dataSources": [
+      "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+    ],
+    "extraCredits": [
+      {
+        "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+        "short": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+      },
+      {
+        "name": "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+        "short": "Open Buildings",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+      }
+    ],
+    "temporal": true,
+    "context": {
+      "center": [
+        -117.05,
+        32.349
+      ],
+      "sizeKm": [
+        13.5,
+        12.7
+      ],
+      "ocean": [
+        -117.089,
+        32.328
+      ],
+      "path": "review/playas-de-rosarito/region.svg",
+      "alt": "La zona de estudio cubre la franja entre el Hotel Rosarito y el Centro Acuático de la Unidad Andrés Luna. Al sur, fuera del recorte, queda La Cascada.",
+      "points": [
+        [
+          "Real de Rosarito",
+          -117.0155965,
+          32.3958727
+        ],
+        [
+          "La Cascada · CEART",
+          -117.04082,
+          32.3045504
+        ]
+      ],
+      "labels": [
+        [
+          "PACÍFICO",
+          42,
+          533
+        ],
+        [
+          "ROSARITO",
+          483,
+          311
+        ]
+      ],
+      "scaleKm": 2,
+      "spotLabels": {
+        "1": [
+          -15,
+          13
+        ],
+        "2": [
+          15,
+          1
+        ],
+        "3": [
+          -16,
+          -7
+        ]
+      }
+    },
+    "description": "La playa del hotel histórico da paso a los talleres y puestos del centro. Al norte, el recorrido termina en los carriles del Centro Acuático de la Unidad Andrés Luna.",
+    "scope": "Ventana de 6.9 km de lado entre la playa urbana y la colonia Reforma, con la costa del Pacífico al oeste y las laderas al este. La Cascada, Popotla y Puerto Nuevo quedan fuera.",
+    "lesson": "A coastal map captures a dated shoreline. Distinguish the historical alignment of the Rosarito Beach Hotel pier from the restricted outer section reported in December 2026. Neither a linear symbol nor a footprint indicates public access. The state arts center on Paseo de la Cascada lies south of the map. A culture office near City Hall is a different site.",
+    "view": {
+      "at": [
+        32.3353358,
+        -117.0553244
+      ],
+      "facing": 46,
+      "distance": 327,
+      "rise": 0.46,
+      "lookUp": 21
+    },
+    "coast": true,
+    "inland": [
+      -117.05439,
+      32.3636999
+    ],
+    "stats": {
+      "footprints": 11472,
+      "roads": 2752,
+      "mappedTrees": 0,
+      "heights": {
+        "tag": 3,
+        "levels": 379,
+        "municipal": 0,
+        "ml": 4602,
+        "unknown": 6488
+      },
+      "measuredBaseHeights": 0,
+      "models": 5,
+      "relief": {
+        "min": -40,
+        "p02": -35.1,
+        "median": 29.7,
+        "p98": 154.4,
+        "max": 212.7
+      }
+    },
+    "bbox": [
+      -117.0896877,
+      32.3245083,
+      -117.0163123,
+      32.3864917
+    ],
+    "revision": "e695b961e8d3",
+    "dataBytes": 677893,
+    "date": "2026-12-23"
+  },
+  {
+    "id": "valle-de-guadalupe",
+    "name": "Valle de Guadalupe",
+    "kind": "region",
+    "order": 5,
+    "branch": "atlas/baja-06-valle-de-guadalupe",
+    "checked": "2026-12-29",
+    "center": [
+      -116.5915,
+      32.069
+    ],
+    "reach": 14800,
+    "stops": [
+      {
+        "id": "museo",
+        "name": "Museo de la Vid y el Vino",
+        "osm": "w715064988",
+        "at": [
+          -116.5867871,
+          32.069961
+        ],
+        "model": "museo",
+        "named": [
+          "w109994538",
+          "w714943108",
+          "w980688076"
+        ],
+        "district": "Valle de Guadalupe",
+        "camera": [
+          142,
+          96,
+          30
+        ],
+        "focus": [
+          0,
+          3,
+          0
+        ],
+        "pad": [
+          0,
+          0,
+          40,
+          33,
+          55
+        ],
+        "ground": [
+          125,
+          53,
+          2
+        ],
+        "groundFocus": [
+          1.64,
+          5.1,
+          1.15
+        ],
+        "groundLabel": "Desde el acceso",
+        "text": "Dos alas de piedra se abren en V hacia la explanada. Las escaleras enmarcan el acceso inferior. Hacia el valle, los balcones miran a los viñedos.",
+        "evidence": "Planta y acceso según OSM, el museo y una vista frontal de 2018. Se reconocen las cubiertas inclinadas y los muros de piedra local. Alturas y salientes aproximados.",
+        "credit": "Geometría propia. Planta aproximada a partir de OpenStreetMap. Diseño de Eduardo Arjona. Referencias del museo, San Diego Red y Food and Travel México, Vendimias 2018, p. 17. Sin imágenes incorporadas.",
+        "notes": "Way 715064988 becomes a roughly symmetric V in a frame turned 55° about Y. Its irregular outline, the parking polygon and access road locate the two fans of shed roofs and the southeast forecourt. A 2018 frontal view documents paired flights, a lower opening, pale split stone, dark glazing, angular eaves and the central support. The museum confirms the balconies toward its vineyards. The upper deck, grading at the lower entrance, rear elevations, roof pitches, stone pattern and exact heights are interpretations. This is an exterior study. No logos, archival imagery or interior objects are reproduced. Research raster estimates vary across the wings and are insufficient to fix the roof datum or the grade change.",
+        "sources": [
+          "https://www.openstreetmap.org/way/715064988",
+          "https://museodelavidyelvinobc.com/quienes-somos",
+          "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=museo&table_id=1662",
+          "https://www.sandiegored.com/mexico/baja-california/museo-vid-vino-mas-emblema-bc/",
+          "https://media.foodandtravel.mx/wp-content/uploads/2024/03/Edicion_Especial_Vendimias_2018.pdf#page=17",
+          "https://www.openstreetmap.org/way/980688076",
+          "https://www.openstreetmap.org/way/714943108"
+        ],
+        "profileWindows": {
+          "central": [
+            -9,
+            -11,
+            9,
+            5
+          ],
+          "west": [
+            -28,
+            -8,
+            -13,
+            9
+          ],
+          "east": [
+            13,
+            -8,
+            28,
+            9
+          ]
+        }
+      },
+      {
+        "id": "liceaga",
+        "name": "Viña de Liceaga",
+        "osm": "w543891110",
+        "at": [
+          -116.6480851,
+          31.9811017
+        ],
+        "model": "liceaga",
+        "named": [
+          "w337483709",
+          "w673279987",
+          "w955858496"
+        ],
+        "district": "San Antonio de las Minas",
+        "camera": [
+          161,
+          84,
+          26
+        ],
+        "focus": [
+          -3,
+          2,
+          1
+        ],
+        "pad": [
+          0,
+          0,
+          26,
+          33,
+          -30
+        ],
+        "ground": [
+          192,
+          56,
+          1.85
+        ],
+        "groundLabel": "Desde el jardín",
+        "groundFocus": [
+          -14,
+          3.1,
+          25
+        ],
+        "text": "La nave larga cambia de dirección junto al jardín. Los arcos y los grandes ventanales dan paso a los encinos y las parcelas de San Antonio de las Minas.",
+        "evidence": "Giro de la planta según OSM. Arcos, ventanales, jardín y encinos documentados. El número de arcos, las cubiertas y la ubicación de los árboles son aproximados.",
+        "credit": "Geometría propia. Referencias de Viña de Liceaga, Ciudades y Vinos, Vinísfera y la entrevista de Dulce Fabiola Vega en Food and Travel México, con fotos de Charly Ramos, 2018. Sin fotografías incorporadas.",
+        "notes": "The long axis and the bend where the OSM footprint meets the service road are retained. The building and garden references document arches, large windows, live oaks, barrels and a brick walkway. The alignment of the arcade on the angled end, roof, doors, arch count and colours are schematic. Oak crowns indicate setting only and do not enter the tree layer. The small northern annex follows the projection of way 543891110. No measured height is claimed.",
+        "sources": [
+          "https://www.openstreetmap.org/way/543891110",
+          "https://www.openstreetmap.org/way/337483709",
+          "https://www.openstreetmap.org/way/955858496",
+          "https://www.vinosliceaga.com/inicio.php",
+          "https://ciudadesyvinos.com/vinicolas/vina-de-liceaga",
+          "https://vinisfera.com/r/archivo/934",
+          "https://media.foodandtravel.mx/wp-content/uploads/2024/03/Edicion_Especial_Vendimias_2018.pdf#page=72",
+          "https://mv.bajabound.com/baja-bulletin/vina-de-liceaga-vendimia"
+        ],
+        "profileWindows": {
+          "hall": [
+            -10,
+            -22,
+            6,
+            9
+          ],
+          "return": [
+            -6,
+            18,
+            5,
+            27
+          ]
+        }
+      },
+      {
+        "id": "porvenir",
+        "name": "Parque Ejidal El Porvenir",
+        "osm": "w626968006",
+        "at": [
+          -116.6232934,
+          32.0776943
+        ],
+        "model": "porvenir",
+        "named": [
+          "w626967649",
+          "w626968906",
+          "w626968910",
+          "w626968912",
+          "w626968913",
+          "w626968915",
+          "w626968917",
+          "w626968919"
+        ],
+        "district": "Ejido El Porvenir",
+        "camera": [
+          151,
+          143,
+          58
+        ],
+        "focus": [
+          0,
+          0,
+          0
+        ],
+        "pad": [
+          0,
+          0,
+          51,
+          49,
+          24.8
+        ],
+        "text": "Seis andadores convergen en un circuito de unos 20 metros de diámetro. Aquí se convocó a más de veinte productores al tianguis rural de septiembre de 2023.",
+        "evidence": "Estudio en planta de los andadores de OSM. Una detección sugiere una cubierta central. Su altura, forma y apoyos son orientativos. Se desconoce el resultado de las obras anunciadas.",
+        "credit": "Geometría propia. Andadores de OpenStreetMap, perímetro aproximado de una cubierta según Microsoft Global ML Building Footprints. Referencias de SADERBC vía Uniradio y del anuncio municipal vía EnsenadaHoy.",
+        "notes": "The park is approximately 100 by 97 m. In a 24.8° frame the six path segments join the roughly 20 m loop near (−1.5, 3.4). The central detection m02301323200012912, filtered out of the base by the park perimeter, is about 9 by 7 m. Only its footprint informs the simple open canopy symbol. Just three eligible research raster cells fall in the check window. Roof form, height, supports, path widths, paving and ground cover are illustrative. Neither the market announced for 9 September 2023 nor the renovation announcement establishes permanent structures. No vendor arrangement, mature trees, play equipment or sports pitches are inferred. The two mapped basketball courts belong to the separate block.",
+        "sources": [
+          "https://www.openstreetmap.org/way/626968006",
+          "https://www.openstreetmap.org/way/626968906",
+          "https://www.uniradiobaja.com/gobierno/invita-sader-bc-tianguis-rural-poblado-porvenir-n693638",
+          "https://ensenadahoy.com/noticias/ver/614B",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints"
+        ],
+        "profileWindows": {
+          "central": [
+            -7,
+            0,
+            2,
+            10
+          ]
+        }
+      },
+      {
+        "id": "ruso",
+        "name": "Museo Comunitario Ruso",
+        "osm": "n4931599778",
+        "at": [
+          -116.5832534,
+          32.0911709
+        ],
+        "model": "ruso",
+        "replaceML": [
+          "m02301323200003047"
+        ],
+        "district": "Francisco Zarco",
+        "camera": [
+          16,
+          31,
+          22
+        ],
+        "focus": [
+          0,
+          1.8,
+          4
+        ],
+        "pad": [
+          0,
+          5,
+          10,
+          13,
+          -158.5
+        ],
+        "ground": [
+          342,
+          21,
+          1.75
+        ],
+        "groundLabel": "Desde la calle",
+        "groundFocus": [
+          -2.9,
+          2.1,
+          -2.5
+        ],
+        "text": "Una vivienda de adobe encalado guarda la memoria de la comunidad rusa. El registro cultural fecha la casa en 1905 y la apertura del museo en agosto de 1991.",
+        "evidence": "OSM sitúa el museo con un punto. La planta que lo rodea procede de una detección automática. Se desconoce qué parte ocupa la exposición. La cubierta y los vanos son aproximados.",
+        "credit": "Geometría propia. Sistema de Información Cultural, Vamo’ a Viajar, Alan x el Mundo y referencia constructiva de la UNAM. Punto de OSM y contorno de Microsoft Global ML Building Footprints.",
+        "notes": "The OSM museum node lies just inside Microsoft detection m02301323200003047 at the street edge. This detection spans a 12.8 m front with a narrower return. Its replacement avoids rendering a second building over the study. The roof association is a hypothesis. It may include attached uses. SIC entry 592 supplies the house date and museum opening. A 2017 visitor account identifies whitewashed adobe. UNAM figure 105 and its text describe a converted adobe house with a wooden roof in this community. They are typological context only. Orientation of the openings, roof pitch, colours of the woodwork and use of the rear wing are uncertain. No interior or private objects are modeled. Eight eligible cells in the small check window cannot differentiate the house from adjacent uses.",
+        "sources": [
+          "https://www.openstreetmap.org/node/4931599778",
+          "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=museo&table_id=592",
+          "https://vamoaviajarblog.wordpress.com/2017/11/22/un-pedacito-de-rusia-en-mexico/",
+          "https://alanxelmundo.com/ruta-del-vino",
+          "https://tesiunamdocumentos.dgb.unam.mx/pd2000/285497/285497.pdf#page=102",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints"
+        ],
+        "profileWindows": {
+          "street": [
+            -4,
+            -9,
+            8,
+            3
+          ]
+        }
+      },
+      {
+        "id": "cetto",
+        "name": "Bodega L.A. Cetto",
+        "osm": "w313453484",
+        "at": [
+          -116.5179834,
+          32.117778
+        ],
+        "model": "cetto",
+        "named": [
+          "w314277697"
+        ],
+        "pad": [
+          0,
+          6,
+          84,
+          100,
+          27.25
+        ],
+        "district": "Valle de Guadalupe",
+        "profileWindows": {
+          "west": [
+            -73,
+            -35,
+            -21,
+            31
+          ],
+          "east": [
+            26,
+            2,
+            53,
+            55
+          ],
+          "south": [
+            -49,
+            77,
+            4,
+            98
+          ],
+          "north": [
+            -66,
+            -72,
+            -35,
+            -62
+          ]
+        },
+        "camera": [
+          219,
+          267,
+          35
+        ],
+        "focus": [
+          -1,
+          5,
+          5
+        ],
+        "ground": [
+          227,
+          137,
+          2.25
+        ],
+        "groundFocus": [
+          -64,
+          6.8,
+          32
+        ],
+        "groundLabel": "Desde el viñedo",
+        "text": "El viñedo se extiende al pie de los cerros. Junto a los depósitos de acero se distinguen dos grupos de naves de distinta altura, separados por un patio.",
+        "evidence": "Una huella amplia de OSM reúne varias naves. Las detecciones y las estimaciones de 2023 sugieren distintos volúmenes. La fila de depósitos es una referencia visual de época. Su posición exacta es incierta.",
+        "credit": "Geometría propia. Referencias visuales de Adam Jones, serie L.A. Cetto 01–03, CC BY-SA 2.0, y Hernán García Crespo, LA Cetto, CC BY 2.0, vía Wikimedia Commons. No se incorpora ninguna foto.",
+        "notes": "Way 313453484 spans about 155 by 144 m, nested in the much larger agricultural land-use way 314277697. A single extrusion would close the yard. Filtered Microsoft detections m02301323200011171, 00018548, 00019635, 00000858 and 00019050 and the 2023 massing check support separate groups. The west and east test windows have medians near 15 and 6 m. The southern detection projects beyond the older outline. L.A. Cetto imagery documents a row of large steel tanks beside vines, with visible horizontal courses. Tank count, assignment to the west frontage, individual roof forms, cladding and openings are interpretive. The view does not document a current plant layout. The vineyard tag describes broad agricultural use and cannot identify every planted strip.",
+        "sources": [
+          "https://www.openstreetmap.org/way/313453484",
+          "https://www.openstreetmap.org/way/314277697",
+          "https://www.lacetto.mx/pages/conoce-los-vinedos-cetto",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://commons.wikimedia.org/wiki/File:L.A._Cetto_Winery_and_Vineyards_-_Valle_de_Guadalupe_-_Outside_Ensenada,_BC_-_Mexico_-_01_(6778851318).jpg",
+          "https://commons.wikimedia.org/wiki/File:L.A._Cetto_Winery_and_Vineyards_-_Valle_de_Guadalupe_-_Outside_Ensenada,_BC_-_Mexico_-_02_(6925012683).jpg",
+          "https://commons.wikimedia.org/wiki/File:L.A._Cetto_Winery_and_Vineyards_-_Valle_de_Guadalupe_-_Outside_Ensenada,_BC_-_Mexico_-_03_(6925024881).jpg",
+          "https://commons.wikimedia.org/wiki/File:LA_Cetto,_Valle_de_Guadalupe,_Ensenada_(11863492405).jpg",
+          "https://commons.wikimedia.org/wiki/File:LA_Cetto,_Valle_de_Guadalupe,_Ensenada_(11863931764).jpg",
+          "https://creativecommons.org/licenses/by-sa/2.0/",
+          "https://creativecommons.org/licenses/by/2.0/"
+        ]
+      }
+    ],
+    "footprintTiles": [
+      "023013223",
+      "023013232",
+      "023031001",
+      "023031010"
+    ],
+    "dataSources": [
+      "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+      "Programa Sectorial 2018, IMIP Ensenada · tabla 1 del texto administrativo, perímetro aproximado."
+    ],
+    "extraCredits": [
+      {
+        "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+        "short": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+      },
+      {
+        "name": "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+        "short": "Open Buildings",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+      },
+      {
+        "name": "IMIP Ensenada · Programa Sectorial 2018, tabla 1 · delimitación aproximada",
+        "short": "IMIP",
+        "url": "https://imipens.org/caja-1/psduvvzne/"
+      }
+    ],
+    "planning": {
+      "sha256": "897f95e8c1d0a3c3e6f633d7440ce26225c21500ddfab7d0741496ba39deea06",
+      "source": "https://imipens.org/download/3274/#page=8",
+      "notes": "Published administrative text, LFDA art. 14 VIII. Numbers from §3.3.1, Table 1 only. The original legal text is authoritative. All interpretations and coordinate transformations here are independent estimates."
+    },
+    "context": {
+      "center": [
+        -116.654,
+        32.04
+      ],
+      "sizeKm": [
+        50,
+        43
+      ],
+      "ocean": [
+        -116.89,
+        31.98
+      ],
+      "path": "review/valle-de-guadalupe/region.svg",
+      "alt": "Los caminos de San Antonio de las Minas, El Porvenir, Artículo 115, Francisco Zarco y San Antonio Necua cruzan el sector de 2018. La Misión queda hacia el Pacífico y Ensenada al sur.",
+      "points": [
+        [
+          "Ensenada",
+          -116.615,
+          31.861
+        ]
+      ],
+      "labels": [
+        [
+          "PACÍFICO",
+          54,
+          547
+        ]
+      ],
+      "scaleKm": 5,
+      "spotLabels": {
+        "1": [
+          -4,
+          21
+        ],
+        "2": [
+          -20,
+          -1
+        ],
+        "3": [
+          -12,
+          -24
+        ],
+        "4": [
+          -19,
+          -9
+        ],
+        "5": [
+          -15,
+          -15
+        ]
+      },
+      "pointLabels": {
+        "San Antonio de las Minas": [
+          9,
+          23
+        ],
+        "El Porvenir": [
+          -114,
+          0
+        ],
+        "Artículo 115": [
+          8,
+          13
+        ],
+        "Francisco Zarco": [
+          -134,
+          -40
+        ],
+        "San Antonio Necua": [
+          -25,
+          -61
+        ],
+        "San José de la Zorra": [
+          8,
+          -9
+        ],
+        "La Misión": [
+          9,
+          -6
+        ],
+        "Ensenada": [
+          9,
+          -17
+        ]
+      }
+    },
+    "description": "Un recorrido por dos museos, un parque ejidal y dos bodegas. Los viñedos se extienden desde San Antonio de las Minas hasta las laderas al este de Francisco Zarco.",
+    "scope": "Sector de 29.6 km de lado. El trazo discontinuo sigue la tabla simplificada de la zona vitivinícola de 2018. Incluye parcelas, caminos, poblados y arroyos temporales. La Misión queda fuera del recorte.",
+    "lesson": "The 2018 sector plan spans multiple localities. Distinguish the dated program area, rural settlements and catchments. Vineyard polygons are OSM land-use tags. They do not identify operating businesses, grape varieties, property or road access.",
+    "temporal": true,
+    "massCheck": "a3c720ab4e85a48fd087063182ad2b91e5ebe9ea75167ae51f41322043b174e7",
+    "inspectionCheck": {
+      "way": "w714943108",
+      "label": "Viñedo",
+      "zoom": 7
+    },
+    "stats": {
+      "footprints": 5661,
+      "roads": 1655,
+      "mappedTrees": 0,
+      "heights": {
+        "tag": 0,
+        "levels": 1,
+        "municipal": 0,
+        "ml": 3560,
+        "unknown": 2100
+      },
+      "measuredBaseHeights": 0,
+      "models": 5,
+      "relief": {
+        "min": 2.4,
+        "p02": 187.9,
+        "median": 470.3,
+        "p98": 959.6,
+        "max": 1331.8
+      },
+      "landscape": {
+        "vineyards": 505,
+        "orchards": 17,
+        "streams": 6,
+        "localities": 5
+      }
+    },
+    "bbox": [
+      -116.74839,
+      31.9360499,
+      -116.43461,
+      32.2019501
+    ],
+    "revision": "14a9d42c7fea",
+    "dataBytes": 731557,
+    "date": "2026-12-23"
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "source": "e1d3b81b5b347595acfcbc90ef8973abde2decb1",
+  "tree": "60c3a5cbba83faa3f723501852ac3466935c7a1e",
+  "manifestSHA256": "a4986a81f299244c4e53439be39f74ab1518729e555fc591fd911c1acd7d2705",
+  "files": 89,
+  "bytes": 12948371,
+  "maps": 6,
+  "glbLevels": 60,
+  "sourceCredits": {
+    "ensenada": [
+      "OpenStreetMap contributors",
+      "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+      "Microsoft Global ML Building Footprints",
+      "Google Research Open Buildings 2.5D Temporal V1"
+    ],
+    "mexicali": [
+      "OpenStreetMap contributors",
+      "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+      "Microsoft Global ML Building Footprints",
+      "Google Research Open Buildings 2.5D Temporal V1"
+    ],
+    "playas-de-rosarito": [
+      "OpenStreetMap contributors",
+      "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+      "Microsoft Global ML Building Footprints",
+      "Google Research Open Buildings 2.5D Temporal V1"
+    ],
+    "tijuana-playas": [
+      "OpenStreetMap contributors",
+      "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA"
+    ],
+    "tijuana": [
+      "OpenStreetMap contributors",
+      "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA"
+    ],
+    "valle-de-guadalupe": [
+      "OpenStreetMap contributors",
+      "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+      "Microsoft Global ML Building Footprints",
+      "Google Research Open Buildings 2.5D Temporal V1",
+      "Google Research Open Buildings 2.5D Temporal V1",
+      "https://imipens.org/download/3274/#page=8"
+    ]
+  },
+  "referenceAndNamespaceHosts": [
+    "afntijuana.info",
+    "alanxelmundo.com",
+    "bajacalifornia.gob.mx",
+    "ciudadesyvinos.com",
+    "commons.wikimedia.org",
+    "creativecommons.org",
+    "developers.google.com",
+    "diocesisdemexicali.org",
+    "download.openstreetmap.fr",
+    "ecosderosarito.com",
+    "ensenadahoy.com",
+    "es.puertoensenada.com.mx",
+    "github.com",
+    "imacrosarito.wixsite.com",
+    "imipens.org",
+    "inba.gob.mx",
+    "media.foodandtravel.mx",
+    "minedbuildings.z5.web.core.windows.net",
+    "museodelavidyelvinobc.com",
+    "mv.bajabound.com",
+    "opencities.dev",
+    "opendatacommons.org",
+    "prd-tnm.s3.amazonaws.com",
+    "repositorioinstitucional.uson.mx",
+    "rivieradeensenada.com.mx",
+    "rosaritoenlanoticia.blogspot.com",
+    "s3.amazonaws.com",
+    "scripts.sil.org",
+    "sic.cultura.gob.mx",
+    "sic.gob.mx",
+    "sites.research.google",
+    "tesiunamdocumentos.dgb.unam.mx",
+    "tijuanadiario.com.mx",
+    "tijuanaenruta.com",
+    "vamoaviajarblog.wordpress.com",
+    "vinisfera.com",
+    "www.altaonline.com",
+    "www.bajacalifornia.gob.mx",
+    "www.bajatimes.com.mx",
+    "www.cecut.gob.mx",
+    "www.diputados.gob.mx",
+    "www.elimparcial.com",
+    "www.inegi.org.mx",
+    "www.jornada.com.mx",
+    "www.lacetto.mx",
+    "www.mexicali.gob.mx",
+    "www.openstreetmap.org",
+    "www.places2swim.com",
+    "www.plazariotijuana.com.mx",
+    "www.redalyc.org",
+    "www.rosarito.gob.mx",
+    "www.rosaritobeachhotel.com",
+    "www.sandiegoreader.com",
+    "www.sandiegored.com",
+    "www.skyscrapercenter.com",
+    "www.sohosandiego.org",
+    "www.uabc.mx",
+    "www.uniradiobaja.com",
+    "www.vinosliceaga.com",
+    "www.w3.org",
+    "www.xolos.com.mx",
+    "zetatijuana.com"
+  ],
+  "priorBrowserResultsForIdenticalManifest": {
+    "chromium": {
+      "version": "158.0.8127.0",
+      "localGETs": 89,
+      "views": 19,
+      "errors": 0
+    },
+    "webkit": {
+      "version": "26.5",
+      "localGETs": 89,
+      "views": 19,
+      "errors": 0
+    }
+  }
+}

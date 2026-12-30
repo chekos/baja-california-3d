@@ -1,0 +1,686 @@
+{
+  "version": 1,
+  "id": "ensenada",
+  "checked": "2026-12-29",
+  "bbox": [
+    -116.6509607,
+    31.8304574,
+    -116.5790393,
+    31.8915426
+  ],
+  "context": {
+    "version": 1,
+    "osm": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+      "asOf": "2026-12-23T02:18:51Z",
+      "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+      "license": "ODbL-1.0"
+    },
+    "symbols": {
+      "tree": "Locations only. Generic crown and height for visual context.",
+      "palm": "Only when mapped by leaf type, family or genus."
+    },
+    "count": 236,
+    "trees": {
+      "file": "trees.json.gz",
+      "bytes": 1611,
+      "sha256": "3dd813eba88c37d518bda83bb4c194d5cec0cbecdde97668886734a45276b1cc"
+    },
+    "locator": {
+      "path": "review/ensenada/region.svg",
+      "sha256": "12e737b0a122832f5fae7e5cc450ebedeb5150e8261d9eb43347db70ff558fd2"
+    }
+  },
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+          "asOf": "2026-12-23T02:18:51Z",
+          "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N31W117",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31W117.hgt.gz",
+            "sha256": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      },
+      {
+        "name": "Supplementary building outlines",
+        "source": "Microsoft Global ML Building Footprints",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "license": "CDLA-Permissive-2.0",
+        "agreement": "licenses/CDLA-Permissive-2.0.txt",
+        "releaseFiles": [
+          {
+            "quadkey": "023031010",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031010/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "329da862e5761bcc79083de65f1582679936cf309da200fc00b90e475203b25a"
+          }
+        ],
+        "count": 25503,
+        "positiveHeights": 0,
+        "localExclusions": {
+          "detectionOverlap": 1234,
+          "osmOverlap": 939,
+          "outside": 6166,
+          "smallOrInvalid": 143,
+          "street": 390
+        }
+      },
+      {
+        "version": 1,
+        "name": "Inferred heights within footprints",
+        "source": "Google Research Open Buildings 2.5D Temporal V1",
+        "date": "2023-06-30",
+        "license": "ODbL-1.0",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+        "input": "Contains modified Copernicus Sentinel data (2023)",
+        "sources": [
+          {
+            "file": "osm.json.gz",
+            "bytes": 209908,
+            "sha256": "31deb130b3f7ea2863a912564e7c24edead3f880cf838fd7d72f562ea6b1337e"
+          },
+          {
+            "file": "ml.json.gz",
+            "bytes": 908926,
+            "sha256": "0ae6605efa603abff571fb15487568a84919e3dcbefd5b0c64a03ad6e0fcfe27"
+          }
+        ],
+        "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
+        "minPresenceScore": 0.65,
+        "validMeters": [
+          2,
+          100
+        ],
+        "counts": {
+          "alreadyTagged": 23,
+          "estimated": 13372,
+          "tooSmall": 566,
+          "weakCoverage": 12564
+        },
+        "samples": {
+          "file": "height-ranges.json",
+          "sha256": "9650c611b0b235b58bbc3b4d2eb381865346610b3ce119ba4b47c63b83bc247f",
+          "bytes": 3065
+        },
+        "data": {
+          "file": "heights.json.gz",
+          "sha256": "04b2477261ec56c364d554a9046ca03f19ab8f6f4f2c903fb3ba8d6e0f6c231b",
+          "bytes": 40340
+        }
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 2262,
+    "sha256": "4192df6ace14c4c3165cf8e9d1d3df3eb67f2a982f47c4c29a8eb84ad960dab0"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+  ],
+  "index": {
+    "file": "ensenada.json",
+    "bytes": 13082,
+    "sha256": "42774d5fd8234233803e5fe9a9b2651f8f6a15c5edd58943a8f21656e30681b6"
+  },
+  "stats": {
+    "footprints": 26518,
+    "roads": 3576,
+    "mappedTrees": 236,
+    "heights": {
+      "tag": 5,
+      "levels": 18,
+      "municipal": 0,
+      "ml": 13368,
+      "unknown": 13127
+    },
+    "measuredBaseHeights": 0,
+    "models": 5,
+    "relief": {
+      "min": -20,
+      "p02": -17,
+      "median": 26.4,
+      "p98": 224.5,
+      "max": 300.1
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 1150245,
+    "sha256": "c6cefec757eaf7476bdf25249e7f0436dd4532ca12fedbe8fa96f82ffc6a6125"
+  },
+  "baseAndLOD0Bytes": 1849409,
+  "webBaseBytes": 1270226,
+  "webFirstStopBytes": 1403587,
+  "assets": [
+    {
+      "version": 1,
+      "id": "riviera",
+      "name": "Riviera de Ensenada",
+      "city_id": "baja-ensenada",
+      "center": [
+        -116.6193387,
+        31.8584917
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cal",
+        "2": "Cantera",
+        "3": "Teja",
+        "4": "Alero",
+        "5": "Reja",
+        "6": "Cedro",
+        "7": "Cristal",
+        "8": "Explanada",
+        "9": "Terracota",
+        "10": "Jardineras",
+        "11": "Fachada"
+      },
+      "source": "models/ensenada.mjs",
+      "credit": "Centro Social, Cívico y Cultural Riviera, INBAL y Sistema de Información Cultural. Vistas de Jorge Dominguez Marenco y Tony the Marine (CC BY-SA 3.0) y Adam Jones (CC BY-SA 2.0).",
+      "checked": "2026-12-29",
+      "notes": "Mapped compound rotated 47 degrees toward the waterfront. The historical hotel block detached from the main center is absent. White stucco, the square belvedere, tile roofs, ironwork and arches follow the external views. The arcade count, door positions, service wings, interior courtyards and heights are schematic. The Teatro Riviera is a separate structure. Three nested outlines are modeled as part of the whole. The eight-sided hall and three nested arches are described in the 2011 heritage declaration. The 2023 profile is a check on relative massing only.",
+      "references": [
+        "https://rivieradeensenada.com.mx/espacios/",
+        "https://inba.gob.mx/multimedia/transparencia/inmuebles/36/36-ARCH-36_antiguo_hotel_playa.pdf#page=1",
+        "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=600",
+        "https://commons.wikimedia.org/wiki/File:Ex_Hotel_Riviera.jpg",
+        "https://commons.wikimedia.org/wiki/File:Facade_of_Cultural_Center_-_Former_Hotel_Riviera_-_Ensenada,_BC_-_Mexico_(6778846050).jpg",
+        "https://commons.wikimedia.org/wiki/File:Mexico-Ensenada-Riviera_del_Pacifico_Cultural_and_Convention_Center.jpg"
+      ],
+      "osm": [
+        "w706510983",
+        "w706511004",
+        "w706511005",
+        "w706511006"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 187668,
+          "sha256": "42a9f357547655a961913e2cc65b387222ec5651071b26919ce71eb0494cde8b",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 32727,
+            "sha256": "7129446cfd0beec7af4a2333a32013fd823ef59e4c1df2c2d76a95c3f9e922f2"
+          },
+          "triangles": 2662,
+          "boundsM": [
+            [
+              -68.998,
+              0,
+              -56.491
+            ],
+            [
+              55.304,
+              20.32,
+              58.307
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 696756,
+          "sha256": "d1849aa8d8b70062b5c4166560a8fa70b31bab5b1b2741344f5800210bfcfdf6",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 133361,
+            "sha256": "987cc86ea1611b6000d3f3504498102144b312b28a6b5cae9f125a84c528d9cc"
+          },
+          "triangles": 11006,
+          "boundsM": [
+            [
+              -68.998,
+              0,
+              -56.491
+            ],
+            [
+              55.321,
+              20.32,
+              58.33
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "caracol",
+      "name": "Caracol Museo de Ciencias",
+      "city_id": "baja-ensenada",
+      "center": [
+        -116.6203832,
+        31.8571886
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Concreto",
+        "2": "Revestimiento",
+        "3": "Explanada",
+        "4": "Cristal",
+        "5": "Vidrio oscuro",
+        "6": "Reflejo",
+        "7": "Estructura",
+        "8": "Lámina",
+        "9": "Acero",
+        "10": "Plafón",
+        "11": "Celosía"
+      },
+      "source": "models/ensenada.mjs",
+      "credit": "Sistema de Información Cultural, Universidad de Sonora y Gobierno de Baja California. Referencias de arquitectura y materiales. Sin imágenes incorporadas.",
+      "checked": "2026-12-29",
+      "notes": "The long axis follows the mapped polygon at Club Rotario. Building massing, the bow at the northwest end and contrasting hall widths use the outline. Stairs, metal screens, glazing and stepped roof levels are informed by the published architecture study and public facilities description. The study includes a conceptual rendering. The plans were not traced. Curtain walls, ramps, doors and heights are approximate. The 2023 estimates are contextual and cannot establish the height of the museum.",
+      "references": [
+        "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=620",
+        "https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2780/1/mendozacoronadodanithl.pdf#page=71",
+        "https://www.bajacalifornia.gob.mx/Documentos/coplade/planeacion/historico/2008-2013/Segundo_Informe_de_Gobierno_2009.pdf#page=236"
+      ],
+      "osm": [
+        "w1072389353"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 230872,
+          "sha256": "7250745901210238d58fe41a30d6c9d802297e9e74aca2764d1ff9805cdf03ae",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 42478,
+            "sha256": "1a77969309edbde64907dac4e3b8ba871547353eb60cc6a38d5a3159a1f746ad"
+          },
+          "triangles": 3424,
+          "boundsM": [
+            [
+              -59.805,
+              0,
+              -87.563
+            ],
+            [
+              60.067,
+              15.39,
+              88.22
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 650116,
+          "sha256": "30281d78992c4c394705ecbce72357aa6ec8635d18252f15616f739d82fb9426",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 125192,
+            "sha256": "38758bf4d0c145b8fa89a8c5832d2e27fb48b2f1287dedfefa49d84ed8b87b3d"
+          },
+          "triangles": 10156,
+          "boundsM": [
+            [
+              -59.805,
+              0,
+              -87.742
+            ],
+            [
+              60.067,
+              15.86,
+              88.22
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "asta",
+      "name": "Asta de Ventana al Mar",
+      "city_id": "baja-ensenada",
+      "center": [
+        -116.6241639,
+        31.8593503
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Acero",
+        "2": "Coronación",
+        "3": "Anillos",
+        "4": "Driza",
+        "5": "Pedestal",
+        "6": "Explanada",
+        "7": "Cintas",
+        "8": "Loseta"
+      },
+      "source": "models/ensenada.mjs",
+      "credit": "ASIPONA Ensenada. Fotos de Michael Boyd (CC BY 3.0), Isaacmoon (CC BY-SA 3.0) e Isaacvp (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The port authority gives the mast height as 105 m. OSM node 122124940 records 100 m. The pole terminates at the published height above local grade. The May 2014 harbor view documents it without a flag. Diameter, joint spacing, base, halyard and paving are schematic. Only the small central apron is modeled. The wider esplanade and pier alignments use the map.",
+      "references": [
+        "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar",
+        "https://commons.wikimedia.org/wiki/File:Cruiseport_Village,_Bahia_Ensenada,_Ensenada,_B.C.,_Mexico_-_panoramio_(cropped).jpg",
+        "https://commons.wikimedia.org/wiki/File:Malecón_en_Ensenada,_Baja_California.JPG",
+        "https://commons.wikimedia.org/wiki/File:Asta_Bandera_en_Ensenada,_Baja_California_02.jpg"
+      ],
+      "osm": [
+        "n122124940"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 46408,
+          "sha256": "7f54893c1e1257c3a645359474cd96d68cf7a2151e75dd793bd7502a1ff37446",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 7825,
+            "sha256": "71055dd3cde8a9b6e7fb2720168d8659b0fe6c45a9c02707a8dc1edca4f5931b"
+          },
+          "triangles": 796,
+          "boundsM": [
+            [
+              -19.375,
+              0,
+              -19.621
+            ],
+            [
+              19.375,
+              105,
+              19.621
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 211840,
+          "sha256": "84e61fb3415e71fc053e47ce39c9838f35a494eb3ca46f876f719ad00113ca07",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 39071,
+            "sha256": "8be4ba82c4a2a50873e6495bf9ff7a141487ca13ca4a8578ed14f11d31106b7f"
+          },
+          "triangles": 4072,
+          "boundsM": [
+            [
+              -19.375,
+              0,
+              -19.621
+            ],
+            [
+              19.375,
+              105,
+              19.621
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "published",
+      "height_m": 105,
+      "height_source": "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar"
+    },
+    {
+      "version": 1,
+      "id": "mercado",
+      "name": "Mercado Negro",
+      "city_id": "baja-ensenada",
+      "center": [
+        -116.6281059,
+        31.8613027
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Revoco azul",
+        "2": "Zoclo",
+        "3": "Yeso",
+        "4": "Lámina",
+        "5": "Cerchas",
+        "6": "Bordes",
+        "7": "Tablas",
+        "8": "Fondo",
+        "9": "Acero",
+        "10": "Hielo",
+        "11": "Explanada",
+        "12": "Cajas",
+        "13": "Producto",
+        "14": "Escamas"
+      },
+      "source": "models/ensenada.mjs",
+      "credit": "Exterior de wisley y mostrador de Hernán García Crespo (CC BY 2.0). Mercado de mariscos de Tomás Castelazo (CC BY-SA 2.5).",
+      "checked": "2026-12-29",
+      "notes": "A roughly 16 × 30 m hall aligned to the OSM market outline. The blue walls, yellow base and roll-up door follow the 2010 public exterior view. The counters and crates reflect the reference photographs. The roof, stall arrangement, product shapes and height are schematic. No named vendor or price is represented. The open interior can be viewed down the aisle.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Outside_the_fish_market_(4371531454).jpg",
+        "https://commons.wikimedia.org/wiki/File:Mercado_negro,_Ensenada_(11863835083).jpg",
+        "https://commons.wikimedia.org/wiki/File:Mercado_de_mariscos.jpg"
+      ],
+      "osm": [
+        "w393302887"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 100792,
+          "sha256": "4dbc047ecd7dace6071356f51ea26cf6a3e822e9a0da0cc61ee30325bb7bbfb9",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 14718,
+            "sha256": "b46e109dd7a2574bce4d3125ec189f5ec3b51cb5b0ebbb21a8a2ef7cd03422d2"
+          },
+          "triangles": 1468,
+          "boundsM": [
+            [
+              -12.604,
+              0,
+              -17.153
+            ],
+            [
+              12.604,
+              6.05,
+              17.153
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 502700,
+          "sha256": "343f3d72a05a32729d783e820a0728fc709443b74f6341e6bc4d2975668f3114",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 104949,
+            "sha256": "f7f5c92231499a8dcfaf32a8f6244288e0177b683f72e08dd460e9a001f41072"
+          },
+          "triangles": 10036,
+          "boundsM": [
+            [
+              -12.604,
+              0,
+              -17.153
+            ],
+            [
+              12.604,
+              6.05,
+              17.153
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "aduana",
+      "name": "Antigua Aduana Marítima",
+      "city_id": "baja-ensenada",
+      "center": [
+        -116.6301333,
+        31.864111
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Tablas",
+        "2": "Guardapolvos",
+        "3": "Torneados",
+        "4": "Estuco",
+        "5": "Tejamanil",
+        "6": "Carpintería",
+        "7": "Ventanas",
+        "8": "Reflejos",
+        "9": "Hierro",
+        "10": "Explanada",
+        "11": "Remate"
+      },
+      "source": "models/ensenada.mjs",
+      "credit": "Sistema de Información Cultural y fotografías de Lizet1825 y Javiermkn (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The OSM envelope is treated as the site. The timber structure is narrower than this polygon. Paired stair flights, a blue-trimmed gable, a columned porch and the undulating wall face Ryerson. The original photographs determine the front proportions. Side and rear dimensions, terrace level and height are estimated. The ground study simplifies the slope.",
+      "references": [
+        "https://sic.gob.mx/ficha.php?table=museo&table_id=1281",
+        "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Maritima.JPG",
+        "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Marítima_Ensenada.jpg"
+      ],
+      "osm": [
+        "w662505609"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 133424,
+          "sha256": "a4926a46532fe7e971db6acc65789041ded8ea22daa8f81d17c13f655b43dc5f",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 22233,
+            "sha256": "a6d6da862f889427218a1d7c1e348b84238c86216aa4e7d8dc533e07f531aa68"
+          },
+          "triangles": 1860,
+          "boundsM": [
+            [
+              -22.367,
+              0,
+              -20.526
+            ],
+            [
+              18.345,
+              13.772,
+              19.09
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 392560,
+          "sha256": "b228881e9fd3e1f7f963a0326102d83fc0091eb4bb649b5582ca9a0bdf86a5e8",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 69982,
+            "sha256": "78fa7ceaa367045c0d0a48af0c7f3f264c3264b9eb0c7ac6a30444773e01d797"
+          },
+          "triangles": 6024,
+          "boundsM": [
+            [
+              -22.367,
+              0,
+              -20.526
+            ],
+            [
+              18.345,
+              13.772,
+              19.09
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}

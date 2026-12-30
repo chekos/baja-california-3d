@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "id": "tijuana-playas",
+  "checked": "2026-12-30",
+  "bbox": [
+    -117.13322,
+    32.5184186,
+    -117.10978,
+    32.5381814
+  ],
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+          "asOf": "2026-12-23T02:18:51Z",
+          "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N32W118",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W118.hgt.gz",
+            "sha256": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 1152,
+    "sha256": "14a0fae940adcbe54e4c7ca3a6bdcbee8b3834dbf0f57a511fbd289591021357"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA"
+  ],
+  "extension": {
+    "inputs": [
+      {
+        "file": "extension.geojson",
+        "bytes": 36580,
+        "sha256": "c1ffd33eb5430a3f492a23badbcbd465c59cf2c5fe5e3b1d1de21a851e0f073e",
+        "source": "sources/tijuana/extension.geojson"
+      },
+      {
+        "file": "tijuana-extension.mjs",
+        "bytes": 4300,
+        "sha256": "3c24297995814a28f13ec2e7295e62a39069d3382d72449a4aa0fa8cd105989b",
+        "source": "pipeline/tijuana-extension.mjs"
+      },
+      {
+        "file": "tijuana-sites.mjs",
+        "bytes": 3469,
+        "sha256": "51f0acd701a2fcf843dc5081e1593cdaea872fd5388a3cb18ed5b46144b6e5cc",
+        "source": "models/tijuana-sites.mjs"
+      },
+      {
+        "file": "playas.json",
+        "bytes": 6278,
+        "sha256": "e568c22d136cc01e63ff0725985bdff07af77e4c5a9e34ff258f7d7116b50238",
+        "source": "extensions/tijuana/playas.json"
+      },
+      {
+        "file": "paseo.mjs",
+        "bytes": 7485,
+        "sha256": "fe833d5bc351c862a8e163a5efa1f52da54a6d46304896cb9973462630ae5f8d",
+        "source": "app/paseo.mjs"
+      },
+      {
+        "file": "README.md",
+        "bytes": 3368,
+        "sha256": "823d9c988db31a50db26c0212160e2d9e5a411c3443a1c45696db4ebc9c179e2",
+        "source": "sources/tijuana-playas/README.md"
+      },
+      {
+        "file": "tijuana-arenas.mjs",
+        "bytes": 3114,
+        "sha256": "6318e4e5d267170053ad84340ad713261c8cd53124aa4997cc28ca879bcd6f0b",
+        "source": "models/tijuana-arenas.mjs"
+      }
+    ],
+    "controlsDate": "2026-12-23T02:18:51Z",
+    "alternativeViews": []
+  },
+  "index": {
+    "file": "playas.json",
+    "bytes": 6278,
+    "sha256": "e568c22d136cc01e63ff0725985bdff07af77e4c5a9e34ff258f7d7116b50238"
+  },
+  "stats": {
+    "footprints": 8979,
+    "roads": 788,
+    "mappedTrees": 0,
+    "heights": {
+      "tag": 15,
+      "levels": 0,
+      "municipal": 8841,
+      "ml": 0,
+      "unknown": 123
+    },
+    "measuredBaseHeights": 0,
+    "models": 1,
+    "relief": {
+      "min": -11.2,
+      "p02": -10,
+      "median": 9.6,
+      "p98": 48.9,
+      "max": 64.8
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 298085,
+    "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4"
+  },
+  "baseAndLOD0Bytes": 459057,
+  "webBaseBytes": 338085,
+  "webFirstStopBytes": 525105,
+  "assets": [
+    {
+      "version": 1,
+      "id": "monumental",
+      "name": "Plaza Monumental",
+      "city_id": "baja-tijuana-playas",
+      "center": [
+        -117.1215805,
+        32.5335291
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Arena",
+        "2": "Barrera",
+        "3": "Pasillos",
+        "4": "Graderío",
+        "5": "Estructura",
+        "6": "Pretil",
+        "7": "Acceso",
+        "8": "Canto"
+      },
+      "source": "models/tijuana-arenas.mjs",
+      "credit": "OpenStreetMap y vista aérea de Phil Konstantin (CC BY-SA 3.0).",
+      "checked": "2026-12-30",
+      "notes": "Approximate 109 m mapped diameter. Aerial evidence supports two seating bands, an open frame and radial aisles. The height, bowl profile, tier count and concourses are visual estimates.",
+      "references": [
+        "https://www.openstreetmap.org/way/15584519",
+        "https://commons.wikimedia.org/wiki/File:TijuanaPlazaDeTorosByPhilKonstantin.JPG"
+      ],
+      "osm": [
+        "w15584519"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 160972,
+          "sha256": "3bc233af62e8b9a6e02e4ec2e40c2deb9e3d3354c56ca1e69666603378fd1a33",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 40000,
+            "sha256": "08dde870df03ab74546bc041c5918738176b54e85dd8fed9d64c31622563379f"
+          },
+          "triangles": 4528,
+          "boundsM": [
+            [
+              -54.336,
+              0,
+              -54.36
+            ],
+            [
+              54.336,
+              19.006,
+              54.36
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 751436,
+          "sha256": "7a484e6654dd7c4cfad1b8a7f268d7f40e84a8d885156aa41d3f571fcd4ac869",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 187020,
+            "sha256": "b8b1bbf1a9c3b670938f548f765c96bf93cad19ac92579c88781c4c43b4d5d9e"
+          },
+          "triangles": 27560,
+          "boundsM": [
+            [
+              -54.36,
+              0,
+              -54.36
+            ],
+            [
+              54.36,
+              19.002,
+              54.36
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}
