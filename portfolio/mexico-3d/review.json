@@ -1,0 +1,28 @@
+{
+  "asOf": "2026-12-30T14:54:51Z",
+  "head": "10317389e51ce548bdc5648c9814126e31ce130b",
+  "registryCount": 24,
+  "prNumbers": [
+    31,
+    30,
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23
+  ],
+  "openIssues": [],
+  "matchingIssueNumbers": [],
+  "matchingFiles": [],
+  "fork": "chekos/mexico-3d",
+  "target": "CoyStan/mexico-3d",
+  "draftSource": "ef1ba3c15b29dcbe03988f54e6ef777ce7c9021c",
+  "atlasSource": "e1d3b81b5b347595acfcbc90ef8973abde2decb1",
+  "package": "f2620cd5189da524624921d2cb2e9b28295bb675",
+  "portfolioReview": "dd179f1721ef699bebbcbf44600d1d502528006e",
+  "webManifest": "a4986a81f299244c4e53439be39f74ab1518729e555fc591fd911c1acd7d2705",
+  "regionalPrecedent": "cities/morelos.json",
+  "cover": "No image is part of these JSON-only changes. The optional portal cover is 1200 x 490 WebP under 150 KB."
+}
