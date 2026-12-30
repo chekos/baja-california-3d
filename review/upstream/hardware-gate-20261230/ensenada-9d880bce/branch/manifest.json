@@ -1,0 +1,100 @@
+{
+  "city": "places/mx/ensenada",
+  "issue": 1405,
+  "localBranch": "baja/ensenada",
+  "intendedForkBranch": "chekos/ensenada",
+  "base": "da9021439ff1e51452ea404875942df13c5e748f",
+  "commit": "9d880bce4b0ef07ee2d36202572126f27857da58",
+  "tree": "1c485983053bc065fe501be1a0c45de85d18e791",
+  "fileCount": 22,
+  "files": {
+    "places/mx/ensenada/LESSONS.md": {
+      "sha256": "39f7964173cf8a4ef496f43e3620db82b7e8615d6475802e4f527b7d1618017e",
+      "bytes": 359
+    },
+    "places/mx/ensenada/SOURCES.md": {
+      "sha256": "c2b3f4bf377f25a63dbc4fc5e41cce67ce04a126ebe60ed0f5daf0a44152783e",
+      "bytes": 10328
+    },
+    "places/mx/ensenada/facts.json": {
+      "sha256": "8949839ecda045ae7cd8395e8ac3271d8b3bb71549e10f20891a0af4d2ff68a3",
+      "bytes": 306
+    },
+    "places/mx/ensenada/models/aduana.json": {
+      "sha256": "aa95212706b6b6d9cb625d5422311e2671efc44b74b247351ab3844563f7e2ca",
+      "bytes": 29857
+    },
+    "places/mx/ensenada/models/asta.json": {
+      "sha256": "05fafab10e04857265dd4c1a99333319a048a0c5c93e5974d49c4ce9fbb40f9b",
+      "bytes": 10230
+    },
+    "places/mx/ensenada/models/caracol.json": {
+      "sha256": "524798a3e96f6c35926be81e9444c791b7fa48e4c981e7d659581344e5bb4916",
+      "bytes": 61445
+    },
+    "places/mx/ensenada/models/mercado.json": {
+      "sha256": "bfa22b17ca14504619357e8d3f9af9f1ba432cc78a41e9209c6452b66a449d2b",
+      "bytes": 25509
+    },
+    "places/mx/ensenada/models/riviera.json": {
+      "sha256": "a16d157f5d9d3c7ea596c24636624961e6689f50b5663608b3fc18e1fa06fddd",
+      "bytes": 47479
+    },
+    "places/mx/ensenada/near/aduana-small.bin": {
+      "sha256": "69ec3f1fdab459b29c52d916c5a4d22f412380d3e13b5ad6edf38617c12f6e7f",
+      "bytes": 23568
+    },
+    "places/mx/ensenada/near/aduana.bin": {
+      "sha256": "0373c8fc4523ab4b1cf189e3915c066fb18b3354936609090846c9a398530b9c",
+      "bytes": 27447
+    },
+    "places/mx/ensenada/near/asta-small.bin": {
+      "sha256": "37b02282f634262e6f9d9602f8f19f592c702c463929ceb61a27bece68d77735",
+      "bytes": 13585
+    },
+    "places/mx/ensenada/near/asta.bin": {
+      "sha256": "9c781d3f29d6a9328975bb0e9996ce4017e22eec98057b969be2f60cd2d83845",
+      "bytes": 18330
+    },
+    "places/mx/ensenada/near/caracol-small.bin": {
+      "sha256": "bad8e255ae5943fc37f1c507d32d21ffd3f074561e43bf943b4c43b4db501947",
+      "bytes": 59672
+    },
+    "places/mx/ensenada/near/caracol.bin": {
+      "sha256": "0853bc0176e4e3004dda11f1d48813ac84205bf4698c1960b87072c4bff93ad9",
+      "bytes": 55837
+    },
+    "places/mx/ensenada/near/mercado-small.bin": {
+      "sha256": "3102977def6517ddb19b47f7cb68f5c35fb12109e1f1df7315cf6163b64c08ae",
+      "bytes": 32251
+    },
+    "places/mx/ensenada/near/mercado.bin": {
+      "sha256": "044e21aa7d7f03bd0ce057451b62dd1c55946b16672050dfb71a488dc98cd561",
+      "bytes": 21023
+    },
+    "places/mx/ensenada/near/riviera-small.bin": {
+      "sha256": "1a8686701b291ecac871b938345bb00a38dc99d39fffc29f8803037037c4cca7",
+      "bytes": 77946
+    },
+    "places/mx/ensenada/near/riviera.bin": {
+      "sha256": "360250d7c3b73d6e17b13c137aa37ab2711192c6375a8fda599ecf3b225bc562",
+      "bytes": 73654
+    },
+    "places/mx/ensenada/place.json": {
+      "sha256": "e9b8c213a87f22527ff108e4e9b6cafe7eb3f11d1af8080d73bd730049f12e7c",
+      "bytes": 2566
+    },
+    "places/mx/ensenada/road-facts.json": {
+      "sha256": "1ac66e420ad82a512a2f2dbaa4d878b1df5bb8ce108d2d8a514f054e19999fca",
+      "bytes": 38051
+    },
+    "places/mx/ensenada/scene.json": {
+      "sha256": "84cfe2877dd38c22d13803510b20b466e498f6efba97e37fdc80ad4c8627b7c9",
+      "bytes": 2341364
+    },
+    "places/mx/ensenada/trees.bin": {
+      "sha256": "14c0e63c742b3787d47fb3bbf514d7e8f4e8c0992eace5a5e7792dcee07db645",
+      "bytes": 6504
+    }
+  }
+}
