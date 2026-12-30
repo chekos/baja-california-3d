@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "chekos/opencities",
+    "branch": "atlas/revision-tijuana-20261230",
+    "sha": "ec50f367b5126df5c0d740eeaae683e343f52458",
+    "parent": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+    "tree": "351b17fda65d05a30856905d6956495b476b0dc5",
+    "files": 1
+  },
+  {
+    "repo": "chekos/opencities",
+    "branch": "atlas/revision-mexicali-20261230",
+    "sha": "dae5d296987c662f5415d248d3be7bf6a1a194dd",
+    "parent": "60b61947887251ceec74986555dfc3a069960411",
+    "tree": "cfc3fb28be129d72f673d1326fe8e7d6b74cc246",
+    "files": 1
+  },
+  {
+    "repo": "chekos/opencities",
+    "branch": "atlas/revision-playas-de-rosarito-20261230",
+    "sha": "b05c436c0d15d2ee9434e65ca534cb2708df05a4",
+    "parent": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+    "tree": "f084afd9c95a0999485c83e77e9b94cf085f2e1c",
+    "files": 1
+  }
+]
