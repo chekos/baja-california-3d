@@ -38,7 +38,7 @@ export function edges(pts) {
 export function arch(f, material, x, y, z, w, h, d = .13) {
   const r = w/2
   const poly = [[x-r,y], [x+r,y]]
-  const n = f.steps(6, 14)
+  const n = f.steps(6, 9)
   for (let i=0; i<=n; i++) {
     const a = pi*i/n
     poly.push([x+Math.cos(a)*r, y+h-r+Math.sin(a)*r])

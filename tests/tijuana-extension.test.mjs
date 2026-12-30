@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { validateBytes } from 'gltf-validator'
 import { assemble } from '../pipeline/geometry.mjs'
 import { controls, edges, outline, way } from '../models/tijuana-sites.mjs'
+import plaza from '../models/plaza-rio.mjs'
 import market from '../models/mercado-hidalgo.mjs'
 
 test('the mapped walk has an exact join and stays on the selected two paths', () => {
@@ -23,7 +24,14 @@ test('Mercado Hidalgo retains four mapped two-storey wings around a court', () =
   }
 })
 
-for (const [name,make] of Object.entries({market})) {
+test('Plaza Río distinguishes the retail lot, its twelve structures and fountain', () => {
+  const mapped = controls.features.filter(f => f.properties.zone === 'rio')
+  assert.equal(mapped.filter(f => f.properties.building).length, 12)
+  assert.equal(way(546456744).properties.amenity, 'fountain')
+  assert.equal(way(546459818).properties.building, undefined)
+})
+
+for (const [name,make] of Object.entries({market,plaza})) {
   test(name + ' has two valid meter-scale models and a small initial download', async () => {
     const levels = [assemble(make), assemble(make,true)]
     assert.ok(levels[0].bytes.length < 300000)
