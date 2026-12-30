@@ -1,0 +1,688 @@
+[
+  {
+    "path": "NOTICES.md",
+    "status": 200,
+    "sha256": "3f50bd03289c483df48a5e1be3efc24629c0ff37637d62d0cc508df4d6f40f0f",
+    "expected": "3f50bd03289c483df48a5e1be3efc24629c0ff37637d62d0cc508df4d6f40f0f",
+    "result": "exact"
+  },
+  {
+    "path": "THIRD_PARTY.txt",
+    "status": 200,
+    "sha256": "4bf4578e3c1069b54bf2ce757ff1067cab0fe2fac1f441ef2d292b8c3881fe93",
+    "expected": "4bf4578e3c1069b54bf2ce757ff1067cab0fe2fac1f441ef2d292b8c3881fe93",
+    "result": "exact"
+  },
+  {
+    "path": "atlas.css",
+    "status": 200,
+    "sha256": "0bfb4f1735e6ecf58577f07d77f9c7edbeb9f9430ac5a70e8b8ce6421087f634",
+    "expected": "0bfb4f1735e6ecf58577f07d77f9c7edbeb9f9430ac5a70e8b8ce6421087f634",
+    "result": "exact"
+  },
+  {
+    "path": "atlas.js",
+    "status": 200,
+    "sha256": "3b766e2f969756b436be9eb4f3c17ac0bcce4635e36790250ca0c33646b63e5c",
+    "expected": "3b766e2f969756b436be9eb4f3c17ac0bcce4635e36790250ca0c33646b63e5c",
+    "result": "exact"
+  },
+  {
+    "path": "catalog.json",
+    "status": 200,
+    "sha256": "ee336f90e50d374f75fa90dd6b2dbc568ab926aac5841a291ae75b508df39ac4",
+    "expected": "ee336f90e50d374f75fa90dd6b2dbc568ab926aac5841a291ae75b508df39ac4",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/aduana/lod0.glb.bin",
+    "status": 200,
+    "sha256": "a6d6da862f889427218a1d7c1e348b84238c86216aa4e7d8dc533e07f531aa68",
+    "expected": "a6d6da862f889427218a1d7c1e348b84238c86216aa4e7d8dc533e07f531aa68",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/aduana/lod1.glb.bin",
+    "status": 200,
+    "sha256": "78fa7ceaa367045c0d0a48af0c7f3f264c3264b9eb0c7ac6a30444773e01d797",
+    "expected": "78fa7ceaa367045c0d0a48af0c7f3f264c3264b9eb0c7ac6a30444773e01d797",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/asta/lod0.glb.bin",
+    "status": 200,
+    "sha256": "71055dd3cde8a9b6e7fb2720168d8659b0fe6c45a9c02707a8dc1edca4f5931b",
+    "expected": "71055dd3cde8a9b6e7fb2720168d8659b0fe6c45a9c02707a8dc1edca4f5931b",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/asta/lod1.glb.bin",
+    "status": 200,
+    "sha256": "8be4ba82c4a2a50873e6495bf9ff7a141487ca13ca4a8578ed14f11d31106b7f",
+    "expected": "8be4ba82c4a2a50873e6495bf9ff7a141487ca13ca4a8578ed14f11d31106b7f",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/caracol/lod0.glb.bin",
+    "status": 200,
+    "sha256": "1a77969309edbde64907dac4e3b8ba871547353eb60cc6a38d5a3159a1f746ad",
+    "expected": "1a77969309edbde64907dac4e3b8ba871547353eb60cc6a38d5a3159a1f746ad",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/caracol/lod1.glb.bin",
+    "status": 200,
+    "sha256": "38758bf4d0c145b8fa89a8c5832d2e27fb48b2f1287dedfefa49d84ed8b87b3d",
+    "expected": "38758bf4d0c145b8fa89a8c5832d2e27fb48b2f1287dedfefa49d84ed8b87b3d",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/map.bin",
+    "status": 200,
+    "sha256": "c6cefec757eaf7476bdf25249e7f0436dd4532ca12fedbe8fa96f82ffc6a6125",
+    "expected": "c6cefec757eaf7476bdf25249e7f0436dd4532ca12fedbe8fa96f82ffc6a6125",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/mercado/lod0.glb.bin",
+    "status": 200,
+    "sha256": "b46e109dd7a2574bce4d3125ec189f5ec3b51cb5b0ebbb21a8a2ef7cd03422d2",
+    "expected": "b46e109dd7a2574bce4d3125ec189f5ec3b51cb5b0ebbb21a8a2ef7cd03422d2",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/mercado/lod1.glb.bin",
+    "status": 200,
+    "sha256": "f7f5c92231499a8dcfaf32a8f6244288e0177b683f72e08dd460e9a001f41072",
+    "expected": "f7f5c92231499a8dcfaf32a8f6244288e0177b683f72e08dd460e9a001f41072",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/receipt.json",
+    "status": 200,
+    "sha256": "40ca539126759472ea7ce00270372eb4d4bd0e3fec42a973df208fc170bac7e5",
+    "expected": "40ca539126759472ea7ce00270372eb4d4bd0e3fec42a973df208fc170bac7e5",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/riviera/lod0.glb.bin",
+    "status": 200,
+    "sha256": "7129446cfd0beec7af4a2333a32013fd823ef59e4c1df2c2d76a95c3f9e922f2",
+    "expected": "7129446cfd0beec7af4a2333a32013fd823ef59e4c1df2c2d76a95c3f9e922f2",
+    "result": "exact"
+  },
+  {
+    "path": "data/ensenada/riviera/lod1.glb.bin",
+    "status": 200,
+    "sha256": "987cc86ea1611b6000d3f3504498102144b312b28a6b5cae9f125a84c528d9cc",
+    "expected": "987cc86ea1611b6000d3f3504498102144b312b28a6b5cae9f125a84c528d9cc",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/arco/lod0.glb.bin",
+    "status": 200,
+    "sha256": "a1d3081ee2323bdb10210055eb18a6f97638421999ede32094caf6def54f4382",
+    "expected": "a1d3081ee2323bdb10210055eb18a6f97638421999ede32094caf6def54f4382",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/arco/lod1.glb.bin",
+    "status": 200,
+    "sha256": "7d3058c6a94e2e0825802b0a1c1e3cfaa571ce0c4539b278dbd7752e9cafc31d",
+    "expected": "7d3058c6a94e2e0825802b0a1c1e3cfaa571ce0c4539b278dbd7752e9cafc31d",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/calafia/lod0.glb.bin",
+    "status": 200,
+    "sha256": "92030bfd38b412d3142b30bae3d14c649c94fc41f456cee9eccd229b907556fd",
+    "expected": "92030bfd38b412d3142b30bae3d14c649c94fc41f456cee9eccd229b907556fd",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/calafia/lod1.glb.bin",
+    "status": 200,
+    "sha256": "4cfb8dea54347e1aa5211c88dc9e97b7bcf36cb6cbda1a39ef9c9d2a0f21d813",
+    "expected": "4cfb8dea54347e1aa5211c88dc9e97b7bcf36cb6cbda1a39ef9c9d2a0f21d813",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/catedral/lod0.glb.bin",
+    "status": 200,
+    "sha256": "3026139e99269a002c6c08ad40b8f8da1961d118c0c4de7776cf348fa5cd5160",
+    "expected": "3026139e99269a002c6c08ad40b8f8da1961d118c0c4de7776cf348fa5cd5160",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/catedral/lod1.glb.bin",
+    "status": 200,
+    "sha256": "73e60625cd926d03be205d91eb3eeeaf496ca87cca1f57c02dfa441cbe23a993",
+    "expected": "73e60625cd926d03be205d91eb3eeeaf496ca87cca1f57c02dfa441cbe23a993",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/cuauhtemoc/lod0.glb.bin",
+    "status": 200,
+    "sha256": "5bcf7edc93248540e19fc4cd5e1f07699b74e28998d8cc731e2c762e9148fbc7",
+    "expected": "5bcf7edc93248540e19fc4cd5e1f07699b74e28998d8cc731e2c762e9148fbc7",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/cuauhtemoc/lod1.glb.bin",
+    "status": 200,
+    "sha256": "39fa125252e592c7649546f79930821bf69109ec2b8de7225b31420c7fdd8f78",
+    "expected": "39fa125252e592c7649546f79930821bf69109ec2b8de7225b31420c7fdd8f78",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/map.bin",
+    "status": 200,
+    "sha256": "c4c8e3e85624a565859ce4771f2c377f839c085c14cdb8f7508cffeb04cb34b1",
+    "expected": "c4c8e3e85624a565859ce4771f2c377f839c085c14cdb8f7508cffeb04cb34b1",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/receipt.json",
+    "status": 200,
+    "sha256": "d8db47451724cbd11542ff8dffb3d294455b923db9e77e9ed04ce2e7429dc693",
+    "expected": "d8db47451724cbd11542ff8dffb3d294455b923db9e77e9ed04ce2e7429dc693",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/rectoria/lod0.glb.bin",
+    "status": 200,
+    "sha256": "6017b00b7c56845c6799cbc05075226693cf3f1c4ea38fa3ebeb51f452919a9f",
+    "expected": "6017b00b7c56845c6799cbc05075226693cf3f1c4ea38fa3ebeb51f452919a9f",
+    "result": "exact"
+  },
+  {
+    "path": "data/mexicali/rectoria/lod1.glb.bin",
+    "status": 200,
+    "sha256": "9517fad7ccaed0062a1e8611e691442fa8f3820e7b7692b7f24ab23a08bc88db",
+    "expected": "9517fad7ccaed0062a1e8611e691442fa8f3820e7b7692b7f24ab23a08bc88db",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/acuatico/lod0.glb.bin",
+    "status": 200,
+    "sha256": "0e85afe8791114de4d2593e381bf80c97e8c4aa3755bc0807791e62079227fc2",
+    "expected": "0e85afe8791114de4d2593e381bf80c97e8c4aa3755bc0807791e62079227fc2",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/acuatico/lod1.glb.bin",
+    "status": 200,
+    "sha256": "9c9e5cb7bf3952a649e64974b8054c463791f7e408cf64185bc2ed79d20f6b37",
+    "expected": "9c9e5cb7bf3952a649e64974b8054c463791f7e408cf64185bc2ed79d20f6b37",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/hotel/lod0.glb.bin",
+    "status": 200,
+    "sha256": "fd2012b6e733465744022fd10eac174da1f13a91fbfa4a77e827da89729c4c9f",
+    "expected": "fd2012b6e733465744022fd10eac174da1f13a91fbfa4a77e827da89729c4c9f",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/hotel/lod1.glb.bin",
+    "status": 200,
+    "sha256": "0096bdd30a34b27833d3b7c48417b6767524a559a01d1562945bd6c85fda2f12",
+    "expected": "0096bdd30a34b27833d3b7c48417b6767524a559a01d1562945bd6c85fda2f12",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/map.bin",
+    "status": 200,
+    "sha256": "e695b961e8d3421490ed0e18fb8351a4c834fa44a93e3aafa1cf1a45c85009c6",
+    "expected": "e695b961e8d3421490ed0e18fb8351a4c834fa44a93e3aafa1cf1a45c85009c6",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/mercado/lod0.glb.bin",
+    "status": 200,
+    "sha256": "e5f71e8bbb24c16d011c3d60b45cc621055e23981185aeff46707f11f2a22dcb",
+    "expected": "e5f71e8bbb24c16d011c3d60b45cc621055e23981185aeff46707f11f2a22dcb",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/mercado/lod1.glb.bin",
+    "status": 200,
+    "sha256": "fe1e2b30cee00cb77e2f57c466ad59a986197d66adc4ac51a14dfd5014331c81",
+    "expected": "fe1e2b30cee00cb77e2f57c466ad59a986197d66adc4ac51a14dfd5014331c81",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/palacio/lod0.glb.bin",
+    "status": 200,
+    "sha256": "88558a5d795dc0b53018ed55660c488ba77ac75691fb542e46740555442f5ee1",
+    "expected": "88558a5d795dc0b53018ed55660c488ba77ac75691fb542e46740555442f5ee1",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/palacio/lod1.glb.bin",
+    "status": 200,
+    "sha256": "d82d4c3224773ab5745d379cdb0f42eb5792d0c5966b9abfbd2cf1dea7e111b4",
+    "expected": "d82d4c3224773ab5745d379cdb0f42eb5792d0c5966b9abfbd2cf1dea7e111b4",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/parque/lod0.glb.bin",
+    "status": 200,
+    "sha256": "79158b3d93e2512317856cf3a9df2b00510e1ce549967233982dca221c7e6ed0",
+    "expected": "79158b3d93e2512317856cf3a9df2b00510e1ce549967233982dca221c7e6ed0",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/parque/lod1.glb.bin",
+    "status": 200,
+    "sha256": "2f754c555b488ab69ac54d6f74b5c175a010c17007879738a51331e2784a722d",
+    "expected": "2f754c555b488ab69ac54d6f74b5c175a010c17007879738a51331e2784a722d",
+    "result": "exact"
+  },
+  {
+    "path": "data/playas-de-rosarito/receipt.json",
+    "status": 200,
+    "sha256": "8951b66993436a522dcefbf86b2a5f6c8662f0e8998c933623449e2151aa23a2",
+    "expected": "8951b66993436a522dcefbf86b2a5f6c8662f0e8998c933623449e2151aa23a2",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/casa-de-la-cultura/lod0.glb.bin",
+    "status": 200,
+    "sha256": "c6b74e9e362453ef8f8c742af011f1bbf96609e23b13ea5e5cb4c631f889de5b",
+    "expected": "c6b74e9e362453ef8f8c742af011f1bbf96609e23b13ea5e5cb4c631f889de5b",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/casa-de-la-cultura/lod1.glb.bin",
+    "status": 200,
+    "sha256": "00c81329d1d9ed8cccc27dfa4f01b8f5f28d15235cf2bd9db06db1d27e36f654",
+    "expected": "00c81329d1d9ed8cccc27dfa4f01b8f5f28d15235cf2bd9db06db1d27e36f654",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/cecut/lod0.glb.bin",
+    "status": 200,
+    "sha256": "05673bc4da29502d74e8b23ee7e869e90809eb849a35b5e5bc85dcdc9c466404",
+    "expected": "05673bc4da29502d74e8b23ee7e869e90809eb849a35b5e5bc85dcdc9c466404",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/cecut/lod1.glb.bin",
+    "status": 200,
+    "sha256": "45b24e95e33e7bb333c3a0b02261c721eb83f268222f5457fa2283737c61abb9",
+    "expected": "45b24e95e33e7bb333c3a0b02261c721eb83f268222f5457fa2283737c61abb9",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/estadio-caliente/lod0.glb.bin",
+    "status": 200,
+    "sha256": "3e1ddedbdb11b0c9261cf469dd378125c56428bcfc8c2b41553809b694449540",
+    "expected": "3e1ddedbdb11b0c9261cf469dd378125c56428bcfc8c2b41553809b694449540",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/estadio-caliente/lod1.glb.bin",
+    "status": 200,
+    "sha256": "630c3a5732e9d2bc4a50be9273c7d6dbb6e89fe12d189bbe7fb30c4b1065b86d",
+    "expected": "630c3a5732e9d2bc4a50be9273c7d6dbb6e89fe12d189bbe7fb30c4b1065b86d",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/las-torres/lod0.glb.bin",
+    "status": 200,
+    "sha256": "51b4b533cfb6e9b8c74fe5832ca8b7495fad3d60539d114beb75755d1cc41ecf",
+    "expected": "51b4b533cfb6e9b8c74fe5832ca8b7495fad3d60539d114beb75755d1cc41ecf",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/las-torres/lod1.glb.bin",
+    "status": 200,
+    "sha256": "3187ffcd27b41cd5ebc9c8bca9329ee27762f6ce6b951954c372f4396b8efddc",
+    "expected": "3187ffcd27b41cd5ebc9c8bca9329ee27762f6ce6b951954c372f4396b8efddc",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/map.bin",
+    "status": 200,
+    "sha256": "13a5c307de7c7912085ed6e958325db5b83d94aeca877f06ae7164b9977ee4d0",
+    "expected": "13a5c307de7c7912085ed6e958325db5b83d94aeca877f06ae7164b9977ee4d0",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/mercado-hidalgo/lod0.glb.bin",
+    "status": 200,
+    "sha256": "fab1af45813e0e0a1e4249f362ced851cc29915bd136739ea4660bbf83502b07",
+    "expected": "fab1af45813e0e0a1e4249f362ced851cc29915bd136739ea4660bbf83502b07",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/mercado-hidalgo/lod1.glb.bin",
+    "status": 200,
+    "sha256": "0b50b96c76e1bffcc0e26bc221bf2d842645c9e93b014c2c4751882ded2e6aeb",
+    "expected": "0b50b96c76e1bffcc0e26bc221bf2d842645c9e93b014c2c4751882ded2e6aeb",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/plaza-rio/lod0.glb.bin",
+    "status": 200,
+    "sha256": "aa2b60e062de029db64c62b6c1a9a27d9e335e6088afbd0be9571026dd5e3b21",
+    "expected": "aa2b60e062de029db64c62b6c1a9a27d9e335e6088afbd0be9571026dd5e3b21",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/plaza-rio/lod1.glb.bin",
+    "status": 200,
+    "sha256": "6c2172096cc564c09893d285827085099f59f854f7321c6fb57db6d2ff955f53",
+    "expected": "6c2172096cc564c09893d285827085099f59f854f7321c6fb57db6d2ff955f53",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/receipt.json",
+    "status": 200,
+    "sha256": "120266789461f697ec04c8bf16edf1efef04855366f3dc9598976b67b09299d4",
+    "expected": "120266789461f697ec04c8bf16edf1efef04855366f3dc9598976b67b09299d4",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/toreo/lod0.glb.bin",
+    "status": 200,
+    "sha256": "367a9355ed723a6c1b80b4685801137c27fec27b20a12ee50b4d42a305cf1319",
+    "expected": "367a9355ed723a6c1b80b4685801137c27fec27b20a12ee50b4d42a305cf1319",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/toreo/lod1.glb.bin",
+    "status": 200,
+    "sha256": "3de388c8777b8cad2f502e692b04269d66468f94b0fe0d39e82b1338a2adef59",
+    "expected": "3de388c8777b8cad2f502e692b04269d66468f94b0fe0d39e82b1338a2adef59",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/toreo-historico/lod0.glb.bin",
+    "status": 200,
+    "sha256": "e2726cd8a9932363e6174d08aac6ab2adf946d5e44c3cb694c83d9f092749c6a",
+    "expected": "e2726cd8a9932363e6174d08aac6ab2adf946d5e44c3cb694c83d9f092749c6a",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/toreo-historico/lod1.glb.bin",
+    "status": 200,
+    "sha256": "65a89f811c7f5373dfa38d35562c36d8784740aae44a0e76e45ca98d5156dfcb",
+    "expected": "65a89f811c7f5373dfa38d35562c36d8784740aae44a0e76e45ca98d5156dfcb",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/torre-agua-caliente/lod0.glb.bin",
+    "status": 200,
+    "sha256": "d8b8c3470a23206dc3c0a2193910d85d184147fc66cc88cd9c9a96ddde74a6de",
+    "expected": "d8b8c3470a23206dc3c0a2193910d85d184147fc66cc88cd9c9a96ddde74a6de",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana/torre-agua-caliente/lod1.glb.bin",
+    "status": 200,
+    "sha256": "c4337cc0aa728c01fec28e9376802f6d1cd2321fb50b2b59639cbea60d6ba363",
+    "expected": "c4337cc0aa728c01fec28e9376802f6d1cd2321fb50b2b59639cbea60d6ba363",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana-playas/map.bin",
+    "status": 200,
+    "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+    "expected": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana-playas/monumental/lod0.glb.bin",
+    "status": 200,
+    "sha256": "08dde870df03ab74546bc041c5918738176b54e85dd8fed9d64c31622563379f",
+    "expected": "08dde870df03ab74546bc041c5918738176b54e85dd8fed9d64c31622563379f",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana-playas/monumental/lod1.glb.bin",
+    "status": 200,
+    "sha256": "b8b1bbf1a9c3b670938f548f765c96bf93cad19ac92579c88781c4c43b4d5d9e",
+    "expected": "b8b1bbf1a9c3b670938f548f765c96bf93cad19ac92579c88781c4c43b4d5d9e",
+    "result": "exact"
+  },
+  {
+    "path": "data/tijuana-playas/receipt.json",
+    "status": 200,
+    "sha256": "e63c1a2b8dea55ba5173b4b6c7d413f8f6e693a0964018cbd61cf6384a8da77f",
+    "expected": "e63c1a2b8dea55ba5173b4b6c7d413f8f6e693a0964018cbd61cf6384a8da77f",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/cetto/lod0.glb.bin",
+    "status": 200,
+    "sha256": "50804362cfd4f953e1c1349ea9be9411db54293b96dc25c6af1cb3833f8c6299",
+    "expected": "50804362cfd4f953e1c1349ea9be9411db54293b96dc25c6af1cb3833f8c6299",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/cetto/lod1.glb.bin",
+    "status": 200,
+    "sha256": "c047513e4742e6f495e5809876290013c67e961caab67b3d5a009c6a244fef99",
+    "expected": "c047513e4742e6f495e5809876290013c67e961caab67b3d5a009c6a244fef99",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/liceaga/lod0.glb.bin",
+    "status": 200,
+    "sha256": "a961d57e002962473a419af716f9fcf2eb5c0ecc4ee561882ef0c6f3d3448f64",
+    "expected": "a961d57e002962473a419af716f9fcf2eb5c0ecc4ee561882ef0c6f3d3448f64",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/liceaga/lod1.glb.bin",
+    "status": 200,
+    "sha256": "90f409e5e1fa08fdab9d63277c6c9916434bfedbc5ff90cf32df8bda527e2cc6",
+    "expected": "90f409e5e1fa08fdab9d63277c6c9916434bfedbc5ff90cf32df8bda527e2cc6",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/map.bin",
+    "status": 200,
+    "sha256": "14a9d42c7fea8db5776ee2d386761004e6820cc987f6671d6ba3ffc70fce57f9",
+    "expected": "14a9d42c7fea8db5776ee2d386761004e6820cc987f6671d6ba3ffc70fce57f9",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/museo/lod0.glb.bin",
+    "status": 200,
+    "sha256": "092af0e0751dd2f134f2ee896850c9f2ea023c0ab31594e455f6adc680609397",
+    "expected": "092af0e0751dd2f134f2ee896850c9f2ea023c0ab31594e455f6adc680609397",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/museo/lod1.glb.bin",
+    "status": 200,
+    "sha256": "38e609f867fe96c2f82cac459a5b132576e7fd6d0659bc9631278df3c6fe7522",
+    "expected": "38e609f867fe96c2f82cac459a5b132576e7fd6d0659bc9631278df3c6fe7522",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/porvenir/lod0.glb.bin",
+    "status": 200,
+    "sha256": "d5ebcafc614e95c1f39a7a11d483d18b3a5a83f67764f5cc7f4e79a2a2d06e19",
+    "expected": "d5ebcafc614e95c1f39a7a11d483d18b3a5a83f67764f5cc7f4e79a2a2d06e19",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/porvenir/lod1.glb.bin",
+    "status": 200,
+    "sha256": "fcd7f8a94bc450f846f269fa24cc0cfb48d143f3aabebcf486b5377a2671761a",
+    "expected": "fcd7f8a94bc450f846f269fa24cc0cfb48d143f3aabebcf486b5377a2671761a",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/receipt.json",
+    "status": 200,
+    "sha256": "83069ea902b07c2bc40620f78b40a79d8ccc4386cbfe9291ef9b562c88005475",
+    "expected": "83069ea902b07c2bc40620f78b40a79d8ccc4386cbfe9291ef9b562c88005475",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/ruso/lod0.glb.bin",
+    "status": 200,
+    "sha256": "7e99bc688bb63fca2a674bf23e1307d6edb02446b0a25a978d5c1ad4a50daef9",
+    "expected": "7e99bc688bb63fca2a674bf23e1307d6edb02446b0a25a978d5c1ad4a50daef9",
+    "result": "exact"
+  },
+  {
+    "path": "data/valle-de-guadalupe/ruso/lod1.glb.bin",
+    "status": 200,
+    "sha256": "9a25fac0d815c9b6b9476cdb598ceaf3d790ef1e1328e83f2103ae7a19eebc47",
+    "expected": "9a25fac0d815c9b6b9476cdb598ceaf3d790ef1e1328e83f2103ae7a19eebc47",
+    "result": "exact"
+  },
+  {
+    "path": "fraunces.woff2",
+    "status": 200,
+    "sha256": "568243b35389310d277fc4fcf922a0caa9c6069da6dd200f5b02a1e001ea3475",
+    "expected": "568243b35389310d277fc4fcf922a0caa9c6069da6dd200f5b02a1e001ea3475",
+    "result": "exact"
+  },
+  {
+    "path": "index.html",
+    "status": 200,
+    "sha256": "3e58bb95f4da1049048193136000a982309ef0e1bda99822151571d4166fef4e",
+    "expected": "3e58bb95f4da1049048193136000a982309ef0e1bda99822151571d4166fef4e",
+    "result": "exact"
+  },
+  {
+    "path": "manifest.webmanifest",
+    "status": 200,
+    "sha256": "52227249067edf2dbaea3c6ba63ff5c4f6b2fde3137b7001b97064d9bfd7f858",
+    "expected": "52227249067edf2dbaea3c6ba63ff5c4f6b2fde3137b7001b97064d9bfd7f858",
+    "result": "exact"
+  },
+  {
+    "path": "manrope.woff2",
+    "status": 200,
+    "sha256": "8f0d4877beac82c6ff9ebc3ea7192e5e711aec7dd6dce36fb82f1461544c4a46",
+    "expected": "8f0d4877beac82c6ff9ebc3ea7192e5e711aec7dd6dce36fb82f1461544c4a46",
+    "result": "exact"
+  },
+  {
+    "path": "norte/manifest.json",
+    "status": 200,
+    "sha256": "6d4f946484db4037c5e063fc50c8053ce70ffdc13e46ae60640a8725a5a1e09d",
+    "expected": "6d4f946484db4037c5e063fc50c8053ce70ffdc13e46ae60640a8725a5a1e09d",
+    "result": "exact"
+  },
+  {
+    "path": "norte/norte.bin",
+    "status": 200,
+    "sha256": "cd42936d938acffde9f7083304abf61a6c69be88e0d27fd9b73d0f99dbc9fa8b",
+    "expected": "cd42936d938acffde9f7083304abf61a6c69be88e0d27fd9b73d0f99dbc9fa8b",
+    "result": "exact"
+  },
+  {
+    "path": "norte/norte.svg",
+    "status": 200,
+    "sha256": "1df87f543d97d22ae90f19d055044bd43d036ba10725c44ae22a138a623e2089",
+    "expected": "1df87f543d97d22ae90f19d055044bd43d036ba10725c44ae22a138a623e2089",
+    "result": "exact"
+  },
+  {
+    "path": "plex.woff2",
+    "status": 200,
+    "sha256": "8e78b2a9c6e08d97f5a6b1a8a3d1fd6859ee314e52eb23e5097e108e41128dbc",
+    "expected": "8e78b2a9c6e08d97f5a6b1a8a3d1fd6859ee314e52eb23e5097e108e41128dbc",
+    "result": "exact"
+  },
+  {
+    "path": "review/ensenada/region.svg",
+    "status": 200,
+    "sha256": "12e737b0a122832f5fae7e5cc450ebedeb5150e8261d9eb43347db70ff558fd2",
+    "expected": "12e737b0a122832f5fae7e5cc450ebedeb5150e8261d9eb43347db70ff558fd2",
+    "result": "exact"
+  },
+  {
+    "path": "review/mexicali/region.svg",
+    "status": 200,
+    "sha256": "7ca7b5f8c012bd7caeaa18db7010ed16c823ddadbc07334a4404c8717b132cff",
+    "expected": "7ca7b5f8c012bd7caeaa18db7010ed16c823ddadbc07334a4404c8717b132cff",
+    "result": "exact"
+  },
+  {
+    "path": "review/playas-de-rosarito/region.svg",
+    "status": 200,
+    "sha256": "4acf3b04565bb9fdc9c744127712aca5a1efcd3f7a9b47b17b5dd05b6bcfa519",
+    "expected": "4acf3b04565bb9fdc9c744127712aca5a1efcd3f7a9b47b17b5dd05b6bcfa519",
+    "result": "exact"
+  },
+  {
+    "path": "review/tijuana/region.svg",
+    "status": 200,
+    "sha256": "cc8f45afee992b28aef495cc79ddf4ff3c84befb3f706a63b35626a7cad3bff9",
+    "expected": "cc8f45afee992b28aef495cc79ddf4ff3c84befb3f706a63b35626a7cad3bff9",
+    "result": "exact"
+  },
+  {
+    "path": "review/valle-de-guadalupe/region.svg",
+    "status": 200,
+    "sha256": "de253eb01b7406ef52fd1417bb534d83785d398dc7db3b958b6d190f730cec2e",
+    "expected": "de253eb01b7406ef52fd1417bb534d83785d398dc7db3b958b6d190f730cec2e",
+    "result": "exact"
+  },
+  {
+    "path": "robots.txt",
+    "status": 200,
+    "sha256": "f974fb89510eacb030ff407f5284e60601a913bf54c645aee27465829136b008",
+    "expected": "2f4fcb18cdcf72dafe220b78f38d909706a396f1e7faef67c9f704bd31ad7100",
+    "result": "Cloudflare-managed directives prepend file; search and sitemap allowed"
+  },
+  {
+    "path": "sitemap.xml",
+    "status": 200,
+    "sha256": "6589c38240b79ece79b0e1bddb8c2f7aa379a2e391dcb1390febf763ff380dbe",
+    "expected": "6589c38240b79ece79b0e1bddb8c2f7aa379a2e391dcb1390febf763ff380dbe",
+    "result": "exact"
+  },
+  {
+    "path": "social/apple-touch-icon.png",
+    "status": 200,
+    "sha256": "edf1b1ae5a54cf009e4e8531f2bac6a1d093a9c9bdd3ac65f804e2fd9c370b1a",
+    "expected": "edf1b1ae5a54cf009e4e8531f2bac6a1d093a9c9bdd3ac65f804e2fd9c370b1a",
+    "result": "exact"
+  },
+  {
+    "path": "social/atlas-cecut-v1.png",
+    "status": 200,
+    "sha256": "6f0ad13ee47f02c686ef1eeb8a489a4bdcdf9c04f9290a604a2a597763d77e96",
+    "expected": "6f0ad13ee47f02c686ef1eeb8a489a4bdcdf9c04f9290a604a2a597763d77e96",
+    "result": "exact"
+  },
+  {
+    "path": "social/favicon-32.png",
+    "status": 200,
+    "sha256": "66bec49e3043ec5da0fd3403d87f5ac3be5f68df043a1148b76eaece1d913b42",
+    "expected": "66bec49e3043ec5da0fd3403d87f5ac3be5f68df043a1148b76eaece1d913b42",
+    "result": "exact"
+  },
+  {
+    "path": "social/icon-192.png",
+    "status": 200,
+    "sha256": "5f766c077bf75e0d34dc20a67c182acc6b3f78b108911cdc85d102639cfb72a3",
+    "expected": "5f766c077bf75e0d34dc20a67c182acc6b3f78b108911cdc85d102639cfb72a3",
+    "result": "exact"
+  },
+  {
+    "path": "social/icon-512.png",
+    "status": 200,
+    "sha256": "d1ec03b779f0e2dccbcc23aa48d0af863ba91c71396eb1934d49bf8778b98f4d",
+    "expected": "d1ec03b779f0e2dccbcc23aa48d0af863ba91c71396eb1934d49bf8778b98f4d",
+    "result": "exact"
+  },
+  {
+    "path": "social/icon.svg",
+    "status": 200,
+    "sha256": "f8eceee0acb87e65c286e08680a6e141be47b86e77d1fdb1ccdb362c92ac3b92",
+    "expected": "f8eceee0acb87e65c286e08680a6e141be47b86e77d1fdb1ccdb362c92ac3b92",
+    "result": "exact"
+  }
+]
