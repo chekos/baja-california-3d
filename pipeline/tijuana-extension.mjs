@@ -8,7 +8,14 @@ import plaza from '../models/plaza-rio.mjs'
 import toreo from '../models/toreo.mjs'
 import { monumental, historical } from '../models/tijuana-arenas.mjs'
 
+import { arco, pasaje, caesars, foro } from '../models/revolucion.mjs'
+import { corridor } from './revolucion.mjs'
+
 export const extraModels = {
+  'avenida-revolucion': [arco,'models/revolucion.mjs'],
+  'revu-pasaje': [pasaje,'models/revolucion.mjs'],
+  'revu-caesars': [caesars,'models/revolucion.mjs'],
+  'revu-jai-alai': [foro,'models/revolucion.mjs'],
   'mercado-hidalgo': [market,'models/mercado-hidalgo.mjs'],
   'plaza-rio': [plaza,'models/plaza-rio.mjs'],
   toreo: [toreo,'models/toreo.mjs'],
@@ -18,7 +25,7 @@ export const extraModels = {
 const folder = 'extensions/tijuana/'
 const settings = slug => json(join(root,folder + slug + '.json'))
 export const playas = () => settings('playas')
-const names = ['plaza-rio','mercado-hidalgo','toreo']
+const names = ['plaza-rio','mercado-hidalgo','toreo','avenida-revolucion']
 const file = source => ({...record(join(root,source)), source})
 
 export function extensionMetadata(area) {
@@ -26,6 +33,7 @@ export function extensionMetadata(area) {
   if(area.kind==='district')inputs.push(folder+'playas.json','app/paseo.mjs','sources/tijuana-playas/README.md')
   for(const stop of area.stops) {
     if(extraModels[stop.id]) inputs.push(extraModels[stop.id][1])
+    if(stop.stations) inputs.push('pipeline/revolucion.py','pipeline/revolucion.mjs','sources/tijuana/revolucion.geojson','sources/tijuana/revolucion.md')
     if(stop.past) inputs.push(extraModels[stop.past.id][1])
     if(names.includes(stop.id))inputs.push(folder + stop.id + '.json')
   }
@@ -44,8 +52,10 @@ export function extend(area, features) {
     assert.equal(area.stops.length,5)
     const extra = names.map(settings)
     next.stops = area.stops.concat(extra)
-    next.branch='atlas/tijuana-cuatro'
-    next.description='Ocho paradas entre el Centro, la Zona Río y Agua Caliente. Cambia al mapa de Playas para caminar junto al Pacífico.'
+    next.branch='atlas/tijuana-revolucion-20261230'
+    next.baseChecked=area.checked
+    next.checked='2026-12-30'
+    next.description='Nueve paradas entre La Revu, el Centro, la Zona Río y Agua Caliente. Cambia al mapa de Playas para caminar junto al Pacífico.'
     next.scope='Ventana urbana de 6.4 km de lado, recortada en la frontera. Playas está en una ventana costera separada. La zona este y gran parte del municipio quedan fuera.'
     const loaded = new Set([...features.buildings,...features.ground].map(([id])=>id))
     const sites = new Set(extra.flatMap(s=>[s.osm,...s.replace]))
@@ -58,6 +68,9 @@ export function extend(area, features) {
       if(tags.building || tags.amenity==='fountain') shapes.push([id,tags,path])
     }
     assert.equal(shapes.length,28)
+    features.shapes=shapes
+    corridor(area,features,extra.find(s=>s.stations))
+    assert.equal(shapes.length,30)
     // Site boundaries are not building envelopes. A site cannot remove another stop's polygon.
     assert.equal(sites.size,extra.reduce((n,s)=>n+1+s.replace.length,0))
   } else {

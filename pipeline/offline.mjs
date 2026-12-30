@@ -17,7 +17,8 @@ for (const area of catalog.flatMap(a=>[a,...(a.districts??[])])) {
   if (area.context) archive[area.context.path] = encode(read(area.context.path))
   const directory = 'data/' + area.id + '/'
   archive[directory + 'map.bin'] = encode(read(directory + 'map.bin'))
-  for (const stop of area.stops.flatMap(s=>s.past?[s,s.past]:[s])) if (stop.model) {
+  for (const stop of area.stops.flatMap(s=>[s,...(s.past?[s.past]:[]),
+    ...(s.stations??[]).filter(v=>v.model).map(v=>({id:v.model,model:v.model}))])) if (stop.model) {
     for (const level of [0, 1]) {
       const name = directory + stop.id + '/lod' + level + '.glb'
       archive[name] = encode(read(name + '.bin'))

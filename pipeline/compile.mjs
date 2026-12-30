@@ -50,7 +50,8 @@ export function makeMap(area, features, hills) {
   const ground = features.ground.filter(([id]) => !replaced.has(id))
   const stats = {
     footprints: buildings.length, roads: roads.length, mappedTrees: features.trees?.length ?? 0, heights: counts, measuredBaseHeights: 0,
-    models: area.stops.filter(s => s.model).length, relief: relief(hills)
+    models: area.stops.filter(s => s.model).length, relief: relief(hills),
+    ...(features.revu && { companionModels:area.stops.flatMap(s=>s.stations??[]).filter(v=>v.model).length })
   }
   if (features.sector) stats.landscape = {
     vineyards: ground.filter(([,t])=>t.landuse==='vineyard').length,
@@ -62,12 +63,19 @@ export function makeMap(area, features, hills) {
     ...(features.sector && { sector:features.sector }),
     ...(features.shapes && { shapes: features.shapes }),
     ...(features.walk && { walk: features.walk }),
+    ...(features.revu && { revu: features.revu }),
     ...(features.trees && { trees: features.trees }),
     ...(features.sea && { sea: features.sea }), ...(features.coverage && { coverage: features.coverage }) }, stats }
 }
 
 async function models(area, out) {
-  const selected = area.stops.filter(s => s.model).flatMap(s=>s.past?[s,{...s,...s.past, historical:true}]:[s])
+  const selected = area.stops.filter(s => s.model).flatMap(s=>[
+    s, ...(s.past?[{...s,...s.past, historical:true}]:[]),
+    ...(s.stations??[]).filter(v=>v.model).map(v=>({
+      ...v,id:v.model,name:v.label,credit:s.credit,sources:s.sources,companionOf:s.id,
+      replace:v.footprint?[v.footprint]:[]
+    }))
+  ])
   if (!selected.length) return []
   const maker = area.kind==='district' ? null : await import(pathToFileURL(join(root, 'models', area.id + '.mjs')))
   const entries = []
@@ -95,7 +103,8 @@ async function models(area, out) {
     if (s.measuredHeight) save(join(out, s.id, 'manifest.json'), {
       ...meta, height_m: s.measuredHeight, height_source: s.heightSource
     })
-    entries.push({ ...meta, source:sourceFile, ...(s.historical && {historical:true}), credit: s.credit, checked: area.checked,
+    entries.push({ ...meta, source:sourceFile, ...(s.historical && {historical:true}), ...(s.companionOf&&{companionOf:s.companionOf}),
+      credit: s.credit, checked: s.companionOf||s.stations ? area.checked : (area.baseChecked??area.checked),
       notes: s.notes, references: s.sources, osm: [s.osm, ...(s.replace ?? [])], levels,
       ...(s.replaceML && { replacedDetections:s.replaceML }),
       heightStatus: s.measuredHeight ? 'published' : 'study only · no verified height',

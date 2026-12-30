@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "tijuana",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "bbox": [
     -117.056992,
     32.492854,
@@ -89,8 +89,8 @@
       },
       {
         "file": "tijuana-extension.mjs",
-        "bytes": 4300,
-        "sha256": "3c24297995814a28f13ec2e7295e62a39069d3382d72449a4aa0fa8cd105989b",
+        "bytes": 5006,
+        "sha256": "3b1c3d4443d781761136f3fae5cd1cc8832035fff87978978b60fcfabfe8aa0c",
         "source": "pipeline/tijuana-extension.mjs"
       },
       {
@@ -140,6 +140,42 @@
         "bytes": 3058,
         "sha256": "b15bc9c6d8381b5bd0c68c832b16d55ec2a75ce2ce7e2f960715a0328cb79794",
         "source": "extensions/tijuana/toreo.json"
+      },
+      {
+        "file": "revolucion.mjs",
+        "bytes": 10346,
+        "sha256": "c5a86fd7a3eb3e65dc5ecc45105d919190a76b78ffe3eb332e3079d1ae4c0b5a",
+        "source": "models/revolucion.mjs"
+      },
+      {
+        "file": "revolucion.py",
+        "bytes": 4107,
+        "sha256": "1dd1e7e1dfd38efad9fd01fd0b74afdb723b898dbd00e7af72bb28a7492ffd98",
+        "source": "pipeline/revolucion.py"
+      },
+      {
+        "file": "revolucion.mjs",
+        "bytes": 3321,
+        "sha256": "c171c3622e972bc754317b99227685f2ef7b9eed4c1559c72d16c177a974d1d4",
+        "source": "pipeline/revolucion.mjs"
+      },
+      {
+        "file": "revolucion.geojson",
+        "bytes": 8124,
+        "sha256": "5881fe307a9ade45a878ba77f6c6f0338b08c8c8afd4726367013685f5c293b2",
+        "source": "sources/tijuana/revolucion.geojson"
+      },
+      {
+        "file": "revolucion.md",
+        "bytes": 4711,
+        "sha256": "6ba936c808290ac5a9b79eebee781987d1218bf0a7d013f00cc39cff8d6b4746",
+        "source": "sources/tijuana/revolucion.md"
+      },
+      {
+        "file": "avenida-revolucion.json",
+        "bytes": 7150,
+        "sha256": "504064de4f42875085dae234ff18ddc8b63cec5ed3e7331984002827e44bec13",
+        "source": "extensions/tijuana/avenida-revolucion.json"
       }
     ],
     "controlsDate": "2026-12-23T02:18:51Z",
@@ -153,34 +189,35 @@
     "sha256": "7d06437a1782d9b04270bc77f6024549b56df7f5ff16d5ddc69f233b261302de"
   },
   "stats": {
-    "footprints": 29962,
+    "footprints": 29960,
     "roads": 8798,
     "mappedTrees": 2938,
     "heights": {
-      "tag": 513,
+      "tag": 512,
       "levels": 175,
       "municipal": 27933,
       "ml": 0,
-      "unknown": 1341
+      "unknown": 1340
     },
     "measuredBaseHeights": 0,
-    "models": 8,
+    "models": 9,
     "relief": {
       "min": 9.9,
       "p02": 14.2,
       "median": 85.6,
       "p98": 246,
       "max": 288.5
-    }
+    },
+    "companionModels": 3
   },
   "map": {
     "file": "map.bin",
-    "bytes": 1708379,
-    "sha256": "13a5c307de7c7912085ed6e958325db5b83d94aeca877f06ae7164b9977ee4d0"
+    "bytes": 1709316,
+    "sha256": "d5f507308fcf1eb3cfcb6984387ea794b1e15a15ecd162fbc5526cd356054fd5"
   },
-  "baseAndLOD0Bytes": 2904343,
-  "webBaseBytes": 1937091,
-  "webFirstStopBytes": 2168157,
+  "baseAndLOD0Bytes": 2961384,
+  "webBaseBytes": 1955321,
+  "webFirstStopBytes": 2186387,
   "assets": [
     {
       "version": 1,
@@ -1125,6 +1162,443 @@
               43,
               15.602,
               43
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "avenida-revolucion",
+      "name": "Avenida Revolución",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0371188,
+        32.5364512
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Acero claro",
+        "2": "Juntas",
+        "3": "Tirantes",
+        "4": "Óxido rojo",
+        "5": "Cristal",
+        "8": "Marfil",
+        "9": "Ocre"
+      },
+      "source": "models/revolucion.mjs",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "La Revu. Arco Monumental at OSM n4414025210. Secondary sources report a height of 60 m and length of 33.5 m. The span, profile, bracing, lettering, display and street furniture are illustrative. Hotel and theatre footprints are represented by separate companion models. No surveyed height asserted.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "n4414025210",
+        "w707049891",
+        "w475597256"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 33876,
+          "sha256": "811fa994eedbe784dbc71da02830523223c672c99528e842a941b69757c8fd13",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 11686,
+            "sha256": "84f276c6e053be270b6ab8e4013839d0e95b762eb27a9c1c2bb8e18705046957"
+          },
+          "triangles": 820,
+          "boundsM": [
+            [
+              -18.413,
+              0,
+              -3.714
+            ],
+            [
+              18.413,
+              60,
+              3.714
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 342576,
+          "sha256": "03045a6cf091ade668da25b5c07adc30afb82f92173202a1fd9e64619c2259e8",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 138061,
+            "sha256": "f850fa1cafde0ec821b017d685cf9b79cef7be3eb93aac40431284c39d7aed1c"
+          },
+          "triangles": 11636,
+          "boundsM": [
+            [
+              -18.413,
+              0,
+              -3.714
+            ],
+            [
+              18.413,
+              60,
+              17.469
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "revu-pasaje",
+      "name": "Pasaje Rodríguez",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0369647,
+        32.5337818
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "6": "Aplanado",
+        "7": "Cantera",
+        "8": "Marfil",
+        "9": "Ocre",
+        "10": "Umbral",
+        "11": "Azulejo",
+        "12": "Teja"
+      },
+      "source": "models/revolucion.mjs",
+      "companionOf": "avenida-revolucion",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "Threshold proxy at vertex 5 of OSM footway w545606516, ≈13 m west of the junction. Doorway size, form and colours are illustrative. No survey of the interiors.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "w545606516"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 5012,
+          "sha256": "66b2f052d1a1b01f449768262dbfa8f272f9cccd3d16c3ae651bf53a6484b1c1",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 1299,
+            "sha256": "7e5901bb19b0ea7204a1f23a8becd5cb9827d89304f174908271cb8c9493923d"
+          },
+          "triangles": 48,
+          "boundsM": [
+            [
+              -1.009,
+              0,
+              -2.048
+            ],
+            [
+              1.009,
+              5.12,
+              2.048
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 68592,
+          "sha256": "18e162b1462373d59063d830853c94613925191491ed8b06af6253cff5a3572e",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 14120,
+            "sha256": "ef2b91323472d6377d6cca779ac55a021729fd0d721865047731adf6c7cf71c1"
+          },
+          "triangles": 1092,
+          "boundsM": [
+            [
+              -5.303,
+              0,
+              -2.072
+            ],
+            [
+              1.523,
+              5.12,
+              2.503
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "revu-caesars",
+      "name": "Caesar’s",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0367994,
+        32.5321435
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "3": "Tirantes",
+        "5": "Cristal",
+        "6": "Aplanado",
+        "7": "Cantera",
+        "8": "Marfil",
+        "9": "Ocre",
+        "10": "Umbral",
+        "12": "Teja",
+        "13": "Bronce",
+        "14": "Verde"
+      },
+      "source": "models/revolucion.mjs",
+      "companionOf": "avenida-revolucion",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "Hotel plan from w707049891. Height tag 9.4 m, unverified. Frontage faces east. Restaurant point n5011197699 locates the view independently of conflicting street numbers. Bays and awning are a study.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "n5011197699",
+        "w707049891"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 9044,
+          "sha256": "2ac5ea416226287f60fac63ed5e690a49d9a7301941efd6e207a8b53063ad1af",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 2241,
+            "sha256": "ef2fab5017d0d30e914a4168a724adb4c2442f5c8f95d7234fc75fa83cce21b1"
+          },
+          "triangles": 66,
+          "boundsM": [
+            [
+              -62.703,
+              0,
+              -12.945
+            ],
+            [
+              6.841,
+              9.4,
+              24.023
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 374128,
+          "sha256": "e6519e28c108197af9477c191e8f0d76bd283d67f8f9f0e40a49c1cc088f1bad",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 69466,
+            "sha256": "50cbb94cb62c00064f619d5d1c54a23267eb830aa953e846c908cf61fcc80261"
+          },
+          "triangles": 5654,
+          "boundsM": [
+            [
+              -62.803,
+              0,
+              -12.945
+            ],
+            [
+              7.787,
+              9.415,
+              24.122
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "revu-jai-alai",
+      "name": "El Foro · Jai Alai",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0360277,
+        32.5287508
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Acero claro",
+        "3": "Tirantes",
+        "5": "Cristal",
+        "7": "Cantera",
+        "8": "Marfil",
+        "9": "Ocre",
+        "10": "Umbral",
+        "11": "Azulejo",
+        "13": "Bronce",
+        "15": "Cal"
+      },
+      "source": "models/revolucion.mjs",
+      "companionOf": "avenida-revolucion",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "El Foro on w475597256, west-facing elevation across the garden from n9546320105. No verified height. The 17.6 m envelope, openings, simplified monument and finishes are illustrative.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "n9546320105",
+        "w475597256"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 8172,
+          "sha256": "3fe0af12ac74eca0989427fe831d85845c271287d5fbeb5ee8282634bf5742ef",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 2067,
+            "sha256": "bce05261dbff3638b5ba847d0fbf99a8c459c6225bf5205e94f944d05d06fda4"
+          },
+          "triangles": 58,
+          "boundsM": [
+            [
+              9.489,
+              0,
+              -36.001
+            ],
+            [
+              62.865,
+              17.6,
+              43.604
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 229276,
+          "sha256": "de7505c274157042b0736de4d90f9e47d7a158452134c0e0093e8b3d41e0162b",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 54112,
+            "sha256": "dc8fc3cef2deea69d8f8b678faac3a957348e890ae894e92665c897aa7ca8bc2"
+          },
+          "triangles": 4381,
+          "boundsM": [
+            [
+              -1.851,
+              0,
+              -36.001
+            ],
+            [
+              62.865,
+              17.6,
+              43.604
             ]
           ],
           "errors": 0,

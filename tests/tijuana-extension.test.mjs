@@ -27,9 +27,9 @@ const path=paseo(district.map.walk,district.land.height)
 test('the atlas adds a dated alternative, keeping the native five unchanged',()=>{
   assert.equal(place.stops.length,5)
   assert.deepEqual(centre.area.stops.slice(0,5),place.stops)
-  assert.deepEqual(centre.area.stops.slice(5).map(s=>s.id),['plaza-rio','mercado-hidalgo','toreo'])
+  assert.deepEqual(centre.area.stops.slice(5).map(s=>s.id),['plaza-rio','mercado-hidalgo','toreo','avenida-revolucion'])
   assert.equal(centre.area.stops.filter(s=>s.past).length,1)
-  const toreo=centre.area.stops.at(-1)
+  const toreo=centre.area.stops.find(s=>s.id==='toreo')
   assert.match(toreo.text,/demolido en 2007/)
   assert.equal(toreo.past.id,'toreo-historico')
   assert.match(toreo.past.name,/1957–2007/)
@@ -40,13 +40,14 @@ test('the atlas adds a dated alternative, keeping the native five unchanged',()=
   assert.equal(sortedAreas().length,5)
   const [x,z]=centre.land.to(coast.stops[0].at)
   assert.ok(Math.abs(x)>place.reach+coast.reach)
-  assert.ok(Math.hypot(x-centre.land.anchors.at(-1).x,z-centre.land.anchors.at(-1).z)>9500)
+  const ring=centre.land.anchors.find(a=>a.stop===toreo)
+  assert.ok(Math.hypot(x-ring.x,z-ring.z)>9500)
 })
 
 test('removed OSM buildings are represented exactly once and the fountain stays open',()=>{
   const shapes=centre.map.shapes
   const ids=new Set(shapes.map(([id])=>id))
-  assert.equal(ids.size,28)
+  assert.equal(ids.size,30)
   assert.equal(ids.size,shapes.length)
   assert.ok(!centre.map.buildings.some(([id])=>ids.has(id)))
   const [mall,market]=centre.area.stops.slice(5)
@@ -164,3 +165,45 @@ for(const [id,[build]] of Object.entries(extraModels)) {
     }
   })
 }
+
+test('La Revu matches the original street layer, the two replaced footprints and eight crossings',()=>{
+  const {area,map,land}=centre
+  const stop=area.stops.find(s=>s.id==='avenida-revolucion')
+  const {path,legs,crossings,metres,pedestrian}=map.revu
+  assert.deepEqual([metres,pedestrian],[925,358])
+  assert.deepEqual(legs.filter(l=>l.kind==='pedestrian').map(l=>l.id),['w361686015'])
+  assert.equal(legs.length,8)
+  assert.equal(crossings[0].name,'Calle Primera')
+  assert.equal(crossings.at(-1).name,'Calle Miguel Hidalgo')
+  for(const [i,leg] of legs.entries()) {
+    const [,,name,xy]=map.roads.find(r=>r[0]===leg.id)
+    assert.equal(name,'Avenida Revolución')
+    assert.equal(leg.from,i?legs[i-1].to:0)
+    for(const [x,n] of path.slice(leg.from,leg.to+1)){
+      let nearest=Infinity
+      for(let k=0;k<xy.length-2;k+=2) {
+        const a=xy[k]/2,b=xy[k+1]/2,u=xy[k+2]/2-a,v=xy[k+3]/2-b
+        const t=Math.max(0,Math.min(1,((x-a)*u+(n-b)*v)/(u*u+v*v)||0))
+        nearest=Math.min(nearest,Math.hypot(x-a-t*u,n-b-t*v))
+      }
+      assert.ok(nearest<1.1,leg.id+' deviation from base road: '+nearest)
+    }
+  }
+  assert.deepEqual(stop.stations.map(v=>v.metres),[3,301,484,619,867])
+  assert.equal(stop.stations.length,5)
+  assert.equal(area.stops.length,9)
+  assert.equal(centre.stats.companionModels,3)
+  assert.equal(centre.stats.footprints,29960)
+  for(const view of stop.stations) {
+    assert.ok(land.to(view.at).every(value=>Math.abs(value)<area.reach))
+    if(view.footprint) {
+      const [id,t,xy]=map.shapes.find(([id])=>id===view.footprint)
+      assert.ok(stop.replace.includes(id))
+      assert.ok(!map.buildings.some(b=>b[0]===id))
+      if(view.id==='caesars') {
+        assert.equal(t.height,'9.4')
+        assert.ok(contains(xy,...land.to(view.at)))
+      } else assert.equal(t.height,undefined)
+    }
+  }
+})
