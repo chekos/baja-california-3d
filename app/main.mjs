@@ -216,10 +216,12 @@ async function init() {
     $('counter').textContent=two(active+1)+' / '+two(stops.length)
     $('title').textContent=s.name
     $('district').textContent=two(active+1)+' / '+two(stops.length)+'  ·  '+s.district
+    stage.classList.toggle('avenue',active===avenue)
+    stage.classList.toggle('flying',mode==='eje')
     showAvenue()
     $('story').hidden=mode==='eje'
     $('story').textContent=s.text
-    $('measure').textContent=mode==='eje'?'Vuelo virtual · incluye vialidades con tráfico':published(s)
+    $('measure').textContent=mode==='eje'?'Vuelo virtual · hay tramos con tráfico':published(s)
     $('measure').classList.toggle('published',Boolean(s.measuredHeight))
     $('scope-label').textContent='Datos de '+area.name
     $('street').hidden=Boolean(mode==='historia'||mode==='eje')||!(s.ground&&!onMap&&mode!=='general'&&world)
@@ -538,10 +540,10 @@ async function init() {
     setTimeout(()=>notice(''),3500)
   }
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();downgrade()})
-  window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,classified:colored,...(map.walk&&{metres,backwards}),
+  window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,...(map.walk&&{metres,backwards}),
     ...(active===avenue&&{station:views[slot].id,stationM:views[slot].metres}),
     ...(mode==='eje'&&{metres:along,backwards}),
-    ...(onMap&&{mapTargets:plan.targets()}),...world?.metrics(),heapBytes:performance.memory?.usedJSHeapSize})
+    ...(onMap&&{mapTargets:plan.targets()}),...world?.metrics(),classified:colored,heapBytes:performance.memory?.usedJSHeapSize})
   if(multiple&&args.get('vista')==='region') showRegion()
   if(fallback||!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))return downgrade()
   notice('Trazando calles y edificios…')

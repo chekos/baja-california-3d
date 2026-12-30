@@ -10,22 +10,41 @@ const [action='--check', source, ...rest] = process.argv.slice(2)
 assert.ok(['--write','--check','--stage'].includes(action) && !rest.length,
   'node social/release.mjs [--check | --write | --stage] [existing public site directory]')
 const base = source ? resolve(source) : path('dist')
-const manifest = read('review/social-preview-20261230/web-two-route.sha256')
+const manifest = read('social/review/previous-41.sha256')
 const headers = read('review/public-portfolio-20261230/public-headers.txt')
 const config = read('deploy/public-social/cloudflare.config.ts')
-assert.equal(sha(manifest),'e2793d84efe2d34f63b1fc808d9bd18ffad2f65e36ea9915d21eeba9d55c590a')
+assert.equal(sha(manifest),'90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80')
 assert.equal(sha(headers),'e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c')
 assert.equal(sha(config),'6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff')
-const assets = new Map()
+const changed = ['atlas.css','atlas.js','catalog.json','data/tijuana-playas/receipt.json',
+  'data/tijuana/map.bin','data/tijuana/receipt.json','index.html']
+const assets = new Map(), previous = new Map()
 for (const line of manifest.toString().trimEnd().split('\n')) {
   const [,digest,name] = /^([0-9a-f]{64})  ([a-zA-Z0-9._/-]+)$/.exec(line)
-  assert.ok(!name.startsWith('/') && !name.includes('..') && !assets.has(name))
+  assert.ok(!name.startsWith('/') && !name.includes('..') && !previous.has(name))
+  previous.set(name,digest)
+  // Read the artwork from social/art below. Its complete original path and
+  // bytes are still locked to the previous release, including both v3 PNGs.
+  if(name.startsWith('social/miniaturas/'))continue
   const bytes = readFileSync(join(base,name))
-  assert.equal(sha(bytes),digest,name)
+  if (!changed.includes(name)) assert.equal(sha(bytes),digest,name)
   assets.set(name,bytes)
 }
-const original = assets.size
-assert.equal(original,101)
+assert.equal(previous.size,140)
+const newModels=['avenida-revolucion','revu-pasaje','revu-caesars','revu-jai-alai']
+const city=JSON.parse(assets.get('data/tijuana/receipt.json'))
+assert.equal(sha(assets.get('data/tijuana/map.bin')),city.map.sha256)
+for(const id of newModels) {
+  const levels=city.assets.find(a=>a.id===id)?.levels
+  assert.equal(levels?.length,2,id)
+  for(const [n,level] of levels.entries()) {
+    const name='data/tijuana/'+id+'/lod'+n+'.glb.bin'
+    assert.ok(!previous.has(name))
+    const bytes=readFileSync(join(base,name))
+    assert.equal(sha(gunzipSync(bytes)),level.sha256,name)
+    assets.set(name,bytes)
+  }
+}
 const entries = routes(JSON.parse(assets.get('catalog.json')))
 const render = json('social/review/render.json')
 const style = json('social/styling.json')
@@ -63,7 +82,7 @@ function inputs(key) {
   const dir = 'data/'+item.area+'/'
   const receipt = JSON.parse(assets.get(dir+'receipt.json'))
   const lod = receipt.assets.find(a=>a.id===item.id)?.levels[1]
-  const coast = style[item.area]?.[item.id]?.coast
+  const {coast,window} = style[item.area]?.[item.id]??{}
   assert.ok(lod || coast)
   const sources = []
   if (lod) {
@@ -72,10 +91,10 @@ function inputs(key) {
     assert.equal(digest,lod.sha256,file)
     sources.push({file,glbSha256:digest})
   }
-  if (coast) {
+  if (coast || window) {
     const file = dir+'map.bin'
     assert.equal(sha(assets.get(file)),receipt.map.sha256,file)
-    sources.push({file,sha256:receipt.map.sha256,window:coast,
+    sources.push({file,sha256:receipt.map.sha256,window:coast??window,
       detail:style[item.area][item.id].detail?.coast})
   }
   return {key,sources}
@@ -97,6 +116,11 @@ for (const e of entries) {
     const members=e.stop?[e.key]:style[e.area].collection.map(id=>e.area+'--'+id)
     assert.deepEqual(proof.members,members)
     scene=members.map(inputs)
+    if(style[e.area]?.[e.id]?.window) {
+      const [model,map]=scene[0].sources
+      assert.equal(model.glbSha256,proof.frame.glbSha256)
+      assert.equal(map.sha256,proof.frame.mapSha256)
+    }
   } else {
     const bytes = assets.get(image)
     assert.equal(sha(bytes),e.digest)
@@ -119,12 +143,15 @@ const worker=code.replace(marker,()=>table)
 assert.ok(Buffer.byteLength(worker)<100_000)
 const names=[...assets.keys()].sort()
 const digests=names.map(file=>sha(assets.get(file))+'  '+file+'\n').join('')
+assert.deepEqual([...previous].filter(([file,before])=>sha(assets.get(file))!==before).map(([file])=>file).sort(),changed)
+assert.equal(names.length,previous.size+2*newModels.length+1)
+assert.equal(cards.filter(c=>previous.get(c.image)===c.sha256).length,41)
 const summary={
-  base:'e65732ac60063c1e056b99f8f729263d5109981e',
+  base:'6ccd030a8f479fc7601d032aa003a6d679a80fa4',
   inputManifestSha256:sha(manifest),catalogSha256:sha(assets.get('catalog.json')),
   workerSha256:sha(worker),configSha256:sha(config),headersSha256:sha(headers),
-  webSha256:sha(digests),contactSha256:sha(read('social/review/contact.jpg')),
-  assets:names.length,unchanged:original,added:names.length-original,
+  webSha256:sha(digests),changed,
+  assets:names.length,unchanged:previous.size-changed.length,added:names.length-previous.size,
   assetBytes:[...assets.values()].reduce((n,b)=>n+b.length,0),
   cards
 }
@@ -163,5 +190,5 @@ if (action==='--stage') {
   checkDirectory()
   console.log('Local prebuilt package in work/public-social with public _headers and unchanged configuration.')
 }
-console.log(entries.length+' routes · '+original+' unchanged assets + '+summary.added+' JPEGs · '+summary.assetBytes+' bytes')
+console.log(entries.length+' routes · '+summary.unchanged+' unchanged assets · '+changed.length+' changed · '+summary.added+' added · '+summary.assetBytes+' bytes')
 console.log('web.sha256',summary.webSha256,'worker',summary.workerSha256)

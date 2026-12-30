@@ -17,9 +17,13 @@ OUT.mkdir(exist_ok=True)
 parser=argparse.ArgumentParser()
 parser.add_argument('--install',action='store_true',help='Write the versioned public assets to the checkout only')
 parser.add_argument('--only',nargs='+')
+parser.add_argument('--add',action='store_true',help='Install just one new card without replacing existing artwork')
 opt=parser.parse_args()
 if opt.install and opt.only:
     parser.error('A complete collection is required')
+if opt.add and (opt.install or len(opt.only or [])!=1):
+    parser.error('--add requires exactly one new key with --only')
+installing=opt.install or opt.add
 jobs=json.loads((WORK/'plan.json').read_text())
 routes=json.loads(subprocess.check_output(['node','--input-type=module','-e',
     "import {routes} from './social/catalog.mjs';console.log(JSON.stringify(routes()))"],cwd=ROOT))
@@ -45,12 +49,14 @@ with sync_playwright() as p:
         else:
             job=lookup[key]
             frame=WORK/'frames'/(key+'.png')
-            if not frame.exists() and not opt.install:
+            if not frame.exists() and not installing:
                 frame=WORK/'draft'/(key+'.png')
-            if not frame.exists() and not opt.install:continue
+            if not frame.exists() and not installing:continue
             report=json.loads(frame.with_suffix('.json').read_text())
             assert report['key']==key and digest(frame)==report['sha256']
-            if opt.install:assert report['samples']>=24
+            if installing:assert report['samples']>=24
+            if 'mapDigest' in job:
+                assert report['glbSha256']==job['digest'] and report['mapSha256']==job['mapDigest']
             layout=page.evaluate('paint',{'frame':frame.as_uri(),'caption':job['caption'],
                 'coast':any(lookup[k].get('style',{}).get('coast') for k in job.get('members',[key]))})
             image=OUT/(key+'.jpg')
@@ -70,11 +76,21 @@ with sync_playwright() as p:
     proof=WORK/'contact.jpg'
     page.screenshot(path=str(proof),full_page=True,type='jpeg',quality=91)
     assert not net
+    if opt.add:
+        review=SOCIAL/'review'/'render.json'
+        saved=json.loads(review.read_text())
+        key=opt.only[0]
+        dest=SOCIAL/'art'/(key+'.jpg')
+        assert not dest.exists() and key not in saved['cards'] and list(receipt)==[key]
+        assert saved['browser']==browser.version and saved['fontSha256']==digest(ROOT/'dist/manrope.woff2')
+        saved['cards'].update(receipt)
+        assert set(saved['cards'])=={r['key'] for r in routes if not r.get('image')}
+        shutil.copyfile(OUT/dest.name,dest)
+        review.write_text(json.dumps(saved,indent=2,ensure_ascii=False)+'\n')
     if opt.install:
         assert len(rows)==len(routes)
         review=SOCIAL/'review'
         review.mkdir(exist_ok=True)
-        shutil.copyfile(proof,review/proof.name)
         (review/'render.json').write_text(json.dumps({
             'browser':browser.version,'fontSha256':digest(ROOT/'dist/manrope.woff2'),
             'cards':receipt},indent=2,ensure_ascii=False)+'\n')

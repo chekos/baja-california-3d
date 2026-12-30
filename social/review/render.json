@@ -1261,6 +1261,40 @@
       "members": [
         "valle-de-guadalupe--cetto"
       ]
+    },
+    "tijuana--avenida-revolucion": {
+      "frame": {
+        "key": "tijuana--avenida-revolucion",
+        "bounds": [
+          54.7425,
+          45.0,
+          793.2575,
+          586.0
+        ],
+        "samples": 96,
+        "renderer": "4.3.2",
+        "glbSha256": "bfa4878c45cb6b0973ffa67187b75d5c46ac5a139329b4df1c0c109d3e579172",
+        "mapSha256": "9bed1ba65d44454083a03a622a1d9db73e1ac5c91fcc5e14b8b6f9d3ccb00889",
+        "sha256": "0430d7c293d9113e916beed004b54b0f37a04e9be2395df9f71156226fb9fda5"
+      },
+      "caption": [
+        "Avenida Revolución",
+        "Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--avenida-revolucion"
+      ]
     }
   }
 }

@@ -6,7 +6,9 @@ from pathlib import Path
 import subprocess
 
 from playwright.sync_api import sync_playwright
-from qa import ROOT, WEB, FLAGS, signature
+from qa import ROOT, FLAGS, signature
+
+WEB = ROOT / 'work/collection/fixture'
 
 BASE = '0cd8301983380bdc3af1bb14b3cc451f9b761e17'
 COMPARE = """async area=>{
@@ -55,11 +57,14 @@ def run():
     cli.add_argument('--chromium', type=Path)
     args = cli.parse_args()
     old = subprocess.check_output(['git', 'show', BASE + ':app/map.mjs'], cwd=ROOT)
+    subprocess.run(['node', 'pipeline/render_fixture.mjs'], cwd=ROOT, check=True)
     src = ROOT / 'app/map.mjs'
+    avenue = ROOT / 'app/revu.mjs'
     origin = 'https://atlas.invalid/'
     areas = json.loads((WEB / 'catalog.json').read_bytes())
     files = {'': (b'<!doctype html><title>Local scope</title>', 'text/html'),
-             'base.mjs': (old, 'text/javascript'), 'new.mjs': (src.read_bytes(), 'text/javascript')}
+             'base.mjs': (old, 'text/javascript'), 'new.mjs': (src.read_bytes(), 'text/javascript'),
+             'revu.mjs': (avenue.read_bytes(), 'text/javascript')}
     for a in areas:
         path = a['id'] + '/map.bin'
         files[path] = ((WEB / 'data' / path).read_bytes(), 'application/octet-stream')
@@ -74,6 +79,7 @@ def run():
         browser = pw.chromium.launch(executable_path=args.chromium.resolve() if args.chromium else None,
                                      args=FLAGS)
         report = dict(base=BASE, baseSha256=hashlib.sha256(old).hexdigest(), newSha256=signature(src),
+                      avenueSha256=signature(avenue),
                       engine=browser.version, catalogSha256=signature(WEB / 'catalog.json'), areas={})
         page = browser.new_page()
         page.route('**/*', local)

@@ -382,3 +382,11 @@ h1{font-size:24px}
   #follow{min-height:30px}
   #panel:has(#avenue:not([hidden])) .nav{padding-top:2px;margin-top:1px}
 }
+
+@media(max-width:760px),(max-height:510px) and (orientation:landscape){
+  .avenue #legend{left:6px;padding:6px 8px;font-size:10px;line-height:1.7}
+  .avenue #legend div{gap:5px}
+}
+@media(max-height:600px) and (orientation:portrait){
+  .avenue.flying #overview{display:none}
+}

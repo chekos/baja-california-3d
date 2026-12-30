@@ -35,7 +35,9 @@ for(const c of entries) {
   const bearing=opt.bearing??state.camera[0]
   const pitch=opt.pitch??Math.max(22,Math.min(state.camera[2],42))
   const caption=opt.caption??[state.name,area.name]
-  tiles.push({...c,caption,source,digest,lod:!!lod,bearing,pitch,at:state.at,pad:state.pad,style:opt})
+  const context=opt.window?{map:folder+'map.bin',mapDigest:receipt.map.sha256}:{}
+  if(opt.window)assert.equal(sha(read(context.map)),context.mapDigest)
+  tiles.push({...c,caption,source,digest,lod:!!lod,bearing,pitch,at:state.at,pad:state.pad,style:opt,...context})
 }
 const jobs=[...tiles,...overviews]
 const folder=path('work/cards/')

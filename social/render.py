@@ -174,6 +174,9 @@ def model(job):
     models=[ob for ob in bpy.context.selected_objects if ob.type=='MESH']
     assert models
     bpy.context.view_layer.update()
+    if job['style'].get('window'):
+        from avenue import avenue
+        return avenue(job,ROOT,models,mesh,box,base,material,grove)
     raw=np.vstack([points(ob) for ob in models])
     # Orient the board, never the model's geography relative to its camera.
     bearing=radians(job['bearing'])
@@ -389,6 +392,7 @@ def render(job):
     print('CARD',job['key'],bounds,flush=True)
     output.with_suffix('.json').write_text(json.dumps({'key':job['key'],'bounds':bounds,
         'samples':scene.cycles.samples,'renderer':bpy.app.version_string,
+        **({'glbSha256':job['digest'],'mapSha256':job['mapDigest']} if 'mapDigest' in job else {}),
         'sha256':hashlib.sha256(output.read_bytes()).hexdigest()}))
 
 

@@ -31,7 +31,9 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
       const a=map.revu.path[0],b=map.revu.path.at(-1)
       const ratio=Math.max(95,h-margin[0]-margin[1])/(a[1]-b[1])
       zoomLevel=ratio*extent*2/(Math.min(w,h)*.93)
-      origin=[(a[0]+b[0])/2,-(a[1]+b[1])/2+(margin[1]-margin[0])/(2*ratio)]
+      // Leave the left-hand labels clear of the height legend on narrow maps.
+      const offset=shade?Math.max(0,Math.min(38,201-w/2)):0
+      origin=[(a[0]+b[0])/2-offset/ratio,-(a[1]+b[1])/2+(margin[1]-margin[0])/(2*ratio)]
     }
     span=Math.min(w,h)*.93*zoomLevel/(extent*2)
     ctx.setTransform(ratio,0,0,ratio,0,0)

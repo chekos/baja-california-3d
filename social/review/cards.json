@@ -1,16 +1,24 @@
 {
-  "base": "e65732ac60063c1e056b99f8f729263d5109981e",
-  "inputManifestSha256": "e2793d84efe2d34f63b1fc808d9bd18ffad2f65e36ea9915d21eeba9d55c590a",
-  "catalogSha256": "ee336f90e50d374f75fa90dd6b2dbc568ab926aac5841a291ae75b508df39ac4",
-  "workerSha256": "019447e522804fd277825ba4ddeb8676ba3cc672b7a43de80213c0a569094e46",
+  "base": "6ccd030a8f479fc7601d032aa003a6d679a80fa4",
+  "inputManifestSha256": "90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80",
+  "catalogSha256": "9c20ada720c90f58c29094817f8b10d886df15001bc2c463cf4485eeaad43640",
+  "workerSha256": "092cc4f3e369eda635a18125fd28bb3d4d87ed382aa6c042cca9ab73810c126b",
   "configSha256": "6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff",
   "headersSha256": "e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c",
-  "webSha256": "90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80",
-  "contactSha256": "23eda2d164018dcc474e90a3ec32de3aa60474589c355205ef2f00feb8141ef8",
-  "assets": 140,
-  "unchanged": 101,
-  "added": 39,
-  "assetBytes": 22148997,
+  "webSha256": "ce56295029a237fb57efe004cde406493847daba32f37139a2f8f71c8541bf05",
+  "changed": [
+    "atlas.css",
+    "atlas.js",
+    "catalog.json",
+    "data/tijuana-playas/receipt.json",
+    "data/tijuana/map.bin",
+    "data/tijuana/receipt.json",
+    "index.html"
+  ],
+  "assets": 149,
+  "unchanged": 133,
+  "added": 9,
+  "assetBytes": 22599399,
   "cards": [
     {
       "key": "regional",
@@ -214,6 +222,34 @@
             {
               "file": "data/tijuana/toreo-historico/lod1.glb.bin",
               "glbSha256": "6b798d935ca46a63dd74925677e7b7ca8bba3cad605a620b3670c198cd957798"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--avenida-revolucion",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=avenida-revolucion",
+      "image": "social/miniaturas/tijuana--avenida-revolucion.61c5096937b29842.jpg",
+      "sha256": "61c5096937b298428f5c5b155f151d2cb27ed1f212af677e31a542ee9e8f7fbe",
+      "bytes": 106468,
+      "scene": [
+        {
+          "key": "tijuana--avenida-revolucion",
+          "sources": [
+            {
+              "file": "data/tijuana/avenida-revolucion/lod1.glb.bin",
+              "glbSha256": "bfa4878c45cb6b0973ffa67187b75d5c46ac5a139329b4df1c0c109d3e579172"
+            },
+            {
+              "file": "data/tijuana/map.bin",
+              "sha256": "9bed1ba65d44454083a03a622a1d9db73e1ac5c91fcc5e14b8b6f9d3ccb00889",
+              "window": [
+                85,
+                107,
+                34
+              ]
             }
           ]
         }

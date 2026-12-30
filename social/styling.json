@@ -5,6 +5,11 @@
       "las-torres",
       "estadio-caliente"
     ],
+    "avenida-revolucion": {
+      "window": [85, 107, 34],
+      "pitch": 18,
+      "bearing": 147
+    },
     "las-torres": {
       "caption": [
         "Las Torres",

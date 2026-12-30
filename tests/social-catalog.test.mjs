@@ -21,19 +21,29 @@ const key=k=>lookup(index.get(k).query)
 
 test('the production catalog and the versioned originals cover every place, zone, stop and era exactly once',()=>{
   assert.deepEqual(Object.fromEntries(['region','place','district','stop','history'].map(
-    kind=>[kind,all.filter(e=>e.kind===kind).length])),{region:1,place:5,district:1,stop:33,history:1})
+    kind=>[kind,all.filter(e=>e.kind===kind).length])),{region:1,place:5,district:1,stop:34,history:1})
   assert.deepEqual(manifest.cards.map(c=>c.key),all.map(e=>e.key))
   assert.equal(manifest.workerSha256,sha(read('deploy/public-social/worker.mjs')))
   assert.equal(manifest.configSha256,sha(read('deploy/public-social/cloudflare.config.ts')))
   assert.equal(manifest.headersSha256,sha(read('review/public-portfolio-20261230/public-headers.txt')))
-  assert.equal(manifest.contactSha256,sha(read('social/review/contact.jpg')))
   const digestFile=read('social/review/web.sha256')
   assert.equal(manifest.webSha256,sha(digestFile))
-  const locked=read('review/social-preview-20261230/web-two-route.sha256')
+  const locked=read('social/review/previous-41.sha256')
+  assert.equal(sha(locked),'90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80')
   assert.equal(manifest.inputManifestSha256,sha(locked))
   const web=new Set(digestFile.toString().trimEnd().split('\n'))
-  assert.equal(web.size,101+all.filter(c=>!c.image).length)
-  for (const line of locked.toString().trimEnd().split('\n')) assert.ok(web.has(line))
+  assert.equal(web.size,149)
+  const changes=locked.toString().trimEnd().split('\n').filter(line=>!web.has(line))
+  assert.deepEqual(changes.map(line=>line.split('  ')[1]).sort(),['atlas.css','atlas.js','catalog.json',
+    'data/tijuana-playas/receipt.json','data/tijuana/map.bin','data/tijuana/receipt.json','index.html'])
+  assert.deepEqual([manifest.unchanged,manifest.added,manifest.cards.length],[133,9,42])
+  const newCard=index.get('tijuana--avenida-revolucion')
+  assert.deepEqual(newCard.scene[0].sources.map(x=>x.file),[
+    'data/tijuana/avenida-revolucion/lod1.glb.bin','data/tijuana/map.bin'])
+  const newEntry=key('tijuana--avenida-revolucion')
+  for(const suffix of ['&tramo=caesars&vista=calle','&vista=eje&m=326&rumbo=norte',
+    '&vista=eje&m=84&plano=1','&tramo=unknown&motor=2d'])
+    assert.deepEqual(lookup(newCard.query+suffix),newEntry)
   for (const k of ['sha256','query','image']) assert.equal(new Set(manifest.cards.map(c=>c[k])).size,all.length)
   for (const e of all) {
     const proof=index.get(e.key)
