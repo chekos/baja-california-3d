@@ -7,6 +7,6 @@ export default {
     observability: { enabled: false },
     domains: ["atlas.bns.studio"],
     assets: { runWorkerFirst: ["/", "/index.html"], notFoundHandling: "none" },
-    bindings: { ASSETS: {type:"assets"} }
+    env: { ASSETS: {type:"assets"} }
   }
 }
