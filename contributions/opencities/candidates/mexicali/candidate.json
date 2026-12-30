@@ -2,16 +2,16 @@
   "issue": "https://github.com/william-wei-zhu/opencities/issues/1404",
   "place": "mx/mexicali",
   "target": "william-wei-zhu/opencities",
-  "base": "b3b11cbc8953e5a284d753a5877be00e0fa471e0",
+  "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
   "branch": "baja/mexicali",
   "archiveCommit": "40b74e0d902839ed75f72f84eb99cfe4bb57aa30",
   "archive": "contributions/opencities/mexicali.patch.gz",
   "archiveSha256": "37df389dbaad533fd005839caa8b59d0ff9d8e89e8ae039a99adeb61d850d7b6",
   "archiveDiffSha256": "9db9c8771ac524fb941bc718239d600fa6dc2873a4cf697f9057f488cda212a6",
-  "creditDiffSha256": "183a8d00f8f04fd6ed7f2f1373bc23e159409c5c6900f2dd382b970e20442fd6",
-  "candidateDiffSha256": "87c14b800d5576f442bb5fa4975850ca0b18d9a0459a16a93a486f7968ea42d7",
-  "candidateDiffBytes": 3909980,
-  "placeTree": "c80272683d612f5c714512f052ff2e2d43c3c408",
+  "creditDiffSha256": "034bd81e931f1d758ee8a8dce41781f0ae01d6be0cd495d44c594be5b066be0a",
+  "candidateDiffSha256": "efafb51ffbab2beb24c8f2546c491ce14efb186830a59e6d79415bb22e5e3424",
+  "candidateDiffBytes": 3910087,
+  "placeTree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
   "source": "https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs",
   "files": {
     "places/mx/mexicali/LESSONS.md": {
@@ -87,8 +87,8 @@
       "sha256": "e2b907b30551914a9b10028d115d4647a7204b9d1db672fcb6bfccd294cff868"
     },
     "places/mx/mexicali/place.json": {
-      "bytes": 2455,
-      "sha256": "3ec2d023b7f23c917cfb22c46009ab6839833ea32d87ffd7a592391baff4e2cc"
+      "bytes": 2557,
+      "sha256": "4a9f958ca10206e404242d1f517add0cb3d6e69e099a81a8531f24b2cfb2e533"
     },
     "places/mx/mexicali/road-facts.json": {
       "bytes": 40025,

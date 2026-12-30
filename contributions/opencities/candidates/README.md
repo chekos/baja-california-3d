@@ -13,7 +13,7 @@ Tijuana overlaps the earlier open [#1291](https://github.com/william-wei-zhu/ope
 
 ## Reproduce a candidate
 
-Use a complete checkout of this atlas with its remote branches fetched. The archive is read from its recorded Git commit. This avoids a second copy of the city data and keeps the initial export unchanged. The small `credits.diff` pins each model reference, includes the MIT notice and records source limitations. The checker verifies the original compressed and decompressed archive, applies both diffs in a temporary repository, then verifies every output byte and the place tree.
+Use a complete checkout of this atlas with its remote branches fetched. The archive is read from its recorded Git commit. This avoids a second copy of the city data and keeps the initial export unchanged. The small `credits.diff` pins each model reference, includes the MIT notice and records source limitations. It also gives each landmark a documented OpenCities `facing` direction taken from its atlas camera. Without it, a close opening view can leave the next selection looking down at a small portion of the roof. The checker verifies the original compressed and decompressed archive, applies both diffs in a temporary repository, then verifies every output byte and the place tree.
 
 ```sh
 git fetch origin '+refs/heads/atlas/oc-*:refs/remotes/origin/atlas/oc-*'

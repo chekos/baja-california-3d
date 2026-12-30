@@ -106,10 +106,44 @@ index 1ea9ce6e2cd272800bc402a079732e71148741a1..af53ee3d2d756d00933a726c36e734a6
    "near": true,
    "replaces": [],
 diff --git a/places/mx/mexicali/place.json b/places/mx/mexicali/place.json
-index a20d6328b7f8e8b64421ec4e00b421587d65db6c..bcc9f1d37a0af39370cd0d5bf28867789eb2f772 100644
+index a20d6328b7f8e8b64421ec4e00b421587d65db6c..71d5385c0ecd8b736c28364c31c829768b2a0c84 100644
 --- a/places/mx/mexicali/place.json
 +++ b/places/mx/mexicali/place.json
-@@ -93,8 +93,8 @@
+@@ -46,23 +46,28 @@
+   "landmarks": [
+     {
+       "id": "w1230836990",
+-      "name": "Umbral de La Chinesca"
++      "name": "Umbral de La Chinesca",
++      "facing": 289
+     },
+     {
+       "id": "w558315991",
+-      "name": "Catedral de Guadalupe"
++      "name": "Catedral de Guadalupe",
++      "facing": 288
+     },
+     {
+       "id": "w373200189",
+-      "name": "Escuela Cuauhtémoc"
++      "name": "Escuela Cuauhtémoc",
++      "facing": 49
+     },
+     {
+       "id": "w194026755",
+-      "name": "Rectoría de la UABC"
++      "name": "Rectoría de la UABC",
++      "facing": 70
+     },
+     {
+       "id": "w194043382",
+-      "name": "Plaza Calafia"
++      "name": "Plaza Calafia",
++      "facing": 44
+     }
+   ],
+   "sources": [
+@@ -93,8 +98,8 @@
      {
        "name": "Baja California 3D",
        "license": "MIT",
