@@ -66,23 +66,11 @@ class Drawing:
         return '\n'.join(self.svg + ['</g></svg>', ''])
 
 
-class Plan:
-    def __init__(self, row, x, y, w, h, hero=False):
-        self.row = row
-        r = row['record']
-        shapes = [row['bands'][0]]
-        # Include all buildings and the named primary extent. Long paths,
-        # vineyard parcels and river traces must not set the scale of the site.
-        shapes += [ref for k, ref in row['refs'].items() if k == r['primary'] or row['roles'][k] == 'building']
-        a, b, c, d = sh.total_bounds(shapes)
-        self.scale = 2.36 if hero else min((w-106)/(c-a), (h-54)/(d-b))
-        self.x0 = x + w/2 - (c+a)*self.scale/2
-        self.y0 = y + h/2 - (d+b)*self.scale/2
-        self.frame = x, y, w, h
-        self.clip = sh.box((x-self.x0)/self.scale, (y-self.y0)/self.scale,
-                           (x+w-self.x0)/self.scale, (y+h-self.y0)/self.scale)
-        order = 10**math.floor(math.log10(104/self.scale))
-        self.bar = max(v*order for v in (1, 2, 5) if v*order*self.scale <= 104)
+class Viewport:
+    """One plan-space transform, shared by all comparison layers."""
+
+    def __init__(self, scale, x0, y0):
+        self.scale, self.x0, self.y0 = scale, x0, y0
 
     def xy(self, x, y):
         return self.x0 + x*self.scale, self.y0 + y*self.scale
@@ -103,6 +91,25 @@ class Plan:
 
     def display(self, geometry):
         return self.trace(geometry.simplify(.18/self.scale, preserve_topology=True))
+
+
+class Plan(Viewport):
+    def __init__(self, row, x, y, w, h, hero=False):
+        self.row = row
+        r = row['record']
+        shapes = [row['bands'][0]]
+        # Include all buildings and the named primary extent. Long paths,
+        # vineyard parcels and river traces must not set the scale of the site.
+        shapes += [ref for k, ref in row['refs'].items() if k == r['primary'] or row['roles'][k] == 'building']
+        a, b, c, d = sh.total_bounds(shapes)
+        self.scale = 2.36 if hero else min((w-106)/(c-a), (h-54)/(d-b))
+        self.x0 = x + w/2 - (c+a)*self.scale/2
+        self.y0 = y + h/2 - (d+b)*self.scale/2
+        self.frame = x, y, w, h
+        self.clip = sh.box((x-self.x0)/self.scale, (y-self.y0)/self.scale,
+                           (x+w-self.x0)/self.scale, (y+h-self.y0)/self.scale)
+        order = 10**math.floor(math.log10(104/self.scale))
+        self.bar = max(v*order for v in (1, 2, 5) if v*order*self.scale <= 104)
 
     def scale_position(self):
         # Keep the scale out of the silhouette, including low steps, and off

@@ -96,3 +96,32 @@ test('No invented footprints, adjusted anchors or aggregate score for unlike geo
   assert.ok(components.Domo.projectedM2<components.Domo.mappedM2)
   assert.equal(components['Vasos de la fuente'].osm.length,2)
 })
+
+test('Both detail levels use all four support endpoints and all three side roofs',()=>{
+  const {levels,before,svgSha256}=json(join(dir,'ajustes.json'))
+  assert.equal(before,'d381232c59105216f6b6f1d0dbf2ab1afb4fcf5d')
+  assert.equal(levels.length,2)
+  const bytes=readFileSync(join(dir,'tijuana-ajustes.svg'))
+  assert.equal(digest(bytes),svgSha256)
+  assert.match(bytes.toString(),/© OpenStreetMap contributors · ODbL 1.0/)
+  const {assets}=json(join(root,'review','tijuana','assets.json'))
+  for(const [lod,{before:original,after}] of levels.entries()) {
+    for(const key of ['torre-agua-caliente','estadio-caliente']) {
+      assert.notEqual(original.glbSha256[key],after.glbSha256[key])
+      assert.equal(after.glbSha256[key],assets.find(a=>a.id===key).levels[lod].sha256)
+    }
+    assert.deepEqual(Object.keys(after.endMidpointErrorM),['north','east','south','west'])
+    for(const [key,error] of Object.entries(after.endMidpointErrorM)){
+      assert.ok(original.endMidpointErrorM[key]>.5&&error<=.001)
+    }
+    assert.deepEqual(Object.keys(after.sideRoofs),['w1067732004','w1067732003','w685700132'])
+    for(const [key,roof] of Object.entries(after.sideRoofs)){
+      const old=original.sideRoofs[key]
+      assert.ok(old.centroidSeparationM>(key==='w685700132'?2:17.5))
+      assert.deepEqual(roof.osm,[key])
+      assert.equal(old.mappedM2,roof.mappedM2)
+      assert.ok(roof.centroidSeparationM<=.002)
+      assert.ok(roof.intersectionOverUnion>.999)
+    }
+  }
+})
