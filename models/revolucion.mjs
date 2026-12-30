@@ -75,9 +75,9 @@ export function arco(k) {
     f.cylinder(steel,s*16.57,3.65,0,1.85,1.79,.3,12)
     // Paired diagonals, with finer wires between them on the near mesh.
     for(let i=0;i<k.steps(5,11);i++) {
-      const a=.965-i*(k.fine?.068:.15), b=1.19-a
+      const a=.975-i*(k.fine?.031:.067), b=1.19-a
       const cable=t=>[16.75*t,58.95*(1-t*t),0]
-      f.beam(line,cable(s*a),cable(-s*b),k.fine?.065:.105)
+      f.beam(line,cable(s*a),cable(-s*b),k.fine?.045:.095)
     }
     f.beam(line,[s*5.4,52.8,0],[s*5.4,25,0],.13)
     if(!k.fine)continue
@@ -109,7 +109,28 @@ export function arco(k) {
 export function pasaje(k) {
   // The 6th OSM vertex is the threshold proxy. Face back down the spur to the avenue.
   const p=coords('w545606516'), [x,z]=relative(p[5],p[0])
-  const f=frame(k,Math.atan2(x,z))
+  const f=frame(k,Math.atan2(x,z),.1,1.04)
+  // Use the actual gap in the two OSM outlines. Neither neighbour has a
+  // height tag. Both extrusions stay within the illustrative model layer.
+  for(const [key,h,m] of [['w707049853',5.4,sand],['w971768373',5.8,lime]]) {
+    const ring=coords(key)[0].slice(0,-1).map(a=>relative(p[5],a))
+    k.prism(m,ring,0,h)
+    const side=edges(ring).find(e=>e.nx>.97)
+    const g=side.local(k)
+    panel(g,glass,0,.21,.04,side.w-.26,3.28)
+    if(!k.fine)continue
+    const bays=Math.ceil(side.w/4),width=side.w/bays
+    g.box(terracotta,0,h-.27,.05,side.w,.24,.36)
+    g.box(stone,0,.01,.05,side.w,.25,.33)
+    for(let i=0;i<bays;i++) {
+      const u=(i-(bays-1)/2)*width
+      const mat=i%2?terracotta:tile
+      g.box(mat,u,3.26,.51,width-.24,.29,1.07)
+      g.box(m,u-width/2+.12,0,.12,.28,3.57,.3)
+      for(let j=-1;j<=1;j++)g.box(bronze,u+width*j/4,.24,.11,.061,3.05,.065)
+      for(let j=-2;j<=2;j++)panel(g,mat,u+j*.54,4.12,.035,.34,.37)
+    }
+  }
   for(const s of sides)f.box(tile,s*1.67,0,0,.42,4.85,1.42)
   f.box(tile,0,3.18,0,3.72,1.79,1.43)
   f.box(ochre,0,4.97,0,3.95,.15,1.62)
@@ -165,7 +186,7 @@ export function caesars(k) {
     f.face(sand,arc,.025,.41)
   }
   for(let i=0;i<64;i++)panel(f,i%2?terracotta:stone,i*.5-15.75,3.12,2.625,.475,.5)
-  sign(f,'HOTEL  CAESARS',deep,6.47,.58,.96)
+  sign(f,'HOTEL  CAESARS',deep,6.42,.58,.82)
   for(let i=-2;i<=2;i++) {
     const a=[]
     for(let j=0;j<=8;j++)a.push([i*3.5-1.75+3.5*j/8,9.39-.44*Math.sin(j*pi/8)])
@@ -173,7 +194,7 @@ export function caesars(k) {
   }
   for(const s of sides) {
     for(let i=0;i<10;i++)for(const j of sides)
-      f.beam(stone,[s*(9.1+i*.64-.28*j),8.8,.16],[s*(9.1+i*.64+.28*j),9.39,.16],.066)
+      f.beam(stone,[s*(9.1+i*.64-.28*j),8.8,.16],[s*(9.1+i*.64+.28*j),9.37,.16],.06)
     lamp(f,s*12.7,3.55)
     for(let i=0;i<3;i++) {
       f.cylinder(terracotta,s*(5+i*2),0,3.1,.25,.42,.67,10)

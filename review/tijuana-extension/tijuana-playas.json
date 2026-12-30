@@ -62,7 +62,7 @@
       {
         "file": "tijuana-extension.mjs",
         "bytes": 5006,
-        "sha256": "3b1c3d4443d781761136f3fae5cd1cc8832035fff87978978b60fcfabfe8aa0c",
+        "sha256": "af386275d96a0bb569b8f9401fda3c857524ca47bad46deaa46952364fccba03",
         "source": "pipeline/tijuana-extension.mjs"
       },
       {

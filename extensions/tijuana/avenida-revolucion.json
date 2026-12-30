@@ -1,7 +1,7 @@
 {
   "id": "avenida-revolucion",
   "name": "Avenida Revolución",
-  "district": "Zona Centro · La Revu",
+  "district": "La Revu · Centro",
   "osm": "n4414025210",
   "model": "avenida-revolucion",
   "at": [
@@ -10,7 +10,9 @@
   ],
   "replace": [
     "w707049891",
-    "w475597256"
+    "w475597256",
+    "w707049853",
+    "w971768373"
   ],
   "camera": [
     153,
@@ -19,7 +21,7 @@
   ],
   "focus": [
     0,
-    23,
+    27,
     0
   ],
   "ground": [
@@ -30,7 +32,7 @@
   "groundLabel": "A pie de calle",
   "groundFocus": [
     0,
-    23,
+    27,
     0
   ],
   "fixedEye": true,
@@ -41,9 +43,9 @@
     6,
     6
   ],
-  "text": "Desde el Arco Monumental, en Primera, sigue La Revu hacia el sur hasta El Foro. Sólo una parte del tramo figura como peatonal en el mapa.",
+  "text": "Del Arco Monumental a El Foro, conoce La Revu en cinco vistas. El tramo incluye calles con tráfico.",
   "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
-  "notes": "La Revu. Arco Monumental at OSM n4414025210. Secondary sources report a height of 60 m and length of 33.5 m. The span, profile, bracing, lettering, display and street furniture are illustrative. Hotel and theatre footprints are represented by separate companion models. No surveyed height asserted.",
+  "notes": "La Revu. Arco Monumental at OSM n4414025210. Secondary sources report a height of 60 m and length of 33.5 m. The span, profile, bracing, lettering, display and street furniture are illustrative. Portal surroundings, hotel and theatre footprints are represented by separate companion models. No surveyed height asserted.",
   "evidence": "El Cabildo sitúa el arco en Primera y Revolución. Las fuentes secundarias citan 60 m de alto y 33.5 m de longitud. La curva, los cables y la pantalla son ilustrativos. Las distancias siguen el eje de la avenida hasta Miguel Hidalgo. No son indicaciones para caminar ni un informe del tránsito actual.",
   "sources": [
     "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
@@ -77,36 +79,40 @@
       "vertex": 5,
       "model": "revu-pasaje",
       "camera": [
-        116,
-        23,
-        19
+        96,
+        19,
+        26
       ],
       "focus": [
         0,
-        2.3,
-        0
+        2.4,
+        1.1
       ],
       "ground": [
-        96,
-        11.8,
-        1.66
+        94,
+        11.6,
+        1.7
       ],
       "groundFocus": [
         0,
-        2.38,
-        0
+        2.3,
+        1.04
       ],
       "pad": [
-        0,
-        0,
-        4,
+        -26,
         3,
-        6
+        34,
+        28,
+        5
       ],
-      "text": "Busca la entrada estrecha del lado oeste, entre Tercera y Cuarta. El pasaje se interna en la manzana, perpendicular a La Revu.",
+      "text": "Un portal angosto al oeste de La Revu da acceso a este pasaje en el corazón de la manzana.",
       "status": "Acceso y altura ilustrativos",
-      "notes": "Threshold proxy at vertex 5 of OSM footway w545606516, ≈13 m west of the junction. Doorway size, form and colours are illustrative. No survey of the interiors.",
-      "evidence": "La vía de OpenStreetMap marca la dirección del pasaje. La puerta se representa cerca de la línea de fachada, unos 13 m al oeste del cruce. Se desconocen sus medidas y acabados exactos."
+      "notes": "Threshold proxy at vertex 5 of OSM footway w545606516, ≈13 m west of the junction. Doorway size, form and colours are illustrative. No survey of the interiors. Adjacent OSM outlines w707049853 and w971768373 have unknown heights. Their schematic extrusions (5.4 and 5.8 m) frame the entrance. No invented tenants.",
+      "evidence": "El ramal del mapa sitúa el umbral unos 13 m al oeste de la avenida. El portal y los frentes laterales de 5.4 y 5.8 m son ilustrativos. No hay alturas registradas para estas dos plantas.",
+      "sides": [
+        "w707049853",
+        "w971768373"
+      ]
     },
     {
       "id": "caesars",
@@ -126,13 +132,13 @@
         3.2
       ],
       "ground": [
-        98,
-        21.6,
+        99,
+        22.2,
         1.8
       ],
       "groundFocus": [
         2.75,
-        4.38,
+        4.6,
         3.2
       ],
       "pad": [
@@ -142,7 +148,7 @@
         17,
         5.35
       ],
-      "text": "La marquesina del Hotel Caesars da a La Revu, cerca de Quinta. En la planta baja está el restaurante que dio nombre a la ensalada César.",
+      "text": "La marquesina del hotel cubre la entrada al restaurante donde nació la ensalada César.",
       "status": "Hotel · 9.4 m según OpenStreetMap",
       "notes": "Hotel plan from w707049891. Height tag 9.4 m, unverified. Frontage faces east. Restaurant point n5011197699 locates the view independently of conflicting street numbers. Bays and awning are a study.",
       "evidence": "La planta y el punto del restaurante ubican la fachada. El hotel indica 1079 y el restaurante 8190. Los 9.4 m son una etiqueta de OpenStreetMap sin verificación. La marquesina y los vanos son interpretaciones."
@@ -172,7 +178,7 @@
         2.8,
         30
       ],
-      "text": "Aquí se cruzan Sexta y La Revu. El tramo marcado como peatonal en OpenStreetMap va de Díaz Mirón a Galeana. Verifica el paso en sitio.",
+      "text": "Aquí cruza Calle Sexta. El trazo verde del mapa sigue el tramo peatonal hasta Galeana.",
       "status": "358 m de eje peatonal en el mapa",
       "evidence": "El cruce con Flores Magón está sobre w361686015. El tipo de vía procede del extracto de OpenStreetMap. No se ha verificado el tránsito actual ni la accesibilidad."
     },
@@ -210,7 +216,7 @@
         39,
         5
       ],
-      "text": "Frente al jardín, tres arcos dan entrada a El Foro. El antiguo Palacio Jai Alai pasó de albergar partidos de frontón a recibir conciertos.",
+      "text": "Los tres arcos dan al jardín. El antiguo frontón del Jai Alai hoy recibe conciertos.",
       "status": "Fachada y altura ilustrativas",
       "notes": "El Foro on w475597256, west-facing elevation across the garden from n9546320105. No verified height. The 17.6 m envelope, openings, simplified monument and finishes are illustrative.",
       "evidence": "El Sistema de Información Cultural y OpenStreetMap sitúan el recinto en Revolución 1500. El cuerpo de 17.6 m es una aproximación visual, sin medición de altura. El monumento se representa de forma esquemática."

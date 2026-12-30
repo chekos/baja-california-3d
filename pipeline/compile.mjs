@@ -73,7 +73,7 @@ async function models(area, out) {
     s, ...(s.past?[{...s,...s.past, historical:true}]:[]),
     ...(s.stations??[]).filter(v=>v.model).map(v=>({
       ...v,id:v.model,name:v.label,credit:s.credit,sources:s.sources,companionOf:s.id,
-      replace:v.footprint?[v.footprint]:[]
+      replace:v.sides??(v.footprint?[v.footprint]:[])
     }))
   ])
   if (!selected.length) return []

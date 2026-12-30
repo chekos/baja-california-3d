@@ -83,7 +83,7 @@ function geometryBytes(scene) {
   return Array.from(arrays).reduce((sum,a)=>sum+a.byteLength,0)
 }
 
-export function createWorld({canvas,area,map,land,load,report,select,inspect,location}) {
+export function createWorld({canvas,area,map,land,load,report,select,inspect,location,station=()=>0}) {
   const mobile=matchMedia('(max-width: 760px)').matches
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.35,28000)
@@ -113,14 +113,19 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   controls.panSpeed=.79
   controls.enableDamping=false
   const loader=new GLTFLoader()
-  const sites=land.anchors.map(({x,y,z,stop},i)=>{
+  function siteAt({x,y,z,stop},i,slot=0) {
     const node=new T.Group()
     node.name=stop.id
     node.position.set(x,y+.045,z)
     node.userData.stop=i
+    node.userData.slot=slot
     scene.add(node)
-    return {x,y,z,stop,node,lods:[],index:i}
-  })
+    return {x,y,z,stop,node,lods:[],index:i,slot}
+  }
+  // Independently anchored companions share one item in the city tour.
+  const sites=land.anchors.map((a,i)=>[siteAt(a,i),...(a.views??[]).map((v,j)=>siteAt(v,i,j+1))])
+  const allSites=sites.flat()
+  const here=i=>sites[i][station()]??sites[i][0]
   const textures=[]
   const textureSide=mobile?1536:2048
   function surface(data) {
@@ -187,7 +192,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const haze=map.sector?Math.min(.000023,.28/range):.000027
     scene.fog.density=haze+.00082/(1+(range/430)**1.35)
     const visible=Math.max(1500,range*2.2)
-    streetTrees.value=mode==='calle'
+    streetTrees.value=mode==='calle'||(sites[focus].length>1&&range<30)
     greenery.visible=range<1250
     for(const cluster of greenery.children) {
       const {x,z}=cluster.userData
@@ -203,7 +208,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   }
   let lastShadowMetre=0
   function setSun() {
-    const a=sites[focus]
+    const a=here(focus)
     textureAt(a,colored)
     const span=mode==='general'?map.reach:Math.max(52,a.stop.camera[1]*.61)
     if(map.sector) {
@@ -213,6 +218,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       sun.shadow.radius=1.23
     }
     sun.target.position.copy(mode==='paseo'?controls.target:a.node.position)
+    // Keep light direction constant along La Revu so both sides read as one street.
     sun.position.copy(sun.target.position).add(new T.Vector3(-.7,1.07,1.17).multiplyScalar(span*1.8))
     Object.assign(sun.shadow.camera,{near:1,far:span*5,left:-span,right:span,top:span,bottom:-span})
     sun.shadow.camera.updateProjectionMatrix()
@@ -250,9 +256,9 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     return site.lods[slot]
   }
   function setLevels() {
-    for(const site of sites) {
+    for(const site of allSites) {
       const detailed=site.node.getObjectByName('lod1'), low=site.node.getObjectByName('lod0')
-      const past=site.node.getObjectByName('lod2'), selected=focus===site.index&&mode!=='general'
+      const past=site.node.getObjectByName('lod2'), selected=here(focus)===site&&mode!=='general'
       if(past)past.visible=selected&&mode==='historia'
       const historic=selected&&mode==='historia'
       if(detailed) detailed.visible=selected&&!historic
@@ -262,14 +268,15 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     change()
   }
   function sample(index,view) {
-    const {node,stop:current}=sites[index]
+    const {node,stop:current}=here(index)
     const stop=view==='historia'?current.past:current, street=view==='calle'&&stop.ground
     const [bearing,distance,pitch]=street||stop.camera
     const f=street?stop.groundFocus:stop.focus
     const target=node.position.clone().add(new T.Vector3(...(f??[0,6,0])))
     // A narrow pedestrian corridor cannot safely move the eye sideways on small screens.
     const fit=street?(stop.fixedEye?1:clamp(.96/camera.aspect,1,1.145)):clamp(.99/camera.aspect,.98,1.67)
-    const d=distance*fit
+    const overlaid=canvas.clientHeight<425&&stop.stations
+    const d=distance*fit*(overlaid?1.26:1)
     const delta=rad(bearing)
     const eye=street?node.position.clone().add(new T.Vector3(Math.sin(delta)*d,pitch,-Math.cos(delta)*d)):
       target.clone().add(new T.Vector3(Math.sin(delta)*Math.cos(rad(pitch)),Math.sin(rad(pitch)),-Math.cos(delta)*Math.cos(rad(pitch))).multiplyScalar(d))
@@ -289,17 +296,18 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   }
   function navigate(index,view,now=false) {
     focus=index;mode=view;fixed=true
-    camera.fov=view==='calle'?(camera.aspect<1?54:46):(camera.aspect<1?50:43)
+    const close=here(index).stop.id==='revu-caesars'
+    camera.fov=view==='calle'?(close?clamp(53/Math.min(1,camera.aspect),50,75):camera.aspect<1?54:46):(camera.aspect<1?50:43)
     stopFlight()
     setLevels()
-    const site=sites[index], {target,eye}=sample(index,view)
+    const site=here(index), {target,eye}=sample(index,view)
     const origin=controls.target.clone(),start=camera.position.clone(),jump=origin.distanceTo(target)
     const direct=now||!ready||reduced.matches
     const duration=direct?0:jump>450?1150:650
     const began=performance.now()
     if(view!=='general') {
       report('detail',false,index)
-      detail(site,1,view==='historia').then(()=>{if(index===focus&&mode===view)report('detail',true,index)})
+      detail(site,1,view==='historia').then(()=>{if(index===focus&&site===here(focus)&&mode===view)report('detail',true,index)})
         .catch(e=>report('warning',e.message,index))
     }
     function step(time) {
@@ -320,7 +328,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     stopFlight()
     const entering=mode!=='paseo'
     if(entering) {
-      focus=sites.findIndex(s=>s.stop.id==='malecon')
+      focus=sites.findIndex(([s])=>s.stop.id==='malecon')
       mode='paseo'
       setLevels()
     }
@@ -341,7 +349,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     colored=v
     for(const tile of city.children) tile.userData.setColor(v)
     floor.material.map=surface(v)
-    textureAt(sites[focus],v)
+    textureAt(here(focus),v)
     change()
   }
   function rotate(a) {
@@ -372,17 +380,17 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const rect=canvas.getBoundingClientRect()
     pointer.set((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2)
     ray.setFromCamera(pointer,camera)
-    const hits=ray.intersectObjects([...sites.map(s=>s.node),city,floor])
+    const hits=ray.intersectObjects([...allSites.map(s=>s.node),city,floor])
     for(const hit of hits) {
       if(!hit.object.visible)continue
       let obj=hit.object,site=null,hidden=false
       while(obj) {
         if(!obj.visible)hidden=true
-        if(obj.userData.stop!==undefined)site=obj.userData.stop
+        if(obj.userData.stop!==undefined)site=obj.userData
         obj=obj.parent
       }
       if(hidden)continue
-      if(site!==null) {select(site);return}
+      if(site!==null) {select(site.stop,site.slot);return}
       const row=hit.object.userData.lookup?.(hit.faceIndex)
       const {x,z}=hit.point
       if(row)inspect(row,x,z)
@@ -412,8 +420,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   const pi=Math.PI
   async function start(index,view,shade) {
     focus=index;mode=view;colored=shade
-    textureAt(sites[index],shade)
-    await Promise.all(sites.map(s=>detail(s,0)))
+    textureAt(here(index),shade)
+    await Promise.all(allSites.map(s=>detail(s,0)))
     observe.observe(canvas)
     resize()
     if(canvas.hidden) navigate(index,view,true)
@@ -430,6 +438,6 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       triangles:renderer.info.render.triangles,textureCount:renderer.info.memory.textures,
       sceneObjects:renderer.info.memory.geometries,materialPrograms:renderer.info.programs.length,
       backingCanvas:[canvas.width,canvas.height],clip:mode,classified:colored,
-      detail:sites[focus].node.getObjectByName(mode==='historia'?'lod2':'lod1')?.visible??false,
-      historic:sites[focus].node.getObjectByName('lod2')?.visible??false})}
+      detail:here(focus).node.getObjectByName(mode==='historia'?'lod2':'lod1')?.visible??false,
+      historic:here(focus).node.getObjectByName('lod2')?.visible??false})}
 }

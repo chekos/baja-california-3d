@@ -47,7 +47,7 @@ test('the atlas adds a dated alternative, keeping the native five unchanged',()=
 test('removed OSM buildings are represented exactly once and the fountain stays open',()=>{
   const shapes=centre.map.shapes
   const ids=new Set(shapes.map(([id])=>id))
-  assert.equal(ids.size,30)
+  assert.equal(ids.size,32)
   assert.equal(ids.size,shapes.length)
   assert.ok(!centre.map.buildings.some(([id])=>ids.has(id)))
   const [mall,market]=centre.area.stops.slice(5)
@@ -193,7 +193,7 @@ test('La Revu matches the original street layer, the two replaced footprints and
   assert.equal(stop.stations.length,5)
   assert.equal(area.stops.length,9)
   assert.equal(centre.stats.companionModels,3)
-  assert.equal(centre.stats.footprints,29960)
+  assert.equal(centre.stats.footprints,29958)
   for(const view of stop.stations) {
     assert.ok(land.to(view.at).every(value=>Math.abs(value)<area.reach))
     if(view.footprint) {

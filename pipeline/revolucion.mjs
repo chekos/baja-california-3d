@@ -63,12 +63,12 @@ export function corridor(area, features, stop) {
     view.metres=closest(xy(view.at))
     assert.ok(view.metres>previous&&view.metres<=metres)
     previous=view.metres
-    if(view.footprint) {
-      const row=features.buildings.find(([id])=>id===view.footprint)
-      assert.ok(row&&stop.replace.includes(view.footprint))
-      const ring=control(view.footprint).geometry.coordinates[0].flatMap(half)
+    for(const footprint of view.sides??(view.footprint?[view.footprint]:[])) {
+      const row=features.buildings.find(([id])=>id===footprint)
+      assert.ok(row&&stop.replace.includes(footprint))
+      const ring=control(footprint).geometry.coordinates[0].flatMap(half)
       assert.deepEqual(ring,row[2])
-      features.shapes.push([view.footprint,control(view.footprint).properties,ring])
+      features.shapes.push([footprint,control(footprint).properties,ring])
     }
   }
   assert.equal(metres,925)

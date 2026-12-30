@@ -2,10 +2,11 @@ import { clamp,mapArtwork,contains } from './map.mjs'
 import { intersects, placePins, placeNames, streetLines, streetNames } from './labels.mjs'
 
 import { paseo } from './paseo.mjs'
+import { avenuePlan } from './revu.mjs'
 
 // North-up overview and a usable tour on computers without WebGL 2.
-export function makeFlat({canvas,map,land,select,location,inspect}) {
-  let dots=[],lines,marker
+export function makeFlat({canvas,map,land,select,location,inspect,station,chooseSite}) {
+  let dots=[],lines,marker,sites=[],fit=false
   const walk=map.walk?paseo(map.walk,land.height):null
   const layers=[],ctx=canvas.getContext('2d',{willReadFrequently:true})
   let origin=[0,0],zoomLevel=1,focus=0,shade=false,extent=map.reach,span=0,w=0,h=0
@@ -22,6 +23,14 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     const ratio=Math.min(2,devicePixelRatio)
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)) {
       canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+    }
+    const avenue=land.anchors[focus].stop.stations
+    const margin=h<480||w<761?[76,94]:[98,100]
+    if(fit&&avenue) {
+      const a=map.revu.path[0],b=map.revu.path.at(-1)
+      const ratio=Math.max(95,h-margin[0]-margin[1])/(a[1]-b[1])
+      zoomLevel=ratio*extent*2/(Math.min(w,h)*.93)
+      origin=[(a[0]+b[0])/2,-(a[1]+b[1])/2+(margin[1]-margin[0])/(2*ratio)]
     }
     span=Math.min(w,h)*.93*zoomLevel/(extent*2)
     ctx.setTransform(ratio,0,0,ratio,0,0)
@@ -100,7 +109,10 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
       const {left,top,right,bottom,width}=document.getElementById(id).getBoundingClientRect()
       if(width)avoid.push([left-originBox.x-4,top-originBox.y-4,right-originBox.x+4,bottom-originBox.y+4])
     }
-    dots=placePins(exact,w,h,avoid)
+    const nested=avenue&&(fit||zoomLevel>=1.8)
+    sites=nested?avenuePlan(ctx,map.revu,[land.anchors[focus],...land.anchors[focus].views]
+      .map((a,i)=>({...a,label:avenue[i].label})),station(),at,w,h,avoid):[]
+    dots=nested?[]:placePins(exact,w,h,avoid)
     for(const [i,[x,y]] of dots.entries()) {
       const [u,v]=exact[i]
       if(u===x&&v===y)continue
@@ -108,7 +120,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
       ctx.lineWidth=1;ctx.strokeStyle='#183d38';ctx.stroke()
       ctx.fillStyle='#183d38';ctx.beginPath();ctx.arc(u,v,3.1,0,2*Math.PI);ctx.fill()
     }
-    for(let i of [...land.anchors.keys()].filter(i=>i!==focus).concat([focus])) {
+    for(let i of (nested?[]:[...land.anchors.keys()].filter(i=>i!==focus).concat([focus]))) {
       const anchor=land.anchors[i]
       const [px,py]=dots[i],picked=i===focus
       ctx.lineWidth=2
@@ -146,9 +158,10 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     location(land.from(...origin),0,1/span)
   }
   function move(x,z) {
+    fit=false
     origin=[clamp(x,-extent,extent),clamp(z,-extent,extent)];render()
   }
-  function zoom(r) {zoomLevel=clamp(zoomLevel/r,.9,18);render()}
+  function zoom(r) {fit=false;zoomLevel=clamp(zoomLevel/r,.9,18);render()}
   let press
   canvas.addEventListener('pointerdown',event=>{
     press={x:event.clientX,y:event.clientY,start:origin}
@@ -163,19 +176,27 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     press=null
     if(!click)return
     const rect=canvas.getBoundingClientRect()
-    const [x,z]=from(e.clientX-rect.left,e.clientY-rect.top)
+    const u=e.clientX-rect.left,v=e.clientY-rect.top
+    const [x,z]=from(u,v)
+    const field=sites.find(p=>u>=p.left&&u<=p.left+p.width&&v>=p.top&&v<=p.top+p.height)
+    const dot=field??sites.map(p=>({...p,d:Math.hypot(p.x-u,p.y-v)})).sort((a,b)=>a.d-b.d)[0]
+    if(field||dot?.d<17)return chooseSite(dot.i)
     const closest=dots.map(([a,b],i)=>[Math.hypot(a-e.clientX+rect.left,b-e.clientY+rect.top),i]).sort((a,b)=>a[0]-b[0])[0]
-    if(closest[0]<22)select(closest[1])
+    if(closest&&closest[0]<22)select(closest[1])
     else {
       const model=map.shapes?.findLast(row=>contains(row[2],x,z))
       const picked=model?land.anchors.findIndex(({stop})=>stop.osm===model[0]||stop.replace?.includes(model[0])):-1
-      if(picked>=0)select(picked)
+      if(picked>=0) {
+        const child=land.anchors[picked].stop.stations?.findIndex(v=>v.footprint===model[0]||v.sides?.includes(model[0]))
+        if(picked===focus&&child>=0)chooseSite(child)
+        else select(picked,Math.max(0,child??0))
+      }
       else inspect(map.buildings.findLast(row=>contains(row[4],x,z)),x,z)
     }
   })
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0018))},{passive:false})
   new ResizeObserver(render).observe(canvas)
-  return {draw:render,resize:render,zoom,artwork,targets:()=>dots.map(p=>p.slice()),pan:(x,z)=>move(origin[0]+x*w*.15/span,origin[1]+z*h*.15/span),
+  return {draw:render,resize:render,zoom,artwork,targets:()=>sites.length?sites.map(t=>[t.left+t.width/2,t.top+t.height/2]):dots.map(p=>p.slice()),pan:(x,z)=>move(origin[0]+x*w*.15/span,origin[1]+z*h*.15/span),
     stroll(m) {
       focus=1
       const {eye}=walk.position(m)
@@ -185,6 +206,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
       render()
     },
     navigate(i,view) {
+      fit=Boolean(land.anchors[i].stop.stations)
       marker=null
       focus=i
       if(view==='mapa'||view==='general'){origin=[0,0];zoomLevel=1}

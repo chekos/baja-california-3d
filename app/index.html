@@ -67,6 +67,17 @@
         <button class="textbutton" id="sources">Fuentes <svg class="icon"><use href="#i-external"/></svg></button>
       </div>
       <h1 id="title" aria-live="polite">Baja California</h1>
+      <div id="avenue" role="group" aria-label="Explora La Revu" hidden>
+        <div class="station-nav">
+          <button id="prev-site" type="button" aria-label="Punto anterior de La Revu"><svg class="icon reverse"><use href="#i-next"/></svg></button>
+          <div class="select">
+            <select id="site" aria-label="Punto de la avenida" aria-describedby="distance"></select>
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+          </div>
+          <button id="next-site" type="button" aria-label="Punto siguiente de La Revu"><svg class="icon"><use href="#i-next"/></svg></button>
+        </div>
+        <div id="distance" aria-live="polite"></div>
+      </div>
       <p id="story"></p>
       <div class="meta" id="measure"></div>
       <button type="button" id="era" hidden class="eta" aria-pressed="false">Ver El Toreo histórico</button>

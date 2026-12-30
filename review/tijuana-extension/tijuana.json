@@ -90,7 +90,7 @@
       {
         "file": "tijuana-extension.mjs",
         "bytes": 5006,
-        "sha256": "3b1c3d4443d781761136f3fae5cd1cc8832035fff87978978b60fcfabfe8aa0c",
+        "sha256": "af386275d96a0bb569b8f9401fda3c857524ca47bad46deaa46952364fccba03",
         "source": "pipeline/tijuana-extension.mjs"
       },
       {
@@ -143,38 +143,38 @@
       },
       {
         "file": "revolucion.mjs",
-        "bytes": 10346,
-        "sha256": "c5a86fd7a3eb3e65dc5ecc45105d919190a76b78ffe3eb332e3079d1ae4c0b5a",
+        "bytes": 11304,
+        "sha256": "91bb1986c3fd9de14dce8ec045cfa3dd6932145a8c8f57f058732e56b57fbfda",
         "source": "models/revolucion.mjs"
       },
       {
         "file": "revolucion.py",
-        "bytes": 4107,
-        "sha256": "1dd1e7e1dfd38efad9fd01fd0b74afdb723b898dbd00e7af72bb28a7492ffd98",
+        "bytes": 4129,
+        "sha256": "d0fd0c599bb3e2221d42671d86114be23ae0444c3b2d882535658ee531306102",
         "source": "pipeline/revolucion.py"
       },
       {
         "file": "revolucion.mjs",
-        "bytes": 3321,
-        "sha256": "c171c3622e972bc754317b99227685f2ef7b9eed4c1559c72d16c177a974d1d4",
+        "bytes": 3350,
+        "sha256": "aa20211d6276cdf4781e23783f51a8a07fc9f599021081eb214aeb09d50d5478",
         "source": "pipeline/revolucion.mjs"
       },
       {
         "file": "revolucion.geojson",
-        "bytes": 8124,
-        "sha256": "5881fe307a9ade45a878ba77f6c6f0338b08c8c8afd4726367013685f5c293b2",
+        "bytes": 8719,
+        "sha256": "fc9dc8f8071ffc9c1a1e33195a8dc01a108856c6b7ebc38a3c4dd87ea0f9e803",
         "source": "sources/tijuana/revolucion.geojson"
       },
       {
         "file": "revolucion.md",
-        "bytes": 4711,
-        "sha256": "6ba936c808290ac5a9b79eebee781987d1218bf0a7d013f00cc39cff8d6b4746",
+        "bytes": 5168,
+        "sha256": "595f8be8ceaf92f37c2d0ed56b405d5aa6a0a9a8167632c2040fad6d57cc953f",
         "source": "sources/tijuana/revolucion.md"
       },
       {
         "file": "avenida-revolucion.json",
-        "bytes": 7150,
-        "sha256": "504064de4f42875085dae234ff18ddc8b63cec5ed3e7331984002827e44bec13",
+        "bytes": 7201,
+        "sha256": "3d2b43c6c9bb125509b67c5e3392b7f8e60420b166981c02866a37c2a79215dc",
         "source": "extensions/tijuana/avenida-revolucion.json"
       }
     ],
@@ -189,7 +189,7 @@
     "sha256": "7d06437a1782d9b04270bc77f6024549b56df7f5ff16d5ddc69f233b261302de"
   },
   "stats": {
-    "footprints": 29960,
+    "footprints": 29958,
     "roads": 8798,
     "mappedTrees": 2938,
     "heights": {
@@ -197,7 +197,7 @@
       "levels": 175,
       "municipal": 27933,
       "ml": 0,
-      "unknown": 1340
+      "unknown": 1338
     },
     "measuredBaseHeights": 0,
     "models": 9,
@@ -212,12 +212,12 @@
   },
   "map": {
     "file": "map.bin",
-    "bytes": 1709316,
-    "sha256": "d5f507308fcf1eb3cfcb6984387ea794b1e15a15ecd162fbc5526cd356054fd5"
+    "bytes": 1709341,
+    "sha256": "9bed1ba65d44454083a03a622a1d9db73e1ac5c91fcc5e14b8b6f9d3ccb00889"
   },
-  "baseAndLOD0Bytes": 2961384,
-  "webBaseBytes": 1955321,
-  "webFirstStopBytes": 2186387,
+  "baseAndLOD0Bytes": 2967581,
+  "webBaseBytes": 1956671,
+  "webFirstStopBytes": 2187737,
   "assets": [
     {
       "version": 1,
@@ -1202,7 +1202,7 @@
       "source": "models/revolucion.mjs",
       "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
       "checked": "2026-12-30",
-      "notes": "La Revu. Arco Monumental at OSM n4414025210. Secondary sources report a height of 60 m and length of 33.5 m. The span, profile, bracing, lettering, display and street furniture are illustrative. Hotel and theatre footprints are represented by separate companion models. No surveyed height asserted.",
+      "notes": "La Revu. Arco Monumental at OSM n4414025210. Secondary sources report a height of 60 m and length of 33.5 m. The span, profile, bracing, lettering, display and street furniture are illustrative. Portal surroundings, hotel and theatre footprints are represented by separate companion models. No surveyed height asserted.",
       "references": [
         "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
         "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
@@ -1222,17 +1222,19 @@
       "osm": [
         "n4414025210",
         "w707049891",
-        "w475597256"
+        "w475597256",
+        "w707049853",
+        "w971768373"
       ],
       "levels": [
         {
           "file": "lod0.glb",
           "bytes": 33876,
-          "sha256": "811fa994eedbe784dbc71da02830523223c672c99528e842a941b69757c8fd13",
+          "sha256": "de1e0892c8efa7760e2135302342dc40fb09d477541f49f70357c8bbba5c3c78",
           "web": {
             "file": "lod0.glb.bin",
-            "bytes": 11686,
-            "sha256": "84f276c6e053be270b6ab8e4013839d0e95b762eb27a9c1c2bb8e18705046957"
+            "bytes": 11684,
+            "sha256": "7e8620a34c3db422832f377afc688f8c2bd6dc65bbf5e816318e70540de2de28"
           },
           "triangles": 820,
           "boundsM": [
@@ -1253,11 +1255,11 @@
         {
           "file": "lod1.glb",
           "bytes": 342576,
-          "sha256": "03045a6cf091ade668da25b5c07adc30afb82f92173202a1fd9e64619c2259e8",
+          "sha256": "a900cf483ca48bea094f117878ef2e11691a60e6cef665c1d2881f2e4c0067b4",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 138061,
-            "sha256": "f850fa1cafde0ec821b017d685cf9b79cef7be3eb93aac40431284c39d7aed1c"
+            "bytes": 138062,
+            "sha256": "72975b72d7b2c3651583394b8ed854940742ae8945477e2cc0a2d992e02bb19f"
           },
           "triangles": 11636,
           "boundsM": [
@@ -1299,19 +1301,22 @@
         "_PANEL"
       ],
       "panels": {
+        "5": "Cristal",
         "6": "Aplanado",
         "7": "Cantera",
         "8": "Marfil",
         "9": "Ocre",
         "10": "Umbral",
         "11": "Azulejo",
-        "12": "Teja"
+        "12": "Teja",
+        "13": "Bronce",
+        "15": "Cal"
       },
       "source": "models/revolucion.mjs",
       "companionOf": "avenida-revolucion",
       "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
       "checked": "2026-12-30",
-      "notes": "Threshold proxy at vertex 5 of OSM footway w545606516, ≈13 m west of the junction. Doorway size, form and colours are illustrative. No survey of the interiors.",
+      "notes": "Threshold proxy at vertex 5 of OSM footway w545606516, ≈13 m west of the junction. Doorway size, form and colours are illustrative. No survey of the interiors. Adjacent OSM outlines w707049853 and w971768373 have unknown heights. Their schematic extrusions (5.4 and 5.8 m) frame the entrance. No invented tenants.",
       "references": [
         "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
         "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
@@ -1329,29 +1334,31 @@
         "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
       ],
       "osm": [
-        "w545606516"
+        "w545606516",
+        "w707049853",
+        "w971768373"
       ],
       "levels": [
         {
           "file": "lod0.glb",
-          "bytes": 5012,
-          "sha256": "66b2f052d1a1b01f449768262dbfa8f272f9cccd3d16c3ae651bf53a6484b1c1",
+          "bytes": 11184,
+          "sha256": "6bdbc9595b17d97fa042813c6054b103967eda7b1e71942a1f4e2cd07831ea3e",
           "web": {
             "file": "lod0.glb.bin",
-            "bytes": 1299,
-            "sha256": "7e5901bb19b0ea7204a1f23a8becd5cb9827d89304f174908271cb8c9493923d"
+            "bytes": 2626,
+            "sha256": "9faa57d0ac194d5c2848a3682514112ec18ab40e53f8556143788af16ce5a97e"
           },
-          "triangles": 48,
+          "triangles": 88,
           "boundsM": [
             [
-              -1.009,
+              -56.555,
               0,
-              -2.048
+              -21.752
             ],
             [
-              1.009,
-              5.12,
-              2.048
+              3.904,
+              5.8,
+              32.973
             ]
           ],
           "errors": 0,
@@ -1359,24 +1366,24 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 68592,
-          "sha256": "18e162b1462373d59063d830853c94613925191491ed8b06af6253cff5a3572e",
+          "bytes": 134216,
+          "sha256": "0e5d0072102afcd0e6968155de718e075e24a4e7276d2427e403526702672d18",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 14120,
-            "sha256": "ef2b91323472d6377d6cca779ac55a021729fd0d721865047731adf6c7cf71c1"
+            "bytes": 24382,
+            "sha256": "8a47274db82c2fef3577235a045b6073c12004ec23fb75e3ad74e73b31deb57d"
           },
-          "triangles": 1092,
+          "triangles": 2090,
           "boundsM": [
             [
-              -5.303,
+              -56.555,
               0,
-              -2.072
+              -21.775
             ],
             [
-              1.523,
-              5.12,
-              2.503
+              4.906,
+              5.8,
+              32.973
             ]
           ],
           "errors": 0,
@@ -1471,11 +1478,11 @@
         {
           "file": "lod1.glb",
           "bytes": 374128,
-          "sha256": "e6519e28c108197af9477c191e8f0d76bd283d67f8f9f0e40a49c1cc088f1bad",
+          "sha256": "30ecff18a5e1df78aa0377278d1f84d35228d36e7201ba647cab07ab34eaf688",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 69466,
-            "sha256": "50cbb94cb62c00064f619d5d1c54a23267eb830aa953e846c908cf61fcc80261"
+            "bytes": 69420,
+            "sha256": "5e15ff917c33bad6daf6c5668e63cea680c7dde44ff26fb0cccfde733a38ca9a"
           },
           "triangles": 5654,
           "boundsM": [
@@ -1486,7 +1493,7 @@
             ],
             [
               7.787,
-              9.415,
+              9.4,
               24.122
             ]
           ],

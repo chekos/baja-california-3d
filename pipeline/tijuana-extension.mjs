@@ -70,7 +70,7 @@ export function extend(area, features) {
     assert.equal(shapes.length,28)
     features.shapes=shapes
     corridor(area,features,extra.find(s=>s.stations))
-    assert.equal(shapes.length,30)
+    assert.equal(shapes.length,32)
     // Site boundaries are not building envelopes. A site cannot remove another stop's polygon.
     assert.equal(sites.size,extra.reduce((n,s)=>n+1+s.replace.length,0))
   } else {
