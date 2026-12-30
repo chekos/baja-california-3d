@@ -1,0 +1,24 @@
+reviewed_at 2026-12-30T10:00:45Z
+previous_gate_main 871bd65bae2a0cc0091efa1b5c84db54c338032d
+packet_reviewed_base 8922693fa82557b454f6c1d50f6b383d320a60e4
+current_main 75cc6b75b4a0ff63c84cad245f005bca37e231b4
+issue_1404 open comments 0
+issue_1411 open comments 0
+issue_1405 open comments 0
+issue_1406 open comments 0
+issue_1291 open comments 0
+live_index_entries 354
+baja candidates absent: mx/mexicali mx/tijuana mx/ensenada mx/playas-de-rosarito
+new live places since previous 349: de/frankfurt ir/mashhad ir/shiraz th/yala us/thousand-oaks
+matching_open_prs mexicali tijuana ensenada rosarito: 0
+submit-pr SKILL.md unchanged 123ba267eafe5db19c2d2c431d9e23747714ba17
+ready.mjs speed.mjs pull-request.mjs next.config.ts package-lock.json check.mjs unchanged
+AGENTS.md bda4ac35 -> fca87bcf
+AGENTS.md change: shared styles now take COUNTRY_ROOFS for the place country, unless the place has its own style.json
+BUILDING.md 42a599e9 -> da62ab34
+BUILDING.md changes: divided road makes one junction; a square whose model has its own benches and bins goes in furnished
+Mexicali place.json style is city, country mx, no style.json, so the new engine will paint Mexican roof and tank defaults on top of the unchanged 22 files
+Engine also added rooftops.ts and roof color changes since 871bd65b
+London comparator place.json and road-facts.json changed
+Packet stage-candidate.sh will refuse AGENTS.md and BUILDING.md until the review packet is refreshed
+Review finding: no new Baja city, no maintainer decline, submission skill unchanged, gate scripts unchanged. Candidate files stay the exact 22.

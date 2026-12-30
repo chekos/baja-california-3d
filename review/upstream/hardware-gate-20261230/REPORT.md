@@ -106,3 +106,7 @@ Not green. The official `npm run ready -- mx/mexicali` result remains **Not read
 3. Wikidata advisories and the 183 m Chinesca/cathedral spacing remain.
 4. Owner review of this hardware run is still needed.
 5. No upstream pull request was opened.
+
+## Second ready on current main
+
+A later fresh ready on `75cc6b75b4a0ff63c84cad245f005bca37e231b4` is in `ready2-75cc6b75/`. It also printed Not ready: longest freeze 538 ms. The first red result above is unchanged.

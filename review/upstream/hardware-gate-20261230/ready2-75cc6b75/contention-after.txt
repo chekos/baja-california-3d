@@ -1,0 +1,7 @@
+snapshot 2026-12-30T10:10:41Z
+ 2:10  up  1:08, 1 user, load averages: 6.59 8.89 7.92
+chrome tour tab still open on http://127.0.0.1:3517/mexicali?building=w194043382
+chrome gpu helper cpu after ready:
+  PID  %CPU %MEM ELAPSED
+27677  11.2  1.1   40:41
+27684   6.6  2.2   40:41

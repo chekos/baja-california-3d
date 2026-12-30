@@ -1,0 +1,11 @@
+stage_reviewed_script refused: Review and refresh the changed submission files first: AGENTS.md, BUILDING.md
+reviewed current main 75cc6b75b4a0ff63c84cad245f005bca37e231b4
+candidate applied with pipeline/candidate.py after that review
+archiveSha256 37df389dbaad533fd005839caa8b59d0ff9d8e89e8ae039a99adeb61d850d7b6
+candidateDiffSha256 efafb51ffbab2beb24c8f2546c491ce14efb186830a59e6d79415bb22e5e3424
+placeTree 62b53e2e6a59ddcf00272fd39074b9a7dc80b69f
+files 22
+candidate commit a01fe5f8a37e19541792999bf4cd9b81d4f97dfb
+base 75cc6b75b4a0ff63c84cad245f005bca37e231b4
+checkout /Users/lume/gate/oc-mexicali-75cc
+branch baja/mexicali
