@@ -43,4 +43,4 @@ Measured on Apple M5 Pro (Virtual), Darwin 25.6.0 arm64, chrome 159.0.8154.113, 
 - [ ] I opened every source and found the number there
 - [x] Nothing was copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
 
-Tijuana en Ruta returned HTTP 403. Three municipal or newspaper PDFs downloaded, but the landmark names were not readable in extracted text. See `SOURCE-RECEIPT.md`.
+Tijuana en Ruta returned HTTP 403. Three municipal or newspaper PDFs downloaded, but the landmark names were not readable in extracted text. The 2010 blog returned HTTP 429 once, then opened the 25 meter pool sentence on retry. See `SOURCE-RECEIPT.md`.

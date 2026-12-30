@@ -1,6 +1,6 @@
 # Playas de Rosarito source verification
 
-Checked 2026-12-30. Ready was not rerun. The green branch stays commit `cdb175728fe5eac90db2abf55c9cd3ba0993e1fc` on base `da9021439ff1e51452ea404875942df13c5e748f`, tree `68b1c6894962e3501d5422e27a3d168cd9ee4d2a`.
+Checked 2026-12-30, and the numerical pages were opened again the same day. Ready was not rerun. The hotel page still says “17-story Pacífico”, “eight-story” Coronado and “three-story Playas”. The 2010 blog says “alberca semiolímpica (de 25 metros)”. Places2Swim still says “25m, 6 lanes”. The green branch stays commit `cdb175728fe5eac90db2abf55c9cd3ba0993e1fc` on base `da9021439ff1e51452ea404875942df13c5e748f`, tree `68b1c6894962e3501d5422e27a3d168cd9ee4d2a`.
 
 ## Credits and models
 
@@ -17,7 +17,8 @@ Checked 2026-12-30. Ready was not rerun. The green branch stays commit `cdb17572
 - 2010 blog: Centro Acuático de Rosarito has a semi-Olympic pool of 25 meters.
 - Places2Swim: `25m, 6 lanes`.
 - Zeta headline: Hotel Rosarito will demolish 75% of its pier.
-- Microsoft footprint file SHA-256 matched `8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f`.
+- Microsoft footprint file SHA-256 matched `8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f`. The same file was downloaded again on 2026-12-30 and the hash matched again.
+- The 2010 blog first returned HTTP 429 on this recheck. A retry opened “alberca semiolímpica (de 25 metros)”.
 
 ## Sources that did not confirm
 

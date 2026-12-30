@@ -45,4 +45,4 @@ Measured on Apple M5 Pro (Virtual), Darwin 25.6.0 arm64, chrome 159.0.8154.113, 
 - [ ] I opened every source and found the number there
 - [x] Nothing was copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
 
-The INBA PDF, the Loguer page, and the Universidad de Sonora PDF did not open on 2026-12-30. See `SOURCE-RECEIPT.md`.
+The INBA PDF, the Loguer page, and the Universidad de Sonora PDF did not open on 2026-12-30. The DOF note says three flared arches, decreasing in size, and does not use the word “nested”. See `SOURCE-RECEIPT.md`.
