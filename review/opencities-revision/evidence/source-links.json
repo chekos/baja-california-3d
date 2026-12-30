@@ -1,0 +1,63 @@
+{
+  "tijuana": {
+    "head": "6d76e4732d159df442de710e84727b5d35ba7450",
+    "terms": {
+      "OpenStreetMap contributors": "ODbL-1.0",
+      "Mapzen Terrain Tiles via AWS": "Various open licenses",
+      "INEGI, Relieve continental, 2016": "Libre uso de la información"
+    },
+    "publicGeometry": "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/tijuana.json",
+    "exactPublicBytes": 9995,
+    "geometrySHA256": "31a7faf7d086ce531179539d91058bd8f62c3ce7ef63a3ddcbf2ecd643c1f562",
+    "heightOverrides": {
+      "w413771906": {
+        "value": 89.9,
+        "source": "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
+        "checked": "2026-12-30"
+      },
+      "w484667407": {
+        "value": 89.9,
+        "source": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+        "checked": "2026-12-30"
+      }
+    }
+  },
+  "mexicali": {
+    "head": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+    "terms": {
+      "OpenStreetMap contributors": "ODbL-1.0",
+      "Mapzen Terrain Tiles via AWS": "Various open licenses",
+      "INEGI, Relieve continental, 2016": "Libre uso de la información",
+      "Microsoft Global ML Building Footprints": "CDLA-Permissive-2.0"
+    },
+    "publicGeometry": "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/mexicali.json",
+    "exactPublicBytes": 3672,
+    "geometrySHA256": "84a9d01374dab9674c01b1023eff1e7b85b3f3751ca41dc3656869b8d38b2615",
+    "heightOverrides": {
+      "w373200189": {
+        "value": 7,
+        "source": "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/mexicali.json",
+        "checked": "2026-12-30"
+      }
+    }
+  },
+  "playas-de-rosarito": {
+    "head": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+    "terms": {
+      "OpenStreetMap contributors": "ODbL-1.0",
+      "Mapzen Terrain Tiles via AWS": "Various open licenses",
+      "INEGI, Relieve continental, 2016": "Libre uso de la información",
+      "Microsoft Global ML Building Footprints": "CDLA-Permissive-2.0",
+      "Baja California 3D": "MIT"
+    },
+    "publicGeometry": "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/playas-de-rosarito.json",
+    "exactPublicBytes": 10281,
+    "geometrySHA256": "d677e7366c05d793639984fc80c184bd919c5b2174a4f8b90d246a054854faf4",
+    "heightOverrides": {},
+    "marketCode": {
+      "source": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
+      "sha256": "0b19364b5eb5de94cb6257b734420c6604582a8b1fe63d7f6f1179daaac1b1cb",
+      "bytes": 22788
+    }
+  }
+}

@@ -99,14 +99,16 @@
         "otherFiles": 17
       },
       "after": {
-        "head": "d1047a4e61b6f24461955eab2fd3f877c5e7d6f4",
-        "placeTree": "b6eedee219f4035a168d5f5903eddabd35ade7b7",
-        "files": 18,
-        "raw": 1316758,
+        "head": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+        "placeTree": "f70c9d428b24bb9d99d046d197170075b66f5c42",
+        "files": 20,
+        "raw": 1431875,
         "mapBytes": 390791,
         "open": {
           "facts.json": 244,
           "place.json": 1357,
+          "preview-small.webp": 0,
+          "preview.jpg": 0,
           "scene.json": 382219,
           "trees.bin": 6971
         },

@@ -156,9 +156,9 @@
     "prior": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
     "branch": "atlas/revision-playas-de-rosarito-20261230-clean",
     "first": "713fa0da7d45a5c03df122cd9e01c77af7679612",
-    "head": "d1047a4e61b6f24461955eab2fd3f877c5e7d6f4",
-    "tree": "a8adb188c86be4ce64757f602162d8f9e4867c56",
-    "placeTree": "b6eedee219f4035a168d5f5903eddabd35ade7b7",
+    "head": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+    "tree": "1543c4413dfcb3be6b5e1f2282a614c3b47bf142",
+    "placeTree": "f70c9d428b24bb9d99d046d197170075b66f5c42",
     "rawBefore": {
       "plain": 11461,
       "shownInMetadata": 11477,
@@ -186,7 +186,7 @@
       "nativeEdits": 6,
       "sections": 6,
       "models": 1,
-      "fileBytes": 1316758
+      "fileBytes": 1431875
     },
     "geometry": {
       "first": {
