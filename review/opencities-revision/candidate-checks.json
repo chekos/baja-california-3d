@@ -1,0 +1,259 @@
+{
+  "tijuana": {
+    "pr": "https://github.com/william-wei-zhu/opencities/pull/1504",
+    "prior": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+    "branch": "atlas/revision-tijuana-20261230",
+    "first": "92d116361ccbf7a82f6b4a664dc7f672ca4fc297",
+    "head": "6d76e4732d159df442de710e84727b5d35ba7450",
+    "tree": "94a4497fb0a09e3b64a3a114f25205e5693fa3b3",
+    "placeTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba",
+    "rawBefore": {
+      "plain": 13275,
+      "shownInMetadata": 29870,
+      "models": 5,
+      "fileBytes": 2931643
+    },
+    "verifiedAfter": {
+      "plain": 29852,
+      "denseRetained": 29840,
+      "originalGaps": 16565,
+      "exposedModelOutlines": 12,
+      "groups": 19,
+      "counts": {
+        "mapped": 29871,
+        "drawn": 29871,
+        "recorded": 513,
+        "floors": 28069,
+        "guessed": 1289,
+        "sections": 22,
+        "bridges": 464,
+        "trees": 5497,
+        "mappedTrees": 2938
+      },
+      "plainSHA256": "c43f183a9f3f6fcbf249984a4ab119be7cd231ba1f200772e15647c88d0736ba",
+      "nativeEdits": 8,
+      "sections": 11,
+      "models": 0,
+      "fileBytes": 3895677
+    },
+    "geometry": {
+      "first": {
+        "roofIntersectionM2": 6386.5404,
+        "towerBasesM": [
+          0,
+          0
+        ],
+        "clear": false
+      },
+      "current": {
+        "roofIntersectionM2": 0.0,
+        "towerBasesM": [
+          20,
+          20
+        ],
+        "clear": true
+      },
+      "podiumGroundM": 29.7,
+      "campusGroundM": 13.5
+    },
+    "sports": {
+      "venue": "w415386530",
+      "field": "w224519515",
+      "group": 29871,
+      "strips": 4,
+      "pitchOverlapM2": 0,
+      "minimumGapM": 1.82
+    },
+    "buriedIDsBefore": 2,
+    "buriedIDsAfter": 4,
+    "street": {
+      "sha256": "d9f1137d68356ca005d62c80e6d365b3e2eac5360f9f5cd4116539becdcd301e",
+      "bytes": 106997,
+      "recordCount": 848,
+      "addresses": 363,
+      "hours": 125
+    },
+    "about": {
+      "sha256": "00a5338e5538cc17800b32f824d0d36dab7f232a845ec9a38de150095d4de18a",
+      "bytes": 5835,
+      "recordCount": 94,
+      "addresses": 82,
+      "hours": 21
+    }
+  },
+  "mexicali": {
+    "pr": "https://github.com/william-wei-zhu/opencities/pull/1484",
+    "prior": "60b61947887251ceec74986555dfc3a069960411",
+    "branch": "atlas/revision-mexicali-20261230",
+    "first": "3ade34fbbe3ce1243bc115e96c9d8e446d2470f4",
+    "head": "3ade34fbbe3ce1243bc115e96c9d8e446d2470f4",
+    "tree": "fe4bda22989af0c45ec8ce33dd178224d30b5eaf",
+    "placeTree": "98317d3910277e6df79329573099eaafcb8f7c70",
+    "rawBefore": {
+      "plain": 26310,
+      "shownInMetadata": 26324,
+      "models": 5,
+      "fileBytes": 3728239
+    },
+    "verifiedAfter": {
+      "plain": 26313,
+      "denseRetained": 26310,
+      "originalGaps": 0,
+      "exposedModelOutlines": 3,
+      "groups": 12,
+      "counts": {
+        "mapped": 751,
+        "drawn": 26325,
+        "recorded": 1,
+        "floors": 26,
+        "guessed": 26298,
+        "sections": 15,
+        "bridges": 247,
+        "trees": 7826,
+        "mappedTrees": 29
+      },
+      "plainSHA256": "090a41094f8dd53168b55b1b08c8e001061e3a567184d68ff8045b739e6f9411",
+      "nativeEdits": 4,
+      "sections": 6,
+      "models": 0,
+      "fileBytes": 2691310
+    },
+    "sports": {
+      "venue": "w194043382",
+      "field": "w610293952",
+      "group": 26325,
+      "strips": 4,
+      "pitchOverlapM2": 0,
+      "minimumGapM": 1.8
+    },
+    "geometry": {
+      "estimatedClearanceM": 6.5,
+      "openingAtCentre": true
+    },
+    "buriedIDsBefore": 6,
+    "buriedIDsAfter": 6,
+    "street": {
+      "sha256": "cbe4e1db19c1afcbc234005f272ae3c073d0f4d3687129a31c9fa77deca25bd2",
+      "bytes": 44484,
+      "recordCount": 394,
+      "addresses": 82,
+      "hours": 32
+    },
+    "about": {
+      "sha256": "11531d25d5140eeaf029abe08582590341668f27254f8478bce93b6008417026",
+      "bytes": 2549,
+      "recordCount": 42,
+      "addresses": 34,
+      "hours": 12
+    }
+  },
+  "playas-de-rosarito": {
+    "pr": "https://github.com/william-wei-zhu/opencities/pull/1494",
+    "prior": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+    "branch": "atlas/revision-playas-de-rosarito-20261230",
+    "first": "713fa0da7d45a5c03df122cd9e01c77af7679612",
+    "head": "01c8c7e61a49bac9f7d26f3ac78a880e5be3d15c",
+    "tree": "e3a29a390286ecc7e1a0df73d07519f4a3488a06",
+    "placeTree": "5f0fde9c6e19adf9b61fdeb12c25c8d26b53686c",
+    "rawBefore": {
+      "plain": 11461,
+      "shownInMetadata": 11477,
+      "models": 5,
+      "fileBytes": 2018181
+    },
+    "verifiedAfter": {
+      "plain": 11471,
+      "denseRetained": 11461,
+      "originalGaps": 0,
+      "exposedModelOutlines": 10,
+      "groups": 6,
+      "counts": {
+        "mapped": 1869,
+        "drawn": 11477,
+        "recorded": 3,
+        "floors": 380,
+        "guessed": 11094,
+        "sections": 6,
+        "bridges": 118,
+        "trees": 1353,
+        "mappedTrees": 0
+      },
+      "plainSHA256": "a27e356ab73a8d1d85ae5359585908ef941ab034b8e8831fdf83b98c392be013",
+      "nativeEdits": 6,
+      "sections": 6,
+      "models": 1,
+      "fileBytes": 1316757
+    },
+    "geometry": {
+      "first": {
+        "w892985276": {
+          "groundM": [
+            11.5,
+            11.5,
+            11.5
+          ],
+          "lowM": 0,
+          "highM": 18,
+          "widthM": 5,
+          "lengthM": 4.0,
+          "aligned": false
+        },
+        "w285604273": {
+          "groundM": [
+            8.5,
+            8.5,
+            8.5
+          ],
+          "lowM": 0,
+          "highM": 12,
+          "widthM": 4,
+          "lengthM": 41.3,
+          "aligned": false
+        }
+      },
+      "current": {
+        "w892985276": {
+          "groundM": [
+            11.5,
+            11.5,
+            11.5
+          ],
+          "lowM": 11.5,
+          "highM": 21.5,
+          "widthM": 10,
+          "lengthM": 59.6,
+          "aligned": true
+        },
+        "w285604273": {
+          "groundM": [
+            8.5,
+            8.5,
+            8.5
+          ],
+          "lowM": 8.5,
+          "highM": 12,
+          "widthM": 4,
+          "lengthM": 41.3,
+          "aligned": true
+        }
+      },
+      "unchangedMarketFiles": 3
+    },
+    "buriedIDsBefore": 0,
+    "buriedIDsAfter": 0,
+    "street": {
+      "sha256": "2bbca38df5a6db3601e1d880fb6d094df5f4e1b01ebaea16ced7558356577ad4",
+      "bytes": 19005,
+      "recordCount": 145,
+      "addresses": 72,
+      "hours": 33
+    },
+    "about": {
+      "sha256": "9bafa32d9eda96f7a7d8510dffe90c02bfac587c7bee2d4952a0afee1e19e341",
+      "bytes": 1261,
+      "recordCount": 25,
+      "addresses": 6,
+      "hours": 21
+    }
+  }
+}
