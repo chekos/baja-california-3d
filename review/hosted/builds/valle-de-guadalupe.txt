@@ -1,0 +1,76 @@
+acapulco.json
+aguascalientes-3d.json
+baja-valle-de-guadalupe.json
+bajo-mexico-sismos.json
+cdmx-art-week-2027.json
+cdmx-atlas.json
+cdmx-eagle.json
+chihuahua-3d.json
+cordoba-3d.json
+guadalajara-agua.json
+guanajuato-gto-the-game.json
+irapuato-3d.json
+monterrey-atlas-regio.json
+morelos.json
+oaxaca-3d.json
+pachuca-3d.json
+puebla-centro-3d.json
+queretaro-en-3d.json
+tampico-3d.json
+tlaxcala-centro-3d.json
+toluca-matla.json
+tren-maya-3d.json
+veracruz-3d.json
+veracruz-atlas-jarocho.json
+xalapa-3d.json
+25 proyectos válidos
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> tsc --noEmit && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 62 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  5.54 kB │ gzip:   1.95 kB
+dist/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2            24.53 kB
+dist/assets/monterrey-atlas-regio-cUM5RhLO.webp                 31.80 kB
+dist/assets/tampico-3d-DErX-8j_.webp                            48.57 kB
+dist/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2     50.93 kB
+dist/assets/source-serif-4-latin-wght-italic-B-rCj6ir.woff2     51.57 kB
+dist/assets/queretaro-en-3d-D3Lqq8g8.webp                       62.94 kB
+dist/assets/bajo-mexico-sismos-DJS_cyuW.webp                    64.39 kB
+dist/assets/tren-maya-3d-W69ZDwTR.webp                          90.44 kB
+dist/assets/cdmx-art-week-2027-Brmfot4x.webp                    94.58 kB
+dist/assets/toluca-matla-eFFTbxte.webp                          94.73 kB
+dist/assets/oaxaca-3d-CWgyTGrh.webp                            104.45 kB
+dist/assets/guanajuato-gto-the-game-BscCxXqw.webp              105.11 kB
+dist/assets/cdmx-eagle-CuoHwiT4.webp                           112.65 kB
+dist/assets/guadalajara-agua-BqlDLvfE.webp                     115.26 kB
+dist/assets/cdmx-atlas-dMYU5Zeh.webp                           116.41 kB
+dist/assets/puebla-centro-3d-DLFyJn-y.webp                     119.07 kB
+dist/assets/aguascalientes-3d-D6IER7jO.webp                    120.58 kB
+dist/assets/cordoba-3d-3WP-oukn.webp                           128.93 kB
+dist/assets/veracruz-3d-CHgidIE3.webp                          129.69 kB
+dist/assets/irapuato-3d-BLnnBy0z.webp                          130.85 kB
+dist/assets/veracruz-atlas-jarocho-BcaBArpH.webp               131.13 kB
+dist/assets/tlaxcala-centro-3d-CH4IIts6.webp                   134.48 kB
+dist/assets/pachuca-3d-CRizC3e5.webp                           136.92 kB
+dist/assets/morelos-1FgPOCIy.webp                              137.28 kB
+dist/assets/xalapa-3d-sET3fo01.webp                            138.93 kB
+dist/assets/chihuahua-3d-C1MGpUsi.webp                         174.75 kB
+dist/assets/index-CI1tgBp-.css                                   8.37 kB │ gzip:   2.83 kB
+dist/assets/map-B2k4QVOw.css                                    69.80 kB │ gzip:  10.10 kB
+dist/assets/index-CFPqtgVa.js                                   30.63 kB │ gzip:  10.08 kB
+dist/assets/i18n-oD-ySn55.js                                    30.69 kB │ gzip:   8.53 kB
+dist/assets/map-Ge_BuWwU.js                                  1,035.19 kB │ gzip: 275.64 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 343ms

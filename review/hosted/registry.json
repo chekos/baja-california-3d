@@ -1,0 +1,81 @@
+{
+  "checked": "2026-12-30T15:39:01.606313+00:00",
+  "target": "10317389e51ce548bdc5648c9814126e31ce130b",
+  "origin": "https://atlas.bns.studio",
+  "entries": {
+    "tijuana": {
+      "path": "cities/baja-tijuana.json",
+      "live_url": "https://atlas.bns.studio/?lugar=tijuana",
+      "bytes": 1063,
+      "sha256": "99a334682e2ce52e48ee0121b7b0b86fca9ed2e15b8f84b6c4fb1556d4bf70ef",
+      "gitBlob": "a5776d432587dcaebabcc1b80d38a45f315751b4",
+      "validator": "25 proyectos válidos",
+      "portal": "✓ built in 342ms",
+      "urlInBundle": true,
+      "changes": [
+        "cities/baja-tijuana.json"
+      ],
+      "coverAdded": false
+    },
+    "mexicali": {
+      "path": "cities/baja-mexicali.json",
+      "live_url": "https://atlas.bns.studio/?lugar=mexicali",
+      "bytes": 1301,
+      "sha256": "0617716a24b2221742799c44374f3afe6409676f060117df2b5e8568d85b4601",
+      "gitBlob": "6277b56d37079c579a29ca53623cad42959f5822",
+      "validator": "25 proyectos válidos",
+      "portal": "✓ built in 305ms",
+      "urlInBundle": true,
+      "changes": [
+        "cities/baja-mexicali.json"
+      ],
+      "coverAdded": false
+    },
+    "ensenada": {
+      "path": "cities/baja-ensenada.json",
+      "live_url": "https://atlas.bns.studio/?lugar=ensenada",
+      "bytes": 1288,
+      "sha256": "dd2b8d06dc00c747041e1ad4becddb9313eb6eeea8dd56d3370ddee8f73ae3ca",
+      "gitBlob": "2a826b479058d923d11d2c9dd4c18ff1df2eb16f",
+      "validator": "25 proyectos válidos",
+      "portal": "✓ built in 298ms",
+      "urlInBundle": true,
+      "changes": [
+        "cities/baja-ensenada.json"
+      ],
+      "coverAdded": false
+    },
+    "playas-de-rosarito": {
+      "path": "cities/baja-playas-de-rosarito.json",
+      "live_url": "https://atlas.bns.studio/?lugar=playas-de-rosarito",
+      "bytes": 1334,
+      "sha256": "d419657c9a35c5e0f4a9718e322cdbe4004c294bb08eec086b1addca1767feca",
+      "gitBlob": "453d7c85b053d4f95f2ec7fbb4d23bdd7803b818",
+      "validator": "25 proyectos válidos",
+      "portal": "✓ built in 307ms",
+      "urlInBundle": true,
+      "changes": [
+        "cities/baja-playas-de-rosarito.json"
+      ],
+      "coverAdded": false
+    },
+    "valle-de-guadalupe": {
+      "path": "cities/baja-valle-de-guadalupe.json",
+      "live_url": "https://atlas.bns.studio/?lugar=valle-de-guadalupe",
+      "bytes": 1397,
+      "sha256": "7f451e45345a660b21ba898a19f07ba7222f856cb4ab7371b041e08657ee102c",
+      "gitBlob": "5e799949e0947965fb006cb9ce3742e0c616c8ab",
+      "validator": "25 proyectos válidos",
+      "portal": "✓ built in 343ms",
+      "urlInBundle": true,
+      "changes": [
+        "cities/baja-valle-de-guadalupe.json"
+      ],
+      "coverAdded": false
+    }
+  },
+  "passed": true,
+  "starterDryRun": true,
+  "node": "v24.24.0",
+  "npm": "11.21.3"
+}

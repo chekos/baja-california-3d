@@ -1,0 +1,72 @@
+{
+  "checkedUtc": "2026-12-30T15:39:16Z",
+  "repository": "CoyStan/mexico-3d",
+  "submissionReceipt": "d299e01ca7a6192b6dcd195b7a98cebf40e3de85",
+  "files": [
+    {
+      "number": 32,
+      "base": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "head": "340d7308c822463e89cd21fc7fb6ec1058830097",
+      "file": "cities/baja-tijuana.json",
+      "change": "added",
+      "blob": "a5776d432587dcaebabcc1b80d38a45f315751b4",
+      "statusAtReview": "open",
+      "exact": true,
+      "url": "https://github.com/CoyStan/mexico-3d/pull/32",
+      "log": "builds/tijuana.txt",
+      "logSha256": "2c215584e0e71600de7072f34f4b25049acbaf53805dcba4597d256600152fd6"
+    },
+    {
+      "number": 33,
+      "base": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "head": "7d0718d86929958fedc23969d6b83d20c5746eb3",
+      "file": "cities/baja-mexicali.json",
+      "change": "added",
+      "blob": "6277b56d37079c579a29ca53623cad42959f5822",
+      "statusAtReview": "open",
+      "exact": true,
+      "url": "https://github.com/CoyStan/mexico-3d/pull/33",
+      "log": "builds/mexicali.txt",
+      "logSha256": "af4b886c586328e6e6c832cfab34aecb83e74c4ee5caddf9255592ea0ae2d94a"
+    },
+    {
+      "number": 34,
+      "base": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "head": "6c57d367e7bfb8174eb36cf8130cbf85ee0c2c2e",
+      "file": "cities/baja-ensenada.json",
+      "change": "added",
+      "blob": "2a826b479058d923d11d2c9dd4c18ff1df2eb16f",
+      "statusAtReview": "open",
+      "exact": true,
+      "url": "https://github.com/CoyStan/mexico-3d/pull/34",
+      "log": "builds/ensenada.txt",
+      "logSha256": "54f3dd107d45dadca2a04dad5552cde83d9520f1617af4757e71358fc559ee17"
+    },
+    {
+      "number": 35,
+      "base": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "head": "662d84efd7753b014625049c9b46a0781447d26d",
+      "file": "cities/baja-playas-de-rosarito.json",
+      "change": "added",
+      "blob": "453d7c85b053d4f95f2ec7fbb4d23bdd7803b818",
+      "statusAtReview": "open",
+      "exact": true,
+      "url": "https://github.com/CoyStan/mexico-3d/pull/35",
+      "log": "builds/playas-de-rosarito.txt",
+      "logSha256": "cfccc0845a2b5f6323835e960739f7571636c4bf3d7752bbf7685f7a35a9365e"
+    },
+    {
+      "number": 36,
+      "base": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "head": "13ebbea92ecead3a035a4319eef5b9af7b173762",
+      "file": "cities/baja-valle-de-guadalupe.json",
+      "change": "added",
+      "blob": "5e799949e0947965fb006cb9ce3742e0c616c8ab",
+      "statusAtReview": "open",
+      "exact": true,
+      "url": "https://github.com/CoyStan/mexico-3d/pull/36",
+      "log": "builds/valle-de-guadalupe.txt",
+      "logSha256": "d849209b458ba7004f50944440d2fc5bce923f25562c631cf06240806244b731"
+    }
+  ]
+}
