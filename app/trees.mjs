@@ -2,7 +2,7 @@ import { Color, CylinderGeometry, Group, IcosahedronGeometry, InstancedMesh, Mes
 
 // A conventional tree symbol at each natural=tree node. Only an explicit
 // genus/family or leaf-type tag earns the radial palm symbol.
-export function treeSymbols(map,land) {
+export function treeSymbols(map,land,street={value:false}) {
   const group=new Group(),points=map.trees??[]
   if(!points.length)return group
   const clusters=new Map()
@@ -15,12 +15,40 @@ export function treeSymbols(map,land) {
     const [i,j]=key.split('/').map(Number)
     const piece=new Group()
     piece.userData.x=(i+.5)*420;piece.userData.z=-(j+.5)*420
-    fill(piece,cluster,land)
+    fill(piece,cluster,land,street)
     group.add(piece)
   }
   return group
 }
-function fill(group,points,land) {
+// A nearby tree glyph can completely cover the object a visitor is viewing.
+// Fade just the symbols close to the optical axis in a street view. The OSM
+// coordinates, 2D glyphs, ordinary obliques and shadows remain unchanged.
+function foreground(material,street) {
+  material.customProgramCacheKey=()=> 'treeSightline'
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.streetView=street
+    shader.vertexShader='uniform bool streetView; varying float treeVisibility;\n'+
+      shader.vertexShader.replace('#include <project_vertex>',`
+        #include <project_vertex>
+        treeVisibility=1.;
+        if (streetView) {
+          vec3 p=(modelViewMatrix*instanceMatrix[3]).xyz;
+          float depth=max(0.,-p.z);
+          float edge=3.4+.055*depth;
+          treeVisibility=max(smoothstep(18.,25.,depth),smoothstep(edge,edge+2.2,length(p.xy)));
+        }
+      `)
+    shader.fragmentShader='varying float treeVisibility;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
+      #include <clipping_planes_fragment>
+      if (treeVisibility<1.) {
+        float d=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583))));
+        if(treeVisibility<=d)discard;
+      }
+    `)
+  }
+}
+
+function fill(group,points,land,street) {
   const trunks=new InstancedMesh(new CylinderGeometry(.145,.21,5.1,5),new MeshLambertMaterial({color:0x796252}),points.length)
   const palms=points.filter(x=>x[3]).length
   const crowns=new InstancedMesh(new IcosahedronGeometry(1,0),new MeshLambertMaterial({color:0xffffff}),points.length-palms+palms*7)
@@ -48,6 +76,7 @@ function fill(group,points,land) {
     }
   }
   for(const mesh of [trunks,crowns]) {
+    foreground(mesh.material,street)
     mesh.castShadow=mesh.receiveShadow=true
     group.add(mesh)
   }

@@ -163,7 +163,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       diffuseColor*=mix(texture2D(map,vMapUv),texture2D(uNearMap,insetUv+.5),mixLevel);
     `)
   }
-  const greenery=treeSymbols(map,land)
+  const streetTrees={value:false}
+  const greenery=treeSymbols(map,land,streetTrees)
   scene.add(greenery)
   scene.add(floor)
   const route=map.walk?paseo(map.walk,land.height):null
@@ -186,6 +187,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const haze=map.sector?Math.min(.000023,.28/range):.000027
     scene.fog.density=haze+.00082/(1+(range/430)**1.35)
     const visible=Math.max(1500,range*2.2)
+    streetTrees.value=mode==='calle'
     greenery.visible=range<1250
     for(const cluster of greenery.children) {
       const {x,z}=cluster.userData
