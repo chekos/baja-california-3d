@@ -1,0 +1,60 @@
+time 2026-12-30T11:27:23Z
+main da9021439ff1e51452ea404875942df13c5e748f
+head 9d880bce4b0ef07ee2d36202572126f27857da58
+tree 1c485983053bc065fe501be1a0c45de85d18e791
+status 0
+ 3:27  up 57 mins, 1 user, load averages: 2.02 1.65 1.77
+--- chrome windows ---
+
+--- sim ---
+== Devices ==
+-- iOS 27.2 --
+--- port ---
+COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    69065 lume   17u  IPv4 0x38b6106dbfbbeeda      0t0  TCP 127.0.0.1:3517 (LISTEN)
+--- next log ---
+export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/next dev -H 127.0.0.1 -p
+3517
+lume@Grok-Build site % export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/ne
+xt dev -H 127.0.0.1 -p 3517
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3517
+- Network:       http://127.0.0.1:3517
+✓ Ready in 142ms
+✓ Running next.config.ts took 1139ms
+
+ GET / 200 in 208ms (next.js: 65ms, application-code: 143ms)
+
+
+
+
+
+
+
+
+
+
+
+
+
+--- top cpu ---
+  PID  %CPU %MEM COMM
+  189   5.1  0.2 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  209   2.4  0.2 /usr/libexec/trustd
+    1   1.6  0.2 /sbin/launchd
+  128   1.0  0.1 /System/Library/CoreServices/launchservicesd
+  530   0.8  0.2 /usr/libexec/trustd
+  535   0.7  0.2 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  188   0.6  0.5 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1040   0.6  3.0 /Users/lume/exec-daemon/node
+   86   0.4  0.3 /usr/libexec/logd
+  192   0.4  0.3 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+  197   0.4  0.2 /usr/libexec/runningboardd
+  126   0.4  0.2 /usr/libexec/opendirectoryd
+  151   0.3  0.0 /usr/sbin/notifyd
+  281   0.3  0.1 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper
+--- blobs ---
+5bd6ec0ec5ca3b285b40f7a88822634b1923cf59
+d9d95464e0f5fce232ac74879bd5b0a513118d10
+94d3b84c2cb449af752b6f2417270bc297c53d60
+27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4

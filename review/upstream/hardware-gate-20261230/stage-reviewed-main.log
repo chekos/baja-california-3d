@@ -1,0 +1,12 @@
+Restage on current main was inspected, not used as the gate path.
+
+Shared clone already had refs/heads/baja/mexicali at the first candidate commit.
+BUILDING.md blob on 871bd65bae2a0cc0091efa1b5c84db54c338032d is 5f4b2a08eb91652b67ae48cd2fc129b2c186ce20.
+Packet expects 42a599e946091fce21cf06ae5441012cf5f8773e.
+pipeline/stage-candidate.sh refuses a changed unchangedBlobs entry.
+
+The earlier saved line STAGE_REVIEWED_EXIT:0 came from a pipe to tee and is not a successful restage.
+
+Gate recovery used stock ready.mjs: git pull --no-rebase of current main into baja/mexicali.
+Merge commit bcf38569f53687f45dd6dd0618a830ed99a03965.
+Place tree remained 62b53e2e6a59ddcf00272fd39074b9a7dc80b69f.

@@ -1,0 +1,5 @@
+live index https://opencities.dev/places/index.json
+checked 2026-12-30T09:20:35Z
+entries 349
+mx/mexicali absent
+new places since reviewed packet: np/bhaktapur np/dolakha

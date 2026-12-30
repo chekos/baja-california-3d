@@ -1,0 +1,7 @@
+original HEAD 82c0cbd0e647edb58180190d6f2fad3b50fe49f1 tree 62b53e2e6a59ddcf00272fd39074b9a7dc80b69f
+small HEAD 6bbcb8c271be2c8035f2613dc5d442495a3b44a7 tree 4bb36c2b99406ab273d6118a54c0c5eb5706576c
+base bd4f234d9a0c56859c179008899c92a8d1ac2852
+4bb36c2b99406ab273d6118a54c0c5eb5706576c
+84a2f38b0620dd6b585193e2077fd770d95b6c6b6f2d414e7c67c230dfa4e1f8  /Users/lume/agent/repos/baja-california-3d/review/upstream/hardware-gate-20261230/small-6bbcb8c2/candidate/scene.json
+3e4cef54670e0e06550dcc62932e1f8f77b164a83d886be97c548d1348d8b538  /Users/lume/agent/repos/baja-california-3d/review/upstream/hardware-gate-20261230/small-6bbcb8c2/candidate/place.json
+564129042c13cea29dd7b26e87397a81691e8c375297103575d11e7d1e15f729  /Users/lume/agent/repos/baja-california-3d/review/upstream/hardware-gate-20261230/small-6bbcb8c2/candidate/LESSONS.md

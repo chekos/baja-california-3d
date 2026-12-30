@@ -1,0 +1,32 @@
+baseline 2026-12-30T10:50:00Z
+ 2:50  up 20 mins, 1 user, load averages: 1.05 2.51 2.54
+--- top ---
+  680   0.3  1.0 /Applications/Xcode-27.2.app/Contents/Applications/DeviceHub.app/Contents/MacOS/DeviceHub
+  188   0.1  0.4 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 4949   0.0  0.0 head
+ 4948   0.0  0.0 sort
+ 4947   0.0  0.0 ps
+ 4945   0.0  0.0 tee
+ 4943   0.0  0.0 /bin/zsh
+ 4930   0.0  0.0 /bin/zsh
+ 3698   0.0  0.1 /System/Library/CoreServices/ReportCrash
+ 3697   0.0  0.4 /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService
+ 3611   0.0  0.2 /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd
+ 2872   0.0  0.1 /usr/libexec/betaenrollmentd
+ 2871   0.0  0.1 /usr/libexec/betaenrollmentagent
+ 2578   0.0  0.1 /System/Library/PrivateFrameworks/CoreRecents.framework/Versions/A/Support/recentsd
+ 2489   0.0  0.1 /opt/homebrew/opt/git/libexec/git-core/git
+--- booted sims ---
+== Devices ==
+-- iOS 27.2 --
+--- 3517 ---
+free
+--- chrome ---
+  PID  %CPU COMMAND
+  644   0.0 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+--- main ---
+bd4f234d9a0c56859c179008899c92a8d1ac2852	refs/heads/main
+--- candidate ---
+82c0cbd0e647edb58180190d6f2fad3b50fe49f1
+bd4f234d9a0c56859c179008899c92a8d1ac2852
+62b53e2e6a59ddcf00272fd39074b9a7dc80b69f

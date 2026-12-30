@@ -1,0 +1,10 @@
+reviewed_at 2026-12-30T09:20:35Z
+previous_main 8922693fa82557b454f6c1d50f6b383d320a60e4
+current_main 871bd65bae2a0cc0091efa1b5c84db54c338032d
+issue_1404 open comments 0
+live_index_entries 349 mexicali absent
+matching_prs 0
+new_places np/bhaktapur np/dolakha
+unchanged_gate_blobs ready.mjs speed.mjs pull-request.mjs AGENTS.md submit-pr SKILL.md next.config.ts package-lock.json
+changed_packet_blob BUILDING.md 42a599e9 -> 5f4b2a08
+BUILDING.md change: added lesson that a divided road makes one junction

@@ -1,0 +1,46 @@
+time 2026-12-30T11:54:10Z
+main 6a6348770b5fb361a86bcc128bc538891ebf5f9e
+head 565b3319105f3c5298ad36d981acd86ffb29001a
+base 6a6348770b5fb361a86bcc128bc538891ebf5f9e
+tree 179dd644b456fb4fe4c1b74291b5c9ac51257e66
+status 0
+ 3:54  up  1:24, 1 user, load averages: 1.76 1.69 1.77
+--- chrome ---
+
+--- sim ---
+== Devices ==
+-- iOS 27.2 --
+--- next ---
+export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/next dev -H 127.0.0.1 -p
+3517
+lume@Grok-Build site % export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/ne
+xt dev -H 127.0.0.1 -p 3517
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3517
+- Network:       http://127.0.0.1:3517
+✓ Ready in 141ms
+✓ Running next.config.ts took 1040ms
+
+ GET / 200 in 185ms (next.js: 60ms, application-code: 124ms)
+
+
+
+
+
+
+
+
+
+
+
+
+
+--- cpu ---
+  PID  %CPU COMM
+  189   4.8 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  209   2.1 /usr/libexec/trustd
+    1   1.3 /sbin/launchd
+  128   0.9 /System/Library/CoreServices/launchservicesd
+  530   0.9 /usr/libexec/trustd
+  535   0.7 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+ 1040   0.6 /Users/lume/exec-daemon/node

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><title>webgl-probe-done</title></head><body>
+<pre id="out">{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 6,
+  "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "unmaskedVendor": "Google Inc. (Apple)",
+    "unmaskedRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "shading": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)"
+  },
+  "webgpu": {
+    "vendor": "apple",
+    "architecture": "",
+    "device": "",
+    "description": ""
+  }
+}</pre>
+<script>
+(async () => {
+  const out = {};
+  out.userAgent = navigator.userAgent;
+  out.hardwareConcurrency = navigator.hardwareConcurrency;
+  const c = document.createElement('canvas');
+  const gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+  if (!gl) { out.webgl = null; document.getElementById('out').textContent = JSON.stringify(out,null,2); return; }
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  out.webgl = {
+    version: gl.getParameter(gl.VERSION),
+    vendor: gl.getParameter(gl.VENDOR),
+    renderer: gl.getParameter(gl.RENDERER),
+    unmaskedVendor: dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : null,
+    unmaskedRenderer: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : null,
+    shading: gl.getParameter(gl.SHADING_LANGUAGE_VERSION)
+  };
+  try {
+    const adapter = navigator.gpu ? await navigator.gpu.requestAdapter() : null;
+    if (adapter) {
+      const info = adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : null);
+      out.webgpu = info ? {vendor: info.vendor, architecture: info.architecture, device: info.device, description: info.description} : {present: true};
+    } else out.webgpu = null;
+  } catch (e) { out.webgpuError = String(e); }
+  document.getElementById('out').textContent = JSON.stringify(out, null, 2);
+  document.title = 'webgl-probe-done';
+})();
+</script>
+
+</body></html>

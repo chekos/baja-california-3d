@@ -1,0 +1,52 @@
+time 2026-12-30T11:40:36Z
+main da9021439ff1e51452ea404875942df13c5e748f
+head cdb175728fe5eac90db2abf55c9cd3ba0993e1fc
+tree 68b1c6894962e3501d5422e27a3d168cd9ee4d2a
+status 0
+ 3:40  up  1:10, 1 user, load averages: 1.75 1.59 1.73
+--- chrome windows ---
+
+--- sim ---
+== Devices ==
+-- iOS 27.2 --
+--- port ---
+COMMAND  PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    8789 lume   17u  IPv4 0x88dbc58336bcfe14      0t0  TCP 127.0.0.1:3517 (LISTEN)
+--- next log ---
+export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/next dev -H 127.0.0.1 -p
+3517
+lume@Grok-Build site % export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/ne
+xt dev -H 127.0.0.1 -p 3517
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3517
+- Network:       http://127.0.0.1:3517
+✓ Ready in 140ms
+✓ Running next.config.ts took 955ms
+
+ GET / 200 in 134ms (next.js: 61ms, application-code: 73ms)
+ GET / 200 in 26ms (next.js: 0.7ms, application-code: 26ms)
+
+
+
+
+
+
+
+
+
+
+
+
+--- top cpu ---
+  PID  %CPU %MEM COMM
+  189   4.6  0.2 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  209   2.0  0.2 /usr/libexec/trustd
+    1   1.8  0.2 /sbin/launchd
+  530   0.9  0.2 /usr/libexec/trustd
+  128   0.9  0.1 /System/Library/CoreServices/launchservicesd
+  535   0.7  0.2 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+ 1281   0.6  0.2 /System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service
+  188   0.6  0.5 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 1040   0.6  2.5 /Users/lume/exec-daemon/node
+  197   0.5  0.2 /usr/libexec/runningboardd
+  126   0.4  0.2 /usr/libexec/opendirectoryd

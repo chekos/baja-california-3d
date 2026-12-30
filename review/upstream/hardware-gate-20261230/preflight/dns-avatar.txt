@@ -1,0 +1,19 @@
+preflight-dns 2026-12-30T09:06Z
+host 3aab9avraqevzutu.public.blob.vercel-storage.com
+addrs 54.177.0.186
+ms 29.2
+nslookup Address: 54.177.0.186
+
+local-rewrite 2026-12-30T09:19:24Z next-start
+url http://127.0.0.1:3517/avatars/a.glb
+code 200
+bytes 1320148
+type model/gltf-binary
+
+recheck 2026-12-30T09:47:33Z
+dns 3aab9avraqevzutu.public.blob.vercel-storage.com ['54.177.0.186'] ms 65.8
+url https://opencities.dev/avatars/a.glb code 200 bytes 1320148 type model/gltf-binary
+url https://3aab9avraqevzutu.public.blob.vercel-storage.com/avatars/a.glb code 200 bytes 1320148 type model/gltf-binary
+url http://127.0.0.1:3517/avatars/a.glb code 200 bytes 1320148 type model/gltf-binary
+
+No avatar media copied into this repository.

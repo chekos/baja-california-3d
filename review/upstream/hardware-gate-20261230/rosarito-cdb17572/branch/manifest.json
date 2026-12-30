@@ -1,0 +1,100 @@
+{
+  "city": "mx/playas-de-rosarito",
+  "issue": 1406,
+  "localBranch": "baja/playas-de-rosarito",
+  "intendedForkBranch": "chekos/playas-de-rosarito",
+  "base": "da9021439ff1e51452ea404875942df13c5e748f",
+  "commit": "cdb175728fe5eac90db2abf55c9cd3ba0993e1fc",
+  "tree": "68b1c6894962e3501d5422e27a3d168cd9ee4d2a",
+  "fileCount": 22,
+  "files": {
+    "places/mx/playas-de-rosarito/LESSONS.md": {
+      "sha256": "006f79ac49b5f008197ceb6581d1ad479100edf8141d090b5a2a962ba5ed47b9",
+      "bytes": 381
+    },
+    "places/mx/playas-de-rosarito/SOURCES.md": {
+      "sha256": "bd36d36ffc3b688f0aea776e78c535f72afc3effe2e174bc90522a86b7566d27",
+      "bytes": 10887
+    },
+    "places/mx/playas-de-rosarito/facts.json": {
+      "sha256": "3bec2150bf14007eca8d939f62a574f2763688d80976e507d56f1c5e9ad56766",
+      "bytes": 372
+    },
+    "places/mx/playas-de-rosarito/models/acuatico.json": {
+      "sha256": "4246de090dd68c13d60f150563f0aae44c7886b2ea2b318bebf10604f59f10b7",
+      "bytes": 24893
+    },
+    "places/mx/playas-de-rosarito/models/hotel.json": {
+      "sha256": "d30bc8a4fed7702f6b57e14e8cf79c37cbd459a22296b95595506ff3a9f351bd",
+      "bytes": 72368
+    },
+    "places/mx/playas-de-rosarito/models/mercado.json": {
+      "sha256": "84b26ad0de8eb2689fd9b7b39f443605b844cd06e9e72f7115251db0fd7ee1e1",
+      "bytes": 34787
+    },
+    "places/mx/playas-de-rosarito/models/palacio.json": {
+      "sha256": "d624b27be688193bc91a9984b4b65ec37b84b921efc7254b1fe036555274983c",
+      "bytes": 44747
+    },
+    "places/mx/playas-de-rosarito/models/parque.json": {
+      "sha256": "9162c5bc26f8a2c2770cc281dfe12ed9ca33f0293b25145e417a3c52fc22139e",
+      "bytes": 23622
+    },
+    "places/mx/playas-de-rosarito/near/acuatico-small.bin": {
+      "sha256": "839f0355cef6cd9eb87d8dee468cea1ab64b4b48d7b725aa31e0fe1e9336ce1f",
+      "bytes": 37956
+    },
+    "places/mx/playas-de-rosarito/near/acuatico.bin": {
+      "sha256": "640a628a124f4407075bb7c66cbd20692fd1bf88ed2f162cf423d4b362297e8a",
+      "bytes": 34031
+    },
+    "places/mx/playas-de-rosarito/near/hotel-small.bin": {
+      "sha256": "ceb695fab7284553b038a10b9e80d43538b40805422136bf6ab8f9f725137493",
+      "bytes": 61882
+    },
+    "places/mx/playas-de-rosarito/near/hotel.bin": {
+      "sha256": "c31ebbb77e06ef97fb749d3756593e4803d44e55e1d8b474758f582332f87339",
+      "bytes": 79060
+    },
+    "places/mx/playas-de-rosarito/near/mercado-small.bin": {
+      "sha256": "7869b57e296e3025d0bba7ba7fd84ddbf64654bc520e3ed3d6ce7ac8f81aaa77",
+      "bytes": 96966
+    },
+    "places/mx/playas-de-rosarito/near/mercado.bin": {
+      "sha256": "66494b54526ca073585826020e91ade3c04787e5842d9df1a2abf08ebf77ef49",
+      "bytes": 63664
+    },
+    "places/mx/playas-de-rosarito/near/palacio-small.bin": {
+      "sha256": "bb1d787d601de69cfb53e63cb7468adfeb6a0331d06f89582d9f879800c8bcb3",
+      "bytes": 36531
+    },
+    "places/mx/playas-de-rosarito/near/palacio.bin": {
+      "sha256": "1aa0d6cc261c129ade0f25a677d96ced71f2829885cfb37d246a500a7e6169f1",
+      "bytes": 48138
+    },
+    "places/mx/playas-de-rosarito/near/parque-small.bin": {
+      "sha256": "94cfa69cc2b9afdaaee9181aa429394afcbd1b9d2a5d087662adabd2902bce6a",
+      "bytes": 55045
+    },
+    "places/mx/playas-de-rosarito/near/parque.bin": {
+      "sha256": "b0499976d9ad5790ecadf57052c673b320316a3406a4f7c92786efca0b3610d1",
+      "bytes": 60521
+    },
+    "places/mx/playas-de-rosarito/place.json": {
+      "sha256": "9909da95cc677031daab0d790de1c93238346d4e8242e1e47973b72bfd8e211e",
+      "bytes": 2615
+    },
+    "places/mx/playas-de-rosarito/road-facts.json": {
+      "sha256": "eed29033c94dd17d32bae3a5441dd1fb6f4c88810089d22ae5dc0a3f9068241b",
+      "bytes": 20164
+    },
+    "places/mx/playas-de-rosarito/scene.json": {
+      "sha256": "9b5297edd1a24e8b283444073363bb86b8feba7c7e7f9b7d40d20d10248144c7",
+      "bytes": 1201433
+    },
+    "places/mx/playas-de-rosarito/trees.bin": {
+      "sha256": "5934cf12cf7dc0b0fa5d0830e396fba6a04ae6d2c7cd1f538ddf7198222d7357",
+      "bytes": 8118
+    }
+  }
+}

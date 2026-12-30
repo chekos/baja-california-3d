@@ -1,0 +1,98 @@
+{
+  "city": "mx/mexicali",
+  "issue": 1404,
+  "base": "6a6348770b5fb361a86bcc128bc538891ebf5f9e",
+  "commit": "5f20d2816793dc558c3a9f6744ec86b7ab099eec",
+  "tree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+  "fileCount": 22,
+  "files": {
+    "places/mx/mexicali/LESSONS.md": {
+      "sha256": "53de34e451916e700386e12d6c1bf3c56ff679043eb638a66368449342a25705",
+      "bytes": 398
+    },
+    "places/mx/mexicali/SOURCES.md": {
+      "sha256": "4c86aaeb25e1548eace56e338103f9558bb4b98d62bf3d259c32c02e23157ad4",
+      "bytes": 8758
+    },
+    "places/mx/mexicali/facts.json": {
+      "sha256": "7e41bd3edff98884af10d0a443dce7a3b6cd7ba247fab1edd7ba7a9210abb86c",
+      "bytes": 555
+    },
+    "places/mx/mexicali/models/arco.json": {
+      "sha256": "0e0a5ec44d860419a1ea6f884ec08e9119eee5c83a0388a2fab716671efdd86c",
+      "bytes": 32489
+    },
+    "places/mx/mexicali/models/calafia.json": {
+      "sha256": "2cc85d1f868a14b68e79f620bef76a9e139576af319bb38fcd43c26524ab8aec",
+      "bytes": 89478
+    },
+    "places/mx/mexicali/models/catedral.json": {
+      "sha256": "0e904e8c9ecee68c8388a95c1f8bb3a660cbab4ff15aecce5f78bf8c621381ed",
+      "bytes": 45120
+    },
+    "places/mx/mexicali/models/cuauhtemoc.json": {
+      "sha256": "3afeaaeaf46c6968ff454c119750f45cdb06d16880bd32ebb4fd0629e1d4e8c7",
+      "bytes": 34851
+    },
+    "places/mx/mexicali/models/rectoria.json": {
+      "sha256": "e86667d6c41c0f3ec1b609a7ed3a80a427a935870e169cc822815bcbe2dad1bc",
+      "bytes": 27608
+    },
+    "places/mx/mexicali/near/arco-small.bin": {
+      "sha256": "ecac287b17f5a4af35ac36ef8248b58cd703afc5ff35c8db3e4f1cfd1bab4132",
+      "bytes": 64325
+    },
+    "places/mx/mexicali/near/arco.bin": {
+      "sha256": "35a08ed059280ae9b5a1eeb811d6ee75b331201fe789fb4799b652f195746920",
+      "bytes": 62722
+    },
+    "places/mx/mexicali/near/calafia-small.bin": {
+      "sha256": "de50439d99ac7ff8a63174829a1a53911f7d38046b3bfdf84c3ca23b28342e87",
+      "bytes": 132408
+    },
+    "places/mx/mexicali/near/calafia.bin": {
+      "sha256": "f11e5e510a93e66492ff5b9f86df2a506248135210e0035d7b18b3ec026c3989",
+      "bytes": 157677
+    },
+    "places/mx/mexicali/near/catedral-small.bin": {
+      "sha256": "b0cc39010c4cb99ff3a1ccba018bb4fe7a5c59c039ed2f3ebba9b0c6c60c2981",
+      "bytes": 28499
+    },
+    "places/mx/mexicali/near/catedral.bin": {
+      "sha256": "6c169b55e30c44d38fe3b70158256ef772b9bc977dfcecaf53f216f7cc16b528",
+      "bytes": 39114
+    },
+    "places/mx/mexicali/near/cuauhtemoc-small.bin": {
+      "sha256": "d1f09b8cb89b57ccf131e551752952d120ff714a7e5122d695aae652c39a9547",
+      "bytes": 42817
+    },
+    "places/mx/mexicali/near/cuauhtemoc.bin": {
+      "sha256": "4729aeab61d600d20a5f20bd85cf80313191e4f70a2785cf0f97215383e3fb0a",
+      "bytes": 49502
+    },
+    "places/mx/mexicali/near/rectoria-small.bin": {
+      "sha256": "547c1aaf20ae9b62cb936a16608d314bed28890e8a08b579885ef7c0e2949e2e",
+      "bytes": 43620
+    },
+    "places/mx/mexicali/near/rectoria.bin": {
+      "sha256": "e2b907b30551914a9b10028d115d4647a7204b9d1db672fcb6bfccd294cff868",
+      "bytes": 41239
+    },
+    "places/mx/mexicali/place.json": {
+      "sha256": "4a9f958ca10206e404242d1f517add0cb3d6e69e099a81a8531f24b2cfb2e533",
+      "bytes": 2557
+    },
+    "places/mx/mexicali/road-facts.json": {
+      "sha256": "977af0a488c3c7118ff7f15163d8a7d937c130fc48d3ff379b431fda20c1c476",
+      "bytes": 40025
+    },
+    "places/mx/mexicali/scene.json": {
+      "sha256": "62e02f168fc936e9f54e97585e5162f64855b1090893f5ad42a1867331ec96e2",
+      "bytes": 2737521
+    },
+    "places/mx/mexicali/trees.bin": {
+      "sha256": "21e23de77833ac0ef3a4ecae5a5d44551b3a17c6cb8d3ca1107e07d78a699229",
+      "bytes": 46956
+    }
+  }
+}

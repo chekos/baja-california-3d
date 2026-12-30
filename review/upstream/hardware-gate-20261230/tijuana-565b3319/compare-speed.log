@@ -1,0 +1,13 @@
+
+> speed
+> node site/scripts/speed.mjs mx/tijuana gb/london
+
+┌─────────┬──────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place        │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼──────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/tijuana' │ 536      │ 1659      │ 116               │ 61        │ 25      │ 0.34            │ 0.81        │ 30    │
+│ 1       │ 'gb/london'  │ 919      │ 5538      │ 89                │ 204       │ 117     │ 1.74            │ 2.97        │ 156   │
+└─────────┴──────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M5 Pro (Virtual), Darwin 25.6.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)
+✓ mx/tijuana is within every limit
+✓ gb/london is within every limit

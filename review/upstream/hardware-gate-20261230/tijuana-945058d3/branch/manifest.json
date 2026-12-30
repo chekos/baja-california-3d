@@ -1,0 +1,102 @@
+{
+  "city": "mx/tijuana",
+  "issue": 1411,
+  "localBranch": "baja/tijuana-small",
+  "intendedForkBranch": "chekos/tijuana",
+  "base": "2e8c2c9aa599e3a1d2958c616d86f115af7de1f5",
+  "commit": "945058d32d2dcfd101595861495e38a17b0c3015",
+  "commitTree": "8f514c1f2e1289ef565d132ba4ff7a18cc815f11",
+  "tree": "96ba169798d258ace91a16751aacd4154120c516",
+  "fileCount": 22,
+  "files": {
+    "places/mx/tijuana/LESSONS.md": {
+      "sha256": "c2e863923e95105e75c603a8ebef4571b143de78769f8d101f94b16052fba7eb",
+      "bytes": 1049
+    },
+    "places/mx/tijuana/SOURCES.md": {
+      "sha256": "523c1ca6e29042262c9923412ee83a97590cf808191779f13e4246242f44b891",
+      "bytes": 6750
+    },
+    "places/mx/tijuana/facts.json": {
+      "sha256": "d7d6d9d10b8192f0e1d3883acfd1078685878a0ed13fc8b3d1a6a02d66b333a0",
+      "bytes": 466
+    },
+    "places/mx/tijuana/models/casa-de-la-cultura.json": {
+      "sha256": "d028f550e2143c3ffcd28f356d242a2836d786119fdf1aa68940bb1cfa19ef33",
+      "bytes": 32604
+    },
+    "places/mx/tijuana/models/cecut.json": {
+      "sha256": "74549e7dd8eb0f8383577d5d4b0c8c5b558ff96b4e42998346106c52d8247f3c",
+      "bytes": 51530
+    },
+    "places/mx/tijuana/models/estadio-caliente.json": {
+      "sha256": "421e1cb31c93076c12697c38630ce1711925e95f6df1ba9bcbca4c5fe0c7a357",
+      "bytes": 40856
+    },
+    "places/mx/tijuana/models/las-torres.json": {
+      "sha256": "7a40ade773b041ca79eab39571dd0e5f86d758874b8fb56ed7620ad15a6a36e8",
+      "bytes": 48990
+    },
+    "places/mx/tijuana/models/torre-agua-caliente.json": {
+      "sha256": "7d9b6fa81b2c493057a4016b4ad333b477325b6e6d90c008d9363376a8810502",
+      "bytes": 27989
+    },
+    "places/mx/tijuana/near/casa-de-la-cultura-small.bin": {
+      "sha256": "cd428d200fefec24d0f1674535065f263f9ca75a21908eddf3a24ebc255e9b7d",
+      "bytes": 44837
+    },
+    "places/mx/tijuana/near/casa-de-la-cultura.bin": {
+      "sha256": "273a977b8c17699a847999adc3a9bf737aac93f45d77fda7ac2793d09ca0ee1a",
+      "bytes": 51214
+    },
+    "places/mx/tijuana/near/cecut-small.bin": {
+      "sha256": "c3df466892870bff742b8d828f0cf4c0c68886d279c4ce79fcc08987e691146a",
+      "bytes": 79299
+    },
+    "places/mx/tijuana/near/cecut.bin": {
+      "sha256": "3d3760a4325dedc9c083d849cdf8a5cb5892793ce2dfd5c822d8fe2f0fba3d6a",
+      "bytes": 103759
+    },
+    "places/mx/tijuana/near/estadio-caliente-small.bin": {
+      "sha256": "1ed296adc7bb8931a3f750100adedacf261b0c65a820554c085886a43287bb19",
+      "bytes": 43047
+    },
+    "places/mx/tijuana/near/estadio-caliente.bin": {
+      "sha256": "01bacff0e7550d000954262e72ac34bd6e500918f10f7d136462035ab4ae9e7c",
+      "bytes": 54187
+    },
+    "places/mx/tijuana/near/las-torres-small.bin": {
+      "sha256": "da012efb255865c8488d8e875913c87f5eb850011dc3e790e1a504a7332afe55",
+      "bytes": 37707
+    },
+    "places/mx/tijuana/near/las-torres.bin": {
+      "sha256": "415577f3e1c230bb9b4679fe47ecfa4b33e6a1f132ded7891826cd4fed821c2f",
+      "bytes": 31066
+    },
+    "places/mx/tijuana/near/torre-agua-caliente-small.bin": {
+      "sha256": "3f33b5acc95d81e2a864c2058b28bb2479ef1c95bec450ca273b6be63446c0f8",
+      "bytes": 37276
+    },
+    "places/mx/tijuana/near/torre-agua-caliente.bin": {
+      "sha256": "47b95014153cfc83882d7428aac4b11887e3cf2d22bfa52fb073092235ecccc1",
+      "bytes": 39172
+    },
+    "places/mx/tijuana/place.json": {
+      "sha256": "fd3995ccb003ec05e3a99dc4508240fa5c4c7234164e07d5eddc2d5378664553",
+      "bytes": 2319
+    },
+    "places/mx/tijuana/road-facts.json": {
+      "sha256": "c56aad8dae3063462c2ef1e1a7d60a9d08366e06ec6f36ae91c49b7cd945b1c9",
+      "bytes": 58870
+    },
+    "places/mx/tijuana/scene.json": {
+      "sha256": "40a2443768ce7568213168fd95134ba8317f392260ce436bf1258a3265a7a206",
+      "bytes": 2105674
+    },
+    "places/mx/tijuana/trees.bin": {
+      "sha256": "26e7c5e608551c8282d40f2283aea20db69604310c1df383c51ffa2a1809033f",
+      "bytes": 32982
+    }
+  },
+  "overlapIssue": 1291
+}
