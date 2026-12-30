@@ -14,8 +14,25 @@ test "$(df -k . |awk 'NR==2{print $4}')" -ge 16777216
 if lsof -nP -iTCP:3517 -sTCP:LISTEN | grep -q LISTEN;then echo 'Close the local map first';exit 2;fi
 log="$D/receipts/$city"
 test ! -e "$log/production"
-python3 "$here/check.py" --city "$city" --checkout "$D/oc"
-tip=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["source"]["localIntegration"])' "$here/$city/gate.json")
+data="$here"
+if [ "${REFRESH:-0}" = 1 ]; then
+  data="$here/current"
+  (cd "$here"; python3 -B - "$city" "$D/oc" <<'PY'
+# Use only after writing and visually checking the latest gate evidence.
+from pathlib import Path
+from check import check_runs, check_local, read
+import sys
+base=Path('current')
+city=sys.argv[1]
+release=read(base/'release.json')
+result=check_runs(base.resolve()/city,city,release)
+check_local(sys.argv[2],city,result,release)
+PY
+  )
+else
+  python3 "$here/check.py" --city "$city" --checkout "$D/oc"
+fi
+tip=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["source"]["localIntegration"])' "$data/$city/gate.json")
 git --no-lazy-fetch switch --quiet --detach "$tip"
 git --no-lazy-fetch rev-parse HEAD HEAD^1 HEAD^2 'HEAD^{tree}' HEAD:places/mx/"$city" | cmp - "$log/identity.txt"
 test "$(git rev-parse HEAD:package-lock.json)" = "$(cat "$D/installed-lock")"

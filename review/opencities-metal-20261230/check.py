@@ -72,10 +72,10 @@ def check_runs(folder, city, revision):
     for layout, data in visible.items():
         assert data['viewport'] == ([390, 844] if layout == 'phone' else [1200, 750])
         assert data['dpr'] == (2 if layout == 'phone' else 1) and not data['phoneHardware']
-        assert data['detailPages'] == data['returned'] == 5 and data['zoomIn'] == 4 and data['zoomOut'] == ((8 if layout == 'phone' else 6) if folder == here / 'tijuana' else 2)
+        assert data['detailPages'] == data['returned'] == 5 and data['zoomIn'] == 4 and data['zoomOut'] == ((8 if layout == 'phone' else 6) if (city == 'tijuana' and folder.parent.name != 'initial') else 2)
         assert data['visibleThroughout'] and data['horizontalOverflowMax'] == data['jsErrors'] == 0
         assert data['badge'] and data['visits'] == stops and 'Metal Renderer' in data['renderer']
-        if folder == here / 'tijuana':
+        if (city == 'tijuana' and folder.parent.name != 'initial'):
             assert data['towerViewSHA256'] == digest(folder / ('torres-' + layout + '.jpg'))
         frames = data['frames']
         assert all('error' not in f and re.fullmatch('[0-9a-f]{64}', f['sha256']) for f in frames)
@@ -89,9 +89,9 @@ def check_runs(folder, city, revision):
     return src
 
 
-def check_build_and_draft(city, src):
-    folder = here / city
-    build = read(here / 'production.json')[city]
+def check_build_and_draft(city, src, data_dir):
+    folder = data_dir / city
+    build = read(data_dir / 'production.json')[city]
     assert build['source'] == src and build['buildExit'] == build['siteTypecheckExit'] == 0
     assert len(set(build['scope'])) == 12 and build['scope'][0] == 'mx/' + city
     log = (folder / 'production.txt').read_text()
@@ -101,7 +101,7 @@ def check_build_and_draft(city, src):
     assert build['warnings']['claimsUnavailable'] == ('Built without the places being built' in log)
     for status in ('403', '429'):
         assert log.count('GitHub answered ' + status) == build['warnings']['github' + status]
-    assert build['warnings']['nodePublicAPIsRestricted'] == (city != 'tijuana')
+    assert build['warnings']['nodePublicAPIsRestricted'] == (data_dir.name == 'current' or city != 'tijuana')
     draft = (folder / 'draft.md').read_text()
     assert src['placeTree'] in draft and src['base'] in draft and '423 pages' in draft
     expected = ('views.jpg','phone.jpg','badge.jpg') + (('torres-desktop.jpg','torres-phone.jpg') if city == 'tijuana' else ())
@@ -150,16 +150,18 @@ def main():
     parser.add_argument('--checkout', type=Path, help='local runner checkout containing the reviewed trees')
     parser.add_argument('--remote', action='store_true', help='require current main, fork and PR heads to match')
     parser.add_argument('--city', choices=cities, help='check just one current run')
+    parser.add_argument('--current', action='store_true', help='verify the current/ follow-up')
     args = parser.parse_args()
     check_files()
-    release = read(here / 'release.json')
+    data_dir = here / 'current' if args.current else here
+    release = read(data_dir / 'release.json')
     up = {'refs/heads/main': release['reviewedBase']}
     fork = {}
-    if not args.city:
+    if not args.city and not args.current:
         check_runs(here / 'initial' / 'tijuana', 'tijuana', read(here / 'preflight.json'))
     for city in ((args.city,) if args.city else cities):
-        src = check_runs(here / city, city, release)
-        check_build_and_draft(city, src)
+        src = check_runs(data_dir / city, city, release)
+        check_build_and_draft(city, src, data_dir)
         if args.checkout:
             check_local(args.checkout, city, src, release)
         up['refs/pull/' + src['pr'].split('/')[-1] + '/head'] = src['submitted']

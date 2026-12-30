@@ -7,6 +7,7 @@ import subprocess as sp
 
 HERE=Path(__file__).resolve().parent
 D=Path(os.environ['D']).resolve()
+ACTIVE=HERE/'current' if os.environ.get('REFRESH')=='1' else HERE
 oc=D/'oc'
 R=HERE.parent/'opencities-revision'
 old=json.loads((R/'candidate-checks.json').read_bytes())
@@ -47,7 +48,7 @@ def collect(s):
     initial=os.environ.get('INITIAL')=='1'
     if initial:assert s=='tijuana'
     source=D/('receipts-initial' if initial else 'receipts')/s
-    output=(HERE/'initial' if initial else HERE)/s
+    output=(HERE/'initial' if initial else ACTIVE)/s
     output.mkdir(exist_ok=True,parents=True)
     gate=one(source,'gate')
     shots=gate/'ready'
@@ -57,7 +58,7 @@ def collect(s):
     integration,base,head,tree,place=exact
     assert git('rev-parse',integration,integration+'^1',integration+'^2',integration+'^{tree}',integration+':places/mx/'+s).splitlines()==exact
     assert pre['candidates'][s]['head']==head==r['head']
-    baseRef=pre if initial else json.loads((HERE/'release.json').read_bytes())
+    baseRef=pre if initial else json.loads((ACTIVE/'release.json').read_bytes())
     assert r['placeTree']==place and baseRef['reviewedBase']==base
     assert git('rev-parse',head+':places/mx/'+s)==place
     assert git('rev-parse',r['prior']+':places/mx/'+s)==json.loads((R/'evidence/before.json').read_bytes())[s]['placeTree']
@@ -113,7 +114,7 @@ def collect(s):
 
 def read_browser(s,event):
     initial=event['source']['base']==pre['reviewedBase'] and s=='tijuana'
-    output=(HERE/'initial' if initial else HERE)/s
+    output=(HERE/'initial' if initial else ACTIVE)/s
     root=(D/('receipts-initial' if initial else 'receipts'))/s
     gate=one(root,'gate')
     exported={}

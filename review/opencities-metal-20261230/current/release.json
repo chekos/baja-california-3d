@@ -1,0 +1,56 @@
+{
+  "reviewedBase": "ca30158235ec20e981168a5128f00c63cb0c87e7",
+  "previous": "604651ec9a70b02e906e12b404e0994760fe3e29",
+  "diff": "https://github.com/william-wei-zhu/opencities/compare/604651ec9a70b02e906e12b404e0994760fe3e29...ca30158235ec20e981168a5128f00c63cb0c87e7",
+  "files": [
+    ".agents/skills/land/SKILL.md",
+    "docs/proposals/butter-runbook.md",
+    "docs/reviewing.md",
+    "site/scripts/auto-merge.mjs",
+    "site/scripts/butter.py",
+    "site/scripts/clearing.mjs",
+    "site/scripts/decided.mjs",
+    "site/scripts/finish.mjs",
+    "site/scripts/gpu-state.mjs",
+    "site/src/lib/decide.ts",
+    "site/src/lib/queue.ts",
+    "site/tests/auto-merge.test.mjs",
+    "site/tests/decide.test.mjs",
+    "site/tests/dev.test.mjs",
+    "site/tests/gpu-state.test.mjs"
+  ],
+  "scripts": {
+    "AGENTS.md": "110b4150dc793f37642b651e172a9f95f3d2efa7",
+    "CONTRIBUTING.md": "3338df14f589e1e659f47aed17dd48b83b6658cb",
+    "BUILDING.md": "6d6507d9d621face38b7a0420ab8da5aad3e4860",
+    ".agents/skills/submit-pr/SKILL.md": "ab447c1ce21996eca54d91819f9cc130e2169acc",
+    "package-lock.json": "eb651b99a99eb1b44fea81ab68cfec92f4420d1b",
+    "site/scripts/ready.mjs": "b52379ffcfe0b85fa88aeebde09aa1243bd7a732",
+    "site/scripts/pull-request.mjs": "01c8bae62b751f56520947b07571da982578d3e6",
+    "site/scripts/speed.mjs": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4",
+    "packages/opencities/src/private.mjs": "55185fcf86eaf3d4c4c8b1389fbed116f3ed0a43",
+    "site/scripts/place.mjs": "e9ccc2b818236ddcd9af5131b2d140730018a1f0",
+    "site/src/components/home.tsx": "f38b46b7091708c305747d942cf1b57049396b5e",
+    "examples/bay/bridge/lights.json": "a75463d0f3f14dbe608c27d8a73cdfec2b01603f",
+    "packages/opencities/src/check.mjs": "80b3d6004913c95527c2865d9b2895da3327c2a3",
+    "places/gb/london": "8e7e9f91d1699f6ca73dbfba74b2f50fa1129f4a",
+    "site/src/components": "b3e3bb62d83a568c3900b02324424baa134e6496",
+    "site/src/app": "d68c0489d7958cb99f8dec96457c9fe87f3a87e9",
+    "site/src/lib/brand.ts": "5b154a8f9c9faa22808ed34f09d6b4400841cf5a",
+    "site/scripts/lean.mjs": "3c983650a315551176ec2a72a279d7c6c52f9e6a",
+    ".github/workflows/check.yml": "d8f9aa7743c7311e6c4b648eeaefee9511e047b2",
+    ".github/claude-review.md": "25bf76ed3f4d5a5d53738576815ff165837c7aa0"
+  },
+  "unchangedUpstreamTrees": {
+    "places": "abfb31dc344ff10154cd77812c6f100b524d46af",
+    "packages": "8d19fd2010d74881d987df660b85c383353a77d3",
+    "site/src/components": "b3e3bb62d83a568c3900b02324424baa134e6496",
+    "site/src/app": "d68c0489d7958cb99f8dec96457c9fe87f3a87e9"
+  },
+  "previousEvidence": "7b6e00a8bd914b517d5616b67e1c665b6ed5a61c",
+  "changes": [
+    "Reviewer permissions for city scripts and art, review queue and tests",
+    "Butter opening diagnostics, tests and documentation"
+  ],
+  "reason": "New site and test code. The readiness tool requires the latest upstream ancestor."
+}

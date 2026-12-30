@@ -1,3 +1,5 @@
+> **Follow-up on newer main** [Current receipts and status](current/README.md). The 604651ec handoff below is historical. Its exact base guard caught the later change. Use the latest verified instructions before updating any PR.
+
 # Handoff for the existing three pull requests
 
 Each candidate is a descendant of its open PR and changes one directory. The tests used a temporary local integration with the official base first and the candidate second. The records name the complete Git tree, the place subtree and both parents. The temporary commit itself is for local testing only.

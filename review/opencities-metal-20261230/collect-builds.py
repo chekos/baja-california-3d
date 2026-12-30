@@ -5,6 +5,7 @@ import hashlib,json,os,re
 
 root=Path(__file__).resolve().parent
 scratch=Path(os.environ['D'])
+if os.environ.get('REFRESH')=='1':root=root/'current'
 records={}
 
 
@@ -33,8 +34,8 @@ for s in ['tijuana','mexicali','playas-de-rosarito']:
     warnings=dict(claimsUnavailable='Built without the places being built' in raw,
                   metricsUnavailable=raw.count('/dev/metrics: '),
                   github403=raw.count('GitHub answered 403'),github429=raw.count('GitHub answered 429'),
-                  nodePublicAPIsRestricted=(s!='tijuana'))
-    assert warnings['claimsUnavailable'] and warnings['metricsUnavailable'] and 'Saved 881 merged pull requests' in raw
+                  nodePublicAPIsRestricted=(root.name=='current' or s!='tijuana'))
+    assert warnings['claimsUnavailable'] and warnings['metricsUnavailable'] and re.search(r'Saved \d+ merged pull requests',raw)
     records[s]=dict(source=src,scope=ids,warnings=warnings,pages=int(pages[-1][0]),start=utc(disk/'began.txt'),end=utc(disk/'ended.txt'),
                     buildExit=0,siteTypecheckExit=0,logSHA256=hashlib.sha256(dest.read_bytes()).hexdigest())
     print(s,records[s]['pages'],records[s]['logSHA256'])

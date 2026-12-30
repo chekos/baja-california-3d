@@ -1,3 +1,5 @@
+> **Follow-up on newer main** [Current receipts and status](current/README.md). The 604651ec handoff below is historical. Its exact base guard caught the later change. Use the latest verified instructions before updating any PR.
+
 # Baja California · OpenCities hardware review
 
 [Original source and cloud results](../opencities-revision/README.md) · [Pinned runner](../opencities-revision/ACCELERATED.md) · [Preflight](preflight.json) · [Engine update](release.json)
