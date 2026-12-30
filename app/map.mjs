@@ -1,4 +1,6 @@
 // Local meter units. +Z points south. North is row zero in the elevation array.
+import { avenueSurface } from './revu.mjs'
+
 export const clamp = (x,a,b) => Math.min(b,Math.max(a,x))
 export const rad = angle => Math.PI*angle/180
 export const pretty = n => Number(n).toLocaleString('es-MX')
@@ -66,11 +68,16 @@ export function terrain(map, area) {
   const ground=sampler(h,field)
   const anchors=area.stops.map(stop=>{
     const [x,z]=to(stop.at), y=ground(x,z)
-    return {x,y,z,stop}
+    const anchor={x,y,z,stop}
+    if(stop.stations)anchor.views=stop.stations.slice(1).map(view=>{
+      const [x,z]=to(view.at)
+      return {x,y:ground(x,z),z,stop:{...view,id:view.model??view.id,fixedEye:true}}
+    })
+    return anchor
   })
   // Keep landmark foundations continuous at their sampled altitude. Fade into
   // the original grid over two cells. Preserve the source array for inspection.
-  for(const {x,y,z,stop} of anchors) {
+  for(const {x,y,z,stop} of anchors.flatMap(a=>[a,...(a.views??[])])) {
     if(!stop.pad) continue
     const [dx,dz,w,d,angle]=stop.pad, c=Math.cos(rad(angle)),s=Math.sin(rad(angle))
     for(let j=0;j<n;j++) for(let i=0;i<n;i++) {
@@ -263,6 +270,7 @@ export function mapArtwork(map, side, {flat=false, color=false, extent=map.reach
       ctx.lineWidth=.38;ctx.strokeStyle='#fff4d7';ctx.stroke()
     }
   }
+  if(map.revu&&center&&!flat)avenueSurface(ctx,map.revu)
   // Group short runs of 3D footprint outlines on the overview texture.
   // The zoom tiles and both 2D maps retain their individual paint operations.
   let outlines=0
