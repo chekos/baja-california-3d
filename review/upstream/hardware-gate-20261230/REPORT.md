@@ -117,4 +117,8 @@ After the leftover tour Chrome was gone and the idle simulator was shut down, on
 
 ## Smaller candidate
 
-A separate candidate, `6bbcb8c271be2c8035f2613dc5d442495a3b44a7`, keeps the same map and five landmarks and drops 14,772 farther anonymous houses. Its official ready printed Ready: freeze 75 ms, shapes 25 MB. The visible tour reached 5/5 and the badge. Receipts are in `small-6bbcb8c2/`. No upstream pull request was opened. Other cities were not started in this checkpoint.
+A separate candidate, `6bbcb8c271be2c8035f2613dc5d442495a3b44a7`, keeps the same map and five landmarks and drops 14,772 farther anonymous houses. Its official ready printed Ready: freeze 75 ms, shapes 25 MB. The visible tour reached 5/5 and the badge. Receipts are in `small-6bbcb8c2/`. No upstream pull request was opened.
+
+## Tijuana
+
+Tijuana `#1411` was staged on the same `bd4f234d` base. The exact 22-file tree `179dd644b456fb4fe4c1b74291b5c9ac51257e66` printed Ready: freeze 147 ms. The visible tour reached 5/5 and the badge. Receipts are in `tijuana-826e4907/`. Issue `#1291` remains a separate claim. Ensenada and Rosarito were not started before this checkpoint. After the Tijuana tour, main moved to `da902143`.

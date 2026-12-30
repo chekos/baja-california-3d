@@ -1,0 +1,24 @@
+ GET /places/mx/tijuana/street.json 404 in 349ms (next.js: 344ms, application-co
+de: 6ms)
+ GET /api/more?place=mx%2Ftijuana&building=w32455876&language=en 503 in 3ms (nex
+t.js: 0.7ms, application-code: 2ms)
+ GET /api/more?place=mx%2Ftijuana&building=w743075883&language=en 503 in 2ms (ne
+xt.js: 0.5ms, application-code: 1.6ms)
+ GET /api/more?place=mx%2Ftijuana&building=w972113425&language=en 503 in 3ms (ne
+xt.js: 0.8ms, application-code: 3ms)
+ GET /api/more?place=mx%2Ftijuana&building=w484667407&language=en 503 in 4ms (ne
+xt.js: 0.9ms, application-code: 3ms)
+ GET /api/more?place=mx%2Ftijuana&building=w415386530&language=en 503 in 3ms (ne
+xt.js: 0.7ms, application-code: 2ms)
+Fontconfig error: Cannot load default config file: File not found
+ GET /badges/tijuana.jpg 200 in 7.1s (next.js: 377ms, application-code: 6.8s)
+ GET /tijuana?building=w972113425 200 in 75ms (next.js: 0.8ms, generate-params:
+1.6ms, application-code: 73ms)
+ GET /api/explorers 200 in 18ms (next.js: 1.6ms, application-code: 17ms)
+ GET /api/makers/mx/tijuana 200 in 18ms (next.js: 2ms, application-code: 16ms)
+ GET /api/explorers 200 in 8ms (next.js: 0.6ms, application-code: 7ms)
+ GET /api/contributors 200 in 631ms (next.js: 0.5ms, application-code: 630ms)
+ GET /api/contributors 200 in 194ms (next.js: 0.4ms, application-code: 194ms)
+ GET /api/more?place=mx%2Ftijuana&building=w972113425&language=en 503 in 1.7ms (
+next.js: 0.4ms, application-code: 1.3ms)
+
