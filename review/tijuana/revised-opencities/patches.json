@@ -1,0 +1,53 @@
+{
+  "checkpointsSha256": "c98bbc9af9c83a560354930af1a4b0c74cc09a3aa7cf2778c13cc9e329bfc506",
+  "base": "1fa64e24ff311b095699b372ec57b5050f212b74",
+  "secondTree": "d01d83dd73e8633dc8fde42636179773376f1bde",
+  "cities": {
+    "tijuana": {
+      "source": "1b7cf19a7caaabf9c0b4712fd3b295e173f21d89",
+      "sha256": "81c9919bbe5d2c351887c9d75be84f402ea4ed9746b35f6c26cc532c712db9d7",
+      "gzipSha256": "73fea85dfbe44be634e050da48998bf4a590d11956206ba9090b0f44d04be868",
+      "bytes": 4800102,
+      "files": 22,
+      "baseApply": true,
+      "regenerated": true,
+      "place": "passed",
+      "neighbors": "passed"
+    },
+    "mexicali": {
+      "source": "40b74e0d902839ed75f72f84eb99cfe4bb57aa30",
+      "sha256": "9db9c8771ac524fb941bc718239d600fa6dc2873a4cf697f9057f488cda212a6",
+      "gzipSha256": "37df389dbaad533fd005839caa8b59d0ff9d8e89e8ae039a99adeb61d850d7b6",
+      "bytes": 3908381,
+      "files": 22,
+      "baseApply": true,
+      "regenerated": true,
+      "place": "passed",
+      "neighbors": "passed"
+    },
+    "ensenada": {
+      "source": "c437c40c520f223cb21a3132b3cdc768fad71aba",
+      "sha256": "94f9eb4e0290e8be0e401255e84c7602055f11487f295ee6cf374a88f9e842bd",
+      "gzipSha256": "021ac5827fbe3c005e5521d276fdd95747fb4cb9538ac4e1e61ec46951b2fb16",
+      "bytes": 3089659,
+      "files": 22,
+      "baseApply": true,
+      "regenerated": true,
+      "place": "passed",
+      "neighbors": "passed"
+    },
+    "playas-de-rosarito": {
+      "source": "eec4a1ad4088e11a69ed4c06fd49d0d60098c7ca",
+      "sha256": "520c6ff1ee67f6acb2dc1c06e8f531a7e9122ff0a3a3a2b5487f3afebd709dd5",
+      "gzipSha256": "377d0e18ce9d21cf21773730febd3a34e375ebd285cab37e093533f236d3724b",
+      "bytes": 2174606,
+      "files": 22,
+      "baseApply": true,
+      "regenerated": true,
+      "place": "passed",
+      "neighbors": "passed"
+    }
+  },
+  "stagedPaths": 88,
+  "scope": "Local apply, regenerated patch, place and neighborhood only"
+}

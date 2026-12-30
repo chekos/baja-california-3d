@@ -1,8 +1,71 @@
 # OpenCities review candidates
 
-**Tijuana is on hold.** [Issue #1291](https://github.com/william-wei-zhu/opencities/issues/1291) was opened on 29 December 2026 at 20:45 UTC by another contributor to build `mx/tijuana`. It remained open at the 00:00 UTC check on 30 December 2026. The independent Tijuana study and its local export remain available here. Do not open a competing claim or pull request. After the existing work lands, compare the result and identify whether any independently verified corrections or separate landmark improvements would be useful.
+**Tijuana is on hold.** [Issue #1291](https://github.com/william-wei-zhu/opencities/issues/1291) was opened on 29 December 2026 at 20:45 UTC by another contributor to build `mx/tijuana`. It remained open at the 00:27 UTC check on 30 December 2026. The independent Tijuana study and its local export remain available here. Do not open a competing claim or pull request. After the existing work lands, compare the result and identify whether any independently verified corrections or separate landmark improvements would be useful.
 
 The [revised Tijuana study](https://github.com/chekos/baja-california-3d/tree/68a4e591ccacba8575da8c8716f4b09d5f2e9cf9/review/alignment) changes the positions of four tower supports and three stadium buildings. The historical patches and measurements below remain tied to their original commits. Rebuilding Tijuana now uses the [corrected model source](https://github.com/chekos/baja-california-3d/blob/5e82310c990ddfd53638c0f4e93708fc92f4a16e/models/tijuana.mjs). The exporter checks seven input files against their pinned digests before attaching that link. The upstream hold applies to both versions.
+
+## Revised Tijuana candidate
+
+[The corrected patch, five views, receipts and repeat measurements](../../review/tijuana/revised-opencities/README.md) are on the review branch. The hold for #1291 remains in effect. Keep this version separate from the original Tijuana patch. Both add the same city paths.
+
+Use the [pinned builder, browser and Python setup](../../docs/pipeline.md) and the two local OpenCities revisions described below. Check out `atlas/oc-tijuana-refinements` with the local branch `atlas/tijuana-refinements` at `1b7cf19a7caaabf9c0b4712fd3b295e173f21d89`. Keep all four original patch commits and the four reviewed diffs from the [collection ledger](../../review/collection/checkpoints.json) available in this checkout. The new export runs separately so its Tijuana patch cannot overwrite an earlier build.
+
+In a fresh local checkout, regenerate the four historical diffs first. Skip this block when they already exist and match the ledger. It compares an existing file before accepting it and leaves a differing file in place.
+
+```sh
+set -e
+root="$PWD"
+git worktree add --detach work/clean-verify 0cd8301983380bdc3af1bb14b3cc451f9b761e17
+(
+  cd work/clean-verify
+  mkdir -p work "$root/work/exports/opencities"
+  ln -s "$root/work/oc" work/oc
+  npm ci --ignore-scripts
+  npm run build
+  for id in tijuana mexicali ensenada playas-de-rosarito; do
+    npm run opencities -- "$id"
+    path="work/exports/opencities/$id.patch"
+    if test -e "$root/$path"; then
+      cmp "$path" "$root/$path"
+    else
+      cp "$path" "$root/$path"
+    fi
+  done
+)
+```
+
+Now build the corrected export twice and open it with the native engine.
+
+```sh
+set -e
+root="$PWD"
+git worktree add --detach work/clean-pinned 1b7cf19a7caaabf9c0b4712fd3b295e173f21d89
+(
+  cd work/clean-pinned
+  mkdir -p work
+  ln -s "$root/work/oc" work/oc
+  export NEXT_TELEMETRY_DISABLED=1 CHANNEL=chromium
+  npm ci --ignore-scripts
+  npm run build
+  npm run opencities -- tijuana --receipt
+  sha256sum work/exports/opencities/tijuana.patch >work/first-hash
+  npm run opencities -- tijuana --receipt
+  sha256sum --check work/first-hash
+  "$root/.venv/bin/python" pipeline/oc-worktree.py tijuana
+  "$root/.venv/bin/python" pipeline/oc-engine.py tijuana --record
+  "$root/.venv/bin/python" pipeline/oc-speed.py tijuana --record
+  preview="work/oc-preview/tijuana-$(cut -c1-12 work/first-hash)"
+  for n in 2 3; do
+    "$root/.venv/bin/python" pipeline/oc-speed.py tijuana
+    cp "$preview/.cache/atlas-sizes.json" "work/sizes-$n.json"
+  done
+)
+node pipeline/package-patch.mjs tijuana --revision work/clean-pinned
+.venv/bin/python pipeline/verify_patches.py --revision tijuana work/clean-pinned --record
+npm test
+```
+
+The uncompressed diff must match both exports. The harness uses the local browser and may produce different measurements and captures across runs. Inspect the updated receipts before retaining any changes.
 
 ## Review files
 
@@ -17,6 +80,10 @@ These links are immutable checkpoints in this repository. Each compressed patch 
 | Valle de Guadalupe | [Regional review](../../review/valle-de-guadalupe/README.md) | [No patch](valle-de-guadalupe.md) | Regional kind ineligible |
 
 ## Duplicate and compatibility check
+
+The 30 December 2026 recheck at 00:27 UTC found 345 entries in the [live index](https://opencities.dev/places/index.json), SHA-256 `d26855723a50e1b7431dca8043c1883cc632291255f4aba6ee8cc1956c863563`. None of the seven names below matched. The [Mexico folder at 145d469](https://github.com/william-wei-zhu/opencities/tree/145d4691994e1230d36629960825926c5ed41200/places/mx) still listed only Mexico City. Searches of open issues and pull requests across both projects returned only #1291. The five area names had no matching branch names. The México 3D directory stayed at the revision below.
+
+The [contributor instructions](https://github.com/william-wei-zhu/opencities/blob/145d4691994e1230d36629960825926c5ed41200/CONTRIBUTING.md) and [agent guide](https://github.com/william-wei-zhu/opencities/blob/145d4691994e1230d36629960825926c5ed41200/AGENTS.md) changed after our second checkout. The new reporting requirement concerns app changes and exempts city and landmark contributions. The package lock, place checker and site speed and readiness scripts have matching Git object IDs at both revisions. We ran compatibility checks on the two pins below. The latest revision was inspected remotely only.
 
 Checked on 29 December 2026 at 22:11 UTC. The [live index](https://opencities.dev/places/index.json) had 340 entries. None matched Tijuana, Mexicali, Ensenada, Rosarito, Valle de Guadalupe, Francisco Zarco or Villa de Juárez. Its response SHA-256 was `b76551c1c89bbe83a6c97c14d53a9fcf9f6491ec1dee30eb728412d300247da5`. A missing map does not prove that work is unclaimed.
 

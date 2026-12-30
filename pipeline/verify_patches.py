@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 import subprocess
+from pathlib import Path
 
 from setup import PINS, ROOT, sha
 
@@ -48,8 +49,10 @@ def patches():
     return results
 
 
-def current(records):
-    target = ROOT / 'work' / ('oc-compat-' + REVIEW[:12])
+def current(records, replacements=None):
+    replacements = replacements or {}
+    suffix = ''.join('-' + records[k]['sha256'][:12] for k in sorted(replacements))
+    target = ROOT / 'work' / ('oc-compat-' + REVIEW[:12] + suffix)
     if not target.exists():
         git(OC,'worktree','add','--detach','--no-checkout',str(target),REVIEW)
         git(target,'sparse-checkout','set','--no-cone','/package.json','/package-lock.json',
@@ -71,7 +74,7 @@ def current(records):
     if not pending:
         if any((target/'places/mx'/k).exists() for k in records):
             raise ValueError('Place already exists in the new tree')
-        files = [str(ROOT/'work/exports/opencities'/(k+'.patch')) for k in records]
+        files = [str(replacements.get(k, ROOT/'work/exports/opencities'/(k+'.patch'))) for k in records]
         git(target,'apply','--check','--index',*files)
         git(target,'apply','--index',*files)
     assert sorted(git(target,'diff','--cached','--name-only').decode().splitlines()) == all_files
@@ -93,9 +96,42 @@ def current(records):
 def run():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--record',action='store_true')
+    cli.add_argument('--revision', nargs=2, metavar=('CITY', 'CHECKOUT'),
+                     help='Also check a re-generated candidate from an isolated source checkout')
     args=cli.parse_args()
-    result=current(patches())
+    records = patches()
+    replacements = {}
     target = ROOT / ('review/collection' if args.record else 'work/collection')
+    if args.revision:
+        key, folder = args.revision
+        if key not in records:
+            raise ValueError('Expected a reviewed city')
+        base = Path(folder).resolve()
+        if not base.is_relative_to((ROOT / 'work').resolve()):
+            raise ValueError('Expected a local review checkout under work/')
+        receipt = json.loads((base / 'review' / key / 'opencities.json').read_bytes())
+        file = base / 'work/exports/opencities' / (key + '.patch')
+        raw = file.read_bytes()
+        assert sha(file) == receipt['sha256']
+        assert receipt['files'] == records[key]['files']
+        assert receipt['pin'] == version(OC, 'HEAD')
+        assert (base / 'work/first-hash').read_text().split()[0] == receipt['sha256']
+        assert version(base,'HEAD') == version(ROOT,'atlas/' + key + '-refinements')
+        archive = ROOT / 'contributions/opencities' / (key + '-refinements.patch.gz')
+        meta = json.loads(Path(str(archive) + '.json').read_bytes())
+        assert meta['base'] == receipt['pin']
+        assert meta['source'] == version(base, 'HEAD')
+        assert meta['patchSha256'] == receipt['sha256']
+        assert meta['gzipSha256'] == sha(archive)
+        assert meta['patchReceiptSha256'] == sha(base / 'review' / key / 'opencities.json')
+        assert gzip.decompress(archive.read_bytes()) == raw
+        git(OC, 'apply','--check','--cached',str(file))
+        records[key] = dict(source=meta['source'], sha256=receipt['sha256'],
+                            gzipSha256=meta['gzipSha256'], bytes=len(raw),
+                            files=receipt['files'], baseApply=True, regenerated=True)
+        replacements[key] = file
+        target = ROOT / ('review' if args.record else 'work') / key / 'revised-opencities'
+    result=current(records, replacements)
     target.mkdir(exist_ok=True,parents=True)
     (target/'patches.json').write_text(json.dumps(result,indent=2)+'\n')
     assert all(v['place']=='passed' and v['neighbors']=='passed' for v in result['cities'].values())
