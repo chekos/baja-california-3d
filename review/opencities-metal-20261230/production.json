@@ -1,0 +1,122 @@
+{
+  "tijuana": {
+    "source": {
+      "pr": "https://github.com/william-wei-zhu/opencities/pull/1504",
+      "submitted": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+      "candidate": "6d76e4732d159df442de710e84727b5d35ba7450",
+      "branch": "atlas/revision-tijuana-20261230",
+      "base": "604651ec9a70b02e906e12b404e0994760fe3e29",
+      "placeTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba",
+      "localIntegration": "7cbb249160d325d45f071209ac7d8c378098ac21",
+      "integratedTree": "a77cc92dd604e8221037c929b18a6623e4b22aec",
+      "changedFiles": 17
+    },
+    "scope": [
+      "mx/tijuana",
+      "us/new-york",
+      "us/san-francisco",
+      "us/las-vegas",
+      "us/washington",
+      "us/yosemite",
+      "np/sagarmatha-everest",
+      "fr/paris",
+      "it/rome",
+      "gb/durham",
+      "fr/rouen",
+      "fr/elven"
+    ],
+    "warnings": {
+      "claimsUnavailable": true,
+      "metricsUnavailable": 20,
+      "github403": 14,
+      "github429": 7,
+      "nodePublicAPIsRestricted": false
+    },
+    "pages": 423,
+    "start": "2026-12-30T18:19:12+00:00",
+    "end": "2026-12-30T18:20:03+00:00",
+    "buildExit": 0,
+    "siteTypecheckExit": 0,
+    "logSHA256": "6217d52ec0596adc529e1d49abb1d752f1510a04964a1a4c250bd82471bf9cf4"
+  },
+  "mexicali": {
+    "source": {
+      "pr": "https://github.com/william-wei-zhu/opencities/pull/1484",
+      "submitted": "60b61947887251ceec74986555dfc3a069960411",
+      "candidate": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+      "branch": "atlas/revision-mexicali-20261230",
+      "base": "604651ec9a70b02e906e12b404e0994760fe3e29",
+      "placeTree": "0d78bfdff0c4fa63fecee3172aad63a6702e20e8",
+      "localIntegration": "8664218979656b2ee2e1da752f0949c3b4f8e18c",
+      "integratedTree": "0ed5534b572092ce29f70ad8479cf90983fbc571",
+      "changedFiles": 13
+    },
+    "scope": [
+      "mx/mexicali",
+      "us/new-york",
+      "us/san-francisco",
+      "us/las-vegas",
+      "us/washington",
+      "us/yosemite",
+      "np/sagarmatha-everest",
+      "fr/paris",
+      "it/rome",
+      "gb/durham",
+      "fr/rouen",
+      "fr/elven"
+    ],
+    "warnings": {
+      "claimsUnavailable": true,
+      "metricsUnavailable": 20,
+      "github403": 0,
+      "github429": 0,
+      "nodePublicAPIsRestricted": true
+    },
+    "pages": 423,
+    "start": "2026-12-30T18:21:16+00:00",
+    "end": "2026-12-30T18:21:48+00:00",
+    "buildExit": 0,
+    "siteTypecheckExit": 0,
+    "logSHA256": "fe4929927c4c6010675caf0738bbcd2983cb99e8051023d5659d43da18ee4265"
+  },
+  "playas-de-rosarito": {
+    "source": {
+      "pr": "https://github.com/william-wei-zhu/opencities/pull/1494",
+      "submitted": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+      "candidate": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+      "branch": "atlas/revision-playas-de-rosarito-20261230-clean",
+      "base": "604651ec9a70b02e906e12b404e0994760fe3e29",
+      "placeTree": "f70c9d428b24bb9d99d046d197170075b66f5c42",
+      "localIntegration": "f1bdb0a49879d41d557379251f4980443e621d50",
+      "integratedTree": "a897287d5e39dbbab15d884cf7bd73fcb80dc20b",
+      "changedFiles": 20
+    },
+    "scope": [
+      "mx/playas-de-rosarito",
+      "us/new-york",
+      "us/san-francisco",
+      "us/las-vegas",
+      "us/washington",
+      "us/yosemite",
+      "np/sagarmatha-everest",
+      "fr/paris",
+      "it/rome",
+      "gb/durham",
+      "fr/rouen",
+      "fr/elven"
+    ],
+    "warnings": {
+      "claimsUnavailable": true,
+      "metricsUnavailable": 20,
+      "github403": 0,
+      "github429": 0,
+      "nodePublicAPIsRestricted": true
+    },
+    "pages": 423,
+    "start": "2026-12-30T18:22:01+00:00",
+    "end": "2026-12-30T18:22:30+00:00",
+    "buildExit": 0,
+    "siteTypecheckExit": 0,
+    "logSHA256": "a6e43608e7309fd60923f56b49c78cca4df761758407a75a27fc66a890dcab2a"
+  }
+}

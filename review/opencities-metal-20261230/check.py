@@ -89,6 +89,29 @@ def check_runs(folder, city, revision):
     return src
 
 
+def check_build_and_draft(city, src):
+    folder = here / city
+    build = read(here / 'production.json')[city]
+    assert build['source'] == src and build['buildExit'] == build['siteTypecheckExit'] == 0
+    assert len(set(build['scope'])) == 12 and build['scope'][0] == 'mx/' + city
+    log = (folder / 'production.txt').read_text()
+    assert digest(folder / 'production.txt') == build['logSHA256'] and build['pages'] == 423
+    assert '12 places ready' in log and '(423/423)' in log and 'build exit 0\ntypecheck exit 0' in log
+    assert build['warnings']['metricsUnavailable'] == log.count('/dev/metrics: ')
+    assert build['warnings']['claimsUnavailable'] == ('Built without the places being built' in log)
+    for status in ('403', '429'):
+        assert log.count('GitHub answered ' + status) == build['warnings']['github' + status]
+    assert build['warnings']['nodePublicAPIsRestricted'] == (city != 'tijuana')
+    draft = (folder / 'draft.md').read_text()
+    assert src['placeTree'] in draft and src['base'] in draft and '423 pages' in draft
+    expected = ('views.jpg','phone.jpg','badge.jpg') + (('torres-desktop.jpg','torres-phone.jpg') if city == 'tijuana' else ())
+    for name in expected:
+        assert (folder / name).is_file() and ('/' + city + '/' + name + ')') in draft
+    assert len(re.findall(r'^\d\. ', draft, flags=re.M)) == 5
+    assert all(row in draft for row in (folder / 'measurements.txt').read_text().split('== Mobile with pins ==')[0].splitlines() if row.startswith(('│ 0','│ 1')))
+    print(city, '423 pages, site typecheck, build warnings and draft verified')
+
+
 def check_local(oc, city, src, revision):
     def git(*args):
         return subprocess.check_output(['git', '--no-lazy-fetch', '-C', oc, *args], text=True).strip()
@@ -136,6 +159,7 @@ def main():
         check_runs(here / 'initial' / 'tijuana', 'tijuana', read(here / 'preflight.json'))
     for city in ((args.city,) if args.city else cities):
         src = check_runs(here / city, city, release)
+        check_build_and_draft(city, src)
         if args.checkout:
             check_local(args.checkout, city, src, release)
         up['refs/pull/' + src['pr'].split('/')[-1] + '/head'] = src['submitted']

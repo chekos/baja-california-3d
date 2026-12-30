@@ -4,6 +4,10 @@
 
 30 December 2026. The tests use Chrome 159 on an Apple M1 Pro with hardware WebGL 2 via Metal, Node 24.23.0 and a separate public checkout. The phone layout uses Chromium touch emulation at 390 × 844, DPR 2. The desktop layout uses 1200 × 750, DPR 1. No physical phone was used.
 
+[PR drafts, tested trees and update instructions](HANDOFF.md) · [Build receipts](production.json)
+
+All three local readiness checks, nine five-stop tours and 30 detail-page returns passed. The GitHub activity and claims widgets lacked data during production builds. The build logs retain their warnings. These results cover the proposed revisions only. The PR heads and both atlas deployments were unchanged at handoff.
+
 ## Current release
 
 [OpenCities 604651ec](https://github.com/william-wei-zhu/opencities/tree/604651ec9a70b02e906e12b404e0994760fe3e29) is the first build here to incorporate [#1520](https://github.com/william-wei-zhu/opencities/pull/1520). City directories are identical to the [three candidate trees](../opencities-revision/candidate-checks.json). The renderer, nearby streets and weather controls changed. Test fixtures also changed. Each run below is independent, with the candidate and London served together.
@@ -71,8 +75,19 @@ The screenshots are cropped to the actual map viewport or badge, with no replace
 
 Verify from this folder with `shasum -a 256 -c SHA256SUMS`. This branch records local tests and does not update the open pull requests.
 
+## Local production builds
+
+The [production results](production.json) pair each output with its full integration tree. Each local `npm run build` prepared the city plus the 11 [official PR samples](https://github.com/william-wei-zhu/opencities/blob/604651ec9a70b02e906e12b404e0994760fe3e29/site/scripts/lean.mjs) and generated 423 pages. Each `npm run typecheck -w site` then passed. Node 24.23.0 was used locally. The [hosted workflow](https://github.com/william-wei-zhu/opencities/blob/604651ec9a70b02e906e12b404e0994760fe3e29/.github/workflows/check.yml) uses Node 26 for the build and can read remote map assets. No hosted status is implied here.
+
+- [Tijuana log](tijuana/production.txt) shows GitHub HTTP 403 and 429 on secondary metadata. The anonymous GitHub API reported zero requests remaining. The [claims route](https://github.com/william-wei-zhu/opencities/blob/604651ec9a70b02e906e12b404e0994760fe3e29/site/src/app/api/claims/route.ts) falls back to an unknown list in a production build. The [developer metrics page](https://github.com/william-wei-zhu/opencities/blob/604651ec9a70b02e906e12b404e0994760fe3e29/site/src/app/dev/metrics/page.tsx) catches missing GitHub activity.
+- For [Mexicali](mexicali/production.txt) and [Rosarito](playas-de-rosarito/production.txt), the Node processes used a [scoped network setting](limited-build.sh) to avoid further GitHub API requests. Those logs preserve the resulting connection failures. All three builds saved the site's public list of 881 merged PRs. The claims list and developer activity were unavailable. These conditions affected only the local builds, after the speed and tour measurements.
+
+To reproduce on the retained runner, see [production.sh](production.sh) and [collect-builds.py](collect-builds.py). The local script selects one tested integration at a time, confirms both parents, uses the upstream `need("build", files)` function and stops if a production receipt already exists. It requires the local integration commits in the retained checkout. For a fresh checkout, recreate and record the local integration identities first.
+
 ## Reproduce the checks
 
 Run `python3 check.py` for all published results. Use `python3 check.py --city mexicali` for one. Add `--checkout "$D/oc"` to compare the retained Git trees with their recorded sources. The `--remote` flag additionally checks main, fork and PR refs against their recorded revisions and stops when any changes.
 
-London uses the [official place subtree](https://github.com/william-wei-zhu/opencities/tree/604651ec9a70b02e906e12b404e0994760fe3e29/places/gb/london) `8e7e9f91d1699f6ca73dbfba74b2f50fa1129f4a`. Each server check compared its local and served `place.json` byte for byte for that city and London. The scripts are [the original runner](../opencities-revision/accelerated.sh), the [visible interaction harness](visible.mjs), the [capture exporter](maps.mjs) and the [collector](collect.py). Only the three target cities and the London comparison are in scope. Each local server prepared one city and London.
+London uses the [official place subtree](https://github.com/william-wei-zhu/opencities/tree/604651ec9a70b02e906e12b404e0994760fe3e29/places/gb/london) `8e7e9f91d1699f6ca73dbfba74b2f50fa1129f4a`. Each server check compared its local and served `place.json` byte for byte for that city and London. The main scripts are [the original runner](../opencities-revision/accelerated.sh), the [visible interaction harness](visible.mjs), the [capture exporter](maps.mjs) and the [collector](collect.py). Only the three target cities and the London comparison are in scope. Each local server prepared one city and London.
+
+The [draft generator](drafts.py) is tied to these exact reviewed inputs. Its manual checkboxes apply only to these three reviews. The 11 anonymous raw screenshot links in the descriptions returned the bytes of the corresponding local captures at [a4376eb9](https://github.com/chekos/baja-california-3d/tree/a4376eb9c9d522cb64c1058d9077d9f83fc16d48/review/opencities-metal-20261230). Keep the [previous software rendering results](../opencities-revision/README.md) with this hardware evidence.
