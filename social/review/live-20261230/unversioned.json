@@ -1,0 +1,426 @@
+{
+  "checkedUtc": "2026-12-30T19:36:08.486374+00:00",
+  "workerVersion": "164fef7e-f97a-49bb-abc4-0e21e6c41009",
+  "source": "3f90b41a43b176abc76df6a3143d47d6b87cafe1",
+  "routes": [
+    {
+      "route": "https://atlas.bns.studio/",
+      "testedUrl": "https://atlas.bns.studio/",
+      "image": "https://atlas.bns.studio/social/atlas-regional-diorama-v3.png",
+      "sha256": "9ede3bb1ca2519617d0a152d20ccbe4611e1fa0635fbc50ad996ff4acc94ecc3",
+      "htmlSha": "6e655159493b234a82b1dc40290b6f3875e12bfcfa96f1e2624b5f899dd6c920",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana.ac0d5ff45fcfb2c0.jpg",
+      "sha256": "ac0d5ff45fcfb2c0952925657cd68b6cfe2565ff26a44d9746d6c78c29c23cac",
+      "htmlSha": "1e472a720c3cea08ae5290b67d4b33b5a6609eb222acd178685bbee09a4dfc88",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=cecut",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=cecut",
+      "image": "https://atlas.bns.studio/social/atlas-cecut-diorama-v3.png",
+      "sha256": "9b3658a73e63aa3fa86147faeecd9f58b68ed5b343a51d75b7a7f7bd1ef276f1",
+      "htmlSha": "d617e0c53a4bca9180d2e92ffdbee8d203063047811ad7cd140e11c173f50801",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=casa-de-la-cultura",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=casa-de-la-cultura",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--casa-de-la-cultura.4256481c8bfd972d.jpg",
+      "sha256": "4256481c8bfd972dbad87197b9c02825945aa6ea34f8a6afbac58ca188f308cc",
+      "htmlSha": "3364909d04d3dafe5ebe567cbf70c7def1139f0547036ce15c30499fec54f7a1",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=torre-agua-caliente",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=torre-agua-caliente",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--torre-agua-caliente.f26fcc30c1749d84.jpg",
+      "sha256": "f26fcc30c1749d843b48e7e48d254af6ed2177959967566d550e8b26e40077f8",
+      "htmlSha": "a9a8ab17d04112af70070cfc75059bfa458c371ef76697f046f177b46181195b",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=las-torres",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=las-torres",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--las-torres.688f84d5b1dd5d94.jpg",
+      "sha256": "688f84d5b1dd5d942c76d630a85ce2ca4b3e45540b47a470f2f8c1f41dc75c76",
+      "htmlSha": "0e39965eed30288769395f6785a8aebebd03dc3c34680779d1eb9f87867faa8c",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=estadio-caliente",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=estadio-caliente",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--estadio-caliente.8261714ca6709150.jpg",
+      "sha256": "8261714ca6709150e2d3f62f959503dbe54597358d802e3d12107c06434665f6",
+      "htmlSha": "395123cd816edb53af20712ccc3c9e1758ee60019765dcff0cd7ba16f4fc0a6d",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=plaza-rio",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=plaza-rio",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--plaza-rio.3a876a3f5f601a0b.jpg",
+      "sha256": "3a876a3f5f601a0bcfbd8cbb0d68d522f40f0ec92f2c7d71f6a8787a577557f9",
+      "htmlSha": "f30f74bad19db3416d6f65db85a29d44ca222a27e8585a9074834b83c46620ff",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=mercado-hidalgo",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=mercado-hidalgo",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--mercado-hidalgo.c0bc53d2ece55022.jpg",
+      "sha256": "c0bc53d2ece550224c2b23968ea65b00fa8b0b698a38bf01ce5bab1fa01ee75e",
+      "htmlSha": "2462fe6c1afa920f13990d16e44dbe648a888707adaa42feba7ceb014f30b7b8",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=toreo",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=toreo",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--toreo.a1b5991d1eb1c525.jpg",
+      "sha256": "a1b5991d1eb1c52558133aff97fc595c90a67e876ef2d566234047f457bcc17a",
+      "htmlSha": "8edd341b56e0a71459409ee791a6ad5bee2404a28a42fb438a42aaff511d655f",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&parada=toreo&vista=historia",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&parada=toreo&vista=historia",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana--toreo-historico.13dd2fe179104d03.jpg",
+      "sha256": "13dd2fe179104d03c8d9b3ecf0a5fee00d488ca268f09dce9b411056f23e13dc",
+      "htmlSha": "82c34a33aafc8d1d75c4fba4b54b317a863ca87604ae2de7874237f6f9db4e89",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&zona=playas",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&zona=playas",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana-playas.760f6f0884781ac6.jpg",
+      "sha256": "760f6f0884781ac676068d3f054ddb3956c087bac6707514dbb43b351130fd23",
+      "htmlSha": "e3e29feab8f4702a72ba735e6185f9cb91e7e3c0bd57614f082340692e14b709",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=monumental",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=monumental",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana-playas--monumental.9f256754e58bcf39.jpg",
+      "sha256": "9f256754e58bcf391025983841839e4d323a23b05ca0bf24a62f0fbfdba73319",
+      "htmlSha": "273ed3291659e42ad577b01197852bb35aa23c302327b7cf0b8f3b39f88eacfd",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=malecon",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=malecon",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana-playas--malecon.2b42259204fa55f3.jpg",
+      "sha256": "2b42259204fa55f35627693b89ba3d20296bbafc8243ca0016c32b143253b24a",
+      "htmlSha": "053559fd10685fdec35b5057130c6c37c04302ef426490a24d46c8c4b9942ac5",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=mondragon",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=mondragon",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana-playas--mondragon.d26cd62ef8e2aecd.jpg",
+      "sha256": "d26cd62ef8e2aecd33a64ec9fa8863590aee743dec8796eb9fb192f9cafddf22",
+      "htmlSha": "3505a28ccd859f02398905486380c065d69ad1f110f98d526adb56fca1a2fe41",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=parque-mexico",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=parque-mexico",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana-playas--parque-mexico.98f34c9126a0088e.jpg",
+      "sha256": "98f34c9126a0088e0b7134f654d2562140d3336aaa55b64f9316181dd536d666",
+      "htmlSha": "34a99f2ae2a913ae068259827819231c8f0b7f86cdff28223a0e3d982498477b",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=acantilado",
+      "testedUrl": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=acantilado",
+      "image": "https://atlas.bns.studio/social/miniaturas/tijuana-playas--acantilado.08d7982b5b1573cb.jpg",
+      "sha256": "08d7982b5b1573cbdeefdd2d1f9648dc3d6bdc89a4d98e14e8c97c10614a7be9",
+      "htmlSha": "48f03ebf27a3fabd1ea1ef7f9a52144c8014dffe7a7187e4119e354384d5404c",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=mexicali",
+      "testedUrl": "https://atlas.bns.studio/?lugar=mexicali",
+      "image": "https://atlas.bns.studio/social/miniaturas/mexicali.4f723ca0513bef51.jpg",
+      "sha256": "4f723ca0513bef51f05b637beaf5ebdbf73258e5cf4f25a8e4e54a45a8017368",
+      "htmlSha": "618b3bab5309c138d4ff00fbd99afbf840a823733d46e527d224a9ae0dc3ea65",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=mexicali&parada=arco",
+      "testedUrl": "https://atlas.bns.studio/?lugar=mexicali&parada=arco",
+      "image": "https://atlas.bns.studio/social/miniaturas/mexicali--arco.400fb03c1ed329ea.jpg",
+      "sha256": "400fb03c1ed329eaac27adbc4b5555f329fc8c8ef5d1ab5a0c46c0656304dbc5",
+      "htmlSha": "66ce7ada243750a9fa21cd1f7e3f145ada88986458793417077a12b414c4f876",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=mexicali&parada=catedral",
+      "testedUrl": "https://atlas.bns.studio/?lugar=mexicali&parada=catedral",
+      "image": "https://atlas.bns.studio/social/miniaturas/mexicali--catedral.49baeeed0ea2a50b.jpg",
+      "sha256": "49baeeed0ea2a50b8e97928a5f619b283789ed24b2f2e860e76b6733ac5be7a7",
+      "htmlSha": "15096d8033320ce762c4f21ac27dca0a4ae91bd42b405fb902ab73c7dfb7f7ee",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=mexicali&parada=cuauhtemoc",
+      "testedUrl": "https://atlas.bns.studio/?lugar=mexicali&parada=cuauhtemoc",
+      "image": "https://atlas.bns.studio/social/miniaturas/mexicali--cuauhtemoc.221cd422577aa119.jpg",
+      "sha256": "221cd422577aa119b48aad4e9956a53e95c094c9c974a4b14f6f863f829024a8",
+      "htmlSha": "0c42bbdab213fa4ae0e6c25aaddb1c04ac2f0af272dc361abbdbfb944f4d9df6",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=mexicali&parada=rectoria",
+      "testedUrl": "https://atlas.bns.studio/?lugar=mexicali&parada=rectoria",
+      "image": "https://atlas.bns.studio/social/miniaturas/mexicali--rectoria.8490bed9cccab0bf.jpg",
+      "sha256": "8490bed9cccab0bf82517705be43b6697b2377deb72e4c7d64ed525ed1dd8192",
+      "htmlSha": "156235c1242fed70a4a25630daa2e371663b9ab6e695346f855bb0433945ad4f",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=mexicali&parada=calafia",
+      "testedUrl": "https://atlas.bns.studio/?lugar=mexicali&parada=calafia",
+      "image": "https://atlas.bns.studio/social/miniaturas/mexicali--calafia.d7927276a5a63ebc.jpg",
+      "sha256": "d7927276a5a63ebc345fbac2a9d9a732a666fe05235998ee89a1be9c53efd40a",
+      "htmlSha": "f8520af503320db779b7d48db18715cb22a9d68a347c0b4d1247333e380899c6",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=ensenada",
+      "testedUrl": "https://atlas.bns.studio/?lugar=ensenada",
+      "image": "https://atlas.bns.studio/social/miniaturas/ensenada.fcbd4e292deb2538.jpg",
+      "sha256": "fcbd4e292deb25387632a64a2c091128d2dc85632a22669fe0586c63f404302a",
+      "htmlSha": "b8dd12b77c4cfbfc251a12d8900f6fdfaa0bc0cff984339dc6d7454a9ad21041",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=ensenada&parada=riviera",
+      "testedUrl": "https://atlas.bns.studio/?lugar=ensenada&parada=riviera",
+      "image": "https://atlas.bns.studio/social/miniaturas/ensenada--riviera.8ca8b804029f2ba2.jpg",
+      "sha256": "8ca8b804029f2ba26be6a2ffc97b77bceeaba484448098cda10c00a1e00e53fd",
+      "htmlSha": "dc00a66984cdfd25b2c4bb62910e66574e4d932189a2a733c795e70711899559",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=ensenada&parada=caracol",
+      "testedUrl": "https://atlas.bns.studio/?lugar=ensenada&parada=caracol",
+      "image": "https://atlas.bns.studio/social/miniaturas/ensenada--caracol.9537f17b94f09999.jpg",
+      "sha256": "9537f17b94f09999898942a3c9f2b3837cc58bb9fc31fcfc720030991616ceed",
+      "htmlSha": "0dd2aa58df22f101d9a6220c5315868ab04bde9ce3c518868a3ecbb48c9992ee",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=ensenada&parada=asta",
+      "testedUrl": "https://atlas.bns.studio/?lugar=ensenada&parada=asta",
+      "image": "https://atlas.bns.studio/social/miniaturas/ensenada--asta.c3fc2de44a6bf5ce.jpg",
+      "sha256": "c3fc2de44a6bf5ce4062931434431bf815cab1cee86056ea71e30c99b6cea3fe",
+      "htmlSha": "3c045d0f5bffc78a7a6cfb0cc7673efb27c2204cc768e8f0683451938d6af68e",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=ensenada&parada=mercado",
+      "testedUrl": "https://atlas.bns.studio/?lugar=ensenada&parada=mercado",
+      "image": "https://atlas.bns.studio/social/miniaturas/ensenada--mercado.ab310237e0bead36.jpg",
+      "sha256": "ab310237e0bead3698eed48740d1333a77e53dd30b46e3f13a428851a7eeeba8",
+      "htmlSha": "1157936ec95d521f7f1d43807db949f7527b31e959cbafd1f457d06486295048",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=ensenada&parada=aduana",
+      "testedUrl": "https://atlas.bns.studio/?lugar=ensenada&parada=aduana",
+      "image": "https://atlas.bns.studio/social/miniaturas/ensenada--aduana.d10a0c303ee7fd53.jpg",
+      "sha256": "d10a0c303ee7fd53d4424db6e0ec89e630e0399da6f5d22fcd02c99797cc836c",
+      "htmlSha": "40a5dacf7c404d428cdd0be2957172297daf24d8f8f41b4453bc0e8fc922d4e9",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=playas-de-rosarito",
+      "testedUrl": "https://atlas.bns.studio/?lugar=playas-de-rosarito",
+      "image": "https://atlas.bns.studio/social/miniaturas/playas-de-rosarito.eacd41b777dbd546.jpg",
+      "sha256": "eacd41b777dbd5462dd2b18f9e88ce12e3a5f555cf27b4bac59a46c29ec60709",
+      "htmlSha": "866f4eae9bb3712688b3add5dd9595cfe30cc16f9203576b4bd8773f4ff94fcd",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=hotel",
+      "testedUrl": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=hotel",
+      "image": "https://atlas.bns.studio/social/miniaturas/playas-de-rosarito--hotel.bcf569523e42aaf3.jpg",
+      "sha256": "bcf569523e42aaf32c326cd6d8ec43c4adec7d4d094b0908f4d92bb598f69aca",
+      "htmlSha": "e835afdc9fdfbed03ffb522e0ea1d60a98c1a267f6605febfd618e8a9b451e09",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=mercado",
+      "testedUrl": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=mercado",
+      "image": "https://atlas.bns.studio/social/miniaturas/playas-de-rosarito--mercado.ef2bd477c36f1094.jpg",
+      "sha256": "ef2bd477c36f109424793a0ac9e0735e8c6e74baa0d5346ff2a38a205ff62fcb",
+      "htmlSha": "c4ccf252750e7358650698799bb0c03049f450bf8486d5c55b00792dda98106b",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=parque",
+      "testedUrl": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=parque",
+      "image": "https://atlas.bns.studio/social/miniaturas/playas-de-rosarito--parque.c3ea3f313c7d49ca.jpg",
+      "sha256": "c3ea3f313c7d49ca7c694a4e6a45badef7bd2797032df2631036dad161f582e6",
+      "htmlSha": "63fe64cfde3b1d6ab7272c635eaeab22bae1987b2448c6ffcabed4c68b2bdfce",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=palacio",
+      "testedUrl": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=palacio",
+      "image": "https://atlas.bns.studio/social/miniaturas/playas-de-rosarito--palacio.4f47d89c90295caf.jpg",
+      "sha256": "4f47d89c90295cafb4f49d11cf9dd6e952ed15c5cf2e8e49f0e917c83f4d9add",
+      "htmlSha": "7efb7d44dcbe14d78751a44981f6f7dab0f16a211b9ef715375e20367d5090e3",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=acuatico",
+      "testedUrl": "https://atlas.bns.studio/?lugar=playas-de-rosarito&parada=acuatico",
+      "image": "https://atlas.bns.studio/social/miniaturas/playas-de-rosarito--acuatico.6acf33f020780232.jpg",
+      "sha256": "6acf33f0207802321a25c1225bd5345760f29f3db7fd646fffd422f721d0cfc7",
+      "htmlSha": "ed6eed82ecfb043e3bac7df61661caabc896f49528b9c5d9abb1827eaac710af",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=valle-de-guadalupe",
+      "testedUrl": "https://atlas.bns.studio/?lugar=valle-de-guadalupe",
+      "image": "https://atlas.bns.studio/social/miniaturas/valle-de-guadalupe.90eb126cc4b82fa0.jpg",
+      "sha256": "90eb126cc4b82fa06ae4baebd8266e06d7157cf717b3e99a4783809d73118ba8",
+      "htmlSha": "0e16bbc25d617ac13ccd67b9998786c3349e395380e0563dce0d4cf9b6fe006e",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=museo",
+      "testedUrl": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=museo",
+      "image": "https://atlas.bns.studio/social/miniaturas/valle-de-guadalupe--museo.3803027290cc9da4.jpg",
+      "sha256": "3803027290cc9da4130894c38c15003c6ef80b2d97d7aa5a93b3c750227a949f",
+      "htmlSha": "9a4ec9aa4bab100930bc553fb363a46c58d18bbd0d685cca68b10242588da4ca",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=liceaga",
+      "testedUrl": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=liceaga",
+      "image": "https://atlas.bns.studio/social/miniaturas/valle-de-guadalupe--liceaga.cdeb7ce9be406c49.jpg",
+      "sha256": "cdeb7ce9be406c49e9bdc5b11f196f7f0a979d24f41c09284a6fcb4458da54a4",
+      "htmlSha": "bdfb4ccc21f1666e0fbc620ee086b005634c16c08c362bdd251c86dc3920a0be",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=porvenir",
+      "testedUrl": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=porvenir",
+      "image": "https://atlas.bns.studio/social/miniaturas/valle-de-guadalupe--porvenir.94204bed91e675ab.jpg",
+      "sha256": "94204bed91e675ab37733b6be2420ec45c3002113b14cddcb021d4fbfb8c24c7",
+      "htmlSha": "9afe86bc33c9a8778624b1e798d60a8c683b8da84fead2bf2a71f8d79d39da5d",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=ruso",
+      "testedUrl": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=ruso",
+      "image": "https://atlas.bns.studio/social/miniaturas/valle-de-guadalupe--ruso.84358538740ebc27.jpg",
+      "sha256": "84358538740ebc2788485327a62c09bf79dd501c0c85eae19dab87df662db29a",
+      "htmlSha": "2e1b64253df65769d1f5385cc24b4037bfb39e06ffe5bcf94769240d4a720592",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "route": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=cetto",
+      "testedUrl": "https://atlas.bns.studio/?lugar=valle-de-guadalupe&parada=cetto",
+      "image": "https://atlas.bns.studio/social/miniaturas/valle-de-guadalupe--cetto.869044e36e2ebea5.jpg",
+      "sha256": "869044e36e2ebea5f312c82a827ab8f3eecf3fd1b51bc887780419a6040a1a2a",
+      "htmlSha": "d322df340415e06cbb8d860203c1007aca6a25eb6864a63e0cd1804c093b6834",
+      "status": 200,
+      "imageStatus": 200,
+      "cacheControl": "no-store"
+    }
+  ],
+  "unchangedAssets": {
+    "atlas.js": "3b766e2f969756b436be9eb4f3c17ac0bcce4635e36790250ca0c33646b63e5c",
+    "atlas.css": "0bfb4f1735e6ecf58577f07d77f9c7edbeb9f9430ac5a70e8b8ce6421087f634",
+    "catalog.json": "ee336f90e50d374f75fa90dd6b2dbc568ab926aac5841a291ae75b508df39ac4",
+    "manifest.webmanifest": "52227249067edf2dbaea3c6ba63ff5c4f6b2fde3137b7001b97064d9bfd7f858",
+    "sitemap.xml": "6589c38240b79ece79b0e1bddb8c2f7aa379a2e391dcb1390febf763ff380dbe"
+  },
+  "privateHostStatus": 302,
+  "robotsManagedByCloudflare": true
+}
