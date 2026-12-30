@@ -10,10 +10,19 @@
 
 | City | Ready ms | Pause ms | First visit ms | First pause ms | With London ms | London ms | Tours with badge |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| Tijuana | 636 | 108 | 726 | 90 | 569 | 1177 | 3 / 3 |
 | Mexicali | 659 | 84 | 684 | 82 | 502 | 1179 | 3 / 3 |
 | Playas de Rosarito | 519 | 84 | 654 | 75 | 480 | 1182 | 3 / 3 |
 
 Ready and first visit report the time to open and the longest pause. The comparison times measure opening in the same process as London. Each tour had five stops. The three tours are the official test, a desktop visit and a touch-emulated phone visit.
+
+### Tijuana
+
+[6d76e473](https://github.com/chekos/opencities/tree/6d76e4732d159df442de710e84727b5d35ba7450/places/mx/tijuana) · [Desktop](tijuana/views.jpg) · [Phone](tijuana/phone.jpg) · [Badge](tijuana/badge.jpg) · [Measurements](tijuana/measurements.txt) · [Gate](tijuana/gate.json) · [Visible tours](tijuana/visible.json)
+
+The camera starts over La Bola, with a clear view of the campus. The nearby streets still have buildings at the wider scale. Casa de la Cultura opens on the former school. The third selection is the single Torre de Agua Caliente. The fourth opens on Grand Hotel Tijuana. The panel shows 89.9 m and the arrival announcement names Las Torres de Agua Caliente. A wider view reveals both hotel towers on their shared base. The stadium has an open field.
+
+The [desktop](tijuana/torres-desktop.jpg) and [phone](tijuana/torres-phone.jpg) views of the pair come from the running site with the same edit and terrain. In the original generated view only one tower fits. Four taps on zoom out on desktop and six on the phone give these wider views. The [source audit](../opencities-revision/SOURCES.md#tijuana) explains the difference from the 110 m OSM tags, the tower foundations and the 29,871 drawn structures. The two Tijuana privacy lists were identical byte for byte.
 
 ### Mexicali
 
@@ -64,6 +73,6 @@ Verify from this folder with `shasum -a 256 -c SHA256SUMS`. This branch records 
 
 ## Reproduce the checks
 
-Run `python3 check.py` for all published results once all three city folders are present. Use `python3 check.py --city mexicali` for one. Add `--checkout "$D/oc"` to compare the retained Git trees with their recorded sources. The `--remote` flag additionally checks main, fork and PR refs against their recorded revisions and stops when any changes.
+Run `python3 check.py` for all published results. Use `python3 check.py --city mexicali` for one. Add `--checkout "$D/oc"` to compare the retained Git trees with their recorded sources. The `--remote` flag additionally checks main, fork and PR refs against their recorded revisions and stops when any changes.
 
 London uses the [official place subtree](https://github.com/william-wei-zhu/opencities/tree/604651ec9a70b02e906e12b404e0994760fe3e29/places/gb/london) `8e7e9f91d1699f6ca73dbfba74b2f50fa1129f4a`. Each server check compared its local and served `place.json` byte for byte for that city and London. The scripts are [the original runner](../opencities-revision/accelerated.sh), the [visible interaction harness](visible.mjs), the [capture exporter](maps.mjs) and the [collector](collect.py). Only the three target cities and the London comparison are in scope. Each local server prepared one city and London.

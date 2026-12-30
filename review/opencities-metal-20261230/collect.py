@@ -149,6 +149,11 @@ def read_browser(s,event):
         print(layout,stats['detailPages'],stats['returned'],visits,stats['badge'],stats['jsErrors'],stats['failedResponseGroups'])
     (output/'phone.jpg').write_bytes((gate/'phone.jpg').read_bytes())
     (output/'badge.jpg').write_bytes((gate/'badge.jpg').read_bytes())
+    if s=='tijuana' and not initial:
+        for layout in exported:
+            filename='torres-'+layout+'.jpg'
+            (output/filename).write_bytes((gate/filename).read_bytes())
+            exported[layout]['towerViewSHA256']=digest(output/filename)
     dump(output/'visible.json',exported)
 
 if __name__=='__main__':

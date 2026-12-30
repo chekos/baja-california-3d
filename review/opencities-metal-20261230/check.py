@@ -72,9 +72,11 @@ def check_runs(folder, city, revision):
     for layout, data in visible.items():
         assert data['viewport'] == ([390, 844] if layout == 'phone' else [1200, 750])
         assert data['dpr'] == (2 if layout == 'phone' else 1) and not data['phoneHardware']
-        assert data['detailPages'] == data['returned'] == 5 and data['zoomIn'] == 4 and data['zoomOut'] == 2
+        assert data['detailPages'] == data['returned'] == 5 and data['zoomIn'] == 4 and data['zoomOut'] == ((8 if layout == 'phone' else 6) if folder == here / 'tijuana' else 2)
         assert data['visibleThroughout'] and data['horizontalOverflowMax'] == data['jsErrors'] == 0
         assert data['badge'] and data['visits'] == stops and 'Metal Renderer' in data['renderer']
+        if folder == here / 'tijuana':
+            assert data['towerViewSHA256'] == digest(folder / ('torres-' + layout + '.jpg'))
         frames = data['frames']
         assert all('error' not in f and re.fullmatch('[0-9a-f]{64}', f['sha256']) for f in frames)
         visited = [f for f in frames if f['action'] in ('begin', 'next')]

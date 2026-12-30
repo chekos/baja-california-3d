@@ -50,3 +50,19 @@ const won=data.actions.find(x=>x.badge&&x.seen===5)
 if(won){
   await sharp(join(phone,won.screenshot)).extract({left:22,top:116,width:346,height:281}).jpeg({quality:93}).toFile(join(gate,'badge.jpg'))
 }
+
+// Tijuana only, after four extra desktop zoom-outs or six on phone at landmark four.
+if(slug==='tijuana'&&process.env.INITIAL!=='1'){
+ for(const mode of ['desktop','phone']){
+  const dirs=readdirSync(base).filter(n=>n.startsWith('visible-'+mode+'-'))
+  assert.equal(dirs.length,1)
+  const folder=join(base,dirs[0])
+  const rows=JSON.parse(readFileSync(join(folder,'run.json'))).actions
+  assert.equal(rows[13].action,'detail 4')
+  assert(rows.slice(14,mode==='phone'?20:18).every(x=>x.action==='out'&&x.seen===0&&x.path===rows[13].path))
+  const n=mode==='phone'?19:17
+  const rect=mode==='phone'?{left:0,top:64,width:390,height:468}:{left:430,top:64,width:770,height:686}
+  await sharp(join(folder,rows[n].screenshot)).extract(rect).jpeg({quality:93})
+   .toFile(join(gate,'torres-'+mode+'.jpg'))
+ }
+}

@@ -1,0 +1,578 @@
+{
+  "desktop": {
+    "viewport": [
+      1200,
+      750
+    ],
+    "dpr": 1,
+    "input": "mouse",
+    "phoneHardware": false,
+    "started": "2026-12-30T18:15:39.555Z",
+    "ended": "2026-12-30T18:17:05.579Z",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "jsErrors": 0,
+    "responses400Plus": 10,
+    "failedResponseGroups": [
+      "503 api"
+    ],
+    "horizontalOverflowMax": 0,
+    "visibleThroughout": true,
+    "detailPages": 5,
+    "returned": 5,
+    "zoomIn": 4,
+    "zoomOut": 6,
+    "visits": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "badge": true,
+    "frames": [
+      {
+        "action": "open",
+        "at": "2026-12-30T18:15:42.915Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "2f44b2360c229fe594670096d90e82d6c69c9b9c35b11982efc1ca7e4ee0fd89",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:15:48.974Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "e732713f8aca4d00df389007afeec9dc894d00e1bb2d1b75f9ceeb31195a5761",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:15:50.091Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "e357976a55545d541b28db939170cbe12bfdf4ad77c339ae517c562dca737397",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:15:51.208Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "3efe867a051c1eef853b9d4733e47abe64658699b71c44631de2fdab8f5f076a",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:15:52.333Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "77e48bf138a17d76411e640a612219d7bb748de29ab5cc228d043e4da002ed26",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:15:53.450Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "3c2aba79f1be9f8ca1e53515c191e8ed8b266ae040c69804043c9938f227854b",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:15:54.573Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "2538c6b496ef377366b54e8a18c7f5a312afc69d742c4e1d417e8c34aa48e3f3",
+        "announcements": []
+      },
+      {
+        "action": "detail 1",
+        "at": "2026-12-30T18:15:57.256Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w32455876",
+        "sha256": "6ec5817faea23b89975a12b14c2899d243bf2881fbb90345ec3c74bda85e8f59",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:15:58.436Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "ceccf66309495b86a96281bb0a9b9ef59ec0099557817445086ce9ef20ee4f0a",
+        "announcements": []
+      },
+      {
+        "action": "detail 2",
+        "at": "2026-12-30T18:16:01.894Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w743075883",
+        "sha256": "27aa9b36ef768c68c624a120b470f043f2a03e0a0a583a4c6fe10e64bfa2b503",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:16:03.050Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "ac9d26a058d29467c3d7ba27ba747b90b4c7728150a474658b0a2ad72b47b8bd",
+        "announcements": []
+      },
+      {
+        "action": "detail 3",
+        "at": "2026-12-30T18:16:05.739Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w972113425",
+        "sha256": "5f7cf90bac4978c750e0463894787795aef87c43910c8f4ece1b96876a1b1fbb",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:16:06.895Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "1d53a3d05711f81f86f45a1db0e438967d0dbcdb88e3a9129666c080a0d18943",
+        "announcements": []
+      },
+      {
+        "action": "detail 4",
+        "at": "2026-12-30T18:16:10.347Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "c5524d5d1bf6d9b17c1d5848bf4f689214f129dca6a5a2af049ae6036b2fadb6",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:16:11.463Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "572cc4f18654b13c3c603ad32b5eb09e80f1388c5e7e878c4469d36f0b9bf484",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:16:12.580Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "1c13ca2c321bcfad83ac7c226218d8ef17d5541ca10f2385be39981cbbbde5a3",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:16:13.696Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "1ee140285058f0f59f44e9159dd9130e405f393a688223365f0eb7dba489c627",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:16:14.806Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "e05b6f952201b7329ad334dfb8dd6eb6855d0adaad50790ff9a37076a4c9d5f0",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:16:15.972Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "c9e78aa496e6a9c2b1218460dcc034c5409573fd0e83796682483ea5c1ecce39",
+        "announcements": []
+      },
+      {
+        "action": "detail 5",
+        "at": "2026-12-30T18:16:19.436Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w415386530",
+        "sha256": "0a07f1cd5439d65793ad3dea30985062571583936a1ae7e07f7e8c2abe8de545",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:16:20.586Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "89608aced9d67e1104ca052fefce8a8ad92eef83685b17e0baa413c9e652e3cc",
+        "announcements": []
+      },
+      {
+        "action": "begin",
+        "at": "2026-12-30T18:16:25.724Z",
+        "seen": 1,
+        "badge": false,
+        "path": "/tijuana?building=w32455876",
+        "sha256": "1e8a4321cc4fbfb54092edee4f953dbe375b9526960043b912636df69b190b39",
+        "announcements": [
+          "✓ La Bola del CECUT visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:16:34.314Z",
+        "seen": 2,
+        "badge": false,
+        "path": "/tijuana?building=w743075883",
+        "sha256": "d8249cecf112e6f8ad665ced8624aa8a10e4649ad6a7daf108ff356fa7cbb4d4",
+        "announcements": [
+          "✓ Casa de la Cultura visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:16:40.531Z",
+        "seen": 3,
+        "badge": false,
+        "path": "/tijuana?building=w972113425",
+        "sha256": "29972ad9a1241cb229bdf48bb50619814616cc50456e39ca80383176919b6aac",
+        "announcements": [
+          "✓ Torre de Agua Caliente visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:16:48.305Z",
+        "seen": 4,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "1f2ecde223fae70cc6af6df65dbf1c0218152ca0e5c8de7abe420a4314b7f2b5",
+        "announcements": [
+          "✓ Las Torres de Agua Caliente visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:16:57.308Z",
+        "seen": 5,
+        "badge": true,
+        "path": "/tijuana?building=w415386530",
+        "sha256": "094f31f8c55eb2d971e7dd90b0cd2c1faa2f551b65d546e79e8d3c53fba9c3bc",
+        "announcements": [
+          "✓ Estadio Caliente visited"
+        ]
+      }
+    ],
+    "towerViewSHA256": "1a4ae1afbc03e208a5d99aeb75c122ff586087e5f532626bd644c480a8977bc8"
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "input": "touch emulation",
+    "phoneHardware": false,
+    "started": "2026-12-30T18:17:12.094Z",
+    "ended": "2026-12-30T18:18:46.077Z",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+    "jsErrors": 0,
+    "responses400Plus": 10,
+    "failedResponseGroups": [
+      "503 api"
+    ],
+    "horizontalOverflowMax": 0,
+    "visibleThroughout": true,
+    "detailPages": 5,
+    "returned": 5,
+    "zoomIn": 4,
+    "zoomOut": 8,
+    "visits": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "badge": true,
+    "frames": [
+      {
+        "action": "open",
+        "at": "2026-12-30T18:17:15.579Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "b74af9828488a285cd194fbc5f2a04b89d4fb42d4b15612f151a86d91e6743bf",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:21.291Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "b5746056ea03e4a49e4a47c69631cb3a46c6bfff51bc493cd97b959f567105b2",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:22.498Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "e199b03d75576b021c10576c6b164850b1f352da0517cb40a8cb881b594f7004",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:17:23.712Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "0617f57342434f6f2619d09b38e604d28b644b3fbb6aa2d55b7eda47daaed334",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:17:24.909Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "925b444fd7cdd5f45ae984ee5c02fcdf00af848d7656789add7b866009ecf7fc",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:17:26.093Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "30db3ecfa9c18a83951f2eed56ceb4837f1a76fdbeafcd3162c4dfcd8b0bc0f1",
+        "announcements": []
+      },
+      {
+        "action": "in",
+        "at": "2026-12-30T18:17:27.296Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "00f1c01ed43d1413f810bf5f6c5ce3c9e3e42442be693ab9497b3a5e9e78d6c2",
+        "announcements": []
+      },
+      {
+        "action": "detail 1",
+        "at": "2026-12-30T18:17:29.962Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w32455876",
+        "sha256": "f9d4d316ebc8ee8c69d9ef58257ab7d95f94a82eec048a2bc897d80beb6ccb92",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:17:31.123Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "41cd0db17b96b895b88c74a9fd2a6ae99f33d50c3d39b11d15e8c2ad054cc097",
+        "announcements": []
+      },
+      {
+        "action": "detail 2",
+        "at": "2026-12-30T18:17:34.570Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w743075883",
+        "sha256": "129cb5a88fa8801dc0cfbd2f07494d29d51d584d1969013f527be297a5770513",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:17:35.730Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "62de98d71ba2d17b5ff3ddc92dfd992b30da7c5597d8efd2b1f28da43bc670f7",
+        "announcements": []
+      },
+      {
+        "action": "detail 3",
+        "at": "2026-12-30T18:17:38.413Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w972113425",
+        "sha256": "441e47f4996f2aefbce975c466a8dfab1f9c72da417d1fc48e3207d7575fbc85",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:17:39.573Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "78cc25ed1c35d2c88c9bb3844d999ad428dfec6f66b79a8cde5005756f5aef73",
+        "announcements": []
+      },
+      {
+        "action": "detail 4",
+        "at": "2026-12-30T18:17:43.072Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "d0980e57d575a34e80523c69fe93640008459443dbaa9e1e8cd4e26b81010e55",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:44.290Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "27c79649bd87cc5f7b58d05e87aef8cf4f53d6749a2974bd3530a2a9c1714258",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:45.505Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "36d79ab785f35cd1c9edc90c7a4acdbb5ef0b7b0f76794a59c5963120b09fde2",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:46.707Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "08ed03c9d68998f8fdf0049cb272da9364fb5bed7227bbec2a6eda1c7a6cdcf4",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:47.907Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "65a97edde46c92c7ff37c1d749f77509f57e28cd40c21bbed6dfe7e62ef12859",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:49.108Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "3bc6705e076660ccf1c8953d0823782c333a78e3bf8f246c0c8899ce5886c678",
+        "announcements": []
+      },
+      {
+        "action": "out",
+        "at": "2026-12-30T18:17:50.319Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "1afde43a9736022256b428db42566e8c803f60a347a46f2db55268f83834dbe2",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:17:51.483Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "74ac2f91dc5d5dbcfa7618ceffc7dd8dfb4587b574dadf3a9e32932063e397ed",
+        "announcements": []
+      },
+      {
+        "action": "detail 5",
+        "at": "2026-12-30T18:17:54.944Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana?building=w415386530",
+        "sha256": "82a234363dff462fce2857006b84d963aa3ecbc596b6e926bf315e76e8a361f8",
+        "announcements": []
+      },
+      {
+        "action": "back",
+        "at": "2026-12-30T18:17:56.103Z",
+        "seen": 0,
+        "badge": false,
+        "path": "/tijuana",
+        "sha256": "f7e2dd8988e4731e0b9b07a32892497e74a06819fa089282056efb822dc0fa9d",
+        "announcements": []
+      },
+      {
+        "action": "begin",
+        "at": "2026-12-30T18:18:01.225Z",
+        "seen": 1,
+        "badge": false,
+        "path": "/tijuana?building=w32455876",
+        "sha256": "c71ea972ef3cb33b3dfd7b3a9ab2d82dbd75129957de69638a3f7d3c008fa63d",
+        "announcements": [
+          "✓ La Bola del CECUT visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:18:09.795Z",
+        "seen": 2,
+        "badge": false,
+        "path": "/tijuana?building=w743075883",
+        "sha256": "2d3de0993fdfc7beffcbf8f862c4508a1f6dd0fddfbe74374375bb9f710c28fb",
+        "announcements": [
+          "✓ Casa de la Cultura visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:18:15.999Z",
+        "seen": 3,
+        "badge": false,
+        "path": "/tijuana?building=w972113425",
+        "sha256": "4ff46a4cf8a67fe441735c011d96eba1d5df4018f602a67e44b558ac1f75a625",
+        "announcements": [
+          "✓ Torre de Agua Caliente visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:18:23.794Z",
+        "seen": 4,
+        "badge": false,
+        "path": "/tijuana?building=w484667407",
+        "sha256": "d7127e711e338470d430aca98d882efa7872eb1e18befd8407936fd171fe38e7",
+        "announcements": [
+          "✓ Las Torres de Agua Caliente visited"
+        ]
+      },
+      {
+        "action": "next",
+        "at": "2026-12-30T18:18:32.801Z",
+        "seen": 5,
+        "badge": true,
+        "path": "/tijuana?building=w415386530",
+        "sha256": "6f8d1cac8697c35e03889b632f37e49123fe1f6203111764fcf19691adce2b02",
+        "announcements": [
+          "✓ Estadio Caliente visited"
+        ]
+      }
+    ],
+    "towerViewSHA256": "70b336849f01b7f3d9cde4e971cdc06ed94b3b7693525f1d7b26d6488fd510a7"
+  }
+}
