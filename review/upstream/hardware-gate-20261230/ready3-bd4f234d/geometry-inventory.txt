@@ -1,0 +1,58 @@
+=== candidate files ===
+/Users/lume/gate/oc-mexicali-a8af/places/mx/mexicali:
+total 5576
+-rw-r--r--   1 lume  staff      555 Dec 30 02:43 facts.json
+-rw-r--r--   1 lume  staff      398 Dec 30 02:43 LESSONS.md
+drwxr-xr-x   7 lume  staff      224 Dec 30 02:43 models
+drwxr-xr-x  12 lume  staff      384 Dec 30 02:43 near
+-rw-r--r--   1 lume  staff     2557 Dec 30 02:43 place.json
+-rw-r--r--   1 lume  staff    40025 Dec 30 02:43 road-facts.json
+-rw-r--r--   1 lume  staff  2737521 Dec 30 02:43 scene.json
+-rw-r--r--   1 lume  staff     8758 Dec 30 02:43 SOURCES.md
+-rw-r--r--   1 lume  staff    46956 Dec 30 02:43 trees.bin
+
+/Users/lume/gate/oc-mexicali-a8af/places/mx/mexicali/models:
+total 464
+-rw-r--r--  1 lume  staff  32489 Dec 30 02:43 arco.json
+-rw-r--r--  1 lume  staff  89478 Dec 30 02:43 calafia.json
+-rw-r--r--  1 lume  staff  45120 Dec 30 02:43 catedral.json
+-rw-r--r--  1 lume  staff  34851 Dec 30 02:43 cuauhtemoc.json
+-rw-r--r--  1 lume  staff  27608 Dec 30 02:43 rectoria.json
+
+/Users/lume/gate/oc-mexicali-a8af/places/mx/mexicali/near:
+total 1336
+-rw-r--r--  1 lume  staff   64325 Dec 30 02:43 arco-small.bin
+-rw-r--r--  1 lume  staff   62722 Dec 30 02:43 arco.bin
+-rw-r--r--  1 lume  staff  132408 Dec 30 02:43 calafia-small.bin
+-rw-r--r--  1 lume  staff  157677 Dec 30 02:43 calafia.bin
+-rw-r--r--  1 lume  staff   28499 Dec 30 02:43 catedral-small.bin
+-rw-r--r--  1 lume  staff   39114 Dec 30 02:43 catedral.bin
+-rw-r--r--  1 lume  staff   42817 Dec 30 02:43 cuauhtemoc-small.bin
+-rw-r--r--  1 lume  staff   49502 Dec 30 02:43 cuauhtemoc.bin
+-rw-r--r--  1 lume  staff   43620 Dec 30 02:43 rectoria-small.bin
+-rw-r--r--  1 lume  staff   41239 Dec 30 02:43 rectoria.bin
+=== scene keys ===
+scene bytes 2737521
+top ['reach', 'buildings', 'joinedFrom', 'parts', 'stadiums', 'roads', 'green', 'water', 'islands', 'land', 'piers', 'hills', 'decks', 'deckColors', 'banks', 'posts', 'oneWay', 'inland', 'gone', 'models']
+reach int 3100
+buildings list 26310 sample list
+joinedFrom int 739
+parts list 10 sample list
+stadiums list 0 sample None
+roads list 2528 sample list
+green list 272 sample list
+water list 11 sample list
+islands list 0 sample None
+land list 1 sample list
+piers list 0 sample None
+hills dict 4
+decks list 247 sample list
+deckColors list 247 sample str
+banks list 223 sample int
+posts list 88 sample list
+oneWay dict 2
+inland bool True
+gone list 3 sample int
+models list 5 sample dict
+=== trees.bin ===
+-rw-r--r--  1 lume  staff  46956 Dec 30 02:43 /Users/lume/gate/oc-mexicali-a8af/places/mx/mexicali/trees.bin

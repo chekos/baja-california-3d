@@ -1,0 +1,34 @@
+Mexicali isolated current-base gate provenance
+Recorded 2026-12-30T10:49:00Z
+
+Atlas pin: e4b6c0eab4f25e8c8608bc1c13ac9b9bcd94b3b5
+Atlas evidence branch: cursor/mexicali-hardware-gate-8945
+Atlas main untouched: 6568589f3c5dd083320002c21f8696043d246606
+
+Upstream main reviewed: bd4f234d9a0c56859c179008899c92a8d1ac2852
+Checkout: /Users/lume/gate/oc-mexicali-a8af
+Branch: baja/mexicali
+Candidate commit: 82c0cbd0e647edb58180190d6f2fad3b50fe49f1
+Place tree: 62b53e2e6a59ddcf00272fd39074b9a7dc80b69f
+Candidate files: 22, hashes match contributions/opencities/candidates/mexicali/candidate.json
+
+Packet blobs refreshed against bd4f234d:
+AGENTS.md 90f5e881006b7326c7eb6deda386a3189b0707e2
+BUILDING.md d9d95464e0f5fce232ac74879bd5b0a513118d10
+site/scripts/pull-request.mjs 6fc4f8f31e6ae4cb61f0eb5e23aa3d13b976f563
+site/scripts/ready.mjs 94d3b84c2cb449af752b6f2417270bc297c53d60
+site/scripts/speed.mjs 27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4
+.agents/skills/submit-pr/SKILL.md 123ba267eafe5db19c2d2c431d9e23747714ba17
+
+BUILDING.md change reviewed: small unlabeled structures and underground garages.
+AGENTS.md current rules reviewed, including ready, speed, and tour requirements.
+submit-pr skill unchanged.
+
+Live index 358 entries. mx/mexicali, mx/tijuana, mx/ensenada, mx/playas-de-rosarito absent.
+Open issues remain #1404, #1411, #1291, #1405, #1406. No matching Baja pull requests.
+
+Isolation:
+Prior tour Chrome profile /tmp/hw-preflight/chrome-tour gone after VM wake.
+No Next on 3517, no ready/speed, no tmux leftovers.
+Default Chrome PID 644 started at VM wake, 0 renderer processes, left running.
+iPhone 27.2 simulator 7E46E0E6-AC04-439D-A3C2-E3CA999D0A15 was booted by desktop start, not by this pilot, and its diagnosticd was using about 10-14% CPU. Shut down at 2026-12-30T10:48:41Z so the official ready run would not share the machine with that load.

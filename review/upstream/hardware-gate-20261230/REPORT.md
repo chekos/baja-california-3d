@@ -110,3 +110,11 @@ Not green. The official `npm run ready -- mx/mexicali` result remains **Not read
 ## Second ready on current main
 
 A later fresh ready on `75cc6b75b4a0ff63c84cad245f005bca37e231b4` is in `ready2-75cc6b75/`. It also printed Not ready: longest freeze 538 ms. The first red result above is unchanged.
+
+## Isolated ready on bd4f234d
+
+After the leftover tour Chrome was gone and the idle simulator was shut down, one clean ready on `bd4f234d9a0c56859c179008899c92a8d1ac2852` is in `ready3-bd4f234d/`. The original 22-file candidate still printed Not ready: longest freeze 448 ms. That red receipt is kept.
+
+## Smaller candidate
+
+A separate candidate, `6bbcb8c271be2c8035f2613dc5d442495a3b44a7`, keeps the same map and five landmarks and drops 14,772 farther anonymous houses. Its official ready printed Ready: freeze 75 ms, shapes 25 MB. The visible tour reached 5/5 and the badge. Receipts are in `small-6bbcb8c2/`. No upstream pull request was opened. Other cities were not started in this checkpoint.

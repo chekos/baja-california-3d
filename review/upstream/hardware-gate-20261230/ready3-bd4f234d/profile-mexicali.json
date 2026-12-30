@@ -1,0 +1,217 @@
+{
+  "from": 318,
+  "ready": 375.79999999981374,
+  "marks": [
+    {
+      "name": "mount",
+      "at": 0
+    },
+    {
+      "name": "ready",
+      "at": 375.8
+    },
+    {
+      "name": "complete-start",
+      "at": 404.7
+    },
+    {
+      "name": "complete-end",
+      "at": 1330.8
+    },
+    {
+      "name": "wait-end",
+      "at": 4830.8
+    }
+  ],
+  "tasks": [
+    {
+      "start": 123.7,
+      "duration": 68
+    }
+  ],
+  "resources": [
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/base-packed.json",
+      "start": 332.5999999998603,
+      "duration": 13.5,
+      "size": 70509
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/14_2937_6619-packed.json",
+      "start": 1148.0999999998603,
+      "duration": 11.300000000046566,
+      "size": 49913
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/14_2935_6619-packed.json",
+      "start": 921.6999999999534,
+      "duration": 11,
+      "size": 49437
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/14_2937_6617-packed.json",
+      "start": 871.5999999998603,
+      "duration": 9.100000000093132,
+      "size": 41376
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/13_1467_3308-packed.json",
+      "start": 351.29999999981374,
+      "duration": 8.900000000139698,
+      "size": 29198
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5871_13237-packed.json",
+      "start": 735.6999999999534,
+      "duration": 8.699999999953434,
+      "size": 20974
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/13_1469_3309-packed.json",
+      "start": 1183,
+      "duration": 8.699999999953434,
+      "size": 40266
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/14_2936_6617-packed.json",
+      "start": 351.39999999990687,
+      "duration": 8.600000000093132,
+      "size": 26417
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5873_13237-packed.json",
+      "start": 737.5,
+      "duration": 8.399999999906868,
+      "size": 15395
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5873_13236-packed.json",
+      "start": 735.6999999999534,
+      "duration": 7.599999999860302,
+      "size": 14686
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5872_13237-packed.json",
+      "start": 736.5999999998603,
+      "duration": 7.300000000046566,
+      "size": 17712
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/13_1468_3310-packed.json",
+      "start": 1197.5999999998603,
+      "duration": 7.300000000046566,
+      "size": 30209
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5870_13236-packed.json",
+      "start": 735.5999999998603,
+      "duration": 7.199999999953434,
+      "size": 10415
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5870_13237-packed.json",
+      "start": 736.6999999999534,
+      "duration": 7,
+      "size": 10175
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5872_13236-packed.json",
+      "start": 351.39999999990687,
+      "duration": 6.800000000046566,
+      "size": 17541
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5874_13236-packed.json",
+      "start": 845.3999999999069,
+      "duration": 6.5,
+      "size": 27696
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5871_13236-packed.json",
+      "start": 351.39999999990687,
+      "duration": 6.199999999953434,
+      "size": 17976
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5874_13237-packed.json",
+      "start": 880.6999999999534,
+      "duration": 5.899999999906868,
+      "size": 27604
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/13_1469_3308-packed.json",
+      "start": 1023.7999999998137,
+      "duration": 5,
+      "size": 18141
+    },
+    {
+      "name": "/opencities.js",
+      "start": 271.5999999998603,
+      "duration": 4.800000000046566,
+      "size": 26045
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5872_13238-packed.json",
+      "start": 860.5,
+      "duration": 4.699999999953434,
+      "size": 20101
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5875_13237-packed.json",
+      "start": 981.0999999998603,
+      "duration": 4.400000000139698,
+      "size": 18930
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/13_1467_3310-packed.json",
+      "start": 1161.6999999999534,
+      "duration": 3.8999999999068677,
+      "size": 15025
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5873_13238-packed.json",
+      "start": 888.5,
+      "duration": 3.7999999998137355,
+      "size": 17649
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5873_13239-packed.json",
+      "start": 990.1999999999534,
+      "duration": 3.5999999998603016,
+      "size": 11801
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5875_13236-packed.json",
+      "start": 934.2999999998137,
+      "duration": 3.2000000001862645,
+      "size": 12556
+    },
+    {
+      "name": "/places/mx/mexicali/squares/c069b4581dac/15_5872_13239-packed.json",
+      "start": 963.5,
+      "duration": 3.0999999998603016,
+      "size": 12169
+    },
+    {
+      "name": "/viewer/near-BHMO7CMS.js",
+      "start": 692.0999999998603,
+      "duration": 2.6000000000931323,
+      "size": 13833
+    },
+    {
+      "name": "/places/mx/mexicali/edits-light.json",
+      "start": 326.19999999995343,
+      "duration": 2.300000000046566,
+      "size": 332
+    },
+    {
+      "name": "/places/mx/mexicali/place.json",
+      "start": 327.19999999995343,
+      "duration": 2.0999999998603016,
+      "size": 2543
+    }
+  ],
+  "chip": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+  "wallMs": 4992,
+  "place": "mx/mexicali"
+}
