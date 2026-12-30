@@ -2,7 +2,9 @@
 
 Recorre Baja California con mapas de datos abiertos y maquetas originales. Compara las fachadas con sus referencias, gira alrededor de los modelos o explora el mapa por procedencia de las alturas.
 
-[Guía para teléfono · 32 páginas](review/collection/guia-visual.pdf) · [Las 25 paradas en GeoJSON](review/collection/paradas.geojson) · [Maquetas y huellas en planta](review/alignment/README.md) · [Datos y pruebas](review/collection/README.md)
+[**Nuevas vistas de Tijuana**](review/tijuana-extension/README.md) · [Caminar por el malecón](review/tijuana-extension/phone-walk-mid.jpg) · [El Toreo en dos épocas](review/tijuana-extension/README.md#el-toreo-y-la-monumental)
+
+[Guía original para teléfono · 32 páginas](review/collection/guia-visual.pdf) · [Las 25 paradas originales en GeoJSON](review/collection/paradas.geojson) · [Maquetas y huellas en planta](review/alignment/README.md) · [Datos y pruebas](review/collection/README.md)
 
 [![Vista oblicua del conjunto del CECUT](review/tijuana/desktop-cecut.jpg)](review/tijuana/README.md)
 
@@ -14,7 +16,7 @@ Recorre Baja California con mapas de datos abiertos y maquetas originales. Compa
 - [Playas de Rosarito](review/playas-de-rosarito/README.md) · [Hotel](review/playas-de-rosarito/desktop-hotel.jpg) · [Mercado de Artesanías](review/playas-de-rosarito/phone-mercado-ground.jpg) · [Alberca](review/playas-de-rosarito/desktop-acuatico-ground.jpg)
 - [Valle de Guadalupe](review/valle-de-guadalupe/README.md) · [Entrada del museo](review/valle-de-guadalupe/phone-museo-ground.jpg) · [Viñedos y poblados](review/valle-de-guadalupe/region.svg) · [Perímetro de 2018](sources/valle-de-guadalupe/README.md)
 
-Hay cinco paradas en cada uno de los cuatro sectores urbanos y en la región vitivinícola del Valle de Guadalupe. Cada ficha indica el alcance del mapa, las fuentes y las limitaciones de las maquetas.
+Tijuana tiene ocho paradas entre el Centro, la Zona Río y Agua Caliente. Su vista de Playas ofrece otras cinco y un paseo de 1,186 m. Las otras cuatro zonas mantienen sus cinco paradas originales. Cada ficha indica el alcance del mapa, las fuentes y las limitaciones de las maquetas.
 
 ## Leer el paisaje
 
@@ -37,9 +39,9 @@ npm run preview
 
 Abre [el atlas local](http://127.0.0.1:4173/?lugar=tijuana). La compilación usa los datos incluidos en esta rama. Las vistas no requieren claves, teselas externas ni una cuenta. Usa un navegador moderno con WebGL 2 para ver las maquetas. También hay un modo [solo mapa](http://127.0.0.1:4173/?lugar=tijuana&motor=2d).
 
-Después de compilar, ejecuta `npm run offline` para guardar los cinco recorridos en un solo archivo HTML de 14.68 MB. Para guardar únicamente Tijuana, usa `npm run offline -- tijuana`. Abre el archivo en `work/offline/` con un navegador que ejecute JavaScript local. Las referencias externas se consultan en línea.
+Después de compilar, ejecuta `npm run offline` para guardar los cinco recorridos en un solo archivo HTML de 16.79 MB. Para guardar únicamente Tijuana, usa `npm run offline -- tijuana`. Abre el archivo en `work/offline/` con un navegador que ejecute JavaScript local. Las referencias externas se consultan en línea.
 
-En teléfono, la [guía visual de 4 MB](review/collection/guia-visual.pdf) permite navegar por las 25 paradas sin ejecutar código. Descárgala y toca los puntos del mapa o los nombres. Los enlaces a las fuentes permiten comparar cada maqueta con sus referencias.
+En teléfono, la [guía visual de 4 MB](review/collection/guia-visual.pdf) permite navegar por las 25 paradas originales sin ejecutar código. Descárgala y toca los puntos del mapa o los nombres. Los enlaces a las fuentes permiten comparar cada maqueta con sus referencias.
 
 ## Controles
 
@@ -47,7 +49,10 @@ En teléfono, la [guía visual de 4 MB](review/collection/guia-visual.pdf) permi
 | --- | --- |
 | Ver el relieve del norte | Mapa regional en la lista de lugares o botón Baja California 3D |
 | Cambiar el perfil de elevación | Control de latitud o toque en el mapa regional |
-| Elegir parada | Lista, marcador del mapa o teclas 1 a 5 |
+| Elegir parada | Lista, marcador del mapa o teclas 1 a 5, hasta 8 en Tijuana |
+| Cambiar de época | En El Toreo, pulsa Ver El Toreo 1957–2007 o Volver al conjunto actual |
+| Ir a Playas | Elige Playas de Tijuana o abre el recorrido y toca Ir al malecón de Playas |
+| Seguir el paseo virtual | Caminar, control de distancia o ↑ y ↓ con la escena enfocada. Mayús cambia el paso a 25 m |
 | Girar | Arrastra la vista 3D o usa A y D con el visor enfocado |
 | Desplazarse | Flechas, dos dedos o botón derecho en 3D |
 | Acercar o alejar | Rueda, botones de zoom, teclas + y − |
@@ -59,7 +64,7 @@ En teléfono, la [guía visual de 4 MB](review/collection/guia-visual.pdf) permi
 
 ## Reutilizar el proyecto
 
-**Tijuana en OpenCities queda en pausa.** El [registro de trabajo #1291](https://github.com/william-wei-zhu/opencities/issues/1291) corresponde a otra contribución en curso. El recorrido de este atlas sigue disponible. Consulta el [estado de los cuatro parches](contributions/opencities/README.md) antes de preparar cualquier envío.
+[Estado de los cuatro parches y pruebas](https://github.com/chekos/baja-california-3d/tree/e4b6c0eab4f25e8c8608bc1c13ac9b9bcd94b3b5/review/upstream). La propuesta independiente de [Tijuana #1411](https://github.com/william-wei-zhu/opencities/issues/1411) reconoce el registro previo [#1291](https://github.com/william-wei-zhu/opencities/issues/1291). Los cuatro mapas siguen pendientes de una prueba oficial de velocidad y del recorrido a pie completo en OpenCities.
 
 - [Mapa regional, guía y pruebas del conjunto](docs/collection.md)
 - [Datos, geometría, pruebas y exportaciones](docs/pipeline.md)

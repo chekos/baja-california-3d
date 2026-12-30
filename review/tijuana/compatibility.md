@@ -6,7 +6,7 @@ The [five stops](README.md) pass the local browser review. The [hardware and sof
 
 ## OpenCities
 
-**Submission on hold.** [Another contributor claimed this place](https://github.com/william-wei-zhu/opencities/issues/1291) after the independent review. See the [cross-project check](../../contributions/opencities/README.md). Keep the export for inspection only.
+[Current status and review images](https://github.com/chekos/baja-california-3d/tree/e4b6c0eab4f25e8c8608bc1c13ac9b9bcd94b3b5/review/upstream/tijuana). The separate [Tijuana issue #1411](https://github.com/william-wei-zhu/opencities/issues/1411) discloses the earlier [#1291](https://github.com/william-wei-zhu/opencities/issues/1291). The independent candidate still needs the official speed test, the walk and badge, and review. The rest of this section records the earlier export.
 
 The [patch receipt](opencities.json) gives the exact file list and digest. The prepared diff contains only files under `places/mx/tijuana/`. It was built by upstream revision [1fa64e2](https://github.com/william-wei-zhu/opencities/tree/1fa64e24ff311b095699b372ec57b5050f212b74). Rechecking it in a detached local worktree incorporating [5ebfd7c](https://github.com/william-wei-zhu/opencities/tree/5ebfd7c28645ceb34de2ef5cf8a122fd2f37b4ff) left its contents intact. Neither checkout was pushed.
 
