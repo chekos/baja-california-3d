@@ -70,7 +70,7 @@
       }
     },
     "mexicali": {
-      "head": "475f83275254f9e9d679dd04fb8fd2f34776c778",
+      "head": "c11b6025e86152adc6dee51207c7475be07d3026",
       "pickable": [
         {
           "id": "w1230836990",
@@ -81,7 +81,7 @@
         {
           "id": "w558315991",
           "name": "Catedral de Guadalupe",
-          "primarySolids": 1,
+          "primarySolids": 3,
           "otherIDs": []
         },
         {
@@ -122,6 +122,22 @@
           27
         ],
         "clearanceM": 6.5
+      },
+      "cathedral": {
+        "envelopeNaveTower": [
+          [
+            8.7,
+            16.2
+          ],
+          [
+            16.2,
+            23.2
+          ],
+          [
+            16.2,
+            33.2
+          ]
+        ]
       }
     },
     "playas-de-rosarito": {

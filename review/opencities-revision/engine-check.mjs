@@ -73,7 +73,12 @@ for (const [slug,record] of Object.entries(checks)){
     for (const other of landmark.also??[]) assert.ok(select(other).length,slug+' missing '+other)
     row.pickable.push({id:landmark.id,name:landmark.name,primarySolids:solids.length,otherIDs:landmark.also??[]})
   }
-  if(slug==='mexicali')row.gate=testGate(edited,ground)
+  if(slug==='mexicali'){
+    row.gate=testGate(edited,ground)
+    const [hall,nave,tower]=select('w558315991')
+    assert.ok(Math.abs(hall.high-nave.low)<.02 && Math.abs(hall.high-tower.low)<.02)
+    row.cathedral={envelopeNaveTower:spans([hall,nave,tower])}
+  }
   if(slug==='tijuana'){
     const podium=select('w60788236')
     const twins=['w484667407','w413771906'].map(k=>select(k)[0])

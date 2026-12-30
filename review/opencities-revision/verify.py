@@ -184,8 +184,14 @@ def audit(slug):
         unpainted=at(z,FIRST[slug],'buildings/w1230836990.json')
         assert len(unpainted['sections'])==3 and not any(s.get('wall') for s in unpainted['sections'])
         assert [e['top'] for e in gate['sections'][:2]]==[6.5,6.5] and gate['sections'][2]['base']==6.5
+        church=edits['w558315991']
+        site,nave,tower=shapes(z,edits,'w558315991')
+        assert site.contains(nave) and site.contains(tower) and tower.disjoint(nave)
+        assert tower.centroid.y>nave.centroid.y and tower.centroid.x>nave.centroid.x
+        assert church['sections'][0]['top']==church['sections'][1]['base']==church['sections'][2]['base']
+        assert len(church['shapeSources'])==2 and all(s['windows']=='none' for s in church['sections'])
         assert str(edits['w373200189']['facts']['height']['value'])==z.osm['w373200189']['tags']['height']
-        row['geometry']=dict(estimatedClearanceM=6.5,openingAtCentre=True,firstSections=3,currentSections=4,observedPalette=True)
+        row['geometry']=dict(estimatedClearanceM=6.5,openingAtCentre=True,firstSections=3,currentSections=4,observedPalette=True,cathedralSections=3)
     step=next(r for r in read(HERE/'street-checkpoints.json') if r['parent']==z.head)
     street=read(z.dest/'street.json')
     about=read(z.dest/'about.json')

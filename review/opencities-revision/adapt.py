@@ -15,6 +15,7 @@ HERE=Path(__file__).resolve().parent
 CITIES=['tijuana','mexicali','playas-de-rosarito']
 SNAPSHOT='6f4181b0a9718dc08b2d3de2b0494592d437437f'
 WEB='https://github.com/chekos/baja-california-3d/blob/'+SNAPSHOT+'/review/opencities-revision/osm/'
+CATHEDRAL='https://commons.wikimedia.org/wiki/File:Catedral_de_Mexicali_01.jpg'
 GATE='https://commons.wikimedia.org/wiki/File:Arco_chino_en_La_Chinesca,_Mexicali.jpg'
 CECUT='https://www.cecut.gob.mx/oit/pdf/manual_organizacion_.pdf'
 TORRES=['https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076',
@@ -206,7 +207,19 @@ class Candidate:
             self.section(high,11.5,base=9,windows='none',wall='#ac2d38',roofColor='#233947')],
             'Two plain piers, a beam and a raised middle. The street stays open beneath. Red supports and dark roof tones refer to the March 2026 view by ProtoplasmaKid. Dimensions above the ground are estimates. No lettering, lattice, brackets, eaves or texture.',refs=[GATE])
         self.place['view'].update(distance=46,rise=.23,lookUp=5.5)
-        self.block('w558315991','Catedral de Guadalupe','Single mapped footprint with a simple gable. Roof pitch and height are estimates.',roof='gable',roofHeight=2.5,windows='none')
+        # The OSM polygon covers the side buildings as well. The upper nave
+        # and one northern tower sit entirely within that mapped envelope.
+        site=self.footprint('w558315991')
+        x0,y0,x1,y1=site.bounds
+        x,y=(x0+x1)/2,(y0+y1)/2
+        nave=box(x-18.9,y-8.9,x+18.3,y+1.9)
+        tower=box(x+13.4,y+2.7,x+18.8,y+8.2)
+        assert site.contains(nave) and site.contains(tower) and nave.disjoint(tower)
+        self.edit('w558315991','Catedral de Guadalupe',[
+            self.section(site,7.5,windows='none',wall='#ad5736',roofColor='#d3b69d'),
+            self.section(nave,14.5,base=7.5,roof='gable',roofHeight=2,windows='none',wall='#b45d3a',roofColor='#cfb59b'),
+            self.section(tower,24.5,base=7.5,roof='dome',roofHeight=2,windows='none',wall='#b45d3a',roofColor='#d3c4a8')],
+            'One mapped envelope with a plain gabled nave and a single northern tower. The March 2026 view by ProtoplasmaKid shows the ochre tone and upper silhouette. Placement within the outline and all heights are estimates. No clock, arches, sign or religious art.',refs=[CATHEDRAL])
         assert self.osm['w373200189']['tags']['height']=='7'
         self.edit('w373200189','Escuela Cuauhtémoc',[self.section(self.footprint('w373200189'),7)],
                   'The OSM height tag gives 7 m and two levels. This is a mapped value without an independent survey. No ornamental details.',
@@ -312,7 +325,7 @@ class Candidate:
             title=self.landmarks[v['id']]['name']
             md+=['',f'{title} uses four plain native sections of one structure. The exterior follows OSM `{v["id"]}`. The central opening follows pitch `{v["field"]}` with a 2 m display margin. The {v["estimatedHeight"]} m stand height is illustrative. Both ways were checked on 2026-12-30. The sports area is tagged as leisure in OSM, so it is counted here once in addition to the base building extract, with an estimated height.']
         if self.slug=='mexicali':
-            md+=['','The [13 March 2026 gate photograph by ProtoplasmaKid]('+GATE+') is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The schematic colors and raised middle reflect a visual observation. No part of the photograph is embedded.']
+            md+=['','The [13 March 2026 gate photograph by ProtoplasmaKid]('+GATE+') and [15 March 2026 cathedral photograph by the same author]('+CATHEDRAL+') are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The schematic colors and massing reflect visual observations. No part of either photograph is embedded.']
         if self.slug=='tijuana':
             lesson=('All 29,840 ordinary building rows from the dense candidate are present in their original order. '
                     'Removing detailed models also returns 12 previously covered outlines. The resulting 29,852 ordinary rows and 18 existing part buildings represent 29,870 structures. '
