@@ -3,7 +3,15 @@ import { join } from 'node:path'
 import { root, digest, json, sortedAreas } from '../pipeline/data.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { modelNotes, linePier, pierStrokes, terrainMask, keepTrees, modelGround, extraOutlines } from '../pipeline/opencities.mjs'
+import { modelSource, modelNotes, linePier, pierStrokes, terrainMask, keepTrees, modelGround, extraOutlines } from '../pipeline/opencities.mjs'
+
+test('Each revised OpenCities model has an immutable source with checked inputs',()=>{
+  const url='https://github.com/chekos/baja-california-3d/blob/'
+  for(const area of sortedAreas().filter(a=>a.kind==='city')){
+    const ref=area.id==='tijuana'?'5e82310c990ddfd53638c0f4e93708fc92f4a16e':area.branch
+    assert.equal(modelSource(area),url+ref+'/models/'+area.id+'.mjs')
+  }
+})
 
 test('native metadata preserves short notes and points to long source accounts', () => {
   const sentence='The mapped site is a study. '

@@ -13,6 +13,20 @@ const flip = ([lon, lat]) => [lat, lon]
 const compact = x => JSON.stringify(x) + '\n'
 const pin = versions.upstream.oc.revision
 
+// The place branch is the first accepted checkpoint of this atlas. A revised
+// model must link to a commit that contains its actual geometry and inputs.
+export function modelSource(area) {
+  const release = versions.modelSources?.[area.id]
+  if (release) {
+    assert.match(release.revision,/^[0-9a-f]{40}$/)
+    assert.ok(release.sha256['models/'+area.id+'.mjs'])
+    for (const [path,sha] of Object.entries(release.sha256)) {
+      assert.equal(digest(readFileSync(join(root,path))),sha,'Review source revision for '+path)
+    }
+  }
+  return 'https://github.com/chekos/baja-california-3d/blob/' + (release?.revision??area.branch) + '/models/' + area.id + '.mjs'
+}
+
 // The model schema permits 600 characters. Keep every longer account in SOURCES.md.
 export function modelNotes(notes) {
   if (notes.length <= 600) return notes
@@ -111,6 +125,7 @@ export async function exportPlace(area, input, models) {
   assert.equal(area.kind, 'city', 'A region needs explicit upstream review before a city or park classification')
   assert.equal(git(oc, ['rev-parse', 'HEAD']).toString().trim(), pin)
   const { features, hills, manifest } = input
+  const geometrySource = modelSource(area)
   const { buildScene } = await import(join(engine, 'builder/scene.mjs'))
   const { roadFactsFrom } = await import(join(engine, 'builder/road-facts.mjs'))
   const { addLandmark } = await import(join(engine, 'builder/landmark.mjs'))
@@ -197,7 +212,7 @@ export async function exportPlace(area, input, models) {
     await addLandmark(folder, join(models, s.id, 'lod1.glb'), {
       id: s.id, building: s.osm, name: s.name, by: 'chekos', at: flip(s.at),
       replaces: s.replace ?? [], ...(s.open && {open:true}), plain: join(models, s.id, 'lod0.glb'),
-      source: 'https://github.com/chekos/baja-california-3d/blob/' + area.branch + '/models/' + area.id + '.mjs',
+      source: geometrySource,
       notes: modelNotes(s.notes), credit: 'Baja California 3D', license: 'MIT'
     }, console.log)
   }

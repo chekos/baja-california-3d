@@ -1,6 +1,8 @@
 # OpenCities review candidates
 
-**Tijuana is on hold.** [Issue #1291](https://github.com/william-wei-zhu/opencities/issues/1291) was opened on 29 December 2026 at 20:45 UTC by another contributor to build `mx/tijuana`. It was still open during the 22:11 UTC check. The independent Tijuana study and its local export remain available here. Do not open a competing claim or pull request. After the existing work lands, compare the result and identify whether any independently verified corrections or separate landmark improvements would be useful.
+**Tijuana is on hold.** [Issue #1291](https://github.com/william-wei-zhu/opencities/issues/1291) was opened on 29 December 2026 at 20:45 UTC by another contributor to build `mx/tijuana`. It remained open at the 00:00 UTC check on 30 December 2026. The independent Tijuana study and its local export remain available here. Do not open a competing claim or pull request. After the existing work lands, compare the result and identify whether any independently verified corrections or separate landmark improvements would be useful.
+
+The [revised Tijuana study](https://github.com/chekos/baja-california-3d/tree/68a4e591ccacba8575da8c8716f4b09d5f2e9cf9/review/alignment) changes the positions of four tower supports and three stadium buildings. The historical patches and measurements below remain tied to their original commits. Rebuilding Tijuana now uses the [corrected model source](https://github.com/chekos/baja-california-3d/blob/5e82310c990ddfd53638c0f4e93708fc92f4a16e/models/tijuana.mjs). The exporter checks seven input files against their pinned digests before attaching that link. The upstream hold applies to both versions.
 
 ## Review files
 

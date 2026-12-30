@@ -1,5 +1,19 @@
 {
   "schema": 1,
+  "modelSources": {
+    "tijuana": {
+      "revision": "5e82310c990ddfd53638c0f4e93708fc92f4a16e",
+      "sha256": {
+        "models/tijuana.mjs": "fb08065059d433dc2b5c47901a48dd1f6786c9c6895de9ad3db0fcec5aa98b81",
+        "models/control-frame.mjs": "c38c769d63337618afb8c1d40a97d1428928ea2b06cdaa01cfdc0cda90d8a07d",
+        "models/tools.mjs": "f368006b6d92e3cd2a5190d733b36c001b3c4dc23bcebcca47610079b89dbb8f",
+        "pipeline/geometry.mjs": "40113987234c27f9449fd241e0357592d73429a1453e37708d391c55c6b6ec31",
+        "places/tijuana.json": "7d06437a1782d9b04270bc77f6024549b56df7f5ff16d5ddc69f233b261302de",
+        "sources/landmark-controls.geojson": "272acea9b11bb769bf45ec789ed87460a69cb68dd057eb2759d91f5b8bd64db9",
+        "review/tijuana/assets.json": "f8508d90697be5656dcbda0887fe1fc8b998613b1f0cfe4c47386eeff8355e1a"
+      }
+    }
+  },
   "upstream": {
     "oc": {
       "repository": "https://github.com/william-wei-zhu/opencities.git",
