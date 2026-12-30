@@ -15,6 +15,7 @@ HERE=Path(__file__).resolve().parent
 CITIES=['tijuana','mexicali','playas-de-rosarito']
 SNAPSHOT='6f4181b0a9718dc08b2d3de2b0494592d437437f'
 WEB='https://github.com/chekos/baja-california-3d/blob/'+SNAPSHOT+'/review/opencities-revision/osm/'
+GATE='https://commons.wikimedia.org/wiki/File:Arco_chino_en_La_Chinesca,_Mexicali.jpg'
 CECUT='https://www.cecut.gob.mx/oit/pdf/manual_organizacion_.pdf'
 TORRES=['https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076',
         'https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075']
@@ -196,10 +197,15 @@ class Candidate:
         x0,y0,x1,y1=gate.bounds
         edge=[gate.intersection(box(x0-1,y0-1,x1+1,y0+1.45)),
               gate.intersection(box(x0-1,y1-1.45,x1+1,y1+1))]
+        # The first neutral study read as an unpainted concrete span. Use just
+        # four plain prisms. The observed colors and raised middle are schematic.
+        high=gate.intersection(box(x0-1,y0+(y1-y0)*.24,x1+1,y1-(y1-y0)*.24))
         self.edit('w1230836990','Umbral de La Chinesca',[
-            *(self.section(s,6.5,windows='none') for s in edge),
-            self.section(gate,9,base=6.5,windows='none')],
-            'Two piers at the ends of the mapped gate and a plain overhead beam keep the street open. Clearance, height and pier thickness are estimates. No lettering or roof ornament.')
+            *(self.section(s,6.5,windows='none',wall='#ae2638') for s in edge),
+            self.section(gate,9,base=6.5,windows='none',wall='#9e2434',roofColor='#233947'),
+            self.section(high,11.5,base=9,windows='none',wall='#ac2d38',roofColor='#233947')],
+            'Two plain piers, a beam and a raised middle. The street stays open beneath. Red supports and dark roof tones refer to the March 2026 view by ProtoplasmaKid. Dimensions above the ground are estimates. No lettering, lattice, brackets, eaves or texture.',refs=[GATE])
+        self.place['view'].update(distance=46,rise=.23,lookUp=5.5)
         self.block('w558315991','Catedral de Guadalupe','Single mapped footprint with a simple gable. Roof pitch and height are estimates.',roof='gable',roofHeight=2.5,windows='none')
         assert self.osm['w373200189']['tags']['height']=='7'
         self.edit('w373200189','Escuela Cuauhtémoc',[self.section(self.footprint('w373200189'),7)],
@@ -305,6 +311,8 @@ class Candidate:
         for v in self.venues:
             title=self.landmarks[v['id']]['name']
             md+=['',f'{title} uses four plain native sections of one structure. The exterior follows OSM `{v["id"]}`. The central opening follows pitch `{v["field"]}` with a 2 m display margin. The {v["estimatedHeight"]} m stand height is illustrative. Both ways were checked on 2026-12-30. The sports area is tagged as leisure in OSM, so it is counted here once in addition to the base building extract, with an estimated height.']
+        if self.slug=='mexicali':
+            md+=['','The [13 March 2026 gate photograph by ProtoplasmaKid]('+GATE+') is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The schematic colors and raised middle reflect a visual observation. No part of the photograph is embedded.']
         if self.slug=='tijuana':
             lesson=('All 29,840 ordinary building rows from the dense candidate are present in their original order. '
                     'Removing detailed models also returns 12 previously covered outlines. The resulting 29,852 ordinary rows and 18 existing part buildings represent 29,870 structures. '

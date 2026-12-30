@@ -1,0 +1,231 @@
+{
+  "pr": "https://github.com/william-wei-zhu/opencities/pull/1493",
+  "head": "be1c24ce3aa22d91fdf6f8041e307e558ac2b17c",
+  "placeTree": "1c485983053bc065fe501be1a0c45de85d18e791",
+  "files": 22,
+  "signsJSON": false,
+  "sceneKeys": [
+    "banks",
+    "buildings",
+    "deckColors",
+    "decks",
+    "gone",
+    "green",
+    "hills",
+    "islands",
+    "joinedFrom",
+    "land",
+    "models",
+    "oneWay",
+    "parts",
+    "piers",
+    "posts",
+    "reach",
+    "roads",
+    "sand",
+    "stadiums",
+    "water"
+  ],
+  "namedFacts": [
+    "Caracol Museo de Ciencias",
+    "Mercado Negro",
+    "Antigua Aduana Marítima",
+    "Riviera de Ensenada",
+    "Asta de Ventana al Mar"
+  ],
+  "roadNames": 1086,
+  "models": {
+    "aduana": {
+      "vertices": 1045,
+      "triangles": 1730,
+      "colors": 10,
+      "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+      "sha256": "aa95212706b6b6d9cb625d5422311e2671efc44b74b247351ab3844563f7e2ca"
+    },
+    "asta": {
+      "vertices": 258,
+      "triangles": 668,
+      "colors": 6,
+      "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+      "sha256": "05fafab10e04857265dd4c1a99333319a048a0c5c93e5974d49c4ce9fbb40f9b"
+    },
+    "caracol": {
+      "vertices": 1947,
+      "triangles": 3340,
+      "colors": 9,
+      "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+      "sha256": "524798a3e96f6c35926be81e9444c791b7fa48e4c981e7d659581344e5bb4916"
+    },
+    "mercado": {
+      "vertices": 913,
+      "triangles": 1468,
+      "colors": 10,
+      "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+      "sha256": "bfa22b17ca14504619357e8d3f9af9f1ba432cc78a41e9209c6452b66a449d2b"
+    },
+    "riviera": {
+      "vertices": 1553,
+      "triangles": 2544,
+      "colors": 10,
+      "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+      "sha256": "a16d157f5d9d3c7ea596c24636624961e6689f50b5663608b3fc18e1fa06fddd"
+    }
+  },
+  "responses": [
+    {
+      "url": "https://rivieradeensenada.com.mx/espacios/",
+      "utc": "2026-12-30T16:23:26+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 211693,
+      "sha256": "a84eafd83714ade7076cc06e5e5d00bb1ad39173d1065900fe2a920bab43543c",
+      "matchedTerms": [
+        "Riviera"
+      ]
+    },
+    {
+      "url": "https://dof.gob.mx/index_113.php?day=04&month=02&year=2011",
+      "utc": "2026-12-30T16:23:29+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 126513,
+      "sha256": "22fcee9041090d9f3808e02a14b134f4703902b7c7a141bdeed921489f8bbd21",
+      "matchedTerms": [
+        "Riviera",
+        "ex hotel"
+      ]
+    },
+    {
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5177030&fecha=04/02/2011",
+      "utc": "2026-12-30T16:24:44+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 77490,
+      "sha256": "d81b8684c217703a5b1f2209a9989796365ae20137c0480d3cb23be655762c41",
+      "matchedTerms": [
+        "Riviera",
+        "ex hotel",
+        "octagonal",
+        "arcos"
+      ]
+    },
+    {
+      "url": "https://inba.gob.mx/multimedia/transparencia/inmuebles/36/36-ARCH-36_antiguo_hotel_playa.pdf#page=1",
+      "utc": "2026-12-30T16:23:33+00:00",
+      "status": 403,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "first 8192 bytes requested"
+    },
+    {
+      "url": "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=600",
+      "utc": "2026-12-30T16:23:38+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 27765,
+      "sha256": "c0516612b96f5625a4c9835964703bfed7f61340f6b3334c174aaf21641a71c5",
+      "matchedTerms": [
+        "museo"
+      ]
+    },
+    {
+      "url": "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=620",
+      "utc": "2026-12-30T16:23:42+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 27901,
+      "sha256": "1ae00e46efed893b697d8aefbf7f7894695cce641efcf1393ffb018c31db689a",
+      "matchedTerms": [
+        "Caracol",
+        "museo"
+      ]
+    },
+    {
+      "url": "https://www.loguer.com/projects/caracol-museo-de-ciencias-y-acuario/",
+      "utc": "2026-12-30T16:23:47+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 41628,
+      "sha256": "91903c21ad6dc41d8e28b36304fde2b489f630ba8e7446c4388f9f30e3494118",
+      "matchedTerms": [
+        "Caracol",
+        "museo"
+      ]
+    },
+    {
+      "url": "https://discoverbaja.com/2017/02/01/ensenadas-caracol-science-museum/",
+      "utc": "2026-12-30T16:23:51+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 100374,
+      "sha256": "268d0aa0aab1a82e500933e07707b138709c76ab9a2c1002135c82696fcc16e5",
+      "matchedTerms": [
+        "Caracol",
+        "Riviera",
+        "museo"
+      ]
+    },
+    {
+      "url": "https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2780/1/mendozacoronadodanithl.pdf#page=71",
+      "utc": "2026-12-30T16:24:09+00:00",
+      "status": 0,
+      "exit": 28,
+      "certificateCheck": 0,
+      "scope": "first 8192 bytes requested"
+    },
+    {
+      "url": "https://www.bajacalifornia.gob.mx/Documentos/coplade/planeacion/historico/2008-2013/Segundo_Informe_de_Gobierno_2009.pdf#page=236",
+      "utc": "2026-12-30T16:24:14+00:00",
+      "status": 206,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "first 8192 bytes requested",
+      "received": 8192,
+      "sha256": "61f8ed8f8b006f0f2f52b1d1dc089cb0fa3c4a307ca6a332e484ebe6488950bb",
+      "pdfHeader": true
+    },
+    {
+      "url": "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar",
+      "utc": "2026-12-30T16:24:17+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 11659,
+      "sha256": "fd12615a093a64dedc4f693b6ebfcc1378a6f3293046762ae5877089f0d73f1c",
+      "matchedTerms": [
+        "asta",
+        "105",
+        "Aduana"
+      ]
+    },
+    {
+      "url": "https://sic.gob.mx/ficha.php?table=museo&table_id=1281",
+      "utc": "2026-12-30T16:24:21+00:00",
+      "status": 200,
+      "exit": 0,
+      "certificateCheck": 0,
+      "scope": "text only",
+      "received": 28442,
+      "sha256": "b33181c64c5edfc6eae7b76a73fcb0ec8f883d509c80cd3fb032f26e87e4cbb7",
+      "matchedTerms": [
+        "Aduana",
+        "museo"
+      ]
+    }
+  ]
+}

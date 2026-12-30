@@ -86,9 +86,9 @@
     "prior": "60b61947887251ceec74986555dfc3a069960411",
     "branch": "atlas/revision-mexicali-20261230",
     "first": "3ade34fbbe3ce1243bc115e96c9d8e446d2470f4",
-    "head": "3ade34fbbe3ce1243bc115e96c9d8e446d2470f4",
-    "tree": "fe4bda22989af0c45ec8ce33dd178224d30b5eaf",
-    "placeTree": "98317d3910277e6df79329573099eaafcb8f7c70",
+    "head": "475f83275254f9e9d679dd04fb8fd2f34776c778",
+    "tree": "d7b4ef994c3f96828835598378f5d2d91aa18eaa",
+    "placeTree": "3ec8b87cb9c381d2a9392709abe5f39ebbdcd241",
     "rawBefore": {
       "plain": 26310,
       "shownInMetadata": 26324,
@@ -114,9 +114,9 @@
       },
       "plainSHA256": "090a41094f8dd53168b55b1b08c8e001061e3a567184d68ff8045b739e6f9411",
       "nativeEdits": 4,
-      "sections": 6,
+      "sections": 7,
       "models": 0,
-      "fileBytes": 2691310
+      "fileBytes": 2692507
     },
     "sports": {
       "venue": "w194043382",
@@ -128,7 +128,10 @@
     },
     "geometry": {
       "estimatedClearanceM": 6.5,
-      "openingAtCentre": true
+      "openingAtCentre": true,
+      "firstSections": 3,
+      "currentSections": 4,
+      "observedPalette": true
     },
     "buriedIDsBefore": 6,
     "buriedIDsAfter": 6,

@@ -175,10 +175,17 @@ def audit(slug):
     if slug=='mexicali':
         gate=edits['w1230836990']
         ends=shapes(z,edits,'w1230836990')
-        assert len(ends)==3 and all(p.disjoint(ends[-1].centroid) for p in ends[:2])
+        assert len(ends)==4 and all(p.disjoint(ends[2].centroid) for p in ends[:2])
+        assert ends[3].difference(ends[2]).area<.1
+        assert gate['sections'][3]['base']==gate['sections'][2]['top']==9
+        assert all(s['windows']=='none' and s.get('wall') for s in gate['sections'])
+        assert all(s.get('roofColor') for s in gate['sections'][2:])
+        assert len(gate['shapeSources'])==2 and 'ProtoplasmaKid' in gate['notes']
+        unpainted=at(z,FIRST[slug],'buildings/w1230836990.json')
+        assert len(unpainted['sections'])==3 and not any(s.get('wall') for s in unpainted['sections'])
         assert [e['top'] for e in gate['sections'][:2]]==[6.5,6.5] and gate['sections'][2]['base']==6.5
         assert str(edits['w373200189']['facts']['height']['value'])==z.osm['w373200189']['tags']['height']
-        row['geometry']=dict(estimatedClearanceM=6.5,openingAtCentre=True)
+        row['geometry']=dict(estimatedClearanceM=6.5,openingAtCentre=True,firstSections=3,currentSections=4,observedPalette=True)
     step=next(r for r in read(HERE/'street-checkpoints.json') if r['parent']==z.head)
     street=read(z.dest/'street.json')
     about=read(z.dest/'about.json')

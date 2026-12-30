@@ -1,0 +1,189 @@
+{
+  "upstream": "1fd566a70f745f06d8feba6b3712cc5cb8e8a80c",
+  "places": {
+    "tijuana": {
+      "head": "6d76e4732d159df442de710e84727b5d35ba7450",
+      "pickable": [
+        {
+          "id": "w32455876",
+          "name": "La Bola del CECUT",
+          "primarySolids": 1,
+          "otherIDs": [
+            "w511176426",
+            "w685729073",
+            "w685729074"
+          ]
+        },
+        {
+          "id": "w743075883",
+          "name": "Casa de la Cultura",
+          "primarySolids": 1,
+          "otherIDs": []
+        },
+        {
+          "id": "w972113425",
+          "name": "Torre de Agua Caliente",
+          "primarySolids": 2,
+          "otherIDs": []
+        },
+        {
+          "id": "w484667407",
+          "name": "Las Torres de Agua Caliente",
+          "primarySolids": 1,
+          "otherIDs": [
+            "w413771906",
+            "w60788236"
+          ]
+        },
+        {
+          "id": "w415386530",
+          "name": "Estadio Caliente",
+          "primarySolids": 4,
+          "otherIDs": [
+            "w685700132",
+            "w1067732003",
+            "w1067732004"
+          ]
+        }
+      ],
+      "baseRows": 29852,
+      "plainAfterOverrides": 29844,
+      "groupedAfterOverrides": 27,
+      "lasTorres": {
+        "podium": [
+          [
+            29.7,
+            49.7
+          ]
+        ],
+        "twins": [
+          [
+            49.7,
+            119.6
+          ],
+          [
+            49.7,
+            119.6
+          ]
+        ],
+        "aboveGroundM": 89.9
+      }
+    },
+    "mexicali": {
+      "head": "475f83275254f9e9d679dd04fb8fd2f34776c778",
+      "pickable": [
+        {
+          "id": "w1230836990",
+          "name": "Umbral de La Chinesca",
+          "primarySolids": 4,
+          "otherIDs": []
+        },
+        {
+          "id": "w558315991",
+          "name": "Catedral de Guadalupe",
+          "primarySolids": 1,
+          "otherIDs": []
+        },
+        {
+          "id": "w373200189",
+          "name": "Escuela Cuauhtémoc",
+          "primarySolids": 1,
+          "otherIDs": []
+        },
+        {
+          "id": "w194026755",
+          "name": "Rectoría de la UABC",
+          "primarySolids": 1,
+          "otherIDs": []
+        },
+        {
+          "id": "w194043382",
+          "name": "Plaza Calafia",
+          "primarySolids": 4,
+          "otherIDs": []
+        }
+      ],
+      "baseRows": 26313,
+      "plainAfterOverrides": 26310,
+      "groupedAfterOverrides": 15,
+      "gate": {
+        "paths": 3,
+        "samplesPerPath": 61,
+        "testHeightM": 1.8,
+        "radiusM": 0.25,
+        "passageContacts": [
+          0,
+          0,
+          0
+        ],
+        "controlContactsLeftRightOverheight": [
+          27,
+          27,
+          27
+        ],
+        "clearanceM": 6.5
+      }
+    },
+    "playas-de-rosarito": {
+      "head": "01c8c7e61a49bac9f7d26f3ac78a880e5be3d15c",
+      "pickable": [
+        {
+          "id": "w892985276",
+          "name": "Hotel Rosarito",
+          "primarySolids": 1,
+          "otherIDs": [
+            "w561630241",
+            "w563942702",
+            "w563942704",
+            "w563942707"
+          ]
+        },
+        {
+          "id": "w561628755",
+          "name": "Mercado de Artesanías",
+          "primarySolids": 1,
+          "otherIDs": []
+        },
+        {
+          "id": "w285604273",
+          "name": "Parque Abelardo L. Rodríguez",
+          "primarySolids": 1,
+          "otherIDs": [
+            "w561626201",
+            "w561390089",
+            "w561390091"
+          ]
+        },
+        {
+          "id": "w558301231",
+          "name": "Palacio Municipal",
+          "primarySolids": 1,
+          "otherIDs": []
+        },
+        {
+          "id": "w559596428",
+          "name": "Centro Acuático Rosarito",
+          "primarySolids": 1,
+          "otherIDs": []
+        }
+      ],
+      "baseRows": 11471,
+      "plainAfterOverrides": 11465,
+      "groupedAfterOverrides": 12,
+      "hotel": {
+        "pickBoundsM": [
+          [
+            11.5,
+            21.5
+          ]
+        ],
+        "entranceBoundsM": [
+          [
+            11.5,
+            21.5
+          ]
+        ]
+      }
+    }
+  }
+}
