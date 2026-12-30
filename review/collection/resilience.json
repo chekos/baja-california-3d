@@ -1,5 +1,5 @@
 {
-  "sha256": "e23236b1a493094e7013f2b5b78149b70e96f3de7d3e7d74d2f71efb1ebaaf7f",
+  "sha256": "2687bf417b672a1f03fb8fe0ee9ca9d3b29036fd67a78deb122d8a73393a55da",
   "chromium": "158.0.8127.0",
   "viewport": {
     "width": 390,
@@ -13,9 +13,9 @@
   "areas": {
     "tijuana": {
       "startup": {
-        "firstSubmissionMs": 3893,
-        "baseReadyMs": 5603,
-        "longestStartupTaskMs": 735,
+        "firstSubmissionMs": 3993,
+        "baseReadyMs": 5437,
+        "longestStartupTaskMs": 725,
         "backingCanvas": [
           663,
           909
@@ -71,9 +71,9 @@
     },
     "mexicali": {
       "startup": {
-        "firstSubmissionMs": 3008,
-        "baseReadyMs": 3945,
-        "longestStartupTaskMs": 788,
+        "firstSubmissionMs": 2986,
+        "baseReadyMs": 3767,
+        "longestStartupTaskMs": 912,
         "backingCanvas": [
           663,
           943
@@ -129,9 +129,9 @@
     },
     "ensenada": {
       "startup": {
-        "firstSubmissionMs": 2555,
-        "baseReadyMs": 3174,
-        "longestStartupTaskMs": 824,
+        "firstSubmissionMs": 2656,
+        "baseReadyMs": 3232,
+        "longestStartupTaskMs": 712,
         "backingCanvas": [
           663,
           943
@@ -187,9 +187,9 @@
     },
     "playas-de-rosarito": {
       "startup": {
-        "firstSubmissionMs": 2330,
-        "baseReadyMs": 2630,
-        "longestStartupTaskMs": 544,
+        "firstSubmissionMs": 2521,
+        "baseReadyMs": 2847,
+        "longestStartupTaskMs": 398,
         "backingCanvas": [
           663,
           909
@@ -245,9 +245,9 @@
     },
     "valle-de-guadalupe": {
       "startup": {
-        "firstSubmissionMs": 2774,
-        "baseReadyMs": 2976,
-        "longestStartupTaskMs": 827,
+        "firstSubmissionMs": 2678,
+        "baseReadyMs": 2898,
+        "longestStartupTaskMs": 634,
         "backingCanvas": [
           663,
           943

@@ -1,4 +1,4 @@
-"""Pair cold offline opens of the first collection and the current local build."""
+"""Pair cold offline opens of the first and current viewers using identical current data."""
 import argparse
 import json
 from pathlib import Path
@@ -53,18 +53,48 @@ def measure(browser, book, area, legacy=False):
         ctx.close()
 
 
+def sections(book):
+    """Separate the exact inline bundle from the data and surrounding document."""
+    head, marker, body = book.partition(b'<script>window.ATLAS_ARCHIVE=')
+    data, sep, tail = body.partition(b';\n')
+    code, end, footer = tail.partition(b'</script>')
+    if not marker or not sep or not end or not code or 'catalog.json' not in json.loads(data):
+        raise ValueError('Unexpected portable viewer format')
+    return head + marker + data + sep, code, end + footer
+
+
+def control_file(prior, current):
+    """Only swap the renderer. Both versions must load identical map and GLB bytes."""
+    from hashlib import sha256
+    if signature(prior) != ORIGINAL:
+        raise ValueError('Expected the original collection built at ' + BASE)
+    _, code, _ = sections(prior.read_bytes())
+    head, new_code, footer = sections(current.read_bytes())
+    if code == new_code:
+        raise ValueError('No renderer change to test')
+    control = ROOT / 'work/startup/control.html'
+    control.parent.mkdir(parents=True, exist_ok=True)
+    control.write_bytes(head + code + footer)
+    if sections(control.read_bytes()) != (head, code, footer):
+        raise ValueError('Could not isolate the original viewer')
+    return control, dict(originalBuildSha256=ORIGINAL, identicalOutsideBundle=True,
+                         surroundingSha256=sha256(head + footer).hexdigest(),
+                         originalBundleSha256=sha256(code).hexdigest(),
+                         candidateBundleSha256=sha256(new_code).hexdigest())
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('original', type=Path, help='Rebuild the collection at ' + BASE)
     cli.add_argument('--record', action='store_true')
     cli.add_argument('--chromium', type=Path)
     args = cli.parse_args()
-    files = dict(original=args.original.resolve(), candidate=ROOT / 'work/offline/Baja California 3D.html')
-    assert signature(files['original']) == ORIGINAL
-    assert signature(files['candidate']) != ORIGINAL
+    candidate = ROOT / 'work/offline/Baja California 3D.html'
+    control, inputs = control_file(args.original.resolve(), candidate)
+    files = dict(original=control, candidate=candidate)
     catalog = WEB / 'catalog.json'
     areas = json.loads(catalog.read_bytes())
-    receipt = dict(base=BASE, sha256={k: signature(p) for k, p in files.items()},
+    receipt = dict(base=BASE, control=inputs, sha256={k: signature(p) for k, p in files.items()},
                    catalogSha256=signature(catalog), viewport=SIZE, deviceScale=SCALE, cpuSlowdown=SLOW,
                    networking='disabled', reducedMotion=True, renderer='SwiftShader', rounds=ROUNDS,
                    procedure='Fresh context each time, same browser. Alternate order by round and area. '

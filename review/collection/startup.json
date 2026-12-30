@@ -1,10 +1,17 @@
 {
   "base": "0cd8301983380bdc3af1bb14b3cc451f9b761e17",
-  "sha256": {
-    "original": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
-    "candidate": "e23236b1a493094e7013f2b5b78149b70e96f3de7d3e7d74d2f71efb1ebaaf7f"
+  "control": {
+    "originalBuildSha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+    "identicalOutsideBundle": true,
+    "surroundingSha256": "165b76b10c49692cba692e83c669d345153fed481b1855e51a287adcde14d837",
+    "originalBundleSha256": "b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112",
+    "candidateBundleSha256": "77c2ade3ecc05b4e779605b1549ee9668b9b5b5222d7e3a13537ca20e44695ac"
   },
-  "catalogSha256": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+  "sha256": {
+    "original": "92b17335a908e5c3c8d489b16f43c16b5df0847231b9d40854fb709c6f578707",
+    "candidate": "2687bf417b672a1f03fb8fe0ee9ca9d3b29036fd67a78deb122d8a73393a55da"
+  },
+  "catalogSha256": "df7e50b7a898671c746eb58410b0c78aa101350220606433a9712dc8852afd31",
   "viewport": {
     "width": 390,
     "height": 844
@@ -23,58 +30,58 @@
       "trials": [
         {
           "original": {
-            "firstMs": 3724,
-            "baseMs": 5223,
-            "longestMs": 1731,
-            "settledMs": 6974
+            "firstMs": 3498,
+            "baseMs": 4929,
+            "longestMs": 1607,
+            "settledMs": 6576
           },
           "candidate": {
-            "firstMs": 3461,
-            "baseMs": 5206,
-            "longestMs": 628,
-            "settledMs": 5553
+            "firstMs": 3190,
+            "baseMs": 4485,
+            "longestMs": 780,
+            "settledMs": 4769
           }
         },
         {
           "candidate": {
-            "firstMs": 3230,
-            "baseMs": 4916,
-            "longestMs": 796,
-            "settledMs": 5316
+            "firstMs": 3117,
+            "baseMs": 4656,
+            "longestMs": 745,
+            "settledMs": 5157
           },
           "original": {
             "firstMs": 3470,
-            "baseMs": 5121,
-            "longestMs": 1533,
-            "settledMs": 6688
+            "baseMs": 4785,
+            "longestMs": 1784,
+            "settledMs": 6563
           }
         },
         {
           "original": {
-            "firstMs": 3674,
-            "baseMs": 5135,
-            "longestMs": 1530,
-            "settledMs": 6719
+            "firstMs": 3360,
+            "baseMs": 4807,
+            "longestMs": 1594,
+            "settledMs": 6434
           },
           "candidate": {
-            "firstMs": 3740,
-            "baseMs": 5684,
-            "longestMs": 989,
-            "settledMs": 6048
+            "firstMs": 3359,
+            "baseMs": 5029,
+            "longestMs": 855,
+            "settledMs": 5374
           }
         },
         {
           "candidate": {
-            "firstMs": 4046,
-            "baseMs": 5607,
-            "longestMs": 1019,
-            "settledMs": 5893
+            "firstMs": 3293,
+            "baseMs": 4634,
+            "longestMs": 753,
+            "settledMs": 4961
           },
           "original": {
-            "firstMs": 3576,
-            "baseMs": 5188,
-            "longestMs": 1483,
-            "settledMs": 6713
+            "firstMs": 3414,
+            "baseMs": 4709,
+            "longestMs": 1475,
+            "settledMs": 6200
           }
         }
       ],
@@ -86,21 +93,21 @@
         ],
         "stop": "cecut",
         "triangles": 237822,
-        "geometryBytes": 39211557,
+        "geometryBytes": 39253821,
         "drawCalls": 71
       },
       "median": {
         "original": {
-          "firstMs": 3625.0,
-          "baseMs": 5161.5,
-          "longestMs": 1531.5,
-          "settledMs": 6716.0
+          "firstMs": 3442.0,
+          "baseMs": 4796.0,
+          "longestMs": 1600.5,
+          "settledMs": 6498.5
         },
         "candidate": {
-          "firstMs": 3600.5,
-          "baseMs": 5406.5,
-          "longestMs": 892.5,
-          "settledMs": 5723.0
+          "firstMs": 3241.5,
+          "baseMs": 4645.0,
+          "longestMs": 766.5,
+          "settledMs": 5059.0
         }
       }
     },
@@ -108,58 +115,58 @@
       "trials": [
         {
           "candidate": {
-            "firstMs": 3273,
-            "baseMs": 4210,
-            "longestMs": 996,
-            "settledMs": 4546
+            "firstMs": 2889,
+            "baseMs": 3778,
+            "longestMs": 893,
+            "settledMs": 3991
           },
           "original": {
-            "firstMs": 3230,
-            "baseMs": 4079,
-            "longestMs": 1284,
-            "settledMs": 5401
+            "firstMs": 3066,
+            "baseMs": 4089,
+            "longestMs": 1115,
+            "settledMs": 5238
           }
         },
         {
           "original": {
-            "firstMs": 3450,
-            "baseMs": 4297,
-            "longestMs": 1636,
-            "settledMs": 5966
+            "firstMs": 3372,
+            "baseMs": 4277,
+            "longestMs": 1016,
+            "settledMs": 5333
           },
           "candidate": {
-            "firstMs": 2873,
-            "baseMs": 3743,
-            "longestMs": 835,
-            "settledMs": 3922
+            "firstMs": 2739,
+            "baseMs": 3702,
+            "longestMs": 797,
+            "settledMs": 3925
           }
         },
         {
           "candidate": {
-            "firstMs": 3332,
-            "baseMs": 4227,
-            "longestMs": 1070,
-            "settledMs": 4522
+            "firstMs": 2841,
+            "baseMs": 3663,
+            "longestMs": 813,
+            "settledMs": 3874
           },
           "original": {
-            "firstMs": 3172,
-            "baseMs": 4278,
-            "longestMs": 1434,
-            "settledMs": 5715
+            "firstMs": 3148,
+            "baseMs": 4046,
+            "longestMs": 1191,
+            "settledMs": 5257
           }
         },
         {
           "original": {
-            "firstMs": 2861,
-            "baseMs": 3841,
-            "longestMs": 1168,
-            "settledMs": 5012
+            "firstMs": 3072,
+            "baseMs": 3910,
+            "longestMs": 1091,
+            "settledMs": 5022
           },
           "candidate": {
-            "firstMs": 3249,
-            "baseMs": 4267,
-            "longestMs": 927,
-            "settledMs": 4547
+            "firstMs": 3028,
+            "baseMs": 3893,
+            "longestMs": 929,
+            "settledMs": 4088
           }
         }
       ],
@@ -176,16 +183,16 @@
       },
       "median": {
         "original": {
-          "firstMs": 3201.0,
-          "baseMs": 4178.5,
-          "longestMs": 1359.0,
-          "settledMs": 5558.0
+          "firstMs": 3110.0,
+          "baseMs": 4067.5,
+          "longestMs": 1103.0,
+          "settledMs": 5247.5
         },
         "candidate": {
-          "firstMs": 3261.0,
-          "baseMs": 4218.5,
-          "longestMs": 961.5,
-          "settledMs": 4534.0
+          "firstMs": 2865.0,
+          "baseMs": 3740.0,
+          "longestMs": 853.0,
+          "settledMs": 3958.0
         }
       }
     },
@@ -193,58 +200,58 @@
       "trials": [
         {
           "original": {
-            "firstMs": 2845,
-            "baseMs": 3510,
-            "longestMs": 971,
-            "settledMs": 4114
+            "firstMs": 2570,
+            "baseMs": 3139,
+            "longestMs": 762,
+            "settledMs": 3815
           },
           "candidate": {
-            "firstMs": 2995,
-            "baseMs": 3571,
-            "longestMs": 793,
-            "settledMs": 3744
+            "firstMs": 2396,
+            "baseMs": 3037,
+            "longestMs": 652,
+            "settledMs": 3204
           }
         },
         {
           "candidate": {
-            "firstMs": 2836,
-            "baseMs": 3459,
-            "longestMs": 961,
-            "settledMs": 3598
+            "firstMs": 2720,
+            "baseMs": 3343,
+            "longestMs": 701,
+            "settledMs": 3514
           },
           "original": {
-            "firstMs": 2956,
-            "baseMs": 3582,
-            "longestMs": 784,
-            "settledMs": 4302
+            "firstMs": 2663,
+            "baseMs": 3234,
+            "longestMs": 792,
+            "settledMs": 3991
           }
         },
         {
           "original": {
-            "firstMs": 2799,
-            "baseMs": 3489,
-            "longestMs": 884,
-            "settledMs": 4226
+            "firstMs": 2522,
+            "baseMs": 3073,
+            "longestMs": 690,
+            "settledMs": 3685
           },
           "candidate": {
-            "firstMs": 2474,
-            "baseMs": 3174,
-            "longestMs": 628,
+            "firstMs": 2467,
+            "baseMs": 3081,
+            "longestMs": 757,
+            "settledMs": 3223
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 2676,
+            "baseMs": 3225,
+            "longestMs": 640,
             "settledMs": 3362
-          }
-        },
-        {
-          "candidate": {
-            "firstMs": 2673,
-            "baseMs": 3299,
-            "longestMs": 732,
-            "settledMs": 3419
           },
           "original": {
-            "firstMs": 2599,
-            "baseMs": 3312,
-            "longestMs": 671,
-            "settledMs": 3963
+            "firstMs": 2849,
+            "baseMs": 3443,
+            "longestMs": 696,
+            "settledMs": 4156
           }
         }
       ],
@@ -261,16 +268,16 @@
       },
       "median": {
         "original": {
-          "firstMs": 2822.0,
-          "baseMs": 3499.5,
-          "longestMs": 834.0,
-          "settledMs": 4170.0
+          "firstMs": 2616.5,
+          "baseMs": 3186.5,
+          "longestMs": 729.0,
+          "settledMs": 3903.0
         },
         "candidate": {
-          "firstMs": 2754.5,
-          "baseMs": 3379.0,
-          "longestMs": 762.5,
-          "settledMs": 3508.5
+          "firstMs": 2571.5,
+          "baseMs": 3153.0,
+          "longestMs": 676.5,
+          "settledMs": 3292.5
         }
       }
     },
@@ -278,58 +285,58 @@
       "trials": [
         {
           "candidate": {
-            "firstMs": 2303,
-            "baseMs": 2607,
-            "longestMs": 405,
-            "settledMs": 2702
+            "firstMs": 2395,
+            "baseMs": 2690,
+            "longestMs": 455,
+            "settledMs": 2789
           },
           "original": {
-            "firstMs": 2443,
-            "baseMs": 2845,
-            "longestMs": 436,
-            "settledMs": 3280
+            "firstMs": 2497,
+            "baseMs": 2828,
+            "longestMs": 459,
+            "settledMs": 3269
           }
         },
         {
           "original": {
-            "firstMs": 2652,
-            "baseMs": 2991,
-            "longestMs": 441,
-            "settledMs": 3449
+            "firstMs": 2401,
+            "baseMs": 2649,
+            "longestMs": 497,
+            "settledMs": 3138
           },
           "candidate": {
-            "firstMs": 2441,
-            "baseMs": 2817,
-            "longestMs": 429,
-            "settledMs": 2943
+            "firstMs": 2308,
+            "baseMs": 2589,
+            "longestMs": 383,
+            "settledMs": 2689
           }
         },
         {
           "candidate": {
-            "firstMs": 2452,
-            "baseMs": 2797,
-            "longestMs": 568,
-            "settledMs": 2917
+            "firstMs": 2332,
+            "baseMs": 2654,
+            "longestMs": 400,
+            "settledMs": 2788
           },
           "original": {
-            "firstMs": 2509,
-            "baseMs": 2864,
-            "longestMs": 524,
-            "settledMs": 3395
+            "firstMs": 2649,
+            "baseMs": 2987,
+            "longestMs": 445,
+            "settledMs": 3420
           }
         },
         {
           "original": {
-            "firstMs": 2387,
-            "baseMs": 2793,
-            "longestMs": 536,
-            "settledMs": 3164
+            "firstMs": 2280,
+            "baseMs": 2534,
+            "longestMs": 478,
+            "settledMs": 3054
           },
           "candidate": {
-            "firstMs": 2178,
-            "baseMs": 2577,
-            "longestMs": 460,
-            "settledMs": 2712
+            "firstMs": 2472,
+            "baseMs": 2789,
+            "longestMs": 421,
+            "settledMs": 2911
           }
         }
       ],
@@ -346,16 +353,16 @@
       },
       "median": {
         "original": {
-          "firstMs": 2476.0,
-          "baseMs": 2854.5,
-          "longestMs": 482.5,
-          "settledMs": 3337.5
+          "firstMs": 2449.0,
+          "baseMs": 2738.5,
+          "longestMs": 468.5,
+          "settledMs": 3203.5
         },
         "candidate": {
-          "firstMs": 2372.0,
-          "baseMs": 2702.0,
-          "longestMs": 444.5,
-          "settledMs": 2814.5
+          "firstMs": 2363.5,
+          "baseMs": 2672.0,
+          "longestMs": 410.5,
+          "settledMs": 2788.5
         }
       }
     },
@@ -363,58 +370,58 @@
       "trials": [
         {
           "original": {
-            "firstMs": 2465,
-            "baseMs": 2644,
-            "longestMs": 749,
-            "settledMs": 3174
+            "firstMs": 2545,
+            "baseMs": 2782,
+            "longestMs": 896,
+            "settledMs": 3086
           },
           "candidate": {
-            "firstMs": 2551,
-            "baseMs": 3023,
-            "longestMs": 784,
-            "settledMs": 3110
+            "firstMs": 2266,
+            "baseMs": 2497,
+            "longestMs": 559,
+            "settledMs": 2581
           }
         },
         {
           "candidate": {
-            "firstMs": 2302,
-            "baseMs": 2642,
-            "longestMs": 604,
-            "settledMs": 2690
+            "firstMs": 2558,
+            "baseMs": 2792,
+            "longestMs": 573,
+            "settledMs": 2862
           },
           "original": {
-            "firstMs": 2527,
-            "baseMs": 2861,
-            "longestMs": 877,
-            "settledMs": 3056
+            "firstMs": 2378,
+            "baseMs": 2616,
+            "longestMs": 655,
+            "settledMs": 2804
           }
         },
         {
           "original": {
-            "firstMs": 3045,
-            "baseMs": 3428,
-            "longestMs": 1336,
-            "settledMs": 4043
+            "firstMs": 2511,
+            "baseMs": 2828,
+            "longestMs": 679,
+            "settledMs": 3155
           },
           "candidate": {
-            "firstMs": 2441,
-            "baseMs": 2680,
-            "longestMs": 622,
-            "settledMs": 2794
+            "firstMs": 2101,
+            "baseMs": 2284,
+            "longestMs": 536,
+            "settledMs": 2382
           }
         },
         {
           "candidate": {
-            "firstMs": 2367,
-            "baseMs": 2620,
-            "longestMs": 775,
-            "settledMs": 2696
+            "firstMs": 2458,
+            "baseMs": 2799,
+            "longestMs": 589,
+            "settledMs": 2871
           },
           "original": {
-            "firstMs": 2495,
-            "baseMs": 2724,
-            "longestMs": 872,
-            "settledMs": 3071
+            "firstMs": 2500,
+            "baseMs": 2714,
+            "longestMs": 698,
+            "settledMs": 3096
           }
         }
       ],
@@ -431,16 +438,16 @@
       },
       "median": {
         "original": {
-          "firstMs": 2511.0,
-          "baseMs": 2792.5,
-          "longestMs": 874.5,
-          "settledMs": 3122.5
+          "firstMs": 2505.5,
+          "baseMs": 2748.0,
+          "longestMs": 688.5,
+          "settledMs": 3091.0
         },
         "candidate": {
-          "firstMs": 2404.0,
-          "baseMs": 2661.0,
-          "longestMs": 698.5,
-          "settledMs": 2745.0
+          "firstMs": 2362.0,
+          "baseMs": 2644.5,
+          "longestMs": 566.0,
+          "settledMs": 2721.5
         }
       }
     }

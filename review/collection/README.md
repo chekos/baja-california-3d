@@ -20,7 +20,7 @@ Las cinco ventanas reúnen 25 modelos originales, cada uno con dos niveles de de
 
 | Zona | Lado de la ventana | Huellas | Sin altura | Mapa y cinco siluetas | Con el primer modelo detallado |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Tijuana | 6.4 km | 29 988 | 1 350 | 1.85 MB | 2.08 MB |
+| Tijuana | 6.4 km | 29 988 | 1 350 | 1.86 MB | 2.09 MB |
 | Mexicali | 6.2 km | 26 391 | 11 644 | 1.35 MB | 1.63 MB |
 | Ensenada | 6.8 km | 26 518 | 13 127 | 1.27 MB | 1.40 MB |
 | Playas de Rosarito | 6.9 km | 11 472 | 6 488 | 0.68 MB | 0.91 MB |
@@ -38,27 +38,28 @@ Una apertura en frío por zona y tamaño con Chromium 158, SwiftShader, servidor
 
 | Zona | MB iniciales | Dibujo ms | Escena ms | Tarea ms | Triángulos | Llamadas | JS MB | Geometría MB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Tijuana | 2.97 | 682 | 990 | 217 | 237 822 | 71 | 60.61 | 41.36 |
-| Mexicali | 2.52 | 463 | 619 | 208 | 182 827 | 40 | 37.57 | 22.51 |
-| Ensenada | 2.29 | 514 | 626 | 174 | 142 629 | 61 | 30.79 | 15.87 |
-| Playas de Rosarito | 1.81 | 314 | 357 | 128 | 154 138 | 46 | 23.04 | 11.19 |
-| Valle de Guadalupe | 1.69 | 446 | 481 | 251 | 387 848 | 47 | 26.53 | 14.83 |
+| Tijuana | 2.98 | 601 | 883 | 154 | 237 822 | 71 | 60.93 | 41.49 |
+| Mexicali | 2.52 | 497 | 649 | 205 | 182 827 | 40 | 37.54 | 22.51 |
+| Ensenada | 2.29 | 454 | 575 | 194 | 142 629 | 61 | 30.78 | 15.87 |
+| Playas de Rosarito | 1.81 | 328 | 369 | 130 | 154 138 | 46 | 22.98 | 11.19 |
+| Valle de Guadalupe | 1.69 | 352 | 428 | 165 | 387 848 | 47 | 26.53 | 14.83 |
 
 **Escritorio de 1360 × 860**
 
 | Zona | MB iniciales | Dibujo ms | Escena ms | Tarea ms | Triángulos | Llamadas | JS MB | Geometría MB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Tijuana | 2.97 | 1277 | 2750 | 519 | 248 910 | 73 | 60.70 | 41.36 |
-| Mexicali | 2.52 | 836 | 2401 | 436 | 187 302 | 46 | 37.54 | 22.51 |
-| Ensenada | 2.29 | 848 | 1001 | 506 | 148 540 | 63 | 30.76 | 15.87 |
-| Playas de Rosarito | 1.81 | 612 | 678 | 293 | 154 138 | 46 | 23.06 | 11.19 |
-| Valle de Guadalupe | 1.69 | 1028 | 1068 | 705 | 387 848 | 42 | 26.49 | 14.83 |
+| Tijuana | 2.98 | 1378 | 2885 | 601 | 248 910 | 73 | 60.91 | 41.49 |
+| Mexicali | 2.52 | 985 | 2262 | 481 | 187 302 | 46 | 37.53 | 22.51 |
+| Ensenada | 2.29 | 734 | 858 | 393 | 148 540 | 63 | 30.76 | 15.87 |
+| Playas de Rosarito | 1.81 | 702 | 782 | 328 | 154 138 | 46 | 23.06 | 11.19 |
+| Valle de Guadalupe | 1.69 | 1130 | 4168 | 761 | 387 848 | 42 | 26.49 | 14.83 |
 
 El primer dibujo mide el envío a WebGL. La columna de escena mide la preparación de la geometría base. La tarea indica el periodo más largo de trabajo continuo del hilo principal durante la apertura. Las demás columnas muestran máximos de las cinco paradas. La memoria de JavaScript se leyó tras solicitar recolección de basura y puede incluir los búferes de geometría. Evita sumarlas. Faltan las texturas, la memoria del controlador y el resto del proceso.
 
-Las tareas largas superaron 200 ms en tres zonas en la prueba de teléfono y en las cinco en computadora. Conviene repetir estas mediciones con aceleración gráfica. Las cifras locales no predicen el rendimiento de un teléfono físico ni el tiempo de descarga por red celular.
+En la prueba de teléfono, la tarea más larga superó 200 ms en Mexicali. En computadora lo hizo en las cinco zonas. Conviene repetir estas mediciones con aceleración gráfica. Las cifras locales no predicen el rendimiento de un teléfono físico ni el tiempo de descarga por red celular.
 
 - [Pruebas de los cinco recorridos](browser.json) con WebGL, mapa 2D, navegación por teclado y las 25 paradas animadas sin red. Axe comprobó recorrido, alturas y créditos con reglas automáticas WCAG 2.1 A y AA. Falta una evaluación manual con tecnología de asistencia.
+- [Las 25 maquetas en planta](../alignment/README.md) y [dos correcciones en Tijuana](../alignment/tijuana-ajustes.svg).
 - [Apertura del archivo sin conexión](startup.md) con cuatro pares de pruebas por zona, CPU ralentizada, dos densidades de textura y controles de posición del mapa pequeño.
 - [Controles de teclado y pérdida de WebGL](resilience.json) con el mapa 2D activo después de perder el contexto 3D.
 - [Cien toques de prueba](layouts.json) sobre los 25 marcadores en cuatro tamaños, incluidos orientación horizontal y 320 × 568.

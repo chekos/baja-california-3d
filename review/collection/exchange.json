@@ -5,9 +5,9 @@
     "longitude",
     "latitude"
   ],
-  "catalogSha256": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+  "catalogSha256": "df7e50b7a898671c746eb58410b0c78aa101350220606433a9712dc8852afd31",
   "receipts": {
-    "tijuana": "a6242aae93f90ea89bf577cd5ec54364d08f7ef372befa14be99d03ed05aa069",
+    "tijuana": "f8508d90697be5656dcbda0887fe1fc8b998613b1f0cfe4c47386eeff8355e1a",
     "mexicali": "d8db47451724cbd11542ff8dffb3d294455b923db9e77e9ed04ce2e7429dc693",
     "ensenada": "40ca539126759472ea7ce00270372eb4d4bd0e3fec42a973df208fc170bac7e5",
     "playas-de-rosarito": "8951b66993436a522dcefbf86b2a5f6c8662f0e8998c933623449e2151aa23a2",

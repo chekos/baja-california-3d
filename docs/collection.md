@@ -39,7 +39,7 @@ The test follows all 25 stops by number, checks focus return from help, the menu
 
 ### Comparing the portable builds
 
-The [paired measurements](../review/collection/startup.md) include the slower base-geometry times as well as the faster settled views. To repeat them, keep the original collection commit available locally. In a shallow clone, fetch just that commit first. The example assumes the current viewer and portable file are already built, the Python review environment is active and `work/first-collection` is unused.
+The [paired measurements](../review/collection/startup.md) report first submission, base geometry, the longest startup task and the time until the first camera is settled. To repeat them, keep the original collection commit available locally. In a shallow clone, fetch just that commit first. The example assumes the current viewer and portable file are already built, the Python review environment is active and `work/first-collection` is unused.
 
 ```sh
 git worktree add --detach work/first-collection 0cd8301983380bdc3af1bb14b3cc451f9b761e17
@@ -48,7 +48,7 @@ python3 pipeline/render_check.py
 python3 pipeline/startup_compare.py 'work/first-collection/work/offline/Baja California 3D.html'
 ```
 
-Run the timing comparison alone. Both scripts accept `--chromium /path/to/chromium`. Each writes under `work/collection/` unless `--record` is passed. The image comparison serves both versions from memory, draws each layer with the same local browser and checks all RGBA pixels. The timing comparison checks identical backing dimensions, model geometry byte counts, triangle counts and draw calls within each area. The separate reduced-motion test also reads the actual red dot on each locator canvas and checks its center against the stop coordinates.
+Run the timing comparison alone. Both scripts accept `--chromium /path/to/chromium`. Each writes under `work/collection/` unless `--record` is passed. The image comparison serves both versions from memory, draws each layer with the same local browser and checks all RGBA pixels. The tower and stadium changed after the first benchmark. The timing comparison verifies the original HTML digest and takes only its viewer bundle. It writes a control in `work/startup/control.html` with the same data, geometry, fonts, CSS, credits and surrounding document as the current portable file. Every byte outside the inline viewer must match. Both renderer digests and the shared document digest are recorded. The test also checks identical backing dimensions, model geometry byte counts, triangle counts and draw calls within each area. The separate reduced-motion test also reads the actual red dot on each locator canvas and checks its center against the stop coordinates.
 
 ## External checks
 

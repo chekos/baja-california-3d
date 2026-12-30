@@ -13,7 +13,13 @@ const format=ms=>ms.toLocaleString('en-US').replaceAll(',',' ').replace('.',',')
 
 test('The paired trials use both immutable files under the slow phone profile',()=>{
   assert.equal(result.base,read('render-check').base)
-  assert.equal(result.sha256.original,'8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5')
+  assert.equal(result.control.originalBuildSha256,'8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5')
+  assert.equal(result.control.identicalOutsideBundle,true)
+  assert.equal(result.control.originalBundleSha256,'b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112')
+  assert.equal(result.control.candidateBundleSha256,'77c2ade3ecc05b4e779605b1549ee9668b9b5b5222d7e3a13537ca20e44695ac')
+  assert.match(result.control.surroundingSha256,/^[0-9a-f]{64}$/)
+  assert.equal(result.sha256.original,'92b17335a908e5c3c8d489b16f43c16b5df0847231b9d40854fb709c6f578707')
+  assert.equal(result.catalogSha256,read('render-check').catalogSha256)
   assert.equal(result.sha256.candidate,browser.sha256)
   assert.equal(result.catalogSha256,read('guide').catalogSha256)
   assert.deepEqual(Object.keys(result.areas),places.map(a=>a.id))
@@ -57,4 +63,21 @@ test('Each offline tour drew the stop dot in the expected part of the locator',(
       assert.ok(errorPx>=0 && errorPx<.5)
     }
   }
+})
+
+test('Timing summaries include the slower pair and reflect the actual phone and desktop pauses',()=>{
+  const trials=Object.values(result.areas).flatMap(a=>a.trials)
+  const wins=field=>trials.filter(t=>t.candidate[field]<t.original[field]).length
+  assert.ok(summary.includes('antes en '+wins('settledMs')+' de los '+trials.length+' pares'))
+  assert.ok(summary.includes('primer dibujo mejoró en '+wins('firstMs')+' pares'))
+  assert.ok(summary.includes('geometría base en '+wins('baseMs')+' y la tarea más larga en '+wins('longestMs')))
+  const slower=trials.filter(t=>t.candidate.settledMs>=t.original.settledMs)
+  assert.equal(slower.length,1)
+  const {original,candidate}=slower[0]
+  assert.ok(summary.includes('de '+format(original.settledMs)+' a '+format(candidate.settledMs)+' ms'))
+  const document=readFileSync(join(root,'review/collection/README.md'),'utf8')
+  const overBudget=view=>places.filter(a=>browser.reports[a.id][view].startup.longestStartupTaskMs>200)
+  assert.deepEqual(overBudget('phone').map(a=>a.id),['mexicali'])
+  assert.equal(overBudget('desktop').length,places.length)
+  assert.ok(document.includes('200 ms en Mexicali. En computadora lo hizo en las cinco zonas.'))
 })
