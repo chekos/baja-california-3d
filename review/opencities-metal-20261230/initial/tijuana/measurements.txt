@@ -1,0 +1,84 @@
+== npm run ready ==
+> ready
+> node site/scripts/ready.mjs mx/tijuana
+
+Reading the newest rules...
+✓ names in every language
+✓ neighbors mx/tijuana
+✓ check mx/tijuana
+✓ typecheck
+✓ tests
+Using the site that is already running at http://localhost:3517. If you changed the place since, start it again first.
+✓ speed
+  Drawn by ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+
+Read every name in ./.cache/ready/mx-tijuana/names.txt yourself, 1 on buildings that can be a home and 633 on shops. A script can't tell a family's name. "Keep private homes out" in AGENTS.md says what to do with one.
+
+Worth a look:
+    ! La Bola del CECUT has no "wikidata" number, so its name can't be translated
+    ! Casa de la Cultura has no "wikidata" number, so its name can't be translated
+    ! Torre de Agua Caliente has no "wikidata" number, so its name can't be translated
+    ! Las Torres de Agua Caliente has no "wikidata" number, so its name can't be translated
+    ! Estadio Caliente has no "wikidata" number, so its name can't be translated
+    An idea for later, never required: give Estadio Caliente a shape of their own
+
+Ready. Take the tour once yourself, then open the pull request.
+Pictures and description: ./.cache/ready/mx-tijuana
+
+== Default speed table from the generated description ==
+┌─────────┬──────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place        │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼──────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/tijuana' │ 786      │ 2531      │ 107               │ 59        │ 24      │ 0.33            │ 0.8         │ 30    │
+└─────────┴──────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/tijuana is within every limit
+
+== npm run speed with London ==
+> speed
+> node site/scripts/speed.mjs mx/tijuana gb/london
+
+┌─────────┬──────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place        │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼──────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/tijuana' │ 597      │ 1747      │ 101               │ 59        │ 24      │ 0.33            │ 0.79        │ 30    │
+│ 1       │ 'gb/london'  │ 1229     │ 8880      │ 134               │ 204       │ 118     │ 1.72            │ 2.95        │ 154   │
+└─────────┴──────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/tijuana is within every limit
+✓ gb/london is within every limit
+
+== Mobile with pins ==
+> speed
+> node site/scripts/speed.mjs mx/tijuana
+
+┌─────────┬──────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place        │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼──────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/tijuana' │ 607      │ 1773      │ 99                │ 59        │ 45      │ 0.33            │ 0.8         │ 30    │
+└─────────┴──────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/tijuana is within every limit
+
+== Desktop with pins ==
+> speed
+> node site/scripts/speed.mjs mx/tijuana
+
+┌─────────┬──────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place        │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼──────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/tijuana' │ 222      │ 678       │ 0                 │ 60        │ 46      │ 0.34            │ 1.18        │ 47    │
+└─────────┴──────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+
+== First visit ==
+> speed
+> node site/scripts/speed.mjs mx/tijuana
+
+┌─────────┬──────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place        │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼──────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/tijuana' │ 768      │ 2377      │ 97                │ 59        │ 24      │ 0.33            │ 0.8         │ 30    │
+└─────────┴──────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/tijuana is within every limit

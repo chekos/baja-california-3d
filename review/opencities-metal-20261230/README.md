@@ -1,9 +1,36 @@
-# OpenCities · Hardware review
+# Baja California · OpenCities hardware review
 
-[Original source and cloud results](../opencities-revision/README.md) · [Pinned runner](../opencities-revision/ACCELERATED.md) · [Preflight and candidates](preflight.json)
+[Original source and cloud results](../opencities-revision/README.md) · [Pinned runner](../opencities-revision/ACCELERATED.md) · [Preflight](preflight.json) · [Engine update](release.json)
 
-The preflight on 30 December 2026 confirmed an isolated visible Chrome window with WebGL 2 on Apple M1 Pro Metal. Both GitHub and the avatar hostname resolved through the ordinary system resolver. Node.js 24.23.0 was already installed. The published atlas and the four submitted PR heads remain separate from this review.
+30 December 2026. The tests use Chrome 159 on an Apple M1 Pro with hardware WebGL 2 via Metal, Node 24.23.0 and a separate public checkout. The phone layout uses Chromium touch emulation at 390 × 844, DPR 2. The desktop layout uses 1200 × 750, DPR 1. No physical phone was used.
 
-The initial large Git request returned no checkout files in four minutes. The same sparse checkout resumed by fetching the required Git objects in smaller batches. The upstream commit, sparse rules, candidate trees and official programs are unchanged.
+## First Tijuana check
 
-This is a preflight checkpoint only. It does not establish timing or tour results. Run `shasum -a 256 -c SHA256SUMS` from this folder to check the evidence.
+Candidate [6d76e473](https://github.com/chekos/opencities/tree/6d76e4732d159df442de710e84727b5d35ba7450/places/mx/tijuana) on [9e3ae367](https://github.com/william-wei-zhu/opencities/tree/9e3ae367a0b1a82c7aedb1844ef552551fb32e06) kept the 29,840 original dense rows. With 12 newly exposed outlines and 19 groups, it draws 29,871 structures. The official ready check passed. The separate automated tour and both visible tours each recorded five visits and the badge. All five detail pages and their return controls worked in both layouts. All 634 flagged names were read individually. The SHA-256 matches the [reviewed list](../opencities-revision/name-review.json).
+
+| Mode | Open ms | All in ms | Longest pause ms | Shapes MB | Page MB | Opening MB |
+|---|---:|---:|---:|---:|---:|---:|
+| Ready | 786 | 2,531 | 107 | 59 | 24 | 0.33 |
+| Tijuana with London | 597 | 1,747 | 101 | 59 | 24 | 0.33 |
+| London | 1,229 | 8,880 | 134 | 204 | 118 | 1.72 |
+| First visit | 768 | 2,377 | 97 | 59 | 24 | 0.33 |
+| Mobile with pins | 607 | 1,773 | 99 | 59 | 45 | 0.33 |
+| Desktop with pins | 222 | 678 | 0 | 60 | 46 | 0.34 |
+
+[Six desktop views](initial/tijuana/views.jpg) · [Six phone views](initial/tijuana/phone.jpg) · [Phone badge](initial/tijuana/badge.jpg) · [Official results](initial/tijuana/gate.json) · [Logs](initial/tijuana/measurements.txt) · [Visible steps](initial/tijuana/visible.json)
+
+The Grand Hotel detail zooms in on one of the two towers. The visitor view showed both. The [wider comparison](../opencities-revision/evidence/tijuana/preview.jpg) shows both on their base. The dome and stadium occupy much of their individual frames. The map remains fully populated at distance.
+
+The upstream main branch then moved to [604651ec](https://github.com/william-wei-zhu/opencities/tree/604651ec9a70b02e906e12b404e0994760fe3e29) before staging Mexicali. The runner stopped as designed. The first Tijuana timings above apply only to the earlier engine. The [765 changed files](release.json) include rendering, movement and preparation changes.
+
+## Reading the evidence
+
+The original large Git request yielded no files in four minutes. A bounded fetch of the same 11,112 Git objects completed the exact sparse checkout. The newer upstream release needs one additional lighting fixture. The lockfile stayed the same. No limits or official scripts were edited.
+
+`npm run ready` runs language, place, neighbors, tests, typecheck, mobile speed and six pictures. The runner separately measures each place with London and with tour pins. `FIRST=1` is the additional first-visit shader check. The desktop timing is a diagnostic. A zero means there was no recorded long task during the measurement interval. The phone speed test adds the upstream 4× CPU slowdown. The independent visible tours use unthrottled interaction.
+
+The working checkout has no key for the optional [additional search](https://github.com/william-wei-zhu/opencities/blob/604651ec9a70b02e906e12b404e0994760fe3e29/site/src/app/api/more/route.ts). It returns HTTP 503 locally. The speed harness also requests a missing favicon. These responses were recorded separately from map and badge checks. Missing Wikidata IDs leave the supplied local landmark names in place.
+
+The screenshots are cropped to the actual map viewport or badge, with no replacement geometry. Avatar files, contributor portraits, raw browser profiles and privacy review lists are excluded. [OpenCities](https://github.com/william-wei-zhu/opencities) supplies the viewer and interface. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Terrain includes Mapzen Terrain Tiles via AWS and INEGI Relieve continental 2016. [Additional sources, footprint and model licences](../opencities-revision/SOURCES.md).
+
+Verify from this folder with `shasum -a 256 -c SHA256SUMS`. This branch records local tests and does not update the open pull requests.
