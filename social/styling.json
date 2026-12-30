@@ -55,23 +55,32 @@
       "parque-mexico"
     ],
     "malecon": {
-      "bearing": 297,
-      "pitch": 27,
+      "bearing": 246,
+      "pitch": 28,
       "coast": [
-        -220,
-        554,
-        104,
-        114
-      ]
+        -224,
+        569,
+        82,
+        69
+      ],
+      "detail": {
+        "bearing": 298,
+        "coast": [
+          -195,
+          581,
+          12,
+          28
+        ]
+      }
     },
     "mondragon": {
-      "bearing": 223,
-      "pitch": 41,
+      "bearing": 235,
+      "pitch": 34,
       "coast": [
-        -198,
-        49,
+        -200,
+        52,
         119,
-        91
+        83
       ]
     },
     "parque-mexico": {

@@ -38,6 +38,8 @@ const approved = {
 }
 
 export function routes(areas = json('dist/catalog.json')) {
+  const settings = json('social/styling.json')
+  const details = json('social/descriptions.es.json')
   const entries = [{ key:'regional', query:'', kind:'region', ...approved.regional }]
   function add(base, area) {
     const district = area !== base
@@ -48,11 +50,14 @@ export function routes(areas = json('dist/catalog.json')) {
       assert.ok(area.id.startsWith(base.id + '-'))
       q.set('zona', slug(area.id.slice(base.id.length + 1)))
     }
+    const names = (settings[areaID]?.collection ?? area.stops.slice(0,3).map(s=>s.id))
+      .map(id=>area.stops.find(s=>s.id===id).name)
+    const group = new Intl.ListFormat('es-MX').format(names)
     const common = { area:areaID, place:base.id, name:area.name }
     entries.push({
       ...common, key:areaID, kind:district ? 'district' : 'place', query:'?' + q,
       title:area.name + ' | Baja California 3D', desc:short(area.description),
-      alt:'Maquetas de ' + area.name + ' en el atlas de Baja California, reunidas a distintas escalas.'
+      alt:'Maquetas de ' + area.name + ' a distintas escalas. Se muestran ' + group + '.'
     })
     for (const stop of area.stops) {
       for (const historic of (stop.past ? [false,true] : [false])) {
@@ -64,7 +69,7 @@ export function routes(areas = json('dist/catalog.json')) {
         const title = state.name + ' · ' + area.name + ' | Baja California 3D'
         const alt = historic
           ? 'Reconstrucción ilustrativa de ' + state.name + ', Tijuana. La plaza fue demolida en 2007.'
-          : 'Maqueta ilustrativa de ' + state.name + ' en ' + area.name + '.'
+          : 'Maqueta ilustrativa de ' + state.name + ' en ' + area.name + '. ' + (details[key] ?? '')
         entries.push({
           ...common, key, kind:historic ? 'history' : 'stop', query:'?' + p, stop:stop.id,
           id:state.id, label:state.name, title, desc:short(state.text), alt, ...approved[key]
@@ -80,6 +85,7 @@ export function routes(areas = json('dist/catalog.json')) {
     assert.equal(new Set(entries.map(item=>item[k])).size,entries.length,'Duplicate ' + k)
   }
   for (const entry of entries) {
+    if (entry.stop && entry.kind==='stop' && !entry.image) assert.ok(details[entry.key],'Describe the actual scene for '+entry.key)
     if (entry.image) assert.equal(sha(read('app/' + entry.image)),entry.digest)
     assert.ok(entry.title.length <= 85 && entry.desc.length < 200 && entry.alt.length < 300)
   }

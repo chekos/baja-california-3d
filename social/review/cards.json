@@ -1,0 +1,961 @@
+{
+  "base": "e65732ac60063c1e056b99f8f729263d5109981e",
+  "inputManifestSha256": "e2793d84efe2d34f63b1fc808d9bd18ffad2f65e36ea9915d21eeba9d55c590a",
+  "catalogSha256": "ee336f90e50d374f75fa90dd6b2dbc568ab926aac5841a291ae75b508df39ac4",
+  "workerSha256": "019447e522804fd277825ba4ddeb8676ba3cc672b7a43de80213c0a569094e46",
+  "configSha256": "6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff",
+  "headersSha256": "e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c",
+  "webSha256": "90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80",
+  "contactSha256": "23eda2d164018dcc474e90a3ec32de3aa60474589c355205ef2f00feb8141ef8",
+  "assets": 140,
+  "unchanged": 101,
+  "added": 39,
+  "assetBytes": 22148997,
+  "cards": [
+    {
+      "key": "regional",
+      "kind": "region",
+      "query": "",
+      "image": "social/atlas-regional-diorama-v3.png",
+      "sha256": "9ede3bb1ca2519617d0a152d20ccbe4611e1fa0635fbc50ad996ff4acc94ecc3",
+      "bytes": 1408167,
+      "illustration": "approved-v3"
+    },
+    {
+      "key": "tijuana",
+      "kind": "place",
+      "query": "?lugar=tijuana",
+      "image": "social/miniaturas/tijuana.ac0d5ff45fcfb2c0.jpg",
+      "sha256": "ac0d5ff45fcfb2c0952925657cd68b6cfe2565ff26a44d9746d6c78c29c23cac",
+      "bytes": 133431,
+      "scene": [
+        {
+          "key": "tijuana--cecut",
+          "sources": [
+            {
+              "file": "data/tijuana/cecut/lod1.glb.bin",
+              "glbSha256": "9277c192f968138df8b58587d60f0c7fce79b4acf3e9756916d8df5952f6501a"
+            }
+          ]
+        },
+        {
+          "key": "tijuana--las-torres",
+          "sources": [
+            {
+              "file": "data/tijuana/las-torres/lod1.glb.bin",
+              "glbSha256": "16e3453a77a7aa571c579ddc740614a0ecc795d65e3438a9e9f57443539d383a"
+            }
+          ]
+        },
+        {
+          "key": "tijuana--estadio-caliente",
+          "sources": [
+            {
+              "file": "data/tijuana/estadio-caliente/lod1.glb.bin",
+              "glbSha256": "10f9759fac10c2baef5e6f82c58cd17c577e1c5bc661dead851428ef9b24bab8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--cecut",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=cecut",
+      "image": "social/atlas-cecut-diorama-v3.png",
+      "sha256": "9b3658a73e63aa3fa86147faeecd9f58b68ed5b343a51d75b7a7f7bd1ef276f1",
+      "bytes": 1354879,
+      "illustration": "approved-v3"
+    },
+    {
+      "key": "tijuana--casa-de-la-cultura",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=casa-de-la-cultura",
+      "image": "social/miniaturas/tijuana--casa-de-la-cultura.4256481c8bfd972d.jpg",
+      "sha256": "4256481c8bfd972dbad87197b9c02825945aa6ea34f8a6afbac58ca188f308cc",
+      "bytes": 163693,
+      "scene": [
+        {
+          "key": "tijuana--casa-de-la-cultura",
+          "sources": [
+            {
+              "file": "data/tijuana/casa-de-la-cultura/lod1.glb.bin",
+              "glbSha256": "1f3f87803cb3cae87262b50cf68afe0e0de37cc630358399d7d2ffa3147f5ed5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--torre-agua-caliente",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=torre-agua-caliente",
+      "image": "social/miniaturas/tijuana--torre-agua-caliente.f26fcc30c1749d84.jpg",
+      "sha256": "f26fcc30c1749d843b48e7e48d254af6ed2177959967566d550e8b26e40077f8",
+      "bytes": 126566,
+      "scene": [
+        {
+          "key": "tijuana--torre-agua-caliente",
+          "sources": [
+            {
+              "file": "data/tijuana/torre-agua-caliente/lod1.glb.bin",
+              "glbSha256": "97d9248e63f66ba3f0b559aa45d38defd79b117c25cee204e154e3a12308aa84"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--las-torres",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=las-torres",
+      "image": "social/miniaturas/tijuana--las-torres.688f84d5b1dd5d94.jpg",
+      "sha256": "688f84d5b1dd5d942c76d630a85ce2ca4b3e45540b47a470f2f8c1f41dc75c76",
+      "bytes": 143269,
+      "scene": [
+        {
+          "key": "tijuana--las-torres",
+          "sources": [
+            {
+              "file": "data/tijuana/las-torres/lod1.glb.bin",
+              "glbSha256": "16e3453a77a7aa571c579ddc740614a0ecc795d65e3438a9e9f57443539d383a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--estadio-caliente",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=estadio-caliente",
+      "image": "social/miniaturas/tijuana--estadio-caliente.8261714ca6709150.jpg",
+      "sha256": "8261714ca6709150e2d3f62f959503dbe54597358d802e3d12107c06434665f6",
+      "bytes": 151189,
+      "scene": [
+        {
+          "key": "tijuana--estadio-caliente",
+          "sources": [
+            {
+              "file": "data/tijuana/estadio-caliente/lod1.glb.bin",
+              "glbSha256": "10f9759fac10c2baef5e6f82c58cd17c577e1c5bc661dead851428ef9b24bab8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--plaza-rio",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=plaza-rio",
+      "image": "social/miniaturas/tijuana--plaza-rio.3a876a3f5f601a0b.jpg",
+      "sha256": "3a876a3f5f601a0bcfbd8cbb0d68d522f40f0ec92f2c7d71f6a8787a577557f9",
+      "bytes": 114839,
+      "scene": [
+        {
+          "key": "tijuana--plaza-rio",
+          "sources": [
+            {
+              "file": "data/tijuana/plaza-rio/lod1.glb.bin",
+              "glbSha256": "e869e8919c4542b1ad4dff3c0da865a7dc9456a1a74b4c9228a1e3cce6877aa0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--mercado-hidalgo",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=mercado-hidalgo",
+      "image": "social/miniaturas/tijuana--mercado-hidalgo.c0bc53d2ece55022.jpg",
+      "sha256": "c0bc53d2ece550224c2b23968ea65b00fa8b0b698a38bf01ce5bab1fa01ee75e",
+      "bytes": 129021,
+      "scene": [
+        {
+          "key": "tijuana--mercado-hidalgo",
+          "sources": [
+            {
+              "file": "data/tijuana/mercado-hidalgo/lod1.glb.bin",
+              "glbSha256": "511b750a1c0c49b2916974391de854d38d578dbbaa77e6b2d019edb99af53842"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--toreo",
+      "kind": "stop",
+      "query": "?lugar=tijuana&parada=toreo",
+      "image": "social/miniaturas/tijuana--toreo.a1b5991d1eb1c525.jpg",
+      "sha256": "a1b5991d1eb1c52558133aff97fc595c90a67e876ef2d566234047f457bcc17a",
+      "bytes": 151982,
+      "scene": [
+        {
+          "key": "tijuana--toreo",
+          "sources": [
+            {
+              "file": "data/tijuana/toreo/lod1.glb.bin",
+              "glbSha256": "d5f414189466a814e41c36345c55f8ee971740c3df642e921676a8b5587ea819"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana--toreo-historico",
+      "kind": "history",
+      "query": "?lugar=tijuana&parada=toreo&vista=historia",
+      "image": "social/miniaturas/tijuana--toreo-historico.13dd2fe179104d03.jpg",
+      "sha256": "13dd2fe179104d03c8d9b3ecf0a5fee00d488ca268f09dce9b411056f23e13dc",
+      "bytes": 144237,
+      "scene": [
+        {
+          "key": "tijuana--toreo-historico",
+          "sources": [
+            {
+              "file": "data/tijuana/toreo-historico/lod1.glb.bin",
+              "glbSha256": "6b798d935ca46a63dd74925677e7b7ca8bba3cad605a620b3670c198cd957798"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana-playas",
+      "kind": "district",
+      "query": "?lugar=tijuana&zona=playas",
+      "image": "social/miniaturas/tijuana-playas.760f6f0884781ac6.jpg",
+      "sha256": "760f6f0884781ac676068d3f054ddb3956c087bac6707514dbb43b351130fd23",
+      "bytes": 116571,
+      "scene": [
+        {
+          "key": "tijuana-playas--malecon",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/map.bin",
+              "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+              "window": [
+                -224,
+                569,
+                82,
+                69
+              ],
+              "detail": [
+                -195,
+                581,
+                12,
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "key": "tijuana-playas--monumental",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/monumental/lod1.glb.bin",
+              "glbSha256": "7a484e6654dd7c4cfad1b8a7f268d7f40e84a8d885156aa41d3f571fcd4ac869"
+            }
+          ]
+        },
+        {
+          "key": "tijuana-playas--parque-mexico",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/map.bin",
+              "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+              "window": [
+                -76,
+                -118,
+                446,
+                211
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana-playas--monumental",
+      "kind": "stop",
+      "query": "?lugar=tijuana&zona=playas&parada=monumental",
+      "image": "social/miniaturas/tijuana-playas--monumental.9f256754e58bcf39.jpg",
+      "sha256": "9f256754e58bcf391025983841839e4d323a23b05ca0bf24a62f0fbfdba73319",
+      "bytes": 133685,
+      "scene": [
+        {
+          "key": "tijuana-playas--monumental",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/monumental/lod1.glb.bin",
+              "glbSha256": "7a484e6654dd7c4cfad1b8a7f268d7f40e84a8d885156aa41d3f571fcd4ac869"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana-playas--malecon",
+      "kind": "stop",
+      "query": "?lugar=tijuana&zona=playas&parada=malecon",
+      "image": "social/miniaturas/tijuana-playas--malecon.2b42259204fa55f3.jpg",
+      "sha256": "2b42259204fa55f35627693b89ba3d20296bbafc8243ca0016c32b143253b24a",
+      "bytes": 133420,
+      "scene": [
+        {
+          "key": "tijuana-playas--malecon",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/map.bin",
+              "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+              "window": [
+                -224,
+                569,
+                82,
+                69
+              ],
+              "detail": [
+                -195,
+                581,
+                12,
+                28
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana-playas--mondragon",
+      "kind": "stop",
+      "query": "?lugar=tijuana&zona=playas&parada=mondragon",
+      "image": "social/miniaturas/tijuana-playas--mondragon.d26cd62ef8e2aecd.jpg",
+      "sha256": "d26cd62ef8e2aecd33a64ec9fa8863590aee743dec8796eb9fb192f9cafddf22",
+      "bytes": 135431,
+      "scene": [
+        {
+          "key": "tijuana-playas--mondragon",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/map.bin",
+              "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+              "window": [
+                -200,
+                52,
+                119,
+                83
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana-playas--parque-mexico",
+      "kind": "stop",
+      "query": "?lugar=tijuana&zona=playas&parada=parque-mexico",
+      "image": "social/miniaturas/tijuana-playas--parque-mexico.98f34c9126a0088e.jpg",
+      "sha256": "98f34c9126a0088e0b7134f654d2562140d3336aaa55b64f9316181dd536d666",
+      "bytes": 143742,
+      "scene": [
+        {
+          "key": "tijuana-playas--parque-mexico",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/map.bin",
+              "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+              "window": [
+                -76,
+                -118,
+                446,
+                211
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tijuana-playas--acantilado",
+      "kind": "stop",
+      "query": "?lugar=tijuana&zona=playas&parada=acantilado",
+      "image": "social/miniaturas/tijuana-playas--acantilado.08d7982b5b1573cb.jpg",
+      "sha256": "08d7982b5b1573cbdeefdd2d1f9648dc3d6bdc89a4d98e14e8c97c10614a7be9",
+      "bytes": 140707,
+      "scene": [
+        {
+          "key": "tijuana-playas--acantilado",
+          "sources": [
+            {
+              "file": "data/tijuana-playas/map.bin",
+              "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4",
+              "window": [
+                -233,
+                -301,
+                105,
+                184
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mexicali",
+      "kind": "place",
+      "query": "?lugar=mexicali",
+      "image": "social/miniaturas/mexicali.4f723ca0513bef51.jpg",
+      "sha256": "4f723ca0513bef51f05b637beaf5ebdbf73258e5cf4f25a8e4e54a45a8017368",
+      "bytes": 143309,
+      "scene": [
+        {
+          "key": "mexicali--rectoria",
+          "sources": [
+            {
+              "file": "data/mexicali/rectoria/lod1.glb.bin",
+              "glbSha256": "965984316d17e4a771ca31bfd07f00145f1141a5ad748a49fdec5743664b02c5"
+            }
+          ]
+        },
+        {
+          "key": "mexicali--arco",
+          "sources": [
+            {
+              "file": "data/mexicali/arco/lod1.glb.bin",
+              "glbSha256": "71a7562e57aef7b2be70a1ca49bf08ae6a29ae5180ac2b88826ea5ac77ce623f"
+            }
+          ]
+        },
+        {
+          "key": "mexicali--calafia",
+          "sources": [
+            {
+              "file": "data/mexicali/calafia/lod1.glb.bin",
+              "glbSha256": "d7844beec495a75d76337aa91267d6578599ecefb4651fa9350d8450dd1b503f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mexicali--arco",
+      "kind": "stop",
+      "query": "?lugar=mexicali&parada=arco",
+      "image": "social/miniaturas/mexicali--arco.400fb03c1ed329ea.jpg",
+      "sha256": "400fb03c1ed329eaac27adbc4b5555f329fc8c8ef5d1ab5a0c46c0656304dbc5",
+      "bytes": 140748,
+      "scene": [
+        {
+          "key": "mexicali--arco",
+          "sources": [
+            {
+              "file": "data/mexicali/arco/lod1.glb.bin",
+              "glbSha256": "71a7562e57aef7b2be70a1ca49bf08ae6a29ae5180ac2b88826ea5ac77ce623f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mexicali--catedral",
+      "kind": "stop",
+      "query": "?lugar=mexicali&parada=catedral",
+      "image": "social/miniaturas/mexicali--catedral.49baeeed0ea2a50b.jpg",
+      "sha256": "49baeeed0ea2a50b8e97928a5f619b283789ed24b2f2e860e76b6733ac5be7a7",
+      "bytes": 138340,
+      "scene": [
+        {
+          "key": "mexicali--catedral",
+          "sources": [
+            {
+              "file": "data/mexicali/catedral/lod1.glb.bin",
+              "glbSha256": "9856f35d3b1a7ccf02bf118e8a0d1a53bbba484b803ee230bbbcc474ba148007"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mexicali--cuauhtemoc",
+      "kind": "stop",
+      "query": "?lugar=mexicali&parada=cuauhtemoc",
+      "image": "social/miniaturas/mexicali--cuauhtemoc.221cd422577aa119.jpg",
+      "sha256": "221cd422577aa119b48aad4e9956a53e95c094c9c974a4b14f6f863f829024a8",
+      "bytes": 132316,
+      "scene": [
+        {
+          "key": "mexicali--cuauhtemoc",
+          "sources": [
+            {
+              "file": "data/mexicali/cuauhtemoc/lod1.glb.bin",
+              "glbSha256": "201ce5611a90438c01aa56e3d0f2ce99ee421bb71e6a1f4093b432f6098529bc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mexicali--rectoria",
+      "kind": "stop",
+      "query": "?lugar=mexicali&parada=rectoria",
+      "image": "social/miniaturas/mexicali--rectoria.8490bed9cccab0bf.jpg",
+      "sha256": "8490bed9cccab0bf82517705be43b6697b2377deb72e4c7d64ed525ed1dd8192",
+      "bytes": 135941,
+      "scene": [
+        {
+          "key": "mexicali--rectoria",
+          "sources": [
+            {
+              "file": "data/mexicali/rectoria/lod1.glb.bin",
+              "glbSha256": "965984316d17e4a771ca31bfd07f00145f1141a5ad748a49fdec5743664b02c5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mexicali--calafia",
+      "kind": "stop",
+      "query": "?lugar=mexicali&parada=calafia",
+      "image": "social/miniaturas/mexicali--calafia.d7927276a5a63ebc.jpg",
+      "sha256": "d7927276a5a63ebc345fbac2a9d9a732a666fe05235998ee89a1be9c53efd40a",
+      "bytes": 152552,
+      "scene": [
+        {
+          "key": "mexicali--calafia",
+          "sources": [
+            {
+              "file": "data/mexicali/calafia/lod1.glb.bin",
+              "glbSha256": "d7844beec495a75d76337aa91267d6578599ecefb4651fa9350d8450dd1b503f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ensenada",
+      "kind": "place",
+      "query": "?lugar=ensenada",
+      "image": "social/miniaturas/ensenada.fcbd4e292deb2538.jpg",
+      "sha256": "fcbd4e292deb25387632a64a2c091128d2dc85632a22669fe0586c63f404302a",
+      "bytes": 118382,
+      "scene": [
+        {
+          "key": "ensenada--caracol",
+          "sources": [
+            {
+              "file": "data/ensenada/caracol/lod1.glb.bin",
+              "glbSha256": "30281d78992c4c394705ecbce72357aa6ec8635d18252f15616f739d82fb9426"
+            }
+          ]
+        },
+        {
+          "key": "ensenada--riviera",
+          "sources": [
+            {
+              "file": "data/ensenada/riviera/lod1.glb.bin",
+              "glbSha256": "d1849aa8d8b70062b5c4166560a8fa70b31bab5b1b2741344f5800210bfcfdf6"
+            }
+          ]
+        },
+        {
+          "key": "ensenada--aduana",
+          "sources": [
+            {
+              "file": "data/ensenada/aduana/lod1.glb.bin",
+              "glbSha256": "b228881e9fd3e1f7f963a0326102d83fc0091eb4bb649b5582ca9a0bdf86a5e8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ensenada--riviera",
+      "kind": "stop",
+      "query": "?lugar=ensenada&parada=riviera",
+      "image": "social/miniaturas/ensenada--riviera.8ca8b804029f2ba2.jpg",
+      "sha256": "8ca8b804029f2ba26be6a2ffc97b77bceeaba484448098cda10c00a1e00e53fd",
+      "bytes": 155663,
+      "scene": [
+        {
+          "key": "ensenada--riviera",
+          "sources": [
+            {
+              "file": "data/ensenada/riviera/lod1.glb.bin",
+              "glbSha256": "d1849aa8d8b70062b5c4166560a8fa70b31bab5b1b2741344f5800210bfcfdf6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ensenada--caracol",
+      "kind": "stop",
+      "query": "?lugar=ensenada&parada=caracol",
+      "image": "social/miniaturas/ensenada--caracol.9537f17b94f09999.jpg",
+      "sha256": "9537f17b94f09999898942a3c9f2b3837cc58bb9fc31fcfc720030991616ceed",
+      "bytes": 156661,
+      "scene": [
+        {
+          "key": "ensenada--caracol",
+          "sources": [
+            {
+              "file": "data/ensenada/caracol/lod1.glb.bin",
+              "glbSha256": "30281d78992c4c394705ecbce72357aa6ec8635d18252f15616f739d82fb9426"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ensenada--asta",
+      "kind": "stop",
+      "query": "?lugar=ensenada&parada=asta",
+      "image": "social/miniaturas/ensenada--asta.c3fc2de44a6bf5ce.jpg",
+      "sha256": "c3fc2de44a6bf5ce4062931434431bf815cab1cee86056ea71e30c99b6cea3fe",
+      "bytes": 141694,
+      "scene": [
+        {
+          "key": "ensenada--asta",
+          "sources": [
+            {
+              "file": "data/ensenada/asta/lod1.glb.bin",
+              "glbSha256": "84e61fb3415e71fc053e47ce39c9838f35a494eb3ca46f876f719ad00113ca07"
+            },
+            {
+              "file": "data/ensenada/map.bin",
+              "sha256": "c6cefec757eaf7476bdf25249e7f0436dd4532ca12fedbe8fa96f82ffc6a6125",
+              "window": [
+                -883,
+                -201,
+                244,
+                168
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ensenada--mercado",
+      "kind": "stop",
+      "query": "?lugar=ensenada&parada=mercado",
+      "image": "social/miniaturas/ensenada--mercado.ab310237e0bead36.jpg",
+      "sha256": "ab310237e0bead3698eed48740d1333a77e53dd30b46e3f13a428851a7eeeba8",
+      "bytes": 174905,
+      "scene": [
+        {
+          "key": "ensenada--mercado",
+          "sources": [
+            {
+              "file": "data/ensenada/mercado/lod1.glb.bin",
+              "glbSha256": "343f3d72a05a32729d783e820a0728fc709443b74f6341e6bc4d2975668f3114"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ensenada--aduana",
+      "kind": "stop",
+      "query": "?lugar=ensenada&parada=aduana",
+      "image": "social/miniaturas/ensenada--aduana.d10a0c303ee7fd53.jpg",
+      "sha256": "d10a0c303ee7fd53d4424db6e0ec89e630e0399da6f5d22fcd02c99797cc836c",
+      "bytes": 150844,
+      "scene": [
+        {
+          "key": "ensenada--aduana",
+          "sources": [
+            {
+              "file": "data/ensenada/aduana/lod1.glb.bin",
+              "glbSha256": "b228881e9fd3e1f7f963a0326102d83fc0091eb4bb649b5582ca9a0bdf86a5e8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "playas-de-rosarito",
+      "kind": "place",
+      "query": "?lugar=playas-de-rosarito",
+      "image": "social/miniaturas/playas-de-rosarito.eacd41b777dbd546.jpg",
+      "sha256": "eacd41b777dbd5462dd2b18f9e88ce12e3a5f555cf27b4bac59a46c29ec60709",
+      "bytes": 128396,
+      "scene": [
+        {
+          "key": "playas-de-rosarito--mercado",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/mercado/lod1.glb.bin",
+              "glbSha256": "0ba5728bf2701fd7257385a1ba5031efe7c0b2d2f3a0b7a146a7dd5186d3fe5c"
+            }
+          ]
+        },
+        {
+          "key": "playas-de-rosarito--hotel",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/hotel/lod1.glb.bin",
+              "glbSha256": "9bee2bf12486c1327d925b7d7fda0c37509a4e40899fde86835a92683f0a2277"
+            },
+            {
+              "file": "data/playas-de-rosarito/map.bin",
+              "sha256": "e695b961e8d3421490ed0e18fb8351a4c834fa44a93e3aafa1cf1a45c85009c6",
+              "window": [
+                -298,
+                -2251,
+                508,
+                348
+              ]
+            }
+          ]
+        },
+        {
+          "key": "playas-de-rosarito--palacio",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/palacio/lod1.glb.bin",
+              "glbSha256": "a6c394bbe13c920b7c0d54cd84870bad2bd7c63d2c48f8693ee93300c11c523a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "playas-de-rosarito--hotel",
+      "kind": "stop",
+      "query": "?lugar=playas-de-rosarito&parada=hotel",
+      "image": "social/miniaturas/playas-de-rosarito--hotel.bcf569523e42aaf3.jpg",
+      "sha256": "bcf569523e42aaf32c326cd6d8ec43c4adec7d4d094b0908f4d92bb598f69aca",
+      "bytes": 140933,
+      "scene": [
+        {
+          "key": "playas-de-rosarito--hotel",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/hotel/lod1.glb.bin",
+              "glbSha256": "9bee2bf12486c1327d925b7d7fda0c37509a4e40899fde86835a92683f0a2277"
+            },
+            {
+              "file": "data/playas-de-rosarito/map.bin",
+              "sha256": "e695b961e8d3421490ed0e18fb8351a4c834fa44a93e3aafa1cf1a45c85009c6",
+              "window": [
+                -298,
+                -2251,
+                508,
+                348
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "playas-de-rosarito--mercado",
+      "kind": "stop",
+      "query": "?lugar=playas-de-rosarito&parada=mercado",
+      "image": "social/miniaturas/playas-de-rosarito--mercado.ef2bd477c36f1094.jpg",
+      "sha256": "ef2bd477c36f109424793a0ac9e0735e8c6e74baa0d5346ff2a38a205ff62fcb",
+      "bytes": 124469,
+      "scene": [
+        {
+          "key": "playas-de-rosarito--mercado",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/mercado/lod1.glb.bin",
+              "glbSha256": "0ba5728bf2701fd7257385a1ba5031efe7c0b2d2f3a0b7a146a7dd5186d3fe5c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "playas-de-rosarito--parque",
+      "kind": "stop",
+      "query": "?lugar=playas-de-rosarito&parada=parque",
+      "image": "social/miniaturas/playas-de-rosarito--parque.c3ea3f313c7d49ca.jpg",
+      "sha256": "c3ea3f313c7d49ca7c694a4e6a45badef7bd2797032df2631036dad161f582e6",
+      "bytes": 130009,
+      "scene": [
+        {
+          "key": "playas-de-rosarito--parque",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/parque/lod1.glb.bin",
+              "glbSha256": "5957b230b918cc3bef28ca4db7d733732161aa38a3a5116636070d5ad4560557"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "playas-de-rosarito--palacio",
+      "kind": "stop",
+      "query": "?lugar=playas-de-rosarito&parada=palacio",
+      "image": "social/miniaturas/playas-de-rosarito--palacio.4f47d89c90295caf.jpg",
+      "sha256": "4f47d89c90295cafb4f49d11cf9dd6e952ed15c5cf2e8e49f0e917c83f4d9add",
+      "bytes": 140026,
+      "scene": [
+        {
+          "key": "playas-de-rosarito--palacio",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/palacio/lod1.glb.bin",
+              "glbSha256": "a6c394bbe13c920b7c0d54cd84870bad2bd7c63d2c48f8693ee93300c11c523a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "playas-de-rosarito--acuatico",
+      "kind": "stop",
+      "query": "?lugar=playas-de-rosarito&parada=acuatico",
+      "image": "social/miniaturas/playas-de-rosarito--acuatico.6acf33f020780232.jpg",
+      "sha256": "6acf33f0207802321a25c1225bd5345760f29f3db7fd646fffd422f721d0cfc7",
+      "bytes": 134201,
+      "scene": [
+        {
+          "key": "playas-de-rosarito--acuatico",
+          "sources": [
+            {
+              "file": "data/playas-de-rosarito/acuatico/lod1.glb.bin",
+              "glbSha256": "5fc7283eae819ad1bee8b7902eb9f88f91c200d47373753377a1b1df97f78e15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "valle-de-guadalupe",
+      "kind": "place",
+      "query": "?lugar=valle-de-guadalupe",
+      "image": "social/miniaturas/valle-de-guadalupe.90eb126cc4b82fa0.jpg",
+      "sha256": "90eb126cc4b82fa06ae4baebd8266e06d7157cf717b3e99a4783809d73118ba8",
+      "bytes": 131440,
+      "scene": [
+        {
+          "key": "valle-de-guadalupe--liceaga",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/liceaga/lod1.glb.bin",
+              "glbSha256": "109d4c12cd92faa3c818179766da5fcbacb68d965bac70d8db7096eb0c77183e"
+            }
+          ]
+        },
+        {
+          "key": "valle-de-guadalupe--museo",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/museo/lod1.glb.bin",
+              "glbSha256": "e246e54acb7a6a05cac364ed584bc1b2eef23e47aa110a62c844a962ed77d150"
+            }
+          ]
+        },
+        {
+          "key": "valle-de-guadalupe--cetto",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/cetto/lod1.glb.bin",
+              "glbSha256": "e113ebc8b5ac8b23f5089f26137c044c2af631d21a144e9aedef87968761ae15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "valle-de-guadalupe--museo",
+      "kind": "stop",
+      "query": "?lugar=valle-de-guadalupe&parada=museo",
+      "image": "social/miniaturas/valle-de-guadalupe--museo.3803027290cc9da4.jpg",
+      "sha256": "3803027290cc9da4130894c38c15003c6ef80b2d97d7aa5a93b3c750227a949f",
+      "bytes": 134302,
+      "scene": [
+        {
+          "key": "valle-de-guadalupe--museo",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/museo/lod1.glb.bin",
+              "glbSha256": "e246e54acb7a6a05cac364ed584bc1b2eef23e47aa110a62c844a962ed77d150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "valle-de-guadalupe--liceaga",
+      "kind": "stop",
+      "query": "?lugar=valle-de-guadalupe&parada=liceaga",
+      "image": "social/miniaturas/valle-de-guadalupe--liceaga.cdeb7ce9be406c49.jpg",
+      "sha256": "cdeb7ce9be406c49e9bdc5b11f196f7f0a979d24f41c09284a6fcb4458da54a4",
+      "bytes": 143823,
+      "scene": [
+        {
+          "key": "valle-de-guadalupe--liceaga",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/liceaga/lod1.glb.bin",
+              "glbSha256": "109d4c12cd92faa3c818179766da5fcbacb68d965bac70d8db7096eb0c77183e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "valle-de-guadalupe--porvenir",
+      "kind": "stop",
+      "query": "?lugar=valle-de-guadalupe&parada=porvenir",
+      "image": "social/miniaturas/valle-de-guadalupe--porvenir.94204bed91e675ab.jpg",
+      "sha256": "94204bed91e675ab37733b6be2420ec45c3002113b14cddcb021d4fbfb8c24c7",
+      "bytes": 106359,
+      "scene": [
+        {
+          "key": "valle-de-guadalupe--porvenir",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/porvenir/lod1.glb.bin",
+              "glbSha256": "4305173ce874c9733defa87c3b64c91165078b1ed9931c891fe5f2ba0284b977"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "valle-de-guadalupe--ruso",
+      "kind": "stop",
+      "query": "?lugar=valle-de-guadalupe&parada=ruso",
+      "image": "social/miniaturas/valle-de-guadalupe--ruso.84358538740ebc27.jpg",
+      "sha256": "84358538740ebc2788485327a62c09bf79dd501c0c85eae19dab87df662db29a",
+      "bytes": 146663,
+      "scene": [
+        {
+          "key": "valle-de-guadalupe--ruso",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/ruso/lod1.glb.bin",
+              "glbSha256": "69546aaf249bcab3a4643410a69d34a49e2d0cdc6830bcb10dedad52be79005b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "valle-de-guadalupe--cetto",
+      "kind": "stop",
+      "query": "?lugar=valle-de-guadalupe&parada=cetto",
+      "image": "social/miniaturas/valle-de-guadalupe--cetto.869044e36e2ebea5.jpg",
+      "sha256": "869044e36e2ebea5f312c82a827ab8f3eecf3fd1b51bc887780419a6040a1a2a",
+      "bytes": 127376,
+      "scene": [
+        {
+          "key": "valle-de-guadalupe--cetto",
+          "sources": [
+            {
+              "file": "data/valle-de-guadalupe/cetto/lod1.glb.bin",
+              "glbSha256": "e113ebc8b5ac8b23f5089f26137c044c2af631d21a144e9aedef87968761ae15"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ test('regional and CECUT exact URL cards; no query reflection',()=>{
     const card=pickCard(root+q);assert.match(card.image,/cecut-diorama/);assert.match(card.title,/CECUT/)
     const out=htmlFor(html,root+q);assert.ok(out.includes('twitter:image" content="'+card.image+'"'));assert.ok(out.includes('property="og:url" content="'+root+'?lugar=tijuana&amp;parada=cecut"'));assert.equal(out.split('</head>')[1],html.split('</head>')[1])
   }
-  for(const q of ['', '?lugar=mexicali','?lugar=tijuana&parada=cecut&zona=playas','?lugar=tijuana&parada=cecut&parada=x','?lugar=%3Cscript%3E']) {
+  for(const q of ['', '?lugar=unlisted','?lugar=tijuana&parada=cecut&zona=playas','?lugar=tijuana&parada=cecut&parada=x','?lugar=%3Cscript%3E']) {
     const card=pickCard(root+q);assert.match(card.image,/regional-diorama/);assert.equal(card.url,root);assert.equal(htmlFor(html,root+q),html)
   }
 })

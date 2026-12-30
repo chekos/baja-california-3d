@@ -19,10 +19,12 @@ def shore(job, here, mesh, base, material, grove):
     base(width+.07,height+.07,depth,coast=True)
     nx,ny=data['nx'],data['ny']
     field=np.array(data['zvals']).reshape(ny+1,nx+1)
+    datum=float(field.min()) if job.get('inset') else 0
+    field-=datum
     kinds=np.array(data['types']).reshape(ny,nx)
     rng=random.Random(job['key'])
     def point(x,y,z):
-        return ((x-cx)*scale,(y-cy)*scale,.019+z*scale)
+        return ((x-cx)*scale,(y-cy)*scale,.019+(z-datum)*scale)
     def grid(i,j):
         x=(i/nx-.5)*width
         y=(j/ny-.5)*height
@@ -48,9 +50,10 @@ def shore(job, here, mesh, base, material, grove):
                 leaves.append((*v[k],rng.uniform(.045,.115)))
             f.append((k,k+1,k+nx+2,k+nx+1))
             ids.append(idx)
+    walk=job['area']=='tijuana-playas'
     mats=[material('Pacific','0e7184',.32,.22,15,.009),
-          material('Shore','e6c18a',.9,.16,78,.012),
-          material('Parcel','d6ad78',.8,.14,25,.007),
+          material('Shore','edcb8b' if walk else 'e6c18a',.9,.16,78,.012),
+          material('Parcel','c09467' if walk else 'd6ad78',.8,.14,25,.007),
           material('Park','84954e',.9,.24,36,.012),
           material('Dune','91a35c',.85,.15,36,.008),
           material('Car park','c29f7c'),material('Foam','dff9ef',.5,.16,65,.011),
@@ -67,7 +70,11 @@ def shore(job, here, mesh, base, material, grove):
             ids.append(8)
     mesh('Pacific coast',v,f,mats,ids)
     if leaves:grove(leaves,job['key'])
+    # Darker pigments distinguish the mapped deck and stairs from the sand at feed size.
+    pigment={'cdb28b':'b87847','bda27d':'995a34','795036':'543323',
+             'e1c495':'e7e1c8','986747':'7e4023','b68551':'792d17'}
     for color,layer in data['layers'].items():
+        if walk:color=pigment.get(color,color)
         vs=[point(*v) for v in layer['v']]
         mesh('Walk and context',vs,layer['f'],[material('Shore '+color,color)])
     if job['lod']:

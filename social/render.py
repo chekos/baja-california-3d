@@ -238,6 +238,29 @@ def orient_tile(job):
     return objs
 
 
+def separate(groups):
+    """Leave physical clearance between rotated cork bases on the tabletop."""
+    boards=[]
+    for obs in groups:
+        ob=next(ob for ob in obs if ob.name.split('.')[0]=='Cork')
+        v=points(ob)[:4,:2]
+        center=v.mean(axis=0)
+        edge=v[[1,3]]-v[0]
+        boards.append((center,v-center,edge/np.linalg.norm(edge,axis=1)[:,None]))
+    spacing=1.
+    for i,(c,v,axes) in enumerate(boards):
+        for d,w,other in boards[:i]:
+            # Separating axes of both plinths. The first clear axis is sufficient.
+            required=min(((v@n).max()+(w@n).max()+.13)/max(abs((d-c)@n),1e-8)
+                         for n in np.vstack([axes,other]))
+            spacing=max(spacing,required)
+    print('SPACING',round(spacing,4),flush=True)
+    if spacing>1:
+        for (center,_,_),obs in zip(boards,groups):
+            shift=Matrix.Translation((*(center*(spacing-1)),0.))
+            for ob in obs:ob.matrix_world=shift @ ob.matrix_world
+
+
 def compose(job):
     if job.get('members'):
         groups=[]
@@ -249,7 +272,22 @@ def compose(job):
             scale=width/np.ptp(p[:,0])
             m=Matrix.Translation((cx,cy,0)) @ Matrix.Scale(scale,4)
             for ob in obs: ob.matrix_world=m @ ob.matrix_world
+        separate(groups)
         pitch=radians(33)
+    elif job['style'].get('detail'):
+        # A second, larger-scale cut of the same anchor reveals the decking.
+        style=job['style']['detail']
+        detail=dict(job,key=job['key']+'.detail',inset=True,style=style,bearing=style['bearing'])
+        groups=[]
+        for board,cx,cy,width in [(job,-2.35,2.45,11.1),(detail,1.75,-6.1,12.9)]:
+            obs=orient_tile(board)
+            groups.append(obs)
+            pts=np.vstack([points(o) for o in obs])
+            factor=width/np.ptp(pts[:,0])
+            m=Matrix.Translation((cx,cy,0)) @ Matrix.Scale(factor,4)
+            for ob in obs:ob.matrix_world=m @ ob.matrix_world
+        separate(groups)
+        pitch=radians(job['pitch'])
     else:
         orient_tile(job)
         pitch=radians(job['pitch'])

@@ -11,6 +11,9 @@ import { paseo, promenade } from '../app/paseo.mjs'
 import { read, json, path, sha } from './catalog.mjs'
 
 const jobs=json('work/cards/plan.json').filter(j=>j.style?.coast)
+for(const j of jobs.filter(j=>j.style.detail)) {
+  jobs.push({...j,key:j.key+'.detail',inset:true,style:j.style.detail})
+}
 const catalog=json('dist/catalog.json')
 const nice=x=>Math.round(x*10000)/10000
 const vector=new Vector3()
@@ -121,7 +124,7 @@ for(const job of jobs) {
     zvals.push(nice(land.height(x,-y)))
     if(i<nx&&j<ny) types.push(terrainType(x+.5*w/nx,y+.5*d/ny))
   }
-  assert.ok(types.includes(0)&&types.some(x=>x!==0))
+  assert.ok(types.includes(0)!==!!job.inset && types.some(x=>x!==0))
   if(job.id==='parque-mexico')assert.ok(types.includes(3)&&masks.some(m=>m[0]==='w276418826'))
   const stairs=(map.walk?.steps??[]).filter(s=>inFrame(s.line.flat().map(x=>2*x))).map(s=>s.id)
   if(job.id==='mondragon')assert.ok(stairs.includes('w541794481'))
