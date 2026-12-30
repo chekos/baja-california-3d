@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-30T15:09:00Z",
+  "upstream": "CoyStan/mexico-3d",
+  "base": "10317389e51ce548bdc5648c9814126e31ce130b",
+  "input": "4aff109c38d50c9343b995a861ab65392446026f",
+  "portalSource": "e1d3b81b5b347595acfcbc90ef8973abde2decb1",
+  "publicEvidence": "https://github.com/chekos/baja-california-3d/tree/dd179f1721ef699bebbcbf44600d1d502528006e/review/public-portfolio-20261230",
+  "script": "python scripts/validate_registry.py",
+  "jsonschema": "4.25.1",
+  "fixture": "29 checked upstream Git blobs comprising city records, templates, validator, schema and starter. No changes to the baseline. A separate directory adds one file per city.",
+  "verifiedBlobs": {
+    "cities/_template.example.json": "9bf12b259a1e565cc7555cb08e91d479087e8707",
+    "cities/_template.json": "9bf12b259a1e565cc7555cb08e91d479087e8707",
+    "cities/acapulco.json": "76568a32593cdeef38409967b463ab60e4b9c1c3",
+    "cities/aguascalientes-3d.json": "ae0b765469aa8933e4874935a4ea2b22a1943b7e",
+    "cities/bajo-mexico-sismos.json": "ccdeae178c786300380c6aeb982afc4697dee21d",
+    "cities/cdmx-art-week-2027.json": "2e91766b7b14631198e12c2a1609a5dc593757fb",
+    "cities/cdmx-atlas.json": "6278b9cca7f37db7e61a09765f35f10055c00a6f",
+    "cities/cdmx-eagle.json": "a56cc6272e0488f8acd259f5c0fb75331dc646ee",
+    "cities/chihuahua-3d.json": "82ec5abda7882be2df458b226a5bf3227139d304",
+    "cities/cordoba-3d.json": "9950b400c2bef2adf6ca33e859cab262377383f6",
+    "cities/guadalajara-agua.json": "5a156d0943a6afec09948c1cdda954dbb9e5af2d",
+    "cities/guanajuato-gto-the-game.json": "6d8e1565a468b430ffe6f8d661f7b400b6ce2569",
+    "cities/irapuato-3d.json": "7352b6692863189803b2c05aca7f23b7e6c07e61",
+    "cities/monterrey-atlas-regio.json": "2d57ba08a04f67508baedc680ab128936f73a2f2",
+    "cities/morelos.json": "4bff75175e2808208d0e0e6d298ad08d008ed885",
+    "cities/oaxaca-3d.json": "889bae0bc6304336dd470b78b07946b11c212813",
+    "cities/pachuca-3d.json": "9fc4f26d95fb8c232b3af0449261c6703da2e96f",
+    "cities/puebla-centro-3d.json": "ddd1a10c3028eeb83a24d81338a0b3b3945d6030",
+    "cities/queretaro-en-3d.json": "85d19f6064dbc118dee6fc9deeaa3ca2fd16bbc0",
+    "cities/tampico-3d.json": "45a97eabf807fbd8183e4bc11277b9db14c1dba4",
+    "cities/tlaxcala-centro-3d.json": "dd947c2cee12f64a7a6141cd2ae0fdb44a6946b7",
+    "cities/toluca-matla.json": "a3bb618162d918036fc517ef68c762a473d3d46a",
+    "cities/tren-maya-3d.json": "3df132b47446c72a9cdb1266386705b3c4e0ffe3",
+    "cities/veracruz-3d.json": "7303f2c0eab898781e7e148425db347043d07df9",
+    "cities/veracruz-atlas-jarocho.json": "b154996a901be0fb5a3259ae76c4829c6f63de9d",
+    "cities/xalapa-3d.json": "a725163cb6337c33ca6aba029d9c4899e7616e27",
+    "scripts/validate_registry.py": "3dc8ce3a6657bd34f70f07e781148ab138faf053",
+    "spec/city.schema.json": "a7fa9be7fc4765ebdaf1d542291843d7ff684a6d",
+    "starter/city_starter.py": "59298b77c3cb837cdb2b06e3eb2cf4f8510d0dd5"
+  },
+  "baseline": "24 proyectos válidos",
+  "starter": "Acapulco dry run passed",
+  "entries": {
+    "ensenada": {
+      "file": "cities/baja-ensenada.json",
+      "sha256": "dd2b8d06dc00c747041e1ad4becddb9313eb6eeea8dd56d3370ddee8f73ae3ca",
+      "gitBlob": "2a826b479058d923d11d2c9dd4c18ff1df2eb16f",
+      "bytes": 1288,
+      "output": "25 proyectos válidos"
+    },
+    "mexicali": {
+      "file": "cities/baja-mexicali.json",
+      "sha256": "0617716a24b2221742799c44374f3afe6409676f060117df2b5e8568d85b4601",
+      "gitBlob": "6277b56d37079c579a29ca53623cad42959f5822",
+      "bytes": 1301,
+      "output": "25 proyectos válidos"
+    },
+    "playas-de-rosarito": {
+      "file": "cities/baja-playas-de-rosarito.json",
+      "sha256": "d419657c9a35c5e0f4a9718e322cdbe4004c294bb08eec086b1addca1767feca",
+      "gitBlob": "453d7c85b053d4f95f2ec7fbb4d23bdd7803b818",
+      "bytes": 1334,
+      "output": "25 proyectos válidos"
+    },
+    "tijuana": {
+      "file": "cities/baja-tijuana.json",
+      "sha256": "99a334682e2ce52e48ee0121b7b0b86fca9ed2e15b8f84b6c4fb1556d4bf70ef",
+      "gitBlob": "a5776d432587dcaebabcc1b80d38a45f315751b4",
+      "bytes": 1063,
+      "output": "25 proyectos válidos"
+    },
+    "valle-de-guadalupe": {
+      "file": "cities/baja-valle-de-guadalupe.json",
+      "sha256": "7f451e45345a660b21ba898a19f07ba7222f856cb4ab7371b041e08657ee102c",
+      "gitBlob": "5e799949e0947965fb006cb9ce3742e0c616c8ab",
+      "bytes": 1397,
+      "output": "25 proyectos válidos"
+    }
+  },
+  "coverage": "Official registry check only. Browser, DNS and compiled portal results belong to separate reports."
+}
