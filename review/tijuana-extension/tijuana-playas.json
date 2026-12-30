@@ -67,8 +67,8 @@
       },
       {
         "file": "tijuana-sites.mjs",
-        "bytes": 2934,
-        "sha256": "49a555cb9369626a9c3549513768d54b6f99ccd24f260c0e593b072b145ec862",
+        "bytes": 3469,
+        "sha256": "51f0acd701a2fcf843dc5081e1593cdaea872fd5388a3cb18ed5b46144b6e5cc",
         "source": "models/tijuana-sites.mjs"
       },
       {

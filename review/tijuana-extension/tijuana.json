@@ -95,14 +95,14 @@
       },
       {
         "file": "tijuana-sites.mjs",
-        "bytes": 2934,
-        "sha256": "49a555cb9369626a9c3549513768d54b6f99ccd24f260c0e593b072b145ec862",
+        "bytes": 3469,
+        "sha256": "51f0acd701a2fcf843dc5081e1593cdaea872fd5388a3cb18ed5b46144b6e5cc",
         "source": "models/tijuana-sites.mjs"
       },
       {
         "file": "plaza-rio.mjs",
-        "bytes": 3175,
-        "sha256": "7acecf59f541c67b22b6111b41a6b8e7abf9b91c67be47c20d66004a232d0322",
+        "bytes": 3178,
+        "sha256": "e03f9e3d05c819c87407719d3a1dae046c52284bbee547809add4f33d26d403b",
         "source": "models/plaza-rio.mjs"
       },
       {
@@ -113,8 +113,8 @@
       },
       {
         "file": "mercado-hidalgo.mjs",
-        "bytes": 3816,
-        "sha256": "4510f85e1f6cac30c46077e363a98128d3974aaed93a49d13c7054e41518465a",
+        "bytes": 3965,
+        "sha256": "c9ca1145157c1eab5180e9cf1cc4db31eedbfc4fba8c61152205c447c3ef7e6c",
         "source": "models/mercado-hidalgo.mjs"
       },
       {
@@ -125,8 +125,8 @@
       },
       {
         "file": "toreo.mjs",
-        "bytes": 3277,
-        "sha256": "d2683498bff43e4fc8cd2d4ec146232c7905b18924e974f7078d64aed8bb660e",
+        "bytes": 3280,
+        "sha256": "fea2a69e0a1110a9a465d3a3b986782a9983a9c17e470b34b13e3c07bf8df67a",
         "source": "models/toreo.mjs"
       },
       {
@@ -178,9 +178,9 @@
     "bytes": 1708379,
     "sha256": "13a5c307de7c7912085ed6e958325db5b83d94aeca877f06ae7164b9977ee4d0"
   },
-  "baseAndLOD0Bytes": 2911179,
-  "webBaseBytes": 1937552,
-  "webFirstStopBytes": 2168618,
+  "baseAndLOD0Bytes": 2904343,
+  "webBaseBytes": 1937091,
+  "webFirstStopBytes": 2168157,
   "assets": [
     {
       "version": 1,
@@ -775,14 +775,14 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 2509140,
-          "sha256": "5336ca038374d49bf18be991a3d77eb1768bab90e7f6e0c6215ce559393bb449",
+          "bytes": 953708,
+          "sha256": "ff176672dbd4014d4b0d382b2f0d7128faf63bb42a5a0e571a5f3639e2453405",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 457395,
-            "sha256": "4835967e66dd7b0953e44a2deaad7d429511a6c82a568ac69542f00ed55d0ec1"
+            "bytes": 229193,
+            "sha256": "b942994a5fa6c573601ead61e9b887ea4c2f5720d320966976b7a8f5f78629ad"
           },
-          "triangles": 34084,
+          "triangles": 16896,
           "boundsM": [
             [
               -238.522,
@@ -862,14 +862,14 @@
       "levels": [
         {
           "file": "lod0.glb",
-          "bytes": 132000,
-          "sha256": "a248c527e7777b7f49ff1fe96554fa5e1a0d86fd9a9f7258b7c93dcdec714e99",
+          "bytes": 125164,
+          "sha256": "09554e39adde6b8de0f7c686701c92cd4a9e0c6161aaeff430af321236b0d27e",
           "web": {
             "file": "lod0.glb.bin",
-            "bytes": 22515,
-            "sha256": "bb02b49c0a983bceb24875b7e465ffb6fc4c60d3544a4fa05cac5ba88a5e3d19"
+            "bytes": 22054,
+            "sha256": "fab1af45813e0e0a1e4249f362ced851cc29915bd136739ea4660bbf83502b07"
           },
-          "triangles": 1848,
+          "triangles": 1738,
           "boundsM": [
             [
               -87.576,
@@ -887,14 +887,14 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 2652980,
-          "sha256": "4a1a6b9e824d2782e2b17501ff26539323c01782f50cb4284ca4ecc54bd4c3f8",
+          "bytes": 1321652,
+          "sha256": "511b750a1c0c49b2916974391de854d38d578dbbaa77e6b2d019edb99af53842",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 519740,
-            "sha256": "e35fcd5afa0643a56c0d73d7b9e3339f2d1181d0255ba1a89346b1063e377c0e"
+            "bytes": 280037,
+            "sha256": "0b50b96c76e1bffcc0e26bc221bf2d842645c9e93b014c2c4751882ded2e6aeb"
           },
-          "triangles": 42304,
+          "triangles": 20832,
           "boundsM": [
             [
               -87.576,
@@ -998,14 +998,14 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 1550868,
-          "sha256": "5bd1b90e1c3c9c31384f1e318abe8126479425e39fb85b820cc20ce7038c04b7",
+          "bytes": 1079012,
+          "sha256": "d5f414189466a814e41c36345c55f8ee971740c3df642e921676a8b5587ea819",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 266057,
-            "sha256": "a8e9ecabf3985d471e23bb7b5568c27c42687ca7b682cdf1a9c4c7e85b9f16c8"
+            "bytes": 188608,
+            "sha256": "3de388c8777b8cad2f502e692b04269d66468f94b0fe0d39e82b1338a2adef59"
           },
-          "triangles": 24528,
+          "triangles": 16918,
           "boundsM": [
             [
               -47.939,

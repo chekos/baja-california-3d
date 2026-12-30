@@ -46,6 +46,24 @@ export function arch(f, material, x, y, z, w, h, d = .13) {
   f.face(material, poly, z, d)
 }
 
+// Flush wall finishes do not need five hidden faces. Normal +Z is out of
+// the footprint for edges(). Retain the solid profile on freestanding arches.
+export function panel(f,m,x,y,z,w,h) {
+  f.add(new f.T.PlaneGeometry(w,h),m,[x,y+h/2,z])
+}
+
+export function niche(f,m,x,y,z,w,h) {
+  const r=w/2, path=new f.T.Shape()
+  path.moveTo(x-r,y)
+  path.lineTo(x+r,y)
+  for(let i=0;i<=12;i++) {
+    const a=pi*i/12
+    path.lineTo(x+Math.cos(a)*r,y+h-r+Math.sin(a)*r)
+  }
+  path.closePath()
+  f.add(new f.T.ShapeGeometry(path),m,[0,0,z])
+}
+
 export function blade(f, m, x, y, z, w, deep, slope) {
   f.add(new f.T.BoxGeometry(w,.11,deep).rotateX(rad(slope)), m, [x,y,z])
 }

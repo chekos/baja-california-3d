@@ -1,4 +1,4 @@
-import { arch, edges, outline, palette, way } from './tijuana-sites.mjs'
+import { niche, edges, outline, palette, panel, way } from './tijuana-sites.mjs'
 import { frame } from './tools.mjs'
 
 const origin = [-117.0194981,32.52785]
@@ -17,7 +17,7 @@ function arcade(k, edge, height, entry) {
     }
     return
   }
-  f.box(stone,0,.17,.055,w,.91,.13)
+  panel(f,stone,0,.17,.12,w,.91)
   f.box(stucco,0,height-.85,.28,w,.57,.81)
   const canopy = entry?2.48:.59
   f.box(roof,0,height-.41,canopy/2,w,.44,canopy)
@@ -28,14 +28,14 @@ function arcade(k, edge, height, entry) {
     const width = Math.min(5.4,span*.78)
     if (height>7.5 && (entry || w>35)) {
       const a = Math.min(height-1.28,8.25)
-      arch(f,stone,x,.16,.15,width,a)
-      if(entry)arch(f,stucco,x,.2,.3,width-.57,a-.41)
-      f.box(brick,x-span*.5+.21,.13,.21,.36,a-.3,.35)
+      niche(f,stone,x,.16,.16,width,a)
+      if(entry)niche(f,stucco,x,.2,.32,width-.57,a-.41)
+      panel(f,brick,x-span*.5+.21,.13,.39,.36,a-.3)
     }
     if (entry) {
-      f.box(glass,x,.1,.42,width-.29,3.33,.18)
+      panel(f,glass,x,.1,.51,width-.29,3.33)
       f.box(metal,x,3.42,.55,width,.13,.32)
-      for(const j of [-1,0,1])f.box(metal,x+j*width*.286,.09,.54,.08,3.34,.1)
+      for(const j of [-1,0,1])panel(f,metal,x+j*width*.286,.09,.59,.08,3.34)
       f.box(stone,x-span*.5+.27,0,canopy-.28,.54,height-.4,.52)
       f.box(wood,x,3.86,1.16,span,.23,1.65)
     }

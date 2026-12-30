@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { join } from 'node:path'
-import { json, root, record, source, validate, sortedAreas, versions } from '../pipeline/data.mjs'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { Vector3 } from 'three'
+import { validateBytes } from 'gltf-validator'
+import { assemble } from '../pipeline/geometry.mjs'
+import { digest, json, root, record, source, validate, sortedAreas, versions } from '../pipeline/data.mjs'
 import { makeMap } from '../pipeline/compile.mjs'
-import { extend, extensionMetadata, playas } from '../pipeline/tijuana-extension.mjs'
+import { extend, extensionMetadata, playas, extraModels } from '../pipeline/tijuana-extension.mjs'
 import { contains, terrain } from '../app/map.mjs'
 import { paseo, promenade } from '../app/paseo.mjs'
 
@@ -117,3 +121,37 @@ for(const {area} of [centre,district])test(area.id+' evidence covers all inputs 
     assert.ok(a.levels.every(l=>!l.errors&&!l.warnings))
   }
 })
+
+for(const [id,[build]] of Object.entries(extraModels)) {
+  test(id+' produces two loadable glTFs with versioned panels inside both budgets',async()=>{
+    const asset=receipt(id==='monumental'?'tijuana-playas':'tijuana').assets.find(a=>a.id===id)
+    assert.ok(asset)
+    assert.equal(asset.height_m,undefined)
+    assert.equal(asset.units,'m')
+    for(const lod of [0,1]) {
+      const {bytes,box}=assemble(build,lod===1)
+      assert.equal(digest(bytes),asset.levels[lod].sha256)
+      assert.equal(bytes.length,asset.levels[lod].bytes)
+      assert.ok(bytes.length<(lod?1500000:300000),id+' '+bytes.length)
+      assert.ok(box.flat().every(Number.isFinite))
+      assert.ok(Math.abs(box[0][1])<.001)
+      const {issues}=await validateBytes(bytes,{maxIssues:10})
+      assert.equal(issues.numErrors,0)
+      assert.equal(issues.numWarnings,0)
+      const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'')
+      const v = new Vector3()
+      scene.traverse(mesh => {
+        if (!mesh.isMesh) return
+        const { normal, _panel:panel, position } = mesh.geometry.attributes
+        assert.equal(panel.normalized, false)
+        assert.ok(panel.array instanceof Uint16Array)
+        assert.equal(panel.count, position.count)
+        assert.equal(normal.count, position.count)
+        for (let i=0;i<normal.count;i++) {
+          assert.ok(Math.abs(v.fromBufferAttribute(normal, i).length() - 1) < .0001)
+          assert.equal(asset.panels[panel.getX(i)], mesh.material.name)
+        }
+      })
+    }
+  })
+}

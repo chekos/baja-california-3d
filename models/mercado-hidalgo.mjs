@@ -1,4 +1,4 @@
-import { arch, blade, edges, outline, palette, pennants } from './tijuana-sites.mjs'
+import { arch, panel, edges, outline, palette, pennants } from './tijuana-sites.mjs'
 import { frame, rad } from './tools.mjs'
 
 const [stone,stucco,glass,shadow,metal,roof,brick,green,paving,,red,gold,cyan,magenta,leaf,wood,blue,sky] = palette
@@ -8,22 +8,24 @@ const origin = [-117.0254978, 32.5276237]
 
 function stall(f, span, seed) {
   const tint = colors[seed%5], stripe = colors[(seed+2)%5]
-  f.box(tint,0,3.02,.29,span-.04,1.1,.28)
+  panel(f,tint,0,3.02,.43,span-.04,1.1)
   if (!f.fine) return
   // Blank color bands and cloth, no reproduced commercial lettering or images.
   f.box(wood,0,.12,.39,span*.78,.78,.83)
-  const pieces = Math.max(5,Math.round(span/.43))
+  const pieces = Math.max(5,Math.round(span/.67))
   for (let i=0;i<pieces;i++) {
     const x = span*((i+.5)/pieces-.5)
     const m = i%3===0 ? stripe : tint
-    blade(f,m,x,2.79,.87,span/pieces,1.77,15)
-    f.box(m,x,2.33,1.7,span/pieces,.26,.07)
+    // One fabric strip, visible above and below, and a hanging valance.
+    for(const sign of [-1,1])f.add(new f.T.PlaneGeometry(span/pieces,1.77)
+      .rotateX(sign*Math.PI/2+rad(15)),m,[x,2.79,.87])
+    panel(f,m,x,2.32,1.725,span/pieces,.27)
   }
   for (let i=-1;i<=1;i++) {
     const x=i*span*.24
     f.box(wood,x,.89,.5,span*.223,.2,.77)
     f.box(colors[(seed+2+i)%5],x,1.06,.5,span*.2,.12,.6)
-    f.box(stone,x,.19,.82,span*.18,.59,.045)
+    panel(f,stone,x,.19,.835,span*.18,.59)
   }
   f.box(stucco,0,4.16,.17,span,.18,.18)
   f.box(green,0,4.72,.17,span,.085,.1)
@@ -45,12 +47,12 @@ function market(k) {
       if(e.facing(0,0)<2||e.w<8) {
         if(k.fine) {
           f.box(brick,0,.1,.04,e.w,1.12,.1)
-          f.box(glass,0,4.8,.08,e.w*.88,1.7,.16)
+          panel(f,glass,0,4.8,.16,e.w*.88,1.7)
           for(let j=0;j<e.w/4;j++)f.box(stucco,-e.w/2+j*4,1.22,.21,.44,5.89,.53)
         }
         continue
       }
-      f.box(shadow,0,.02,.04,e.w,6.97,.14)
+      panel(f,shadow,0,.02,.11,e.w,6.97)
       const n = Math.round(e.w/5.6), span = e.w/n
       if(!k.fine) {
         f.box(colors[(i+1)%5],0,2.69,.48,e.w,1.76,1.04)

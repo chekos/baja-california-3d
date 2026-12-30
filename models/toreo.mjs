@@ -1,5 +1,5 @@
 // The modern business district occupies the earlier arena site.
-import { edges, outline, way } from './tijuana-sites.mjs'
+import { edges, outline, way, panel } from './tijuana-sites.mjs'
 import { paint } from './tools.mjs'
 
 const origin = [-117.01845,32.51770]
@@ -38,14 +38,14 @@ function fronts(k, e, kind, h, base, floors) {
       if(kind==='green'&&w>12) {
         for(let i=0;i<bays;i+=3) {
           const key=(i+r*7)%bays
-          f.box((i+r)%2?lime:glass,w*((key+.5)/bays-.5),y+.23,.034,w/bays-.09,stories-.42,.089)
+          panel(f,(i+r)%2?lime:glass,w*((key+.5)/bays-.5),y+.23,.074,w/bays-.09,stories-.42)
         }
       }
     } else {
       f.box(light,0,y,.13,w,.27,.4)
-      if(w>10 && kind!=='hotel')f.box(slate,0,y+.36,.04,w-.41,stories-.66,.15)
+      if(w>10 && kind!=='hotel')panel(f,slate,0,y+.36,.113,w-.41,stories-.66)
       if(kind==='hotel'&&w>20) for(let j=0;j<bays;j++)
-        f.box(slate,w*((j+.5)/bays-.5),y+.66,.1,w/bays*.54,stories*.51,.18)
+        panel(f,slate,w*((j+.5)/bays-.5),y+.66,.184,w/bays*.54,stories*.51)
     }
   }
   for(let i=0;i<=bays;i++) {
