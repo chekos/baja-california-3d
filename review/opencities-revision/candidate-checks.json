@@ -86,9 +86,9 @@
     "prior": "60b61947887251ceec74986555dfc3a069960411",
     "branch": "atlas/revision-mexicali-20261230",
     "first": "3ade34fbbe3ce1243bc115e96c9d8e446d2470f4",
-    "head": "c11b6025e86152adc6dee51207c7475be07d3026",
-    "tree": "5ce6a9a1aaafbb967badf5423ac78976b205cfc6",
-    "placeTree": "81cddb4d39dd25f97e426f20af7a812eb951a1b0",
+    "head": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+    "tree": "6fbb2120034c5f64186953e0abe5d6ba444beb4e",
+    "placeTree": "0d78bfdff0c4fa63fecee3172aad63a6702e20e8",
     "rawBefore": {
       "plain": 26310,
       "shownInMetadata": 26324,
@@ -116,7 +116,7 @@
       "nativeEdits": 4,
       "sections": 9,
       "models": 0,
-      "fileBytes": 2694102
+      "fileBytes": 2692373
     },
     "sports": {
       "venue": "w194043382",
@@ -137,10 +137,10 @@
     "buriedIDsBefore": 6,
     "buriedIDsAfter": 6,
     "street": {
-      "sha256": "cbe4e1db19c1afcbc234005f272ae3c073d0f4d3687129a31c9fa77deca25bd2",
-      "bytes": 44484,
-      "recordCount": 394,
-      "addresses": 82,
+      "sha256": "75d497fbd877276b145f42b48581e3427937dd14781d33ec028eed1a88184e95",
+      "bytes": 42534,
+      "recordCount": 377,
+      "addresses": 78,
       "hours": 32
     },
     "about": {
@@ -154,11 +154,11 @@
   "playas-de-rosarito": {
     "pr": "https://github.com/william-wei-zhu/opencities/pull/1494",
     "prior": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
-    "branch": "atlas/revision-playas-de-rosarito-20261230",
+    "branch": "atlas/revision-playas-de-rosarito-20261230-clean",
     "first": "713fa0da7d45a5c03df122cd9e01c77af7679612",
-    "head": "01c8c7e61a49bac9f7d26f3ac78a880e5be3d15c",
-    "tree": "e3a29a390286ecc7e1a0df73d07519f4a3488a06",
-    "placeTree": "5f0fde9c6e19adf9b61fdeb12c25c8d26b53686c",
+    "head": "d1047a4e61b6f24461955eab2fd3f877c5e7d6f4",
+    "tree": "a8adb188c86be4ce64757f602162d8f9e4867c56",
+    "placeTree": "b6eedee219f4035a168d5f5903eddabd35ade7b7",
     "rawBefore": {
       "plain": 11461,
       "shownInMetadata": 11477,
@@ -186,7 +186,7 @@
       "nativeEdits": 6,
       "sections": 6,
       "models": 1,
-      "fileBytes": 1316757
+      "fileBytes": 1316758
     },
     "geometry": {
       "first": {
@@ -246,9 +246,9 @@
     "buriedIDsBefore": 0,
     "buriedIDsAfter": 0,
     "street": {
-      "sha256": "2bbca38df5a6db3601e1d880fb6d094df5f4e1b01ebaea16ced7558356577ad4",
-      "bytes": 19005,
-      "recordCount": 145,
+      "sha256": "a4443b194c506b114c9a31b8f99ab7e6a2b5d5eb42f29f71a88a7ce4627b4fd9",
+      "bytes": 18845,
+      "recordCount": 144,
       "addresses": 72,
       "hours": 33
     },

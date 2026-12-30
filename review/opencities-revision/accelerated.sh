@@ -7,7 +7,7 @@ city=${2:-}
 dir=${3:-}
 upstream=https://github.com/william-wei-zhu/opencities.git
 fork=https://github.com/chekos/opencities.git
-defaultBase=1fd566a70f745f06d8feba6b3712cc5cb8e8a80c
+defaultBase=0e0424416ae8077020dbd130110bf3b151e54ea8
 base=${CHECKED_MAIN:-$defaultBase}
 export NEXT_TELEMETRY_DISABLED=1 CHANNEL=${CHANNEL:-chrome} GIT_TERMINAL_PROMPT=0
 unset SIZES DESKTOP FIRST TOUR SLOW SITE PREPARE_ONLY

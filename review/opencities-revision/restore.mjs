@@ -6,6 +6,7 @@ import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {join, resolve} from 'node:path'
 
 const [atlas, input, workspace] = process.argv.slice(2).map(p => resolve(p))
+const intake=JSON.parse(readFileSync(join(import.meta.dirname,'intake.json')))
 const pin = (repo, commit) => assert.equal(execFileSync('git', ['rev-parse','HEAD'], {cwd:repo, encoding:'utf8'}).trim(), commit)
 pin(atlas, 'ef1ba3c15b29dcbe03988f54e6ef777ce7c9021c')
 pin(input, '1fa64e24ff311b095699b372ec57b5050f212b74')
@@ -50,7 +51,11 @@ for (const area of sortedAreas().filter(a=>['tijuana','mexicali','playas-de-rosa
   const retained=keepTrees(trees,features.trees??[],area)
   counts.trees=retained.length/6
   const id=area.id, root=join(workspace,id), folder='places/mx/'+id+'/'
-  const before = path=>execFileSync('git',['show','HEAD:'+folder+path],{cwd:root,maxBuffer:12500000})
+  // Always compare with the submitted head, even after the candidate advances.
+  const submitted=intake.prs[id]
+  const tree=execFileSync('git',['rev-parse',submitted.head+':'+folder.slice(0,-1)],{cwd:root,encoding:'utf8'}).trim()
+  assert.equal(tree,submitted.placeTree)
+  const before = path=>execFileSync('git',['show',submitted.head+':'+folder+path],{cwd:root,maxBuffer:12500000})
   const previous=JSON.parse(before('scene.json'))
   const info=JSON.parse(before('place.json'))
   assert.equal(digest(retained),digest(before('trees.bin')))
@@ -82,6 +87,7 @@ for (const area of sortedAreas().filter(a=>['tijuana','mexicali','playas-de-rosa
     dense:dense.buildings.length,missing:dropped.size-hidden.size,modelFootprints:hidden.size,
     addedBack:scene.buildings.length-previous.buildings.length,plainSHA256:digest(JSON.stringify(scene.buildings)),
     coveredSourceIDs:scene.buildings.filter((_,i)=>dropped.has(i)).map(r=>r[0]).filter(id=>first.includes(id))}
+  assert.deepEqual(details,submitted.restored)
   console.log(id,JSON.stringify(details))
   writeFileSync(join(prepared,id+'.json'),JSON.stringify({counts,scene,details,facts})+'\n')
 }

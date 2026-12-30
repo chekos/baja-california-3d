@@ -1,0 +1,70 @@
+{
+  "coverageRevision": "ef1ba3c15b29dcbe03988f54e6ef777ce7c9021c",
+  "builder": "0e0424416ae8077020dbd130110bf3b151e54ea8",
+  "places": {
+    "tijuana": {
+      "raw": {
+        "sha256": "d9f1137d68356ca005d62c80e6d365b3e2eac5360f9f5cd4116539becdcd301e",
+        "bytes": 106997,
+        "recordCount": 848,
+        "addresses": 363,
+        "hours": 125
+      },
+      "kept": {
+        "sha256": "d9f1137d68356ca005d62c80e6d365b3e2eac5360f9f5cd4116539becdcd301e",
+        "bytes": 106997,
+        "recordCount": 848,
+        "addresses": 363,
+        "hours": 125
+      },
+      "outside": 0,
+      "invalidLabels": 0,
+      "coverageSource": "sources/tijuana/osm.json.gz",
+      "coverageSourceSHA256": "a33a02a2de75d7bf741872936fd354806d8e1fdda82568838306b0b405474c44"
+    },
+    "mexicali": {
+      "raw": {
+        "sha256": "cbe4e1db19c1afcbc234005f272ae3c073d0f4d3687129a31c9fa77deca25bd2",
+        "bytes": 44484,
+        "recordCount": 394,
+        "addresses": 82,
+        "hours": 32
+      },
+      "kept": {
+        "sha256": "75d497fbd877276b145f42b48581e3427937dd14781d33ec028eed1a88184e95",
+        "bytes": 42534,
+        "recordCount": 377,
+        "addresses": 78,
+        "hours": 32
+      },
+      "outside": 17,
+      "invalidLabels": 0,
+      "coverageSource": "sources/mexicali/osm.json.gz",
+      "coverageSourceSHA256": "87cd0792fa8ff50157d60865a2bfa06ae4a6ba5e8a2ff0eeaddcf821c092a6e0",
+      "outsideMetres": [
+        54.3,
+        267.3
+      ]
+    },
+    "playas-de-rosarito": {
+      "raw": {
+        "sha256": "304c8c041fa4e8a75a476a7abcb87baef8814e6edeb1ad6daee0df78337f69cf",
+        "bytes": 18994,
+        "recordCount": 145,
+        "addresses": 72,
+        "hours": 33
+      },
+      "kept": {
+        "sha256": "a4443b194c506b114c9a31b8f99ab7e6a2b5d5eb42f29f71a88a7ce4627b4fd9",
+        "bytes": 18845,
+        "recordCount": 144,
+        "addresses": 72,
+        "hours": 33
+      },
+      "outside": 0,
+      "invalidLabels": 1,
+      "coverageSource": null,
+      "coverageSourceSHA256": null
+    }
+  }
+}

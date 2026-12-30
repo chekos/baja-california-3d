@@ -1,0 +1,90 @@
+{
+  "identity": {
+    "base": "1fd566a70f745f06d8feba6b3712cc5cb8e8a80c",
+    "fork": "6d76e4732d159df442de710e84727b5d35ba7450",
+    "integratedTree": "5f13cb88deca0403a6eed7873b4dfbe8840c4edb",
+    "placeTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba"
+  },
+  "build": {
+    "exit": 0,
+    "places": 12,
+    "pages": 422
+  },
+  "staticPassed": [
+    "names in every language",
+    "check mx/tijuana",
+    "neighbors mx/tijuana",
+    "tests",
+    "typecheck"
+  ],
+  "browser": "AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "ready": {
+    "exit": 1,
+    "speed": {
+      "opensMs": 1929,
+      "allInMs": 128386,
+      "longestFreezeMs": 3946,
+      "shapesMB": 59,
+      "pageMB": 33,
+      "openingMB": 0.33,
+      "millionTriangles": 0.79,
+      "draws": 28
+    },
+    "thresholds": {
+      "opensMs": 2000,
+      "longestFreezeMs": 200,
+      "shapesMB": 250,
+      "pageMB": 150,
+      "openingMB": 2.5
+    },
+    "exceeded": [
+      "longestFreezeMs"
+    ]
+  },
+  "desktopWithTourPins": {
+    "exit": 0,
+    "speed": {
+      "opensMs": 498,
+      "allInMs": 44366,
+      "longestFreezeMs": 2408,
+      "shapesMB": 60,
+      "pageMB": 56,
+      "openingMB": 0.34,
+      "millionTriangles": 1.17,
+      "draws": 46
+    }
+  },
+  "officialPictures": {
+    "viewport": [
+      1200,
+      750
+    ],
+    "individualSHA256": {
+      "0.jpg": "2f4435b0b7b50200ec5a5654906731bfe270ed8d50353c75c23db63c4e1d624f",
+      "1.jpg": "1e1b485c285570aaad379c539af95ce5b1afc80080091836e0bb4b2706b1c236",
+      "2.jpg": "59ea411abedcb778af79a3f8308d0ce8da1b4df04158f4b4642e2938f7409a4d",
+      "3.jpg": "4d192732c6749eee54a3a0fd5efbb9378906efc46a61fe7a2e13ba047d0f6892",
+      "4.jpg": "01463af51f83b5f873c8e010d449521850c121c7468255962e467bb5269e19b6",
+      "5.jpg": "bd8b7ddb0e3f6fcabb6c86a1c899e15d2e395f30b6f548fd1861dd55b94142b6"
+    },
+    "sheetSHA256": "c0b7eba0934673fc4cbec058ca88bcbe1b393a5653c3044bef3172f53161b8fd"
+  },
+  "tour": {
+    "ok": false,
+    "seen": 0,
+    "problem": "page.waitForFunction: Timeout 45000ms exceeded."
+  },
+  "server": {
+    "avatarProxyDNSFailures": 17,
+    "contributorImageDNSFailures": 11
+  },
+  "officialScripts": {
+    "ready": "94d3b84c2cb449af752b6f2417270bc297c53d60",
+    "pull-request": "01c8bae62b751f56520947b07571da982578d3e6",
+    "speed": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4",
+    "lean": "3c983650a315551176ec2a72a279d7c6c52f9e6a"
+  },
+  "manualMobileTour": "not verified",
+  "physicalDevice": "not tested",
+  "suitableForSubmission": false
+}

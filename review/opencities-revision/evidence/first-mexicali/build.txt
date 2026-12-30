@@ -1,0 +1,143 @@
+Base 1fd566a70f745f06d8feba6b3712cc5cb8e8a80c
+Fork 3ade34fbbe3ce1243bc115e96c9d8e446d2470f4
+Tree 873c215d3bbf2be950458f7daf2718bb49479b6f
+PREPARE_ONLY mx/mexicali us/new-york us/san-francisco us/las-vegas us/washington us/yosemite np/sagarmatha-everest fr/paris it/rome gb/durham fr/rouen fr/elven
+Wed Dec 30 16:18:00 UTC 2026
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> npm run build -w site
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> opencities-site@0.1.0 build
+> npm run prepare-data && node scripts/merged.mjs && next build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> opencities-site@0.1.0 prepare-data
+> node scripts/prepare.mjs
+
+12 places ready
+Saved 862 merged pull requests.
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 61ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1243ms
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/422) ...
+  Generating static pages using 8 workers (105/422)
+  Generating static pages using 8 workers (210/422)
+  Generating static pages using 8 workers (316/422)
+Built without the places being built: [TypeError: fetch failed] {
+  [cause]: Error [ProxyConnectionError]: Proxy Connection failed
+      at ignore-listed frames {
+    code: 'UND_ERR_PRX_CONN',
+    [cause]: Error [SocketError]: other side closed
+        at ignore-listed frames {
+      code: 'UND_ERR_SOCKET',
+      socket: [Object]
+    }
+  }
+}
+/dev/metrics: fetch failed
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+/dev/metrics: GitHub answered 403
+✓ Generating static pages using 8 workers (422/422) in 4.5s
+  Finalizing page optimization ...
+
+Route (app)                              Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ○ /.well-known/openai-apps-challenge
+├   /[place]
+│ ├ ● /new-york
+│ ├ ● /san-francisco
+│ ├ ● /washington
+│ └ ● [+28 more paths]
+├   /[place]/[language]
+│ ├ ● /new-york/zh
+│ ├ ● /san-francisco/zh
+│ ├ ● /washington/zh
+│ └ ● [+301 more paths]
+├   /[place]/dev
+│ ├ ● /zh/dev
+│ ├ ● /es/dev
+│ ├ ● /fr/dev
+│ └ ● [+16 more paths]
+├   /[place]/dev/metrics
+│ ├ ● /zh/dev/metrics                            1h      1y
+│ ├ ● /es/dev/metrics                            1h      1y
+│ ├ ● /fr/dev/metrics                            1h      1y
+│ └ ● [+16 more paths]
+├ ƒ /[place]/dev/queue
+├ ○ /about
+├ ƒ /api/auth
+├ ƒ /api/auth/callback
+├ ƒ /api/auth/sign-in
+├ ƒ /api/auth/sign-out
+├ ○ /api/claims                                 15m      1y
+├ ○ /api/contributors                            1h      1y
+├ ○ /api/contributors/names                      1h      1y
+├ ƒ /api/decide
+├ ○ /api/explorers                               1h      1y
+├ ƒ /api/here
+├ ○ /api/makers/[country]/[place]
+├ ƒ /api/mcp
+├ ƒ /api/more
+├ ƒ /api/queue
+├ ƒ /api/reported
+├ ƒ /api/reports
+├ ƒ /api/reports/[country]/[place]
+├ ƒ /api/version
+├ ƒ /api/wishes
+├ ƒ /api/wishes/answer
+├ ƒ /api/wishes/round
+├ ○ /apple-icon.png
+├ ○ /badges/[...file]
+├ ○ /certificates/[...file]
+├ ○ /contribute
+├ ○ /contributors                                1h      1y
+├ ● /contributors/[...path]
+├ ○ /dev
+├ ○ /dev/metrics                                 1h      1y
+├ ƒ /dev/queue
+├ ○ /explore
+├ ○ /icon.png
+├ ○ /opengraph-image.jpg
+├ ○ /passport
+├ ƒ /places/[country]/[place]/[...file]
+├ ○ /privacy
+├ ○ /shared-map
+├ ○ /tours/[...path]
+├ ○ /twitter-image.jpg
+├ ○ /use
+└ ○ /wish
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+Wed Dec 30 16:18:45 UTC 2026
+build exit 0

@@ -39,8 +39,12 @@
 | Place | Street records | With hours | About records | With addresses | With hours |
 |---|---:|---:|---:|---:|---:|
 | Tijuana | 848 | 125 | 94 | 82 | 21 |
-| Mexicali | 394 | 32 | 42 | 34 | 12 |
-| Playas de Rosarito | 145 | 33 | 25 | 6 | 21 |
+| Mexicali | 377 | 32 | 42 | 34 | 12 |
+| Playas de Rosarito | 144 | 33 | 25 | 6 | 21 |
+
+The [fresh command results and retained records](street-audit.json) use OpenCities [0e042441](https://github.com/william-wei-zhu/opencities/tree/0e0424416ae8077020dbd130110bf3b151e54ea8). Mexicali's rectangular search returned 17 records lying 54.3–267.3 m outside the mapped area on the Calexico side. The same coverage geometry used for streets and buildings excludes those centers. One Rosarito label advertised an unrelated service. It was omitted. Rebuilding with the new upstream privacy filter also removed a phone-like value in an address. All retained records match the fresh command output byte for byte. The Rosarito candidate starts directly from the submitted PR with this filter in effect.
+
+The upstream review queue was read individually. No label identifying a household was found. Cropping removed 17 of the initial 1,012 flagged names. [Queue counts and digests](name-review.json) confirm that the final 995 entries add no unreviewed names. This is a review of the supplied labels, not a guarantee of real-world identity. The local queue stays out of the evidence packet.
 
 Every shop ID is unique within its place and every About key resolves to a structure. Tijuana's street file changed only in its buried building IDs, from two to four, after restoring the complete layer. [Earlier street checkpoints](street-checkpoints.json) preserve that distinction. The street files can include OSM business links. Checked for URL user information and direct contact fields. The official About files provide addresses, entries and hours. They add no official record links. Wikidata is CC0. No personal enrichment or paid lookup is used.
 

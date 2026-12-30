@@ -1,0 +1,51 @@
+{
+  "builder": "0e0424416ae8077020dbd130110bf3b151e54ea8",
+  "module": "55185fcf86eaf3d4c4c8b1389fbed116f3ed0a43",
+  "places": {
+    "tijuana": {
+      "reviewed": {
+        "sha256": "b5fbb6173f5340b388d8fe6ffe605fd18520f5a67c3a61d9c7a978939998c4a0",
+        "buildingCount": 1,
+        "shopCount": 633
+      },
+      "candidate": {
+        "sha256": "b5fbb6173f5340b388d8fe6ffe605fd18520f5a67c3a61d9c7a978939998c4a0",
+        "buildingCount": 1,
+        "shopCount": 633,
+        "newSinceReview": 0,
+        "officialNamesFileCompared": false
+      },
+      "nameScreen": "Read individually in the original queue. No labels identified as naming residents. Recheck if any name or the generator changes."
+    },
+    "mexicali": {
+      "reviewed": {
+        "sha256": "95359df9632063ddc9fedccfd752a13dce1a6cc37b2687fcb303850d0005340e",
+        "buildingCount": 2,
+        "shopCount": 272
+      },
+      "candidate": {
+        "sha256": "3fa3fdbdd3661d7bc3b2b801bf33a7cce331017488680fc6967f8172afa37922",
+        "buildingCount": 2,
+        "shopCount": 256,
+        "newSinceReview": 0,
+        "officialNamesFileCompared": false
+      },
+      "nameScreen": "Read individually in the original queue. No labels identified as naming residents. Recheck if any name or the generator changes."
+    },
+    "playas-de-rosarito": {
+      "reviewed": {
+        "sha256": "3c5d6e87dec9eeb1507c1bb0a0402676ebf3e8464842d3dbf82edd85777e426f",
+        "buildingCount": 4,
+        "shopCount": 100
+      },
+      "candidate": {
+        "sha256": "a30d8861a86fa98fcec12e3e1943a0867dbdafb8f546940f497596d19e075a66",
+        "buildingCount": 4,
+        "shopCount": 99,
+        "newSinceReview": 0,
+        "officialNamesFileCompared": false
+      },
+      "nameScreen": "Read individually in the original queue. No labels identified as naming residents. Recheck if any name or the generator changes."
+    }
+  }
+}

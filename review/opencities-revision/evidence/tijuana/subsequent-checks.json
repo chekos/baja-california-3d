@@ -1,0 +1,44 @@
+{
+  "start": "2026-12-30T16:46:54.901Z",
+  "end": "2026-12-30T16:50:09.968Z",
+  "base": "0e0424416ae8077020dbd130110bf3b151e54ea8",
+  "slug": "tijuana",
+  "checks": [
+    {
+      "name": "check mx/tijuana",
+      "ok": true
+    },
+    {
+      "name": "neighbors mx/tijuana",
+      "ok": true
+    },
+    {
+      "name": "tests",
+      "ok": true
+    },
+    {
+      "name": "typecheck",
+      "ok": true
+    }
+  ],
+  "fork": "6d76e4732d159df442de710e84727b5d35ba7450",
+  "integratedTree": "d6c80abbcb07d60e4ec1dbf9cc5cf4f2ba76f76b",
+  "placeTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba",
+  "passesPerSuite": [
+    1597,
+    21,
+    777
+  ],
+  "passed": 2395,
+  "failed": 0,
+  "build": {
+    "exit": 0,
+    "places": 12,
+    "pages": 422
+  },
+  "commands": [
+    "npm run build",
+    "site/scripts/pull-request.mjs checks()"
+  ],
+  "graphicsAndTour": "Previous full gate retained separately. No new graphics run for identical geometry."
+}

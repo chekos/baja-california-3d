@@ -124,7 +124,13 @@ def audit(slug):
     assert not git('status','--porcelain')
     assert all(path.startswith(z.rel) for path in git('diff','--name-only',z.head,'HEAD').splitlines())
     assert git('rev-parse',z.head+':'+z.rel[:-1])==z.ref['placeTree']
-    git('merge-base','--is-ancestor',FIRST[slug],'HEAD')
+    git('merge-base','--is-ancestor',z.head,'HEAD')
+    if slug=='playas-de-rosarito' and git('branch','--show-current').endswith('-clean'):
+        clean='d1047a4e61b6f24461955eab2fd3f877c5e7d6f4'
+        assert git('rev-parse',clean+'^')==z.head
+        git('merge-base','--is-ancestor',clean,'HEAD')
+    else:
+        git('merge-base','--is-ancestor',FIRST[slug],'HEAD')
     place=read(z.dest/'place.json')
     scene=read(z.dest/'scene.json')
     stats=place['counts']
@@ -192,15 +198,24 @@ def audit(slug):
         assert len(church['shapeSources'])==2 and all(s['windows']=='none' for s in church['sections'])
         assert str(edits['w373200189']['facts']['height']['value'])==z.osm['w373200189']['tags']['height']
         row['geometry']=dict(estimatedClearanceM=6.5,openingAtCentre=True,firstSections=3,currentSections=4,observedPalette=True,cathedralSections=3)
-    step=next(r for r in read(HERE/'street-checkpoints.json') if r['parent']==z.head)
+    audited=read(HERE/'street-audit.json')['places'][slug]
     street=read(z.dest/'street.json')
     about=read(z.dest/'about.json')
     assert street['license']==about['license']=='ODbL'
     assert not set(about['buildings'])-set(z.blocks)
     assert len({v['id'] for v in street['shops']})==len(street['shops'])
-    previous=at(z,step['sha'],'street.json')
-    assert [k for k in street if street[k]!=previous[k]]==(['buried'] if slug=='tijuana' else [])
-    assert street['shops']==previous['shops']
+    raw_path=Path('recheck')/slug/z.rel/'street.json'
+    assert digest(raw_path.read_bytes())==audited['raw']['sha256']
+    previous=read(raw_path)
+    assert {k:v for k,v in street.items() if k!='shops'}=={k:v for k,v in previous.items() if k!='shops'}
+    retained={r['id'] for r in street['shops']}
+    assert street['shops']==[r for r in previous['shops'] if r['id'] in retained]
+    assert len(previous['shops'])-len(retained)==audited['outside']+audited['invalidLabels']
+    if slug=='tijuana':
+        step=next(r for r in read(HERE/'street-checkpoints.json') if r['parent']==z.head)
+        previous=at(z,step['sha'],'street.json')
+        assert [k for k in street if street[k]!=previous[k]]==['buried']
+    assert (z.dest/'about.json').read_bytes()==(raw_path.parent/'about.json').read_bytes()
     for record in street['shops']:
         assert re.fullmatch('[nwr][0-9]+',record['id'])
         assert not set(record).intersection({'email','contact','phone','fax'})
@@ -213,8 +228,10 @@ def audit(slug):
         b=(z.dest/(name+'.json')).read_bytes()
         r=dict(sha256=digest(b),bytes=len(b),recordCount=len(items),
                addresses=sum(bool(v.get('address')) for v in items),hours=sum(bool(v.get('hours')) for v in items))
-        assert all(v==z.ref['generated'][name][k] for k,v in r.items() if k not in ('bytes','sha256'))
-        if slug!='tijuana' or name=='about':assert r['sha256']==z.ref['generated'][name]['sha256']
+        if name=='about':
+            assert all(v==z.ref['generated'][name][k] for k,v in r.items())
+        else:
+            assert r==audited['kept']
         row[name]=r
     return row
 

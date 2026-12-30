@@ -40,7 +40,9 @@ class Candidate:
         self.dest=self.repo/self.rel
         self.ref=read(HERE/'intake.json')['prs'][slug]
         self.head=self.ref['head']
-        assert self.git('branch','--show-current').decode().strip()=='atlas/revision-'+slug+'-20261230'
+        expected='atlas/revision-'+slug+'-20261230'
+        allowed=[expected,expected+'-clean'] if slug=='playas-de-rosarito' else [expected]
+        assert self.git('branch','--show-current').decode().strip() in allowed
         self.git('merge-base','--is-ancestor',self.head,'HEAD')
         assert self.git('rev-parse',self.head+':'+self.rel[:-1]).decode().strip()==self.ref['placeTree']
         self.snapshot=WEB+slug+'.json'
@@ -349,6 +351,10 @@ class Candidate:
                     'Anchor the tour at the entrance and include the separate hotel outlines as other clickable parts. '
                     'The mapped park paths and market aisles are distinct from the building outlines. '
                     'The municipal and aquatic buildings use plain envelopes with no details inferred from picture descriptions.')
+        if self.slug=='mexicali':
+            md+=['','## Street coverage','','The shop search extends beyond the northern edge of the map. Seventeen shop centers fell outside the area used for the streets and buildings and were omitted. The remaining 377 records are unchanged.']
+        elif self.slug=='playas-de-rosarito':
+            md+=['','## Street coverage','','One label describes a furniture service instead of the mapped shop and was omitted. The remaining 144 records come from the street command.']
         if '## Supplemental building outlines' in original:
             license_text=original.split('## Supplemental building outlines',1)[1].split('## Original landmark models')[0].strip()
             md+=['','## Supplemental building outlines','',license_text]

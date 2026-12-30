@@ -1,5 +1,5 @@
 {
-  "upstream": "1fd566a70f745f06d8feba6b3712cc5cb8e8a80c",
+  "upstream": "0e0424416ae8077020dbd130110bf3b151e54ea8",
   "places": {
     "tijuana": {
       "head": "6d76e4732d159df442de710e84727b5d35ba7450",
@@ -70,7 +70,7 @@
       }
     },
     "mexicali": {
-      "head": "c11b6025e86152adc6dee51207c7475be07d3026",
+      "head": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
       "pickable": [
         {
           "id": "w1230836990",
@@ -141,7 +141,7 @@
       }
     },
     "playas-de-rosarito": {
-      "head": "01c8c7e61a49bac9f7d26f3ac78a880e5be3d15c",
+      "head": "d1047a4e61b6f24461955eab2fd3f877c5e7d6f4",
       "pickable": [
         {
           "id": "w892985276",

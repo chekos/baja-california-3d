@@ -88,3 +88,4 @@
 /places/fr/rouen/
 /places/fr/elven/
 /places/mx/mexico-city/
+/places/ph/camotes-islands/
