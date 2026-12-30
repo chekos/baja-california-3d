@@ -1,8 +1,22 @@
 # Tijuana · Del centro al mar
 
-[Plaza Río](#plaza-río-y-mercado-hidalgo) · [Mercado Hidalgo](#plaza-río-y-mercado-hidalgo) · [El Toreo](#el-toreo-y-la-monumental) · [Malecón](#el-malecón-de-playas) · [Pruebas](#pruebas-en-navegador)
+[La Revu](#avenida-revolución) · [Plaza Río](#plaza-río-y-mercado-hidalgo) · [Mercado Hidalgo](#plaza-río-y-mercado-hidalgo) · [El Toreo](#el-toreo-y-la-monumental) · [Malecón](#el-malecón-de-playas) · [Pruebas](#pruebas-en-navegador)
 
-El recorrido urbano mantiene las cinco paradas originales. Entre el estadio y el regreso al CECUT aparecen Plaza Río, Mercado Hidalgo y El Toreo. Playas tiene una ventana propia de 2.2 km de lado, a más de 9 km del antiguo Toreo. Conserva su posición real en la costa.
+El recorrido urbano mantiene las cinco paradas originales. Entre el estadio y el regreso al CECUT aparecen Plaza Río, Mercado Hidalgo, El Toreo y Avenida Revolución. Playas tiene una ventana propia de 2.2 km de lado, a más de 9 km del antiguo Toreo. Conserva su posición real en la costa.
+
+## Avenida Revolución
+
+[Abre La Revu](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion) y elige **A pie de calle** para mirar la fachada de cada punto. **Recorrer 925 m** sigue el eje cartográfico desde Primera hasta Miguel Hidalgo. Puedes invertir la mirada, cambiar al plano o compartir el enlace en la posición elegida. **Ver punto** vuelve al sitio más cercano.
+
+| Vista | Distancia desde Primera | Referencia |
+| --- | ---: | --- |
+| [Arco Monumental](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion&vista=calle) | 3 m | Reloj del Arco en Primera |
+| [Pasaje Rodríguez](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion&tramo=pasaje-rodriguez&vista=calle) | 301 m | Umbral entre Tercera y Cuarta |
+| [Caesar’s](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion&tramo=caesars&vista=calle) | 484 m | Hotel y restaurante cerca de Quinta |
+| [Calle Sexta](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion&tramo=sexta) | 619 m | Cruce con Flores Magón |
+| [El Foro](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion&tramo=jai-alai&vista=calle) | 867 m | Antiguo Palacio Jai Alai y plaza |
+
+Los [controles cartográficos y referencias](../../sources/tijuana/revolucion.md) distinguen las plantas trazadas en el mapa, las alturas publicadas o etiquetadas y los acabados ilustrativos. El [plano de la avenida](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion&motor=2d) señala en verde discontinuo la vía peatonal entre Díaz Mirón y Galeana. En otros tramos hay tráfico.
 
 ## El Toreo y la Monumental
 

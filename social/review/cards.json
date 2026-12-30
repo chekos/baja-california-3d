@@ -5,7 +5,7 @@
   "workerSha256": "092cc4f3e369eda635a18125fd28bb3d4d87ed382aa6c042cca9ab73810c126b",
   "configSha256": "6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff",
   "headersSha256": "e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c",
-  "webSha256": "ce56295029a237fb57efe004cde406493847daba32f37139a2f8f71c8541bf05",
+  "webSha256": "1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d",
   "changed": [
     "atlas.css",
     "atlas.js",
@@ -18,7 +18,7 @@
   "assets": 149,
   "unchanged": 133,
   "added": 9,
-  "assetBytes": 22599399,
+  "assetBytes": 22600017,
   "cards": [
     {
       "key": "regional",
