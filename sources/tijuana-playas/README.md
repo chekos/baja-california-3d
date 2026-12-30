@@ -4,6 +4,8 @@ The area is a linked district of Tijuana. Its own center and camera keep the sho
 
 The 2.2 km square uses a clipped international boundary and a separate Pacific mask. The 2026-12-23 extract contains 8,979 building footprints and 788 street and path segments. The 1,186 m virtual walk branches from Paseo Costero onto the southern Malecón at their shared vertex. It stays within Mexican coverage and off the water mask. Conditions can change during construction. This is a visual study, not a route for real-world navigation.
 
+The light surf bands are static procedural marks clipped to the OSM ocean polygon in 3D. They have no tidal, wave or depth information. The waterfront rail, balusters, lamp bases, deck boards and interpolated stairs are visual estimates informed by the dated references below. Shadow updates move along the route. The planar view shows the continuous line, its position marker and the mapped beach.
+
 ## Reproduce
 
 Run `.venv/bin/python pipeline/playas.py` to verify the checked-in snapshot, physical continuity of the walk and international and coastal masks. Append `--capture` to regenerate from the matching cached Baja PBF and Skadi tile specified in [the manifest](manifest.json) using the same capture code as the atlas. The source PBF URL rolls forward. If the pinned file is unavailable, use the versioned small extracts here.

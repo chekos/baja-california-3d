@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { clamp } from './map.mjs'
+import { clamp, path as trace } from './map.mjs'
 
 // The line follows only mapped OSM vertices. Distances use the local atlas projection.
 export function paseo(walk, height) {
@@ -42,7 +42,7 @@ export function promenade(route) {
   const group=new T.Group()
   group.name='Paseo Costero'
   const pos=[], shades=[], idx=[]
-  const oak=new T.Color(0xcd9a67), worn=new T.Color(0xc18d5b), side=new T.Color(0x855634)
+  const oak=new T.Color(0xcdb28b), worn=new T.Color(0xbda27d), side=new T.Color(0x855634)
   function quad(a,b,c,d,color) {
     const first=pos.length/3
     pos.push(...a,...b,...c,...d)
@@ -90,7 +90,7 @@ export function promenade(route) {
   const surface=new T.Mesh(deck,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))
   surface.receiveShadow=true
   group.add(surface)
-  const rails=[],poles=[],lights=[]
+  const rails=[],tops=[],poles=[],lights=[],footings=[]
   const railRows=Math.ceil(route.length/2.45)
   prev=route.sample(0)
   for(let i=0;i<=railRows;i++) {
@@ -98,11 +98,17 @@ export function promenade(route) {
     // The sea lies west of this southbound path.
     rails.push([here.at(-.96,-.14),here.at(-.96,1.02),.096])
     if(i) {
-      rails.push([prev.at(-.96,1.02),here.at(-.96,1.02),.134])
-      rails.push([prev.at(-.96,.51),here.at(-.96,.51),.07])
+      tops.push([prev.at(-.96,1.02),here.at(-.96,1.02),.146])
+      rails.push([prev.at(-.96,.86),here.at(-.96,.86),.081])
+      for(let j=1;j<7;j++) {
+        const middle=route.sample((i-1+j/7)*route.length/railRows)
+        rails.push([middle.at(-.96,-.03),middle.at(-.96,.94),.065])
+      }
     }
     if(i%13===0&&i<railRows-1) {
-      poles.push([here.at(1.36,-.83),here.at(1.36,5.12),.121])
+      footings.push([here.at(1.36,-1.03),here.at(1.36,.13),.5])
+      footings.push([here.at(1.36,.13),here.at(1.36,.29),.34])
+      poles.push([here.at(1.36,.26),here.at(1.36,5.12),.121])
       for(const dir of [-1,1]) {
         const end=1.36+dir*1.12
         poles.push([here.at(1.36,4.54),here.at(end,4.94),.081])
@@ -125,8 +131,58 @@ export function promenade(route) {
     })
     group.add(mesh)
   }
-  beams(rails,0x714c31)
+  beams(rails,0x795036)
+  beams(tops,0xb68551)
+  beams(footings,0xa99279)
   beams(poles,0x5d686a)
   beams(lights,0xffebbd)
   return group
+}
+
+// Static breakers use the same world coordinates in both texture resolutions.
+// Clip all marks to the Pacific mask. The lines illustrate surf, not depth,
+// wave height, tides or a second shoreline. Leave the 2D plan unchanged.
+export function breakers(map,art) {
+  if(!map.walk||!map.sea?.length)return
+  const ctx=art.getContext('2d')
+  ctx.save()
+  ctx.globalCompositeOperation='source-atop'
+  if(map.coverage){trace(ctx,map.coverage);ctx.clip()}
+  ctx.beginPath()
+  for(const ring of map.sea)trace(ctx,ring,true)
+  ctx.clip('evenodd')
+  for(const ring of map.sea) {
+    // Ignore the artificial tile edges when following the shoreline.
+    const shore=[]
+    for(let i=0;i<ring.length;i+=2) {
+      const x=ring[i]/2, z=-ring[i+1]/2
+      if(Math.abs(x)<map.reach)shore.push([x,z])
+    }
+    if(shore.length<2)continue
+    function stripe(offset,w,ink,wave=0) {
+      ctx.beginPath()
+      for(let i=1;i<shore.length;i++) {
+        const [x,z]=shore[i-1], [u,v]=shore[i], n=Math.ceil(Math.hypot(u-x,v-z)/3)
+        for(let j=0;j<=n;j++) {
+          const y=z+(v-z)*j/n
+          const variation=wave*(Math.sin(.09*y+.3*offset)+.44*Math.cos(.16*y+.08*offset))
+          ctx.lineTo(x+(u-x)*j/n-offset+variation,y)
+        }
+      }
+      ctx.strokeStyle=ink
+      ctx.lineWidth=w
+      ctx.stroke()
+    }
+    stripe(0,164,'#6fbfc166')
+    stripe(0,78,'#85d0bd80')
+    stripe(0,17,'#e4f2da8e')
+    stripe(3,2.9,'#fffff8bc',1.55)
+    for(const d of [17,39,68]) {
+      ctx.setLineDash([39+d,11+d*.5,9,8,22,14])
+      stripe(d,5,'#d2f4e747',2.65)
+      stripe(d,1.8,'#effff7aa',2.65)
+    }
+    ctx.setLineDash([])
+  }
+  ctx.restore()
 }

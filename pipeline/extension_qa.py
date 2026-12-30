@@ -96,6 +96,14 @@ def inspect(browser, base, profile, chapter, folder, reduced_motion, light=False
         links = page.locator('dialog[open] a').evaluate_all('ns=>ns.map(n=>n.href)')
         assert links and all(x.startswith('https://') for x in links), links
         assert any('openstreetmap.org/' in x for x in links)
+        assert any('/blob/atlas/tijuana-cuatro/review/tijuana-extension/' in x for x in links)
+        hit('done')
+        hit('credits')
+        refs = page.locator('dialog[open] a').evaluate_all('ns=>ns.map(n=>n.href)')
+        assert all(x.startswith('https://') for x in refs)
+        for marker in ('openstreetmap.org/copyright', 'inegi.org.mx/', '/NOTICES.md', '/sources/tijuana/extension.md',
+                       '/tree/atlas/tijuana-cuatro/sources/tijuana', '/blob/atlas/tijuana-cuatro/review/tijuana-extension/'):
+            assert any(marker in x for x in refs), marker
         hit('done')
 
     def walk(flat=False):
@@ -113,12 +121,29 @@ def inspect(browser, base, profile, chapter, folder, reduced_motion, light=False
         page.keyboard.press('ArrowRight')
         assert slider.input_value() == '1'
         slider.evaluate("""n=>{n.value='565';n.dispatchEvent(new Event('input',{bubbles:true}))}""")
+        page.wait_for_function("new URL(location).searchParams.get('m')==='565'")
+        page.locator('#flat' if flat else '#world').focus()
+        for key, expected in [('ArrowUp',566), ('Shift+ArrowDown',541), ('Shift+ArrowUp',566), ('ArrowDown',565)]:
+            page.keyboard.press(key)
+            assert int(slider.input_value()) == expected
         mid = record('walk-mid' + suffix)
         assert mid['metres'] == 565 and 'm=565' in mid['query']
         if not flat:
             hit('flip')
+            page.wait_for_function("new URL(location).searchParams.get('rumbo')==='norte'")
             turn = record('walk-reverse')
             assert turn['backwards'] and 'rumbo=norte' in turn['query']
+            page.locator('#world').focus()
+            page.keyboard.press('ArrowUp')
+            assert int(slider.input_value()) == 564
+            hit('map-mode')
+            page.wait_for_function("new URL(location).searchParams.get('plano')==='1'")
+            same = record('walk-in-plan')
+            assert same['canvas']=='flat' and same['metres']==564
+            hit('tour-mode')
+            page.wait_for_function("!new URL(location).searchParams.has('plano')")
+            restored = record('walk-resumed')
+            assert restored['canvas']=='world' and restored['metres']==564 and restored['backwards']
         slider.focus()
         page.keyboard.press('End')
         last = record('walk-end' + suffix)
@@ -186,6 +211,32 @@ def inspect(browser, base, profile, chapter, folder, reduced_motion, light=False
             hit('map-mode')
             wait()
             record('playas-map')
+        elif chapter == 'links':
+            open_url('parada=toreo&vista=historia', 'toreo', True)
+            assert record('direct-history')['historic']
+            hit('era')
+            wait('toreo', True)
+            assert not page.evaluate('atlasMetrics().historic')
+            assert 'historia' not in page.url
+            open_url('zona=playas&parada=malecon&vista=paseo&m=565&rumbo=norte', 'malecon')
+            assert record('direct-walk')['backwards']
+            assert page.locator('#metres').input_value() == '565'
+            if mobile:
+                page.set_viewport_size({'width': h, 'height': w})
+                frame(page)
+                assert page.evaluate('atlasMetrics().metres') == 565
+                page.set_viewport_size({'width': w, 'height': h})
+                frame(page)
+            open_url('zona=playas&parada=malecon&vista=paseo&plano=1&m=866', 'malecon')
+            junction = record('direct-junction')
+            assert junction['canvas']=='flat' and junction['metres']==866
+            open_url('motor=2d&zona=playas&parada=malecon&vista=paseo&m=2000', 'malecon')
+            clamped = record('direct-flat')
+            assert clamped['metres']==1186 and clamped['renderer']=='2D'
+            open_url('parada=mercado-hidalgo&vista=historia', 'mercado-hidalgo', True)
+            assert record('direct-rejected-history')['mode']=='tour'
+            open_url('parada=cecut', 'cecut', True)
+            assert record('direct-return')['id']=='tijuana'
         elif chapter == 'plano':
             open_url('motor=2d&parada=toreo', 'toreo')
             assert record('flat-centro', True, True)['renderer'] == '2D'
@@ -229,7 +280,7 @@ def main():
     parser.add_argument('--chromium', type=Path)
     parser.add_argument('--out', type=Path, default=ROOT/'work/extension')
     parser.add_argument('--profiles', nargs='+', choices=PROFILES, default=['desktop','phone'])
-    parser.add_argument('--chapters', nargs='+', choices=['centro','playas','plano'], default=['centro','playas','plano'])
+    parser.add_argument('--chapters', nargs='+', choices=['centro','playas','plano','links'], default=['centro','playas','plano'])
     parser.add_argument('--motion', choices=['reduce','no-preference'], default='reduce')
     parser.add_argument('--light', action='store_true')
     args = parser.parse_args()

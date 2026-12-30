@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clamp, mapArtwork, rad } from './map.mjs'
 import { treeSymbols } from './trees.mjs'
-import { paseo,promenade } from './paseo.mjs'
+import { paseo,promenade,breakers } from './paseo.mjs'
 import { populate } from './buildings.mjs'
 import { terrainGeometry } from './terrain.mjs'
 
@@ -126,6 +126,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   function surface(data) {
     if(!textures[+data]) {
       const art=mapArtwork(map,textureSide,{color:data})
+      breakers(map,art)
       const texture=new T.CanvasTexture(art)
       texture.colorSpace=T.SRGBColorSpace
       texture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4)
@@ -144,6 +145,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     if(key===detailTile)return
     const half=clamp(site.stop.camera[1]*1.54,170,840)
     const art=mapArtwork(map,mobile?1024:1536,{extent:half,center:[site.x,site.z],color})
+    breakers(map,art)
     if(patch.value)patch.value.dispose()
     patch.value=new T.CanvasTexture(art)
     patch.value.colorSpace=T.SRGBColorSpace
@@ -197,6 +199,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const point=land.from(controls.target.x,controls.target.z)
     location(point,controls.getAzimuthalAngle(),range)
   }
+  let lastShadowMetre=0
   function setSun() {
     const a=sites[focus]
     textureAt(a,colored)
@@ -207,14 +210,14 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       sun.shadow.bias=-.00033
       sun.shadow.radius=1.23
     }
-    sun.target.position.copy(a.node.position)
+    sun.target.position.copy(mode==='paseo'?controls.target:a.node.position)
     sun.position.copy(sun.target.position).add(new T.Vector3(-.7,1.07,1.17).multiplyScalar(span*1.8))
     Object.assign(sun.shadow.camera,{near:1,far:span*5,left:-span,right:span,top:span,bottom:-span})
     sun.shadow.camera.updateProjectionMatrix()
     sun.castShadow=mode!=='general'
     for(const tile of city.children) {
       const s=tile.geometry.boundingSphere
-      tile.castShadow=s.center.distanceTo(a.node.position)<span*1.9+s.radius
+      tile.castShadow=s.center.distanceTo(sun.target.position)<span*1.9+s.radius
     }
     renderer.shadowMap.needsUpdate=true
   }
@@ -223,7 +226,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     if(!w||!h) return
     renderer.setSize(w,h,false)
     camera.aspect=w/h
-    camera.fov=w<h?50:43
+    camera.fov=mode==='paseo'?(w<h?67:59):(w<h?50:43)
     camera.updateProjectionMatrix()
     if(fixed) navigate(focus,mode,true)
     else change()
@@ -262,7 +265,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const [bearing,distance,pitch]=street||stop.camera
     const f=street?stop.groundFocus:stop.focus
     const target=node.position.clone().add(new T.Vector3(...(f??[0,6,0])))
-    const fit=street?clamp(.96/camera.aspect,1,1.145):clamp(.99/camera.aspect,.98,1.67)
+    // A narrow pedestrian corridor cannot safely move the eye sideways on small screens.
+    const fit=street?(stop.fixedEye?1:clamp(.96/camera.aspect,1,1.145)):clamp(.99/camera.aspect,.98,1.67)
     const d=distance*fit
     const delta=rad(bearing)
     const eye=street?node.position.clone().add(new T.Vector3(Math.sin(delta)*d,pitch,-Math.cos(delta)*d)):
@@ -275,7 +279,12 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     }
     return {target,eye}
   }
-  function stopFlight() { if(playing) cancelAnimationFrame(playing);playing=0 }
+  function stopFlight() {
+    if(!playing)return
+    cancelAnimationFrame(playing)
+    playing=0
+    report('moving',false)
+  }
   function navigate(index,view,now=false) {
     focus=index;mode=view;fixed=true
     camera.fov=view==='calle'?(camera.aspect<1?54:46):(camera.aspect<1?50:43)
@@ -307,14 +316,23 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   function stroll(m,reverse) {
     if(!route)return
     stopFlight()
-    focus=1;mode='paseo';fixed=false
+    const entering=mode!=='paseo'
+    if(entering) {
+      focus=sites.findIndex(s=>s.stop.id==='malecon')
+      mode='paseo'
+      setLevels()
+    }
+    fixed=false
     const {eye,look}=route.position(m,reverse)
     camera.fov=camera.aspect<1?67:59
     camera.position.set(...eye)
     controls.target.set(...look)
     controls.update()
-    setLevels()
-    setSun()
+    // Cache the shadow map as the visitor moves along the promenade.
+    if(entering||Math.abs(m-lastShadowMetre)>48) {
+      lastShadowMetre=m
+      setSun()
+    }
     change()
   }
   function dataView(v) {

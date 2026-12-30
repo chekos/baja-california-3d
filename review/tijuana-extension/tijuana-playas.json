@@ -79,14 +79,14 @@
       },
       {
         "file": "paseo.mjs",
-        "bytes": 5464,
-        "sha256": "60e07b1ccaad3caf18d26942316172690846a5df754adcb50a77bfdb59f99fd3",
+        "bytes": 7485,
+        "sha256": "fe833d5bc351c862a8e163a5efa1f52da54a6d46304896cb9973462630ae5f8d",
         "source": "app/paseo.mjs"
       },
       {
         "file": "README.md",
-        "bytes": 2968,
-        "sha256": "c4aefc2be763a1ee12332f8168dcd3583b9ad0330b4a095dbb8062e9d9f418cf",
+        "bytes": 3368,
+        "sha256": "823d9c988db31a50db26c0212160e2d9e5a411c3443a1c45696db4ebc9c179e2",
         "source": "sources/tijuana-playas/README.md"
       },
       {

@@ -101,14 +101,14 @@
       },
       {
         "file": "plaza-rio.mjs",
-        "bytes": 3178,
-        "sha256": "e03f9e3d05c819c87407719d3a1dae046c52284bbee547809add4f33d26d403b",
+        "bytes": 5202,
+        "sha256": "7b6e2157c9f41cff94ea37d6fdd1aca96985c353b9c4c8e7386eef91bba23e3c",
         "source": "models/plaza-rio.mjs"
       },
       {
         "file": "plaza-rio.json",
-        "bytes": 1867,
-        "sha256": "20f1278262baeda9cfd9390fe2b41c0eb9d8c838abcf4ab41aec00e224eb197b",
+        "bytes": 2016,
+        "sha256": "7735e22e8c81f378ec2d1bf3588eabf6eca4e6be935f40c9226499e4433c48cf",
         "source": "extensions/tijuana/plaza-rio.json"
       },
       {
@@ -717,6 +717,7 @@
         "5": "Aluminio",
         "6": "Techo",
         "7": "Ladrillo",
+        "8": "Herreria",
         "9": "Explanada",
         "10": "Agua",
         "16": "Madera"
@@ -724,7 +725,7 @@
       "source": "models/plaza-rio.mjs",
       "credit": "OpenStreetMap y Plaza Río Tijuana. Fotos de Keizers y PedroEmiliano (CC BY-SA 4.0).",
       "checked": "2026-12-29",
-      "notes": "The outer retail boundary is not a building. Twelve mapped structures and the separate circular fountain preserve sight lines between the volumes. Parking decks and upper storeys use mapped counts where present. Wall heights, cornices, door rhythms, the water level and current occupancy are unknown. No signs copied.",
+      "notes": "The outer retail boundary is not a building. Twelve mapped structures and the separate circular fountain preserve sight lines between the volumes. Parking decks and upper storeys use mapped counts where present. Wall heights, cornices, door rhythms, the water level and current occupancy are unknown. Diagonal joints and masonry details take cues from the DAX arcade reference. The repetition across the court is illustrative. No signs copied.",
       "references": [
         "https://www.plazariotijuana.com.mx/index.html",
         "https://commons.wikimedia.org/wiki/File:DAX_Plaza_R%C3%ADo_Tijuana_nov_2023.png",
@@ -775,14 +776,14 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 953708,
-          "sha256": "ff176672dbd4014d4b0d382b2f0d7128faf63bb42a5a0e571a5f3639e2453405",
+          "bytes": 1112032,
+          "sha256": "e869e8919c4542b1ad4dff3c0da865a7dc9456a1a74b4c9228a1e3cce6877aa0",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 229193,
-            "sha256": "b942994a5fa6c573601ead61e9b887ea4c2f5720d320966976b7a8f5f78629ad"
+            "bytes": 265085,
+            "sha256": "6c2172096cc564c09893d285827085099f59f854f7321c6fb57db6d2ff955f53"
           },
-          "triangles": 16896,
+          "triangles": 19476,
           "boundsM": [
             [
               -238.522,

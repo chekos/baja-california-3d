@@ -126,7 +126,7 @@ async function init() {
   let colored=args.get('alturas')==='1',world=null,onMap=false
   const flat=$('flat'),canvas=$('world')
   const fallback=args.get('motor')==='2d'
-  const linkBase=sourceHome+'/tree/'+area.branch+'/'
+  const linkBase=sourceHome+'/blob/'+area.branch+'/'
   const published=s=>mode==='historia'?'Reconstrucción · dimensiones aproximadas':map.walk&&!s.model?'Sendero virtual · verifica el acceso en sitio':s.measuredHeight?'Altura publicada · '+s.measuredHeight+' m':'Altura aproximada · estudio visual'
   const entry=(s,i,parent,done=false)=>{
     const b=row('button','',parent,'stop')
@@ -177,7 +177,18 @@ async function init() {
     $('panel').scrollTop=0
     syncUrl()
   }
+  let lastWalkURL=-Infinity, pendingURL
   function syncUrl() {
+    clearTimeout(pendingURL)
+    // Keep scrubbing smooth and stay within mobile History API limits.
+    if(mode==='paseo'&&!$('region').open) {
+      const left=350-(performance.now()-lastWalkURL)
+      if(left>0) {
+        pendingURL=setTimeout(syncUrl,Math.ceil(left))
+        return
+      }
+      lastWalkURL=performance.now()
+    }
     const s=stops[active]
     if(!archive||location.protocol!=='file:') {
       const u=new URL(location.href)
@@ -196,7 +207,7 @@ async function init() {
       else u.searchParams.set('vista',mode)
       if(colored)u.searchParams.set('alturas','1')
       else u.searchParams.delete('alturas')
-      history.replaceState(null,'',u)
+      if(u.href!==location.href)history.replaceState(null,'',u)
     }
   }
   function inspect(item,x,z) {
@@ -296,10 +307,16 @@ async function init() {
     row('button','Datos de la zona',content,'textbutton').onclick=scope
     if(multiple)row('button','Mapa regional y perfiles de elevación',content,'textbutton').onclick=()=>{modal.close();showRegion()}
   })
-  $('tour-mode').onclick=()=>go(active)
+  function usePlan(plan) {
+    if(mode==='paseo') {
+      walkOnMap=plan
+      go(active,'paseo')
+    } else go(active,plan?'mapa':'tour')
+  }
+  $('tour-mode').onclick=()=>usePlan(false)
   $('street').onclick=()=>go(active,mode==='calle'?'tour':'calle')
   $('overview').onclick=()=>go(active,mode==='general'?'tour':'general')
-  $('map-mode').onclick=()=>go(active,'mapa')
+  $('map-mode').onclick=()=>usePlan(true)
   $('data-mode').onclick=()=>{
     colored=!colored
     engine().dataView(colored)
@@ -345,6 +362,7 @@ async function init() {
         row('dt',heightKey[method][0],heights);row('dd',pretty(n),heights)
       }
       row('p','Las alturas registradas en OSM también pueden ser estimaciones. Una huella sin altura se muestra en planta. Las dimensiones de cada modelo son aproximadas salvo las que cuentan con una fuente publicada.')
+      if(map.walk)row('p','La espuma dibujada en el mar es ilustrativa. No representa profundidad, oleaje ni mareas. Los faroles y la baranda recrean referencias anteriores a las obras.')
       if(map.sea?.length)row('p','La malla original incluye valores bajo el mar. En la vista, la superficie marina se lleva a cero y se conservan los muelles cartografiados. Las celdas costeras mezclan tierra y agua. La maqueta no representa mareas ni profundidades.')
       if(area.temporal) row('p','Open Buildings estima alturas sobre el terreno en 2023. Cada cifra es la mediana redondeada de las celdas de 4 m con señal suficiente dentro de la huella. La cobertura cambia entre fechas y puede omitir edificios o confundir techos vecinos.')
       if(area.footprintTiles) row('p','Las huellas de Microsoft complementan las del mapa colaborativo. Se descartan las detecciones que se cruzan con otras construcciones o con el eje de una calle.')
@@ -358,7 +376,7 @@ async function init() {
       url('Código, modelos y avisos de licencia',linkBase+'NOTICES.md')
       url('Ficha de fuentes y descargas',linkBase+(area.assetReceipt??'review/'+area.id+'/assets.json'))
       if(area.extension)url('Controles de Tijuana y capas históricas',linkBase+'sources/tijuana/extension.md')
-      url('Datos abiertos y versiones',linkBase+'sources/'+area.id)
+      url('Datos abiertos y versiones',sourceHome+'/tree/'+area.branch+'/sources/'+area.id)
     })
   }
   $('credits').onclick=$('scope').onclick=scope
@@ -370,7 +388,7 @@ async function init() {
       row('p',published(s))
       row('p',s.evidence??'La posición proviene de la cartografía abierta. El modelo recrea volúmenes y acabados a partir de referencias públicas. Las fotos se enlazan para comparar.')
       row('p',s.credit)
-      url('Geometría de referencia · '+s.osm,'https://www.openstreetmap.org/'+(s.osm.startsWith('n')?'node':'way')+'/'+s.osm.slice(1))
+      url((mode==='historia'?'Manzana actual · ':'Geometría de referencia · ')+s.osm,'https://www.openstreetmap.org/'+(s.osm.startsWith('n')?'node':'way')+'/'+s.osm.slice(1))
       for(const a of s.sources) {
         const u=new URL(a)
         const name=decodeURIComponent(u.pathname.split('/').at(-1)).replaceAll('_',' ').replace(/^File:/,'')
@@ -393,7 +411,7 @@ async function init() {
     row('p','Elige una parada en el recorrido. En el mapa, toca un número para abrir la vista correspondiente. Toca un edificio para consultar su altura o el suelo para conocer su elevación.')
     if(map.walk) {
       row('h3','Paseo virtual')
-      row('p','Caminar sigue el trazo del malecón. Arrastra la barra o usa los botones de 25 m. Sur y Norte cambian la dirección de la mirada. El mapa siempre señala la distancia desde el norte. Los peldaños no indican acceso ni condiciones de obra.')
+      row('p','Caminar sigue el trazo del malecón. Arrastra la barra o usa los botones de 25 m. Sur y Norte cambian la dirección de la mirada. Usa Mapa o 3D para conservar tu posición. Con la vista enfocada, ↑ y ↓ recorren un metro en la dirección de la mirada o en sentido contrario. Agrega Mayús para avanzar 25 m. El mapa siempre señala la distancia desde el norte. Los peldaños no indican acceso ni condiciones de obra.')
     }
     if(stops.some(s=>s.past))row('p','En El Toreo, cambia de época para ver la plaza histórica en su manzana. Solo se sustituye el conjunto actual de esa manzana.')
     row('h3','Teclado')
@@ -407,6 +425,11 @@ async function init() {
     if(e.key==='Escape')$('unpick').click()
     if(/^[1-9]$/.test(e.key)&&Number(e.key)<=stops.length&&e.target.tagName!=='INPUT')go(Number(e.key)-1)
     if(e.target!==flat&&e.target!==canvas)return
+    if(mode==='paseo'&&(e.key==='ArrowUp'||e.key==='ArrowDown')) {
+      e.preventDefault()
+      const dir=backwards&&!onMap?-1:1
+      return moveAlong(metres+(e.key==='ArrowUp'?dir:-dir)*(e.shiftKey?25:1))
+    }
     const actions={
       ArrowLeft:()=>engine().pan(-1,0),ArrowRight:()=>engine().pan(1,0),
       ArrowUp:()=>engine().pan(0,-1),ArrowDown:()=>engine().pan(0,1),

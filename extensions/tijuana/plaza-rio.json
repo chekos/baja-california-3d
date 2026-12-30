@@ -34,13 +34,13 @@
     -18
   ],
   "ground": [
-    326.9,
-    86.8,
-    2.15
+    325.78,
+    92.35,
+    1.92
   ],
   "groundFocus": [
     -73.2,
-    3.1,
+    2.74,
     -92
   ],
   "groundLabel": "Desde el pasaje",
@@ -54,11 +54,12 @@
   "text": "El centro comercial está abierto al cielo. Sus pasajes diagonales rodean una fuente y enlazan las tiendas con los estacionamientos. Hacia el noroeste se levanta el CECUT.",
   "credit": "OpenStreetMap y Plaza Río Tijuana. Fotos de Keizers y PedroEmiliano (CC BY-SA 4.0).",
   "evidence": "Doce estructuras se distinguen del terreno comercial. Los pisos proceden de OSM cuando están registrados. Los arcos y voladizos retoman fotos de época. No están verificados los alzados, los giros interiores ni la actividad de la fuente.",
-  "notes": "The outer retail boundary is not a building. Twelve mapped structures and the separate circular fountain preserve sight lines between the volumes. Parking decks and upper storeys use mapped counts where present. Wall heights, cornices, door rhythms, the water level and current occupancy are unknown. No signs copied.",
+  "notes": "The outer retail boundary is not a building. Twelve mapped structures and the separate circular fountain preserve sight lines between the volumes. Parking decks and upper storeys use mapped counts where present. Wall heights, cornices, door rhythms, the water level and current occupancy are unknown. Diagonal joints and masonry details take cues from the DAX arcade reference. The repetition across the court is illustrative. No signs copied.",
   "sources": [
     "https://www.plazariotijuana.com.mx/index.html",
     "https://commons.wikimedia.org/wiki/File:DAX_Plaza_R%C3%ADo_Tijuana_nov_2023.png",
     "https://commons.wikimedia.org/wiki/File:Dorian%27s.jpg",
     "https://www.openstreetmap.org/way/546456744"
-  ]
+  ],
+  "fixedEye": true
 }

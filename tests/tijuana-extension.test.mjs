@@ -59,6 +59,15 @@ test('removed OSM buildings are represented exactly once and the fountain stays 
   const x=anchor.x-73.2, z=anchor.z-92
   assert.ok(contains(f[2],x,z))
   assert.ok(!buildings(mall).some(([,t,p])=>contains(p,x,z)))
+  // The viewpoint stays between the mapped sides of the passage in portrait too.
+  assert.equal(mall.fixedEye,true)
+  const [azimuth,d]=mall.ground
+  const angle=azimuth*Math.PI/180
+  const eye=[anchor.x+d*Math.sin(angle),anchor.z-d*Math.cos(angle)]
+  for(let step=0;step<=50;step++) {
+    const u=step/50, px=eye[0]+u*(x-eye[0]), pz=eye[1]+u*(z-eye[1])
+    assert.ok(!buildings(mall).some(([,t,p])=>contains(p,px,pz)),step)
+  }
 })
 
 test('walking coordinates cover the two OSM paths with a single junction',()=>{
