@@ -7,7 +7,7 @@ const out=join(root,'dist')
 mkdirSync(out,{recursive:true})
 for(const path of ['index.html','atlas.css','robots.txt','sitemap.xml','manifest.webmanifest']) copyFileSync(join(root,'app',path),join(out,path))
 mkdirSync(join(out,'social'),{recursive:true})
-for(const name of ['atlas-cecut-v1.png','atlas-cecut-v2.png','icon.svg','favicon-32.png','apple-touch-icon.png','icon-192.png','icon-512.png']) copyFileSync(join(root,'app/social',name),join(out,'social',name))
+for(const name of ['atlas-cecut-v1.png','atlas-cecut-v2.png','atlas-regional-diorama-v3.png','atlas-cecut-diorama-v3.png','icon.svg','favicon-32.png','apple-touch-icon.png','icon-192.png','icon-512.png']) copyFileSync(join(root,'app/social',name),join(out,'social',name))
 const licenses=[readFileSync(join(root,'licenses/CDLA-Permissive-2.0.txt'),'utf8')]
 for(const [font,dir,name] of [['manrope','@fontsource-variable','manrope'],['fraunces','@fontsource-variable','fraunces'],['plex','@fontsource','ibm-plex-mono']]) {
   const src=join(root,'node_modules',dir,name)
