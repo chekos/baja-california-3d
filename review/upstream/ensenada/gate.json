@@ -1,0 +1,234 @@
+{
+  "day": "2026-12-30",
+  "place": "mx/ensenada",
+  "issue": "https://github.com/william-wei-zhu/opencities/issues/1405",
+  "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "tree": "1c485983053bc065fe501be1a0c45de85d18e791",
+  "patchSha256": "e828d60ce0016f8964ff574a45b2362818a60faee9798a16f6f0294a5f151892",
+  "node": "v24.24.0",
+  "openCitiesBlobs": {
+    "AGENTS.md": "bda4ac350f982fd4b6352d8a6d86abc996b0d262",
+    "CONTRIBUTING.md": "3338df14f589e1e659f47aed17dd48b83b6658cb",
+    "BUILDING.md": "42a599e946091fce21cf06ae5441012cf5f8773e",
+    ".agents/skills/submit-pr/SKILL.md": "123ba267eafe5db19c2d2c431d9e23747714ba17",
+    "packages/opencities/src/check.mjs": "28774c222eeb2705b8e61f2cd1034fdb397a9d36",
+    "site/scripts/ready.mjs": "94d3b84c2cb449af752b6f2417270bc297c53d60",
+    "site/scripts/pull-request.mjs": "09f2327a98c7dc9d9b471958bfadbeb7cde1e90d",
+    "site/scripts/speed.mjs": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4"
+  },
+  "commands": [
+    "npm run check -- places/mx/ensenada",
+    "npm run neighbors -- mx/ensenada",
+    "npm run ready -- mx/ensenada"
+  ],
+  "officialReady": {
+    "exit": 1,
+    "lines": [
+      "✓ places/mx/ensenada (5 contributed)",
+      "✓ names in every language",
+      "✓ neighbors mx/ensenada",
+      "✓ check mx/ensenada",
+      "✓ typecheck",
+      "✓ tests",
+      "✗ speed",
+      "✗ speed",
+      "✗ mx/ensenada is over the limit: longest freeze ms 8857, at most 200"
+    ],
+    "speed": {
+      "opensMs": 1746,
+      "allInMs": 229692,
+      "freezeMs": 8857,
+      "shapesMB": 39,
+      "pageMB": 54,
+      "openingMB": 0.39,
+      "millionTriangles": 0.36,
+      "draws": 25
+    },
+    "thresholdMs": 200,
+    "speedTable": [
+      "┌─────────┬───────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐",
+      "│ (index) │ place         │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │",
+      "├─────────┼───────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤",
+      "│ 0       │ 'mx/ensenada' │ 1746     │ 229692    │ 8857              │ 39        │ 54      │ 0.39            │ 0.36        │ 25    │",
+      "└─────────┴───────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘",
+      "Measured on AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "✗ mx/ensenada is over the limit: longest freeze ms 8857, at most 200"
+    ],
+    "advisories": [
+      "! Riviera de Ensenada has no \"wikidata\" number, so its name can't be translated",
+      "! Caracol Museo de Ciencias has no \"wikidata\" number, so its name can't be translated",
+      "! Riviera de Ensenada and Caracol Museo de Ciencias are 171 m apart, so arriving at one may check off both",
+      "! Asta de Ventana al Mar has no \"wikidata\" number, so its name can't be translated",
+      "! Mercado Negro has no \"wikidata\" number, so its name can't be translated",
+      "! Antigua Aduana Marítima has no \"wikidata\" number, so its name can't be translated"
+    ]
+  },
+  "renderer": "Chromium with SwiftShader on Linux, Playwright phone profile 390 x 844 CSS, DPR 2, 4x CPU slowdown. No physical device.",
+  "browserScript": "2c23a8be8d4b936fce37697cf3fc5fdb6d554e78b533d7d2959e8a3b402f6be8",
+  "siteTour": {
+    "id": "mx/ensenada",
+    "scenario": "desktop site tour, anonymous local assets only, external media and avatars blocked",
+    "runner": "site/scripts/pull-request.mjs tour()",
+    "viewport": [
+      1200,
+      750
+    ],
+    "ok": false,
+    "seen": 0,
+    "problem": "page.waitForFunction: Timeout 45000ms exceeded.",
+    "trail": [],
+    "uiErrors": [],
+    "missing": [
+      "404 /places/mx/ensenada/street.json"
+    ],
+    "blocked": [
+      "_next",
+      "avatars"
+    ]
+  },
+  "nativeCamera": {
+    "place": "mx/ensenada",
+    "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+    "tree": "1c485983053bc065fe501be1a0c45de85d18e791",
+    "runner": "mountCity, tour, show, select, setCamera",
+    "mode": "Native engine, free camera, motion reduced. No walking badge.",
+    "camera": [
+      {
+        "id": "w706510983",
+        "name": "Riviera de Ensenada",
+        "facing": 25,
+        "at": [
+          31.858393,
+          -116.61948
+        ],
+        "spot": [
+          31.85848383039885,
+          -116.61941100810905
+        ],
+        "camera": {
+          "angle": -0.4363323129985824,
+          "rise": 0.4,
+          "distance": 196.09014164409186,
+          "at": [
+            31.85848383039885,
+            -116.61941100810905
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w1072389353",
+        "name": "Caracol Museo de Ciencias",
+        "facing": 31,
+        "at": [
+          31.857195,
+          -116.620461
+        ],
+        "spot": [
+          31.857186669062163,
+          -116.62038089048191
+        ],
+        "camera": {
+          "angle": -0.5410520681182421,
+          "rise": 0.4,
+          "distance": 245.37922721779034,
+          "at": [
+            31.857186669062163,
+            -116.62038089048191
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "n122124940",
+        "name": "Asta de Ventana al Mar",
+        "facing": 254,
+        "at": [
+          31.85935,
+          -116.624164
+        ],
+        "spot": [
+          31.859349802371543,
+          -116.62416364326984
+        ],
+        "camera": {
+          "angle": -4.4331363000655974,
+          "rise": 0.4,
+          "distance": 136.80283220752412,
+          "at": [
+            31.859349802371543,
+            -116.62416364326984
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w393302887",
+        "name": "Mercado Negro",
+        "facing": 40,
+        "at": [
+          31.861302,
+          -116.628106
+        ],
+        "spot": [
+          31.861302730865972,
+          -116.62810557522582
+        ],
+        "camera": {
+          "angle": -0.6981317007977319,
+          "rise": 0.4,
+          "distance": 80,
+          "at": [
+            31.861302730865972,
+            -116.62810557522582
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w662505609",
+        "name": "Antigua Aduana Marítima",
+        "facing": 312,
+        "at": [
+          31.86409,
+          -116.630065
+        ],
+        "spot": [
+          31.86411713977722,
+          -116.63015480870173
+        ],
+        "camera": {
+          "angle": -5.445427266222308,
+          "rise": 0.4,
+          "distance": 80,
+          "at": [
+            31.86411713977722,
+            -116.63015480870173
+          ]
+        },
+        "centerDifferenceM": 0
+      }
+    ],
+    "fetched": [
+      "aduana.bin",
+      "asta.bin",
+      "caracol.bin",
+      "mercado.bin",
+      "riviera.bin"
+    ],
+    "missed": [],
+    "errors": []
+  },
+  "pictureSha256": {
+    "site.jpg": "7de74609f3b20e0443c436c286d94b80c7ec2ba1d5936a3f4aca1f2a627aa866",
+    "native.jpg": "d02b052cb22745827f547b4c782c21d8a3fab2735a7a147e86b12ca913b64b7f"
+  },
+  "officialImages": {
+    "0.jpg": "b5d5ef8e86eae92039257ff23ddbf7ee76945e43edf8a9ac2e751e829613952b",
+    "1.jpg": "720791c722b1db71003764a2609183a69fe62bc5cd28842be60cfce0fdacaedb",
+    "2.jpg": "4b7dbe444606846407b4cac897faf9e90002851a882af7a9e2e0c805b33b5a83",
+    "3.jpg": "eaf2785a60a573036263a230e936ce07681c4dbe84eda1de703e97e0d5abdd4f",
+    "4.jpg": "2feeca2040cdfa71595d57c98c750aa267bc25f72932cd139db36b8483c886ce",
+    "5.jpg": "79c62898049c5770e42dbdcfbb001cbeeb28cb2997a4b22d3f4996d0defd5750"
+  }
+}
