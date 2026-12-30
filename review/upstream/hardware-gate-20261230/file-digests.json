@@ -1,0 +1,126 @@
+{
+  "REPORT.md": {
+    "bytes": 6069,
+    "sha256": "417165adb89fc7658b7aee25ec3f32fcab8f3bc6ff1fcbf93c56d2d16a0a7068"
+  },
+  "main-review.txt": {
+    "bytes": 503,
+    "sha256": "ae230f950b2d70dfcc8078f19f01661abea11077b35bc0218eef0e6184cbd77c"
+  },
+  "npm-test.log": {
+    "bytes": 186518,
+    "sha256": "b4ff4bb6720c7d7bcffd1a58c9dfefa3f487f68917ae6ead0a16aeee58a45042"
+  },
+  "pictures/0.jpg": {
+    "bytes": 85616,
+    "sha256": "40759b143349382d6650c4f186d5d2f6e3f78287b2f4b901f42c5e5127530083"
+  },
+  "pictures/1.jpg": {
+    "bytes": 112395,
+    "sha256": "a2073f6454ab069aebac911e97896f629315ce668c7759fdcfa8732696be28ef"
+  },
+  "pictures/2.jpg": {
+    "bytes": 131128,
+    "sha256": "1fa8e17e0c5cd62098d0ba6fcb1e43ca5ab1d5040397baa15c9a44cef691b478"
+  },
+  "pictures/3.jpg": {
+    "bytes": 102897,
+    "sha256": "0553e27a8077285eb1ae0efee894114cd12267bccc05a3810051f4ff8fe48f57"
+  },
+  "pictures/4.jpg": {
+    "bytes": 138455,
+    "sha256": "468d44805437eee81cdea46bbb8422cecdef7671a612caf1e3a960f401873011"
+  },
+  "pictures/5.jpg": {
+    "bytes": 143729,
+    "sha256": "a01ed270389feabf406c48c44877292cb3169fb5f2b9c6446f7182137dc79989"
+  },
+  "preflight/dns-avatar.txt": {
+    "bytes": 722,
+    "sha256": "457b0d38c9dbb0dfcdc99c6f65d5fe841b8c9980723922d92b4b5beae323a7e4"
+  },
+  "preflight/headed-chrome-webgl.png": {
+    "bytes": 431442,
+    "sha256": "3e8074c97e2ae3d7da3b6e68dad7db84378df59f802c76f945f6a8bb94da6d76"
+  },
+  "preflight/live-index-receipt.txt": {
+    "bytes": 170,
+    "sha256": "35f33c9a2c75a0724fb06b6e5788b42bdc03e150c6dc3fcdba3f5693687400a6"
+  },
+  "preflight/webgl-headless.html": {
+    "bytes": 2142,
+    "sha256": "ee908a17347a3d9a844d08dcd90e2542d316bbd8979e18e56624920e718692a1"
+  },
+  "ready-done.txt": {
+    "bytes": 32,
+    "sha256": "c5f176ed9176cd220748df4d1e583dfe63f71ceef984cdcc6702e2aa9a3d4fc8"
+  },
+  "ready-exit.txt": {
+    "bytes": 13,
+    "sha256": "4c0f0999edada27813a6a7dbf877cdda74191d051c87f21a6dd092656f60aaee"
+  },
+  "ready-pull-request.md": {
+    "bytes": 3505,
+    "sha256": "72ef6dcb11f58e8c08bb8ada5e93db8fcfd1b7e083be3a05e840e1116ed749b6"
+  },
+  "ready-start.txt": {
+    "bytes": 33,
+    "sha256": "8f9d4d44e637418003155bcb6c8f2b12c362e0d249463468a67133a2bfa4d170"
+  },
+  "ready.log": {
+    "bytes": 2835,
+    "sha256": "30b8e2dc09c9ef4924f052c9eef3fbed9252907e71521c075610de9faee9871d"
+  },
+  "speed-done.txt": {
+    "bytes": 32,
+    "sha256": "2ad7aa4c78d850a3df937fb38faba970fec080e7f2a85b7eb46668f8ed7f675c"
+  },
+  "speed-exit.txt": {
+    "bytes": 13,
+    "sha256": "ada83b2d459aea9d08b4ac8307febfb05530cb42dc1c840799cead0efba0ffed"
+  },
+  "speed-start.txt": {
+    "bytes": 33,
+    "sha256": "15107c69004aef4064eacc0c01416ce6e9a42ddb2b4808d8ac996cfd78541937"
+  },
+  "speed.log": {
+    "bytes": 1965,
+    "sha256": "8e7d6c97c8bfc28d347cae80ca5c81b99783db3e0c1841b0d4cfbae45f778ed7"
+  },
+  "stage-reviewed-main.log": {
+    "bytes": 693,
+    "sha256": "c80e0f7ed164acc578161176ecc15790ed5e6eeb66ae453fc3d183db3c3d8622"
+  },
+  "tour-keep/badge-cdp.png": {
+    "bytes": 246409,
+    "sha256": "aeda982d5077cc57e36f8694d8227032583b0262407da59ad1bae241cd3b3906"
+  },
+  "tour-keep/badge-wait.png": {
+    "bytes": 528081,
+    "sha256": "7c579001c1e7af43a0b114c8cfcbb85f28bcc44f736e7649cf15b5d940619673"
+  },
+  "tour-keep/inspect-3-Escuela-Cuauht-moc.png": {
+    "bytes": 536537,
+    "sha256": "87b0ff5f125505631b06739dcace68cb2b83305672e19be515eced041be56685"
+  },
+  "tour-keep/stop-1-chinesca.png": {
+    "bytes": 893654,
+    "sha256": "6d42fc5bfbd6c8a8475015a7e73d3e1b73a7bd79003c04530f6c13be14f6b649"
+  },
+  "tour-keep/stop-2-Catedral-de-Guadalupe.png": {
+    "bytes": 925538,
+    "sha256": "6296710d38a86d4bc9321e89a1f3da8613ad715fc362f470c0b7f2c435ee06cd"
+  },
+  "tour-keep/stop-4-Rector-a-de-la-UABC.png": {
+    "bytes": 863403,
+    "sha256": "1d48827431bde3adee37ef05cfe8e828116a020075758f002b42fcafe1ec9f78"
+  },
+  "tour-keep/stop-5-Plaza-Calafia.png": {
+    "bytes": 884290,
+    "sha256": "4b7d2096fdd51e23205aa5c34ab322f2a56947a1acd38bfd4a3d9a26b2006ed9"
+  },
+  "tour-keep/tour-log.txt": {
+    "bytes": 2687,
+    "sha256": "9dffc71b424e78aacb9677b56d8649ae9b8d27d31653f7d03d1526df3fe1c275"
+  }
+}
