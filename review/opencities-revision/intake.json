@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-30",
+  "upstream": "william-wei-zhu/opencities",
+  "base": "8423b5eede086365bf0782486a5934eafe54934b",
+  "baseTree": "2945f80ee523031311d81eb0abca7d4648b55bc7",
+  "source": "ef1ba3c15b29dcbe03988f54e6ef777ce7c9021c",
+  "sourceBuilder": "1fa64e24ff311b095699b372ec57b5050f212b74",
+  "pbf": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "credit": "© OpenStreetMap contributors, ODbL 1.0 via OpenStreetMap France"
+  },
+  "prs": {
+    "tijuana": {
+      "request": "https://github.com/william-wei-zhu/opencities/pull/1504",
+      "fork": "chekos/opencities",
+      "head": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+      "tree": "8f514c1f2e1289ef565d132ba4ff7a18cc815f11",
+      "branch": "chekos/tijuana",
+      "parent": "2e8c2c9aa599e3a1d2958c616d86f115af7de1f5",
+      "changes": 22,
+      "comments": [
+        8222776920,
+        8225263236
+      ],
+      "scope": "place revision on separate branch",
+      "placeTree": "96ba169798d258ace91a16751aacd4154120c516",
+      "restored": {
+        "counts": {
+          "mapped": 29870,
+          "drawn": 29870,
+          "recorded": 513,
+          "floors": 28069,
+          "guessed": 1288,
+          "sections": 18,
+          "bridges": 464,
+          "trees": 5497,
+          "mappedTrees": 2938
+        },
+        "plain": 29852,
+        "parts": 18,
+        "stadiums": 0,
+        "dense": 29840,
+        "missing": 16565,
+        "modelFootprints": 12,
+        "addedBack": 16577,
+        "plainSHA256": "c43f183a9f3f6fcbf249984a4ab119be7cd231ba1f200772e15647c88d0736ba",
+        "coveredSourceIDs": [
+          "w32455876",
+          "w484667407",
+          "w743075883",
+          "w972113425"
+        ]
+      },
+      "generated": {
+        "street": {
+          "recordCount": 848,
+          "addresses": 363,
+          "hours": 125,
+          "bytes": 106969,
+          "sha256": "bef23751759822364efd12ce6451cc868ec3c8182cb0113c4e59a0364d678645",
+          "commandResult": "Street level: 848 shops and restaurants, 125 with opening hours, and 0 buildings that stand above the street."
+        },
+        "about": {
+          "recordCount": 94,
+          "addresses": 82,
+          "hours": 21,
+          "bytes": 5835,
+          "sha256": "00a5338e5538cc17800b32f824d0d36dab7f232a845ec9a38de150095d4de18a",
+          "commandResult": "Building panel: 82 addresses, 0 official records, 21 with opening hours."
+        }
+      }
+    },
+    "mexicali": {
+      "request": "https://github.com/william-wei-zhu/opencities/pull/1484",
+      "fork": "chekos/opencities",
+      "head": "60b61947887251ceec74986555dfc3a069960411",
+      "tree": "862f491b50b26b6d427981eb9b8325b1c893bdf2",
+      "branch": "chekos/mexicali",
+      "parent": "6a6348770b5fb361a86bcc128bc538891ebf5f9e",
+      "changes": 22,
+      "comments": [
+        8221179363,
+        8222455959,
+        8225263718,
+        8225720731
+      ],
+      "scope": "place revision on separate branch",
+      "placeTree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+      "restored": {
+        "counts": {
+          "mapped": 750,
+          "drawn": 26324,
+          "recorded": 1,
+          "floors": 26,
+          "guessed": 26297,
+          "sections": 11,
+          "bridges": 247,
+          "trees": 7826,
+          "mappedTrees": 29
+        },
+        "plain": 26313,
+        "parts": 11,
+        "stadiums": 0,
+        "dense": 26310,
+        "missing": 0,
+        "modelFootprints": 3,
+        "addedBack": 3,
+        "plainSHA256": "090a41094f8dd53168b55b1b08c8e001061e3a567184d68ff8045b739e6f9411",
+        "coveredSourceIDs": [
+          "w1230836990",
+          "w194026755",
+          "w373200189"
+        ]
+      },
+      "generated": {
+        "street": {
+          "recordCount": 394,
+          "addresses": 82,
+          "hours": 32,
+          "bytes": 44484,
+          "sha256": "cbe4e1db19c1afcbc234005f272ae3c073d0f4d3687129a31c9fa77deca25bd2",
+          "commandResult": "Street level: 394 shops and restaurants, 32 with opening hours, and 0 buildings that stand above the street."
+        },
+        "about": {
+          "recordCount": 42,
+          "addresses": 34,
+          "hours": 12,
+          "bytes": 2549,
+          "sha256": "11531d25d5140eeaf029abe08582590341668f27254f8478bce93b6008417026",
+          "commandResult": "Building panel: 34 addresses, 0 official records, 12 with opening hours."
+        }
+      }
+    },
+    "playas-de-rosarito": {
+      "request": "https://github.com/william-wei-zhu/opencities/pull/1494",
+      "fork": "chekos/opencities",
+      "head": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+      "tree": "cdf951dec06063fbbfc19c6a1ecbddeed96324e7",
+      "branch": "chekos/playas-de-rosarito",
+      "parent": "da9021439ff1e51452ea404875942df13c5e748f",
+      "changes": 22,
+      "comments": [
+        8222289109,
+        8224118997,
+        8225264129
+      ],
+      "scope": "place revision on separate branch",
+      "placeTree": "68b1c6894962e3501d5422e27a3d168cd9ee4d2a",
+      "restored": {
+        "counts": {
+          "mapped": 1869,
+          "drawn": 11477,
+          "recorded": 3,
+          "floors": 380,
+          "guessed": 11094,
+          "sections": 6,
+          "bridges": 118,
+          "trees": 1353,
+          "mappedTrees": 0
+        },
+        "plain": 11471,
+        "parts": 6,
+        "stadiums": 0,
+        "dense": 11461,
+        "missing": 0,
+        "modelFootprints": 10,
+        "addedBack": 10,
+        "plainSHA256": "a27e356ab73a8d1d85ae5359585908ef941ab034b8e8831fdf83b98c392be013",
+        "coveredSourceIDs": [
+          "w558301231",
+          "w559596428"
+        ]
+      },
+      "generated": {
+        "street": {
+          "recordCount": 145,
+          "addresses": 72,
+          "hours": 33,
+          "bytes": 19005,
+          "sha256": "2bbca38df5a6db3601e1d880fb6d094df5f4e1b01ebaea16ced7558356577ad4",
+          "commandResult": "Street level: 145 shops and restaurants, 33 with opening hours, and 0 buildings that stand above the street."
+        },
+        "about": {
+          "recordCount": 25,
+          "addresses": 6,
+          "hours": 21,
+          "bytes": 1261,
+          "sha256": "9bafa32d9eda96f7a7d8510dffe90c02bfac587c7bee2d4952a0afee1e19e341",
+          "commandResult": "Building panel: 6 addresses, 0 official records, 21 with opening hours."
+        }
+      }
+    },
+    "ensenada": {
+      "request": "https://github.com/william-wei-zhu/opencities/pull/1493",
+      "fork": "chekos/opencities",
+      "head": "be1c24ce3aa22d91fdf6f8041e307e558ac2b17c",
+      "tree": "b9a6c279c27a5d3a92a003c7510b9771f47548c1",
+      "branch": "chekos/ensenada",
+      "parent": "da9021439ff1e51452ea404875942df13c5e748f",
+      "changes": 22,
+      "comments": [
+        8222286209
+      ],
+      "scope": "audit only",
+      "placeTree": "1c485983053bc065fe501be1a0c45de85d18e791"
+    }
+  }
+}
