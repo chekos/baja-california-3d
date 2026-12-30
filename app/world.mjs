@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clamp, mapArtwork, rad } from './map.mjs'
 import { treeSymbols } from './trees.mjs'
+import { paseo,promenade } from './paseo.mjs'
 import { populate } from './buildings.mjs'
 import { terrainGeometry } from './terrain.mjs'
 
@@ -163,6 +164,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   const greenery=treeSymbols(map,land)
   scene.add(greenery)
   scene.add(floor)
+  const route=map.walk?paseo(map.walk,land.height):null
+  if(route)scene.add(promenade(route))
   let focus=0, mode='tour', colored=false, ready=false, dirty=false, playing=0, fixed=true
   let modelBytes=0
   const ray=new T.Raycaster(),pointer=new T.Vector2()
@@ -226,31 +229,36 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     else change()
   }
 
-  function detail(site,lod) {
+  function detail(site,lod,historic=false) {
     if(!site.stop.model) return Promise.resolve()
-    if(!site.lods[lod]) site.lods[lod]=(async()=>{
-      const buffer=await load(site.stop.id+'/lod'+lod+'.glb')
+    const slot=historic?2:lod, id=historic?site.stop.past.id:site.stop.id
+    if(!site.lods[slot]) site.lods[slot]=(async()=>{
+      const buffer=await load(id+'/lod'+lod+'.glb')
       modelBytes+=buffer.byteLength
       const {scene:mesh}=await loader.parseAsync(buffer,'')
-      mesh.name='lod'+lod
+      mesh.name='lod'+slot
       stylize(mesh)
       site.node.add(mesh)
       setLevels()
       return mesh
     })()
-    return site.lods[lod]
+    return site.lods[slot]
   }
   function setLevels() {
     for(const site of sites) {
       const detailed=site.node.getObjectByName('lod1'), low=site.node.getObjectByName('lod0')
-      if(detailed) detailed.visible=focus===site.index&&mode!=='general'
-      if(low) low.visible=!detailed?.visible
+      const past=site.node.getObjectByName('lod2'), selected=focus===site.index&&mode!=='general'
+      if(past)past.visible=selected&&mode==='historia'
+      const historic=selected&&mode==='historia'
+      if(detailed) detailed.visible=selected&&!historic
+      if(low) low.visible=!historic&&!detailed?.visible
     }
     renderer.shadowMap.needsUpdate=true
     change()
   }
   function sample(index,view) {
-    const {node,stop}=sites[index], street=view==='calle'&&stop.ground
+    const {node,stop:current}=sites[index]
+    const stop=view==='historia'?current.past:current, street=view==='calle'&&stop.ground
     const [bearing,distance,pitch]=street||stop.camera
     const f=street?stop.groundFocus:stop.focus
     const target=node.position.clone().add(new T.Vector3(...(f??[0,6,0])))
@@ -280,7 +288,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const began=performance.now()
     if(view!=='general') {
       report('detail',false,index)
-      detail(site,1).then(()=>{if(index===focus&&mode!=='general')report('detail',true,index)})
+      detail(site,1,view==='historia').then(()=>{if(index===focus&&mode===view)report('detail',true,index)})
         .catch(e=>report('warning',e.message,index))
     }
     function step(time) {
@@ -295,6 +303,19 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       report('moving',t<1)
     }
     step(began)
+  }
+  function stroll(m,reverse) {
+    if(!route)return
+    stopFlight()
+    focus=1;mode='paseo';fixed=false
+    const {eye,look}=route.position(m,reverse)
+    camera.fov=camera.aspect<1?67:59
+    camera.position.set(...eye)
+    controls.target.set(...look)
+    controls.update()
+    setLevels()
+    setSun()
+    change()
   }
   function dataView(v) {
     colored=v
@@ -384,10 +405,11 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     report('ready',performance.now())
   }
   return {start,resize,zoom,pan,point,rotate,north:()=>rotate(-controls.getAzimuthalAngle()),
-    navigate,dataView,draw:change,
+    navigate,stroll,dataView,draw:change,
     metrics:()=>({geometryBytes:geometryBytes(scene),modelBytes,draws:renderer.info.render.calls,
       triangles:renderer.info.render.triangles,textureCount:renderer.info.memory.textures,
       sceneObjects:renderer.info.memory.geometries,materialPrograms:renderer.info.programs.length,
       backingCanvas:[canvas.width,canvas.height],clip:mode,classified:colored,
-      detail:sites[focus].node.getObjectByName('lod1')?.visible??false})}
+      detail:sites[focus].node.getObjectByName(mode==='historia'?'lod2':'lod1')?.visible??false,
+      historic:sites[focus].node.getObjectByName('lod2')?.visible??false})}
 }

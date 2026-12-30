@@ -83,10 +83,13 @@
         42
       ],
       "text": "Aquí empieza la caminata virtual hacia el sur. El Pacífico queda al oeste, a tu derecha al avanzar. Las obras pueden cerrar tramos del malecón.",
-      "credit": "OpenStreetMap, Paseo Costero. Tijuana Diario, 28 de diciembre de 2026.",
-      "evidence": "Seguimos la línea peatonal cartografiada, sin extenderla al norte hasta la frontera. La configuración del paseo puede cambiar con las obras. El terreno proviene de una malla regional.",
+      "credit": "© OpenStreetMap, Paseo Costero y Malecón. Chiko elektriko (CC BY-SA 4.0) y Anthony Albright (CC BY-SA 2.0), vía Wikimedia Commons. Tijuana Diario, 28 de diciembre de 2026.",
+      "evidence": "La ruta une dos líneas peatonales de OSM. El norte indica 2 m de ancho. El entablado, la baranda, los postes y el ancho en el sur son aproximaciones visuales a partir de fotos anteriores a las obras. La pendiente procede de datos regionales. Los trabajos pueden cambiar el acceso y el aspecto actual.",
       "sources": [
         "https://www.openstreetmap.org/way/461310898",
+        "https://www.openstreetmap.org/way/1072083567",
+        "https://commons.wikimedia.org/wiki/File:Malec%C3%B3n_Playas_de_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Playas_de_Tijuana_%2825904035161%29.jpg",
         "https://tijuanadiario.com.mx/2026/12/28/boletin-b956-playas-diciembre-2026-tijuana/"
       ]
     },
@@ -111,7 +114,7 @@
       ],
       "text": "Estas escaleras conectan la calle con la costa. La línea de la caminata sigue el sendero costero y deja la escalinata al lado. No supone que haya un acceso sin escalones.",
       "credit": "OpenStreetMap, Pasaje Mondragón de Valle y Paseo Costero.",
-      "evidence": "El trazo lateral mide aproximadamente 56 m. La etiqueta de OSM identifica escaleras. No se conocen su número, altura ni estado actual.",
+      "evidence": "El trazo lateral mide aproximadamente 56 m. La etiqueta de OSM identifica escaleras. Las pendientes y los peldaños son ilustrativos. No se conoce su número ni su medida.",
       "sources": [
         "https://www.openstreetmap.org/way/541794481",
         "https://www.openstreetmap.org/way/461310898"

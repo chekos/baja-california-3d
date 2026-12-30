@@ -64,10 +64,26 @@ const sourceHome='https://github.com/chekos/baja-california-3d'
 
 async function init() {
   const catalog=await read('catalog.json')
-  const area=catalog.find(a=>a.id===args.get('lugar'))??catalog[0]
-  for(const a of catalog) row('option',a.name,$('places')).value=a.id
+  const base=catalog.find(a=>a.id===args.get('lugar'))??catalog[0]
+  const child=base.districts?.find(d=>args.get('zona')==='playas'||d.stops.some(s=>s.id===args.get('parada')))
+  const area=child??base
+  const chapters=catalog.flatMap(a=>[a,...(a.districts??[])])
+  for(const a of chapters) row('option',a.name,$('places')).value=a.id
   $('places').value=area.id
-  const visit=id=>{location.search='?lugar='+encodeURIComponent(id)+(args.get('motor')==='2d'?'&motor=2d':'')}
+  const visit=id=>{
+    const a=chapters.find(item=>item.id===id)
+    const q=new URLSearchParams({lugar:a.parent??a.id})
+    if(a.parent){q.set('zona','playas');q.set('parada','malecon')}
+    if(args.get('motor')==='2d')q.set('motor','2d')
+    location.search=q
+  }
+  const link=child?base:area.districts?.[0]
+  const linkTitle=child?'Volver a Tijuana · Zona Río':'Ir al malecón de Playas'
+  if(link) {
+    $('chapter').hidden=false
+    $('chapter').textContent=linkTitle+' →'
+    $('chapter').onclick=()=>visit(link.id)
+  }
   const multiple=catalog.length>1
   const openRegion=multiple?regional({catalog,area,file,read,visit}):()=>scope()
   function showRegion() {
@@ -90,7 +106,7 @@ async function init() {
       showRegion()
     } else visit(id)
   }
-  $('places').disabled=catalog.length===1
+  $('places').disabled=chapters.length===1
   $('switch-title').textContent=catalog.length===1?'Recorrido':'Explorar'
   const {stats,stops}=area
   const asset=name=>file('data/'+area.id+'/'+name)
@@ -101,12 +117,17 @@ async function init() {
   ticks.mapReady=performance.now()
   let active=Math.max(0,stops.findIndex(s=>s.id===args.get('parada')))
   let mode=args.get('vista')??'tour'
-  if(!['tour','calle','general','mapa'].includes(mode)||mode==='calle'&&!stops[active].ground)mode='tour'
+  if(!['tour','calle','general','mapa','historia','paseo'].includes(mode)||mode==='calle'&&!stops[active].ground||
+    mode==='historia'&&!stops[active].past||mode==='paseo'&&!map.walk)mode='tour'
+  if(mode==='paseo')active=stops.findIndex(s=>s.id==='malecon')
+  const current=()=>mode==='historia'?{...stops[active],...stops[active].past}:stops[active]
+  let walkOnMap=args.get('plano')==='1', backwards=args.get('rumbo')==='norte'
+  let metres=Math.max(0,Math.min(map.walk?.metres??0,Math.round(Number(args.get('m'))||0)))
   let colored=args.get('alturas')==='1',world=null,onMap=false
   const flat=$('flat'),canvas=$('world')
   const fallback=args.get('motor')==='2d'
   const linkBase=sourceHome+'/tree/'+area.branch+'/'
-  const published=s=>s.measuredHeight?'Altura publicada · '+s.measuredHeight+' m':'Altura aproximada · estudio visual'
+  const published=s=>mode==='historia'?'Reconstrucción · dimensiones aproximadas':map.walk&&!s.model?'Sendero virtual · verifica el acceso en sitio':s.measuredHeight?'Altura publicada · '+s.measuredHeight+' m':'Altura aproximada · estudio visual'
   const entry=(s,i,parent,done=false)=>{
     const b=row('button','',parent,'stop')
     row('span',two(i+1),b,'number');row('span',s.name,b)
@@ -123,7 +144,16 @@ async function init() {
     row('span',heightKey[key][0],line)
   }
   function display() {
-    const s=stops[active]
+    const s=current()
+    const history=Boolean(stops[active].past&&!onMap&&world)
+    $('era').hidden=!history
+    $('era').textContent=mode==='historia'?'Volver al conjunto actual':'Ver El Toreo de 1957–2007'
+    $('era').setAttribute('aria-pressed',String(mode==='historia'))
+    $('along').hidden=!map.walk||Boolean(s.ground&&world&&!onMap)
+    $('along').textContent=mode==='paseo'?'Salir del paseo':onMap?'Recorrer línea':'Caminar'
+    $('coastbar').hidden=mode!=='paseo'
+    stage.classList.toggle('strolling',mode==='paseo')
+    if(mode==='paseo') updateMetres()
     document.title=s.name+' · '+area.name+' · Baja California 3D'
     $('counter').textContent=two(active+1)+' / '+two(stops.length)
     $('title').textContent=s.name
@@ -132,7 +162,7 @@ async function init() {
     $('measure').textContent=published(s)
     $('measure').classList.toggle('published',Boolean(s.measuredHeight))
     $('scope-label').textContent='Datos de '+area.name
-    $('street').hidden=!(s.ground&&!onMap&&mode!=='general'&&world)
+    $('street').hidden=Boolean(mode==='historia')||!(s.ground&&!onMap&&mode!=='general'&&world)
     $('street').querySelector('span').textContent=mode==='calle'?'Vista oblicua':s.groundLabel??'Desde la plaza'
     $('map-mode').setAttribute('aria-pressed',String(onMap))
     $('tour-mode').setAttribute('aria-pressed',String(!onMap))
@@ -142,7 +172,7 @@ async function init() {
     $('overview').hidden=onMap
     $('north').hidden=onMap
     $('overview').querySelector('span').firstChild.textContent=mode==='general'?'Ver parada ':'Vista general '
-    $('next').firstChild.textContent=active===4?'Volver al inicio ':'Siguiente parada '
+    $('next').firstChild.textContent=active===stops.length-1?'Volver al inicio ':'Siguiente parada '
     for(let i=0;i<entries.length;i++) entries[i].setAttribute('aria-current',String(i===active))
     $('panel').scrollTop=0
     syncUrl()
@@ -151,7 +181,15 @@ async function init() {
     const s=stops[active]
     if(!archive||location.protocol!=='file:') {
       const u=new URL(location.href)
-      u.searchParams.set('lugar',area.id)
+      u.searchParams.set('lugar',base.id)
+      if(area.parent)u.searchParams.set('zona','playas')
+      else u.searchParams.delete('zona')
+      if(mode==='paseo'&&walkOnMap)u.searchParams.set('plano','1')
+      else u.searchParams.delete('plano')
+      if(mode==='paseo')u.searchParams.set('m',String(metres))
+      else u.searchParams.delete('m')
+      if(mode==='paseo'&&backwards)u.searchParams.set('rumbo','norte')
+      else u.searchParams.delete('rumbo')
       u.searchParams.set('parada',s.id)
       if($('region').open)u.searchParams.set('vista','region')
       else if(mode==='tour') u.searchParams.delete('vista')
@@ -203,7 +241,7 @@ async function init() {
   const locator=makeLocator($('inset'),map)
   const inset=()=>locator(land.anchors[active])
   function setView() {
-    onMap=mode==='mapa'||!world
+    onMap=mode==='mapa'||(mode==='paseo'&&walkOnMap)||!world
     canvas.hidden=onMap;flat.hidden=!onMap
     stage.classList.toggle('plan',onMap)
     display()
@@ -220,12 +258,39 @@ async function init() {
       engine().dataView(colored)
     }
     if(!onMap)inset()
-    engine().navigate(active,mode,was!==onMap)
+    if(mode==='paseo') moveAlong()
+    else engine().navigate(active,mode,was!==onMap)
   }
+  function updateMetres() {
+    $('metres').max=String(map.walk.metres)
+    $('metres').value=String(metres)
+    $('readout').textContent=metres.toLocaleString('es-MX')+' / '+map.walk.metres.toLocaleString('es-MX')+' m'
+    $('metres').setAttribute('aria-valuetext',metres+' metros desde el norte')
+    $('flip').textContent=backwards?'Norte ↕':'Sur ↕'
+    $('flip').hidden=onMap
+    $('rewind').disabled=metres<=0
+    $('advance').disabled=metres>=map.walk.metres
+  }
+  function moveAlong(target=metres) {
+    metres=Math.max(0,Math.min(map.walk.metres,target))
+    updateMetres()
+    engine().stroll(metres,backwards)
+    syncUrl()
+  }
+  $('era').onclick=()=>go(active,mode==='historia'?'tour':'historia')
+  $('along').onclick=()=>{
+    walkOnMap=onMap
+    go(stops.findIndex(s=>s.id==='malecon'),mode==='paseo'?(onMap?'mapa':'tour'):'paseo')
+  }
+  $('metres').oninput=e=>moveAlong(Number(e.target.value))
+  $('advance').onclick=()=>moveAlong(metres+25)
+  $('rewind').onclick=()=>moveAlong(metres-25)
+  $('flip').onclick=()=>{backwards=!backwards;moveAlong()}
   $('next').onclick=()=>go(active+1)
   $('back').onclick=()=>go(active-1)
   $('tour-open').onclick=()=>modalPage('Recorrido por '+area.name,()=>{
     row('p',area.description)
+    if(link)row('button',linkTitle+' →',content,'eta').onclick=()=>visit(link.id)
     stops.forEach((s,i)=>entry(s,i,content,true))
     row('button','Datos de la zona',content,'textbutton').onclick=scope
     if(multiple)row('button','Mapa regional y perfiles de elevación',content,'textbutton').onclick=()=>{modal.close();showRegion()}
@@ -290,14 +355,15 @@ async function init() {
       url('Fuente INEGI · Relieve continental 2016','https://www.inegi.org.mx/inegi/terminos.html')
       for(const credit of area.extraCredits??[]) url(credit.name,credit.url)
       url('Código, modelos y avisos de licencia',linkBase+'NOTICES.md')
-      url('Ficha de fuentes y descargas',linkBase+'review/'+area.id+'/assets.json')
+      url('Ficha de fuentes y descargas',linkBase+(area.assetReceipt??'review/'+area.id+'/assets.json'))
+      if(area.extension)url('Controles de Tijuana y capas históricas',linkBase+'sources/tijuana/extension.md')
       url('Datos abiertos y versiones',linkBase+'sources/'+area.id)
     })
   }
   $('credits').onclick=$('scope').onclick=scope
   if(area.extraCredits)$('credits').textContent+=' · '+area.extraCredits.map(c=>c.short).join(' · ')
   $('sources').onclick=()=>{
-    const s=stops[active]
+    const s=current()
     modalPage(s.name,()=>{
       row('p',coord(s.at),content,'eyebrow')
       row('p',published(s))
@@ -309,7 +375,7 @@ async function init() {
         const name=decodeURIComponent(u.pathname.split('/').at(-1)).replaceAll('_',' ').replace(/^File:/,'')
         url(u.hostname.replace('www.','')+(name?' · '+name:'')+(u.hash?' · '+u.hash.replace('#page=','pág. '):''),a)
       }
-      url('Modelo original y atribuciones',linkBase+'review/'+area.id+'/assets.json')
+      url('Modelo original y atribuciones',linkBase+(area.assetReceipt??'review/'+area.id+'/assets.json'))
       row('button','Ver datos de '+area.name,content,'textbutton').onclick=scope
     })
   }
@@ -325,7 +391,7 @@ async function init() {
     if(map.sector)row('p','El mapa marca el sector de 2018 con una línea discontinua color vino. Las áreas verdes incluyen los viñedos. Acércate y toca una parcela para consultar el uso de suelo de OSM.')
     row('p','Elige una parada en el recorrido. En el mapa, toca un número para abrir la vista correspondiente. Toca un edificio para consultar su altura o el suelo para conocer su elevación.')
     row('h3','Teclado')
-    row('p','Con el mapa enfocado, usa las flechas para moverte, A y D para girar, + y − para acercar o alejar y 0 para volver al encuadre. Las teclas 1 a 5 eligen una parada. Esc cierra una ficha.')
+    row('p','Con el mapa enfocado, usa las flechas para moverte, A y D para girar, + y − para acercar o alejar y 0 para volver al encuadre. Las teclas 1 a '+stops.length+' eligen una parada. Esc cierra una ficha.')
     if(!world)row('p','Esta sesión usa la vista 2D. Para ver las maquetas, abre la página con WebGL 2 habilitado.')
     row('button','Datos, fuentes y licencias',content,'textbutton').onclick=scope
   })
@@ -333,7 +399,7 @@ async function init() {
     if(modal.open||$('region').open||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return
     if(e.key==='?')$('help').click()
     if(e.key==='Escape')$('unpick').click()
-    if(/^[1-5]$/.test(e.key))go(Number(e.key)-1)
+    if(/^[1-9]$/.test(e.key)&&Number(e.key)<=stops.length&&e.target.tagName!=='INPUT')go(Number(e.key)-1)
     if(e.target!==flat&&e.target!==canvas)return
     const actions={
       ArrowLeft:()=>engine().pan(-1,0),ArrowRight:()=>engine().pan(1,0),
@@ -345,9 +411,11 @@ async function init() {
   })
   function downgrade() {
     world=null
+    if(mode==='historia') mode='tour'
     setView()
     plan.dataView(colored)
-    plan.navigate(active,mode)
+    if(mode==='paseo')moveAlong()
+    else plan.navigate(active,mode)
     report('ready',performance.now())
     ticks.renderer='2D'
     $('tour-mode').title='WebGL 2 no disponible'
@@ -355,7 +423,7 @@ async function init() {
     setTimeout(()=>notice(''),3500)
   }
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();downgrade()})
-  window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,classified:colored,
+  window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,classified:colored,...(map.walk&&{metres,backwards}),
     ...(onMap&&{mapTargets:plan.targets()}),...world?.metrics(),heapBytes:performance.memory?.usedJSHeapSize})
   if(multiple&&args.get('vista')==='region') showRegion()
   if(fallback||!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))return downgrade()
@@ -365,6 +433,7 @@ async function init() {
   setView()
   if(onMap){plan.dataView(colored);plan.navigate(active,mode)}
   await world.start(active,mode,colored)
+  if(mode==='paseo')moveAlong()
   if(!onMap) inset()
 }
 init().catch(e=>{

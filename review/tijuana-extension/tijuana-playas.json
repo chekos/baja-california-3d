@@ -61,8 +61,8 @@
       },
       {
         "file": "tijuana-extension.mjs",
-        "bytes": 3994,
-        "sha256": "3c06005d3b374e82ce0da651fd629a6bd132d1b62b157ab2369d4ca756cc7f11",
+        "bytes": 4300,
+        "sha256": "3c24297995814a28f13ec2e7295e62a39069d3382d72449a4aa0fa8cd105989b",
         "source": "pipeline/tijuana-extension.mjs"
       },
       {
@@ -70,6 +70,24 @@
         "bytes": 2934,
         "sha256": "49a555cb9369626a9c3549513768d54b6f99ccd24f260c0e593b072b145ec862",
         "source": "models/tijuana-sites.mjs"
+      },
+      {
+        "file": "playas.json",
+        "bytes": 6278,
+        "sha256": "e568c22d136cc01e63ff0725985bdff07af77e4c5a9e34ff258f7d7116b50238",
+        "source": "extensions/tijuana/playas.json"
+      },
+      {
+        "file": "paseo.mjs",
+        "bytes": 5464,
+        "sha256": "60e07b1ccaad3caf18d26942316172690846a5df754adcb50a77bfdb59f99fd3",
+        "source": "app/paseo.mjs"
+      },
+      {
+        "file": "README.md",
+        "bytes": 2968,
+        "sha256": "c4aefc2be763a1ee12332f8168dcd3583b9ad0330b4a095dbb8062e9d9f418cf",
+        "source": "sources/tijuana-playas/README.md"
       },
       {
         "file": "tijuana-arenas.mjs",
@@ -83,8 +101,8 @@
   },
   "index": {
     "file": "playas.json",
-    "bytes": 5789,
-    "sha256": "e62c0d19b9454f0d40065ed755b9f742978255921aa2acb46b7be8f1003720c9"
+    "bytes": 6278,
+    "sha256": "e568c22d136cc01e63ff0725985bdff07af77e4c5a9e34ff258f7d7116b50238"
   },
   "stats": {
     "footprints": 8979,
@@ -109,12 +127,12 @@
   },
   "map": {
     "file": "map.bin",
-    "bytes": 297739,
-    "sha256": "08b5e8d9ebcfc2bb13e0a456bf2df27857b796994f4839f537cef691a3660472"
+    "bytes": 298085,
+    "sha256": "1aad4eeba651dbac8ab10ff2d3efc4f859baeb2faa427a77679ac38e2506eba4"
   },
-  "baseAndLOD0Bytes": 458711,
-  "webBaseBytes": 337739,
-  "webFirstStopBytes": 524759,
+  "baseAndLOD0Bytes": 459057,
+  "webBaseBytes": 338085,
+  "webFirstStopBytes": 525105,
   "assets": [
     {
       "version": 1,

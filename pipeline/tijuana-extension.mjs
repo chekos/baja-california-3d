@@ -23,6 +23,7 @@ const file = source => ({...record(join(root,source)), source})
 
 export function extensionMetadata(area) {
   const inputs = ['sources/tijuana/extension.geojson','pipeline/tijuana-extension.mjs','models/tijuana-sites.mjs']
+  if(area.kind==='district')inputs.push(folder+'playas.json','app/paseo.mjs','sources/tijuana-playas/README.md')
   for(const stop of area.stops) {
     if(extraModels[stop.id]) inputs.push(extraModels[stop.id][1])
     if(stop.past) inputs.push(extraModels[stop.past.id][1])
@@ -62,11 +63,15 @@ export function extend(area, features) {
   } else {
     const select = id => controls.features.find(f=>f.id===id)
     const route = select('walk')
-    const path = route.geometry.coordinates.map(p=>to(p).map(v=>+v.toFixed(3)))
+    const metric = f => f.geometry.coordinates.map(p=>to(p).map(v=>+v.toFixed(3)))
+    const path = metric(route)
+    const steps = controls.features.filter(f=>f.properties.highway==='steps')
+      .map(f=>({id:f.id,line:metric(f)}))
+    assert.equal(steps.length,9)
     assert.ok(path.every(p=>p.every(v=>Math.abs(v)<area.reach)))
     const geometry = select('w15584519').geometry
     shapes.push(['w15584519',{leisure:'stadium'},projectWay(geometry.coordinates[0])])
-    features.walk = {path,metres:route.properties.approxMetres,ways:route.properties.fromWays,
+    features.walk = {path,steps,metres:route.properties.approxMetres,ways:route.properties.fromWays,
       junction:route.geometry.coordinates.findIndex(p=>p.every((v,i)=>v===route.properties.join[i])),
       cliff:projectWay(select('w1072083568').geometry.coordinates)}
     assert.ok(features.walk.junction>0)

@@ -46,27 +46,39 @@
       <h1 id="title" aria-live="polite">Baja California</h1>
       <p id="story"></p>
       <div class="meta" id="measure"></div>
+      <button type="button" id="era" hidden class="eta" aria-pressed="false">Ver El Toreo histórico</button>
     </div>
     <div class="nav">
       <button id="back" title="Parada anterior" aria-label="Parada anterior" class="iconbutton"><svg class="icon reverse"><use href="#i-next"/></svg></button>
       <button id="tour-open" class="iconbutton" aria-label="Todas las paradas"><svg class="icon"><use href="#i-list"/></svg></button>
       <button id="next" class="primary">Siguiente parada <svg class="icon"><use href="#i-next"/></svg></button>
     </div>
-    <nav id="tour" aria-label="Cinco paradas">
+    <nav id="tour" aria-label="Paradas del recorrido">
       <div class="smallrow eyebrow"><span>Recorrido</span><span id="counter"></span></div>
       <div id="tour-list"></div>
+      <button type="button" id="chapter" class="eta" hidden></button>
     </nav>
     <button id="scope"><svg class="icon"><use href="#i-info"/></svg><span id="scope-label">Datos de la zona</span></button>
   </section>
   <section id="stage" aria-label="Explorador geográfico">
     <canvas id="world" tabindex="0" aria-label="Escena tridimensional. Usa las flechas para recorrer y los signos más y menos para ajustar el zoom." aria-describedby="instructions"></canvas>
-    <canvas id="flat" tabindex="0" hidden aria-label="Mapa de las cinco paradas. Usa las flechas y los signos más y menos." aria-describedby="instructions"></canvas>
+    <canvas id="flat" tabindex="0" hidden aria-label="Mapa de las paradas. Usa las flechas y los signos más y menos." aria-describedby="instructions"></canvas>
     <div id="switches" class="glass" aria-label="Vistas" role="group">
       <button id="tour-mode" aria-pressed="true"><svg class="icon"><use href="#i-box"/></svg>3D</button>
       <button id="map-mode" aria-pressed="false"><svg class="icon"><use href="#i-map"/></svg>Mapa</button>
       <button id="data-mode" aria-pressed="false"><svg class="icon"><use href="#i-levels"/></svg>Alturas</button>
     </div>
     <button id="street" class="glass" hidden><svg class="icon"><use href="#i-detail"/></svg><span>Desde la plaza</span></button>
+    <button id="along" class="glass" hidden>Caminar</button>
+    <div id="coastbar" role="group" aria-label="Paseo virtual por el malecón" class="glass" hidden>
+      <div><label for="metres">Malecón</label><output id="readout" for="metres"></output></div>
+      <input type="range" id="metres" min="0" max="1186" step="1" value="0">
+      <div class="stepper">
+        <button id="rewind" aria-label="Retroceder 25 metros">−25 m</button>
+        <button id="flip" aria-label="Cambiar el sentido de la vista">Sur ↕</button>
+        <button id="advance" aria-label="Avanzar 25 metros">+25 m</button>
+      </div>
+    </div>
     <div id="legend" class="glass" hidden></div>
     <div id="tools">
       <button id="north" class="glass iconbutton" title="Orientar al norte" aria-label="Orientar al norte">

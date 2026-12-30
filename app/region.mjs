@@ -30,7 +30,7 @@ const scale = h => h<0 ? '−'+number(-h) : number(h)
 export function regional({catalog,area,file,read,visit}) {
   const dialog=$('region'), range=$('latitude'), sheet=$('relief-map')
   let pending
-  const sites = catalog.reduce((sum,c)=>sum+c.stops.length,0)
+  const sites = catalog.reduce((sum,c)=>sum+c.stops.length+(c.districts??[]).reduce((n,d)=>n+d.stops.length,0),0)
   $('region-kicker').textContent=catalog.length+' recorridos · '+sites+' paradas'
   $('close-region').onclick=()=>dialog.close()
   for(const a of catalog) {
@@ -44,7 +44,7 @@ export function regional({catalog,area,file,read,visit}) {
     arrow.setAttribute('aria-hidden','true')
     arrow.textContent='→'
     b.append(title,info,arrow)
-    if(area.id===a.id)b.setAttribute('aria-current','location')
+    if((area.parent??area.id)===a.id)b.setAttribute('aria-current','location')
     b.onclick=()=>{
       dialog.close()
       if(area.id!==a.id) visit(a.id)
@@ -59,7 +59,7 @@ export function regional({catalog,area,file,read,visit}) {
     const bytes=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     const view=new DataView(bytes)
     const z=Int16Array.from({length:cols*rows},(_,i)=>view.getInt16(i*2,true))
-    const start=meta.labels.find(s=>s.id===area.id)
+    const start=meta.labels.find(s=>s.id===(area.parent??area.id))
     const img=$('relief')
     const src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))
     img.src=src

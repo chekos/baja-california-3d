@@ -1,9 +1,12 @@
 import { clamp,mapArtwork,contains } from './map.mjs'
 import { intersects, placePins, placeNames, streetLines, streetNames } from './labels.mjs'
 
+import { paseo } from './paseo.mjs'
+
 // North-up overview and a usable tour on computers without WebGL 2.
 export function makeFlat({canvas,map,land,select,location,inspect}) {
-  let dots=[],lines
+  let dots=[],lines,marker
+  const walk=map.walk?paseo(map.walk,land.height):null
   const layers=[],ctx=canvas.getContext('2d',{willReadFrequently:true})
   let origin=[0,0],zoomLevel=1,focus=0,shade=false,extent=map.reach,span=0,w=0,h=0
   function artwork(color) {
@@ -24,6 +27,52 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     ctx.setTransform(ratio,0,0,ratio,0,0)
     ctx.clearRect(0,0,w,h)
     ctx.drawImage(artwork(shade),...at(-extent,-extent),extent*span*2,extent*span*2)
+    if(map.shapes) {
+      ctx.save()
+      // Keep these authored shapes crisp at every zoom, outside the cached base artwork.
+      for(const [,tags,points] of map.shapes) {
+        ctx.beginPath()
+        for(let i=0;i<points.length;i+=2) {
+          const p=at(points[i]/2,-points[i+1]/2)
+          if(i===0)ctx.moveTo(...p)
+          else ctx.lineTo(...p)
+        }
+        ctx.closePath()
+        ctx.fillStyle=tags.amenity==='fountain'?'#44869b':shade?tags.height?'#207277':tags['building:levels']?'#d39950':'#7e8487':'#a66748'
+        ctx.fill()
+        ctx.lineWidth=Math.max(.4,span*1.25)
+        ctx.strokeStyle='#f5e6cf'
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+    if(map.walk) {
+      ctx.save()
+      ctx.lineJoin=ctx.lineCap='round'
+      ctx.beginPath()
+      ctx.setLineDash([2,2])
+      for(const {line} of map.walk.steps??[]) {
+        ctx.moveTo(...at(line[0][0],-line[0][1]))
+        for(const [x,n] of line.slice(1))ctx.lineTo(...at(x,-n))
+      }
+      ctx.lineWidth=2;ctx.strokeStyle='#8e4425';ctx.stroke()
+      ctx.setLineDash([])
+      ctx.beginPath()
+      const line=map.walk.path
+      for (const [i,[x,n]] of line.entries()) {
+        const p=at(x,-n)
+        if(i===0)ctx.moveTo(...p)
+        else ctx.lineTo(...p)
+      }
+      ctx.lineWidth=6.5;ctx.strokeStyle='#fff8de';ctx.stroke()
+      ctx.lineWidth=3.5;ctx.strokeStyle='#116061';ctx.stroke()
+      if(marker) {
+        const [x,z]=at(...marker)
+        ctx.fillStyle='#be4b25';ctx.strokeStyle='#fffdf5';ctx.lineWidth=3
+        ctx.beginPath();ctx.arc(x,z,7,0,Math.PI*2);ctx.fill();ctx.stroke()
+      }
+      ctx.restore()
+    }
     if(map.sector) {
       const ring=map.sector.outline
       ctx.save();ctx.beginPath()
@@ -40,7 +89,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     // Map controls move when the viewport rotates or an extra credit line wraps.
     const originBox=canvas.getBoundingClientRect()
     const avoid=[[0,h-65,126,h-22]]
-    for(const id of ['switches','tools','legend','mapcredit','position']) {
+    for(const id of ['switches','tools','legend','mapcredit','position','along','coastbar']) {
       const {left,top,right,bottom,width}=document.getElementById(id).getBoundingClientRect()
       if(width)avoid.push([left-originBox.x-4,top-originBox.y-4,right-originBox.x+4,bottom-originBox.y+4])
     }
@@ -110,12 +159,26 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     const [x,z]=from(e.clientX-rect.left,e.clientY-rect.top)
     const closest=dots.map(([a,b],i)=>[Math.hypot(a-e.clientX+rect.left,b-e.clientY+rect.top),i]).sort((a,b)=>a[0]-b[0])[0]
     if(closest[0]<22)select(closest[1])
-    else inspect(map.buildings.findLast(row=>contains(row[4],x,z)),x,z)
+    else {
+      const model=map.shapes?.findLast(row=>contains(row[2],x,z))
+      const picked=model?land.anchors.findIndex(({stop})=>stop.osm===model[0]||stop.replace?.includes(model[0])):-1
+      if(picked>=0)select(picked)
+      else inspect(map.buildings.findLast(row=>contains(row[4],x,z)),x,z)
+    }
   })
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0018))},{passive:false})
   new ResizeObserver(render).observe(canvas)
   return {draw:render,resize:render,zoom,artwork,targets:()=>dots.map(p=>p.slice()),pan:(x,z)=>move(origin[0]+x*w*.15/span,origin[1]+z*h*.15/span),
+    stroll(m) {
+      focus=1
+      const {eye}=walk.position(m)
+      marker=[eye[0],eye[2]]
+      origin=marker.slice()
+      zoomLevel=3.2
+      render()
+    },
     navigate(i,view) {
+      marker=null
       focus=i
       if(view==='mapa'||view==='general'){origin=[0,0];zoomLevel=1}
       else { const a=land.anchors[i]; origin=[a.x,a.z];zoomLevel=5 }
