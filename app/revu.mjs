@@ -92,3 +92,14 @@ export function avenuePlan(ctx,route,stops,current,at,w,h,avoid) {
   ctx.restore()
   return targets
 }
+
+// Frame a virtual aerial view, independent of traffic direction. The camera
+// follows the same arclength interpolation as Playas, with no simulated deck.
+export function flightCamera(axis,m,reverse=false) {
+  const d=Math.max(0,Math.min(axis.max,m))*axis.length/axis.max
+  const sign=reverse?-1:1
+  const a=axis.sample(d-sign*9), p=axis.sample(d), b=axis.sample(d+sign*25)
+  const factor=31/Math.max(1,Math.hypot(b.x-a.x,b.z-a.z))
+  return {eye:[p.x,axis.height(p.x,p.z)+17,p.z],
+    look:[p.x+factor*(b.x-a.x),axis.height(b.x,b.z)+3.3,p.z+factor*(b.z-a.z)]}
+}

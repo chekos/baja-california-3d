@@ -11,12 +11,12 @@ const coords = key => control(key).geometry.coordinates
 const relative = (at,p) => {const [x,n]=project(at).to(p);return [x,-n]}
 const polygon = (id,anchor) => coords(id)[0].slice(0,-1).map(p=>relative(coords(anchor),p))
 
-const [steel,joint,line,cranberry,glass,sand,stone,ivory,ochre,deep,tile,terracotta,bronze,leaf,lime] = paint(
+const [steel,joint,line,cranberry,glass,sand,stone,ivory,ochre,deep,tile,terracotta,bronze,leaf,lime,faceText] = paint(
   ['Acero claro','#d9e5e8',.21,.42], ['Juntas','#718789',.15], ['Tirantes','#253c45',.1],
   ['Óxido rojo','#943a2d'], ['Cristal','#27515b',.1,.4], ['Aplanado','#f2d7af'],
   ['Cantera','#b89979'], ['Marfil','#fffae8'], ['Ocre','#d5a342'], ['Umbral','#192e31'],
   ['Azulejo','#256d77'], ['Teja','#ba6038'], ['Bronce','#795632',.25], ['Verde','#356048'],
-  ['Cal','#fff0ca'])
+  ['Cal','#fff0ca'], ['Rotulación','#fffae8'])
 
 // Simple monoline letters replace all commercial artwork.
 const letters = {
@@ -98,7 +98,7 @@ export function arco(k) {
     const g=frame(k,Math.atan2(east,south)+(s>0?0:pi))
     g.box(glass,0,18.55,.58,12.6,6.64,.09)
     if(!k.fine)continue
-    sign(g,'TIJUANA',ivory,22.58,.75,1.48)
+    sign(g,'TIJUANA',faceText,22.58,.75,1.48)
     for(const u of [-5,0,5]) {
       g.beam(line,[u,25.4,0],[u,26.4,1.2],.09)
       g.box(joint,u,26.2,1.14,.6,.13,.33)

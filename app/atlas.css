@@ -337,41 +337,48 @@ h1{font-size:24px}
 }
 
 /* A route nested inside stop 09. Keep the scene and its attribution unobstructed. */
-#avenue {margin:0 0 10px}
-.station-nav {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border:1px solid #b1c5b9;
+#avenue{margin:0 0 4px}
+.station-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border:1px solid #b1c5b9;
   background:#e4ece1;border-radius:14px;color:#12443e;overflow:visible}
-.station-nav button {min-height:44px;min-width:44px;border-radius:13px}
-.station-nav button:disabled {opacity:.35}
-.station-nav .select {border-inline:1px solid #bbcec0}
-#site {width:100%;min-height:44px;text-align:center;text-align-last:center;letter-spacing:-.25px;padding:0 21px 0 5px;font-size:15px}
-#distance {display:flex;align-items:center;justify-content:space-between;margin:8px 1px 0;gap:6px;font:600 12px Manrope,sans-serif;color:#385948}
-#distance span:last-child {flex:none;font:11px Plex,monospace}
+.station-nav button{min-height:44px;min-width:44px;border-radius:13px}
+.station-nav button:disabled{opacity:.35}
+.station-nav .select{border-inline:1px solid #bbcec0}
+#site{width:100%;min-height:44px;text-align:center;text-align-last:center;letter-spacing:-.25px;padding:0 21px 0 5px;font-size:15px}
+.route-info,#axis div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#distance{font:600 11.5px/1.3 Manrope,sans-serif;color:#385948}
+#follow{flex:none;min-height:36px;font-size:12px;color:#854429;text-decoration:underline;text-underline-offset:3px}
+#axis button{background:#e4ece1;font-size:12px;min-height:38px;border-radius:9px;min-width:40px;padding:0 6px}
+#axis-m{min-width:40px;height:38px;flex:1;margin:0;accent-color:var(--green);cursor:pointer}
+#axis-m:focus-visible{outline:3px solid #c7522b}
 #panel:has(#avenue:not([hidden])) #measure{margin-top:8px}
-@media(max-width:760px),(max-height:510px) and (orientation:landscape) {
-  #avenue{margin-bottom:6px}
-  #distance{margin-top:4px;font-size:11px}
+@media(max-width:760px),(max-height:510px) and (orientation:landscape){
   #site{font-size:14px}
+  #distance,#follow{font-size:11px}
+  #follow{min-height:32px}
   #panel:has(#avenue:not([hidden])) h1{font-size:clamp(21px,6.4vw,29px);margin:0 0 6px}
+  #panel:has(#avenue:not([hidden])) #story{font-size:12.5px;line-height:1.4}
   #panel:has(#avenue:not([hidden])) #measure{margin-top:4px}
   #panel:has(#avenue:not([hidden])) .nav{margin-top:8px}
 }
-@media(max-height:725px) and (max-width:760px) {
+@media(max-height:725px) and (max-width:760px){
   #panel:has(#avenue:not([hidden])) .nav{margin-top:2px}
-  #panel:has(#avenue:not([hidden])) #story{font-size:12.5px;line-height:1.38}
   #panel:has(#avenue:not([hidden])) #measure{margin-top:2px}
 }
+@media(max-height:650px) and (orientation:portrait){
+  #panel:has(#avenue:not([hidden])){max-height:max(47%,264px)}
+}
 @media(max-width:350px),(max-width:620px) and (orientation:landscape){
-  #site {font-size:13px;letter-spacing:-.3px}
-  #distance span:last-child {font-size:10px}
-  .station-nav {grid-template-columns:40px minmax(0,1fr) 40px}
+  #site{font-size:13px;letter-spacing:-.3px}
+  #distance{font-size:10px}
+  .station-nav{grid-template-columns:40px minmax(0,1fr) 40px}
   .station-nav button{min-width:40px}
 }
-
-@media(max-width:350px) {
-  #panel:has(#avenue:not([hidden])) #district {font-size:10px}
-  #panel:has(#avenue:not([hidden])) #summary .smallrow {min-height:24px}
-  #panel:has(#avenue:not([hidden])) .textbutton {min-height:28px}
-  #panel:has(#avenue:not([hidden])) #story {font-size:12px;line-height:1.32}
-  #panel:has(#avenue:not([hidden])) #measure {font-size:9px}
-  #panel:has(#avenue:not([hidden])) #site, .station-nav button {min-height:40px}
+@media(max-width:350px){
+  #panel:has(#avenue:not([hidden])) #district{font-size:10px}
+  #panel:has(#avenue:not([hidden])) #summary .smallrow{min-height:24px}
+  #panel:has(#avenue:not([hidden])) .textbutton{min-height:28px}
+  #panel:has(#avenue:not([hidden])) #story{font-size:12px;line-height:1.27}
+  #panel:has(#avenue:not([hidden])) #site,.station-nav button{min-height:40px}
+  #follow{min-height:30px}
+  #panel:has(#avenue:not([hidden])) .nav{padding-top:2px;margin-top:1px}
 }

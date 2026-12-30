@@ -9,6 +9,7 @@ import { digest, json, root, record, source, validate, sortedAreas, versions } f
 import { makeMap } from '../pipeline/compile.mjs'
 import { extend, extensionMetadata, playas, extraModels } from '../pipeline/tijuana-extension.mjs'
 import { contains, terrain } from '../app/map.mjs'
+import { flightCamera } from '../app/revu.mjs'
 import { paseo, promenade } from '../app/paseo.mjs'
 
 const place = sortedAreas().find(a=>a.id==='tijuana')
@@ -166,7 +167,7 @@ for(const [id,[build]] of Object.entries(extraModels)) {
   })
 }
 
-test('La Revu matches the original street layer, the two replaced footprints and eight crossings',()=>{
+test('La Revu matches the original street layer, the four replaced footprints and eight crossings',()=>{
   const {area,map,land}=centre
   const stop=area.stops.find(s=>s.id==='avenida-revolucion')
   const {path,legs,crossings,metres,pedestrian}=map.revu
@@ -204,6 +205,32 @@ test('La Revu matches the original street layer, the two replaced footprints and
         assert.equal(t.height,'9.4')
         assert.ok(contains(xy,...land.to(view.at)))
       } else assert.equal(t.height,undefined)
+    }
+  }
+})
+
+test('La Revu follows the OSM axis in both directions at every metre, bounded by Primera and Miguel Hidalgo',()=>{
+  const {map,land}=centre
+  const axis=paseo(map.revu,land.height)
+  assert.ok(Math.abs(axis.length-axis.max)<.5)
+  const [start,end]=[map.revu.path[0],map.revu.path.at(-1)]
+  for(const reverse of [false,true]) {
+    let previous
+    for(let m=0;m<=axis.max;m++) {
+      const {eye,look}=flightCamera(axis,m,reverse)
+      assert.ok([...eye,...look].every(Number.isFinite))
+      const [x,y,z]=eye
+      assert.equal(y,land.height(x,z)+17)
+      const p=axis.sample(m*axis.length/axis.max)
+      assert.equal(x,p.x)
+      assert.equal(z,p.z)
+      assert.ok((look[2]-z)*(reverse?-1:1)>24)
+      if(previous)assert.ok(Math.hypot(previous[0]-x,previous[2]-z)<1.01)
+      previous=eye
+    }
+    for(const [m,[x,n]] of [[-1,start],[axis.max+100,end]]) {
+      const {eye}=flightCamera(axis,m,reverse)
+      assert.ok(Math.hypot(eye[0]-x,eye[2]+n)<.001)
     }
   }
 })

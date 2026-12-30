@@ -8,6 +8,7 @@ import { avenuePlan } from './revu.mjs'
 export function makeFlat({canvas,map,land,select,location,inspect,station,chooseSite}) {
   let dots=[],lines,marker,sites=[],fit=false
   const walk=map.walk?paseo(map.walk,land.height):null
+  const axis=map.revu?paseo(map.revu,land.height):null
   const layers=[],ctx=canvas.getContext('2d',{willReadFrequently:true})
   let origin=[0,0],zoomLevel=1,focus=0,shade=false,extent=map.reach,span=0,w=0,h=0
   function artwork(color) {
@@ -98,7 +99,7 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
     // Map controls move when the viewport rotates or an extra credit line wraps.
     const originBox=canvas.getBoundingClientRect()
     const coast=document.getElementById('coastbar')
-    const scaleY=marker&&coast.getBoundingClientRect().left-originBox.x<120
+    const scaleY=marker&&walk&&coast.getBoundingClientRect().left-originBox.x<120
       ? coast.getBoundingClientRect().top-originBox.y-20 : h-40
     const avoid=[[0,scaleY-25,126,scaleY+18]]
     if(marker) {
@@ -112,6 +113,18 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
     const nested=avenue&&(fit||zoomLevel>=1.8)
     sites=nested?avenuePlan(ctx,map.revu,[land.anchors[focus],...land.anchors[focus].views]
       .map((a,i)=>({...a,label:avenue[i].label})),station(),at,w,h,avoid):[]
+    if(marker&&axis) {
+      const [x,y]=at(...marker)
+      ctx.save()
+      ctx.beginPath()
+      ctx.arc(x,y,9,0,2*Math.PI)
+      ctx.strokeStyle='#fff'
+      ctx.lineWidth=3
+      ctx.fillStyle='#154e8b'
+      ctx.fill()
+      ctx.stroke()
+      ctx.restore()
+    }
     dots=nested?[]:placePins(exact,w,h,avoid)
     for(const [i,[x,y]] of dots.entries()) {
       const [u,v]=exact[i]
@@ -197,6 +210,13 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0018))},{passive:false})
   new ResizeObserver(render).observe(canvas)
   return {draw:render,resize:render,zoom,artwork,targets:()=>sites.length?sites.map(t=>[t.left+t.width/2,t.top+t.height/2]):dots.map(p=>p.slice()),pan:(x,z)=>move(origin[0]+x*w*.15/span,origin[1]+z*h*.15/span),
+    fly(m) {
+      focus=land.anchors.findIndex(a=>a.views)
+      const {x,z}=axis.sample(m*axis.length/axis.max)
+      marker=[x,z]
+      fit=true
+      render()
+    },
     stroll(m) {
       focus=1
       const {eye}=walk.position(m)

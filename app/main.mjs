@@ -117,13 +117,15 @@ async function init() {
   ticks.mapReady=performance.now()
   let active=Math.max(0,stops.findIndex(s=>s.id===args.get('parada')))
   let mode=args.get('vista')??'tour'
-  if(!['tour','calle','general','mapa','historia','paseo'].includes(mode)||mode==='calle'&&!stops[active].ground||
-    mode==='historia'&&!stops[active].past||mode==='paseo'&&!map.walk)mode='tour'
+  if(!['tour','calle','general','mapa','historia','paseo','eje'].includes(mode)||mode==='calle'&&!stops[active].ground||
+    mode==='historia'&&!stops[active].past||mode==='paseo'&&!map.walk||mode==='eje'&&!stops[active].stations)mode='tour'
   if(mode==='paseo')active=stops.findIndex(s=>s.id==='malecon')
   const avenue=stops.findIndex(s=>s.stations)
   const views=stops[avenue]?.stations??[]
   let slot=active===avenue?Math.max(0,views.findIndex(v=>v.id===args.get('tramo'))):0
   const station=()=>active===avenue?slot:0
+  const following=()=>mode==='paseo'||mode==='eje'
+  let along=Math.max(0,Math.min(map.revu?.metres??0,Math.round(Number(args.get('m'))||0)))
   const current=()=>{
     const s=stops[active]
     if(mode==='historia')return {...s,...s.past}
@@ -134,7 +136,7 @@ async function init() {
   views.forEach((v,i)=>{row('option',(i+1)+' · '+v.label,$('site')).value=v.id})
   function chooseSite(i) {
     if(active!==avenue||!views[i])return
-    go(avenue,mode==='general'?'tour':mode,i)
+    go(avenue,mode==='eje'?(onMap?'mapa':'tour'):mode==='general'?'tour':mode,i)
   }
   $('prev-site').onclick=()=>chooseSite(slot-1)
   $('next-site').onclick=()=>chooseSite(slot+1)
@@ -146,10 +148,37 @@ async function init() {
     $('site').value=v.id
     $('prev-site').disabled=slot===0
     $('next-site').disabled=slot===views.length-1
-    $('distance').replaceChildren()
-    row('span',v.cross,$('distance'))
-    row('span',v.metres+' / '+map.revu.metres+' m',$('distance'))
+    $('axis').hidden=mode!=='eje'
+    $('follow').setAttribute('aria-pressed',String(mode==='eje'))
+    $('follow').textContent=mode==='eje'?'Ver punto':'Recorrer '+map.revu.metres+' m'
+    $('distance').textContent=mode==='eje'?along+' / '+map.revu.metres+' m':v.cross+' · '+v.metres+' m'
+    $('axis-m').max=map.revu.metres
+    $('reverse').hidden=onMap
   }
+  $('follow').onclick=()=>{
+    if(mode==='eje')return chooseSite(slot)
+    walkOnMap=onMap
+    along=views[slot].metres
+    backwards=along>map.revu.metres*.8
+    go(avenue,'eje')
+  }
+  function follow(target=along) {
+    along=Math.round(Math.max(0,Math.min(map.revu.metres,target)))
+    $('axis-m').value=along
+    $('axis-m').setAttribute('aria-valuetext',along+' metros desde Primera')
+    $('reverse').textContent=backwards?'Ver sur':'Ver norte'
+    $('axis-minus').disabled=!along
+    $('axis-plus').disabled=along===map.revu.metres
+    slot=views.reduce((n,v,i)=>Math.abs(v.metres-along)<Math.abs(views[n].metres-along)?i:n,0)
+    showAvenue()
+    const point=engine().fly(along,backwards)
+    if(!onMap)locator(point)
+    syncUrl()
+  }
+  $('axis-m').oninput=e=>follow(e.target.valueAsNumber)
+  $('reverse').onclick=()=>{backwards=!backwards;follow()}
+  $('axis-minus').onclick=()=>follow(along-25)
+  $('axis-plus').onclick=()=>follow(along+25)
   let walkOnMap=args.get('plano')==='1', backwards=args.get('rumbo')==='norte'
   let metres=Math.max(0,Math.min(map.walk?.metres??0,Math.round(Number(args.get('m'))||0)))
   let colored=args.get('alturas')==='1',world=null,onMap=false
@@ -188,11 +217,12 @@ async function init() {
     $('title').textContent=s.name
     $('district').textContent=two(active+1)+' / '+two(stops.length)+'  ·  '+s.district
     showAvenue()
+    $('story').hidden=mode==='eje'
     $('story').textContent=s.text
-    $('measure').textContent=published(s)
+    $('measure').textContent=mode==='eje'?'Vuelo virtual · incluye vialidades con tráfico':published(s)
     $('measure').classList.toggle('published',Boolean(s.measuredHeight))
     $('scope-label').textContent='Datos de '+area.name
-    $('street').hidden=Boolean(mode==='historia')||!(s.ground&&!onMap&&mode!=='general'&&world)
+    $('street').hidden=Boolean(mode==='historia'||mode==='eje')||!(s.ground&&!onMap&&mode!=='general'&&world)
     $('street').querySelector('span').textContent=mode==='calle'?'Vista oblicua':s.groundLabel??'Desde la plaza'
     $('map-mode').setAttribute('aria-pressed',String(onMap))
     $('tour-mode').setAttribute('aria-pressed',String(!onMap))
@@ -211,7 +241,7 @@ async function init() {
   function syncUrl() {
     clearTimeout(pendingURL)
     // Keep scrubbing smooth and stay within mobile History API limits.
-    if(mode==='paseo'&&!$('region').open) {
+    if(following()&&!$('region').open) {
       const left=350-(performance.now()-lastWalkURL)
       if(left>0) {
         pendingURL=setTimeout(syncUrl,Math.ceil(left))
@@ -225,14 +255,14 @@ async function init() {
       u.searchParams.set('lugar',base.id)
       if(area.parent)u.searchParams.set('zona','playas')
       else u.searchParams.delete('zona')
-      if(mode==='paseo'&&walkOnMap)u.searchParams.set('plano','1')
+      if(following()&&walkOnMap)u.searchParams.set('plano','1')
       else u.searchParams.delete('plano')
-      if(mode==='paseo')u.searchParams.set('m',String(metres))
+      if(following())u.searchParams.set('m',String(mode==='eje'?along:metres))
       else u.searchParams.delete('m')
-      if(mode==='paseo'&&backwards)u.searchParams.set('rumbo','norte')
+      if(following()&&backwards)u.searchParams.set('rumbo','norte')
       else u.searchParams.delete('rumbo')
       u.searchParams.set('parada',s.id)
-      if(s.stations&&slot)u.searchParams.set('tramo',views[slot].id)
+      if(s.stations&&slot&&mode!=='eje')u.searchParams.set('tramo',views[slot].id)
       else u.searchParams.delete('tramo')
       if($('region').open)u.searchParams.set('vista','region')
       else if(mode==='tour') u.searchParams.delete('vista')
@@ -288,7 +318,7 @@ async function init() {
     locator(slot?anchor.views[slot-1]:anchor)
   }
   function setView() {
-    onMap=mode==='mapa'||(mode==='paseo'&&walkOnMap)||!world
+    onMap=mode==='mapa'||(following()&&walkOnMap)||!world
     canvas.hidden=onMap;flat.hidden=!onMap
     stage.classList.toggle('plan',onMap)
     display()
@@ -306,8 +336,9 @@ async function init() {
       engine().resize()
       engine().dataView(colored)
     }
-    if(!onMap)inset()
-    if(mode==='paseo') moveAlong()
+    if(!onMap&&mode!=='eje')inset()
+    if(mode==='eje')follow()
+    else if(mode==='paseo') moveAlong()
     else engine().navigate(active,mode,was!==onMap)
   }
   function updateMetres() {
@@ -346,9 +377,9 @@ async function init() {
     if(multiple)row('button','Mapa regional y perfiles de elevación',content,'textbutton').onclick=()=>{modal.close();showRegion()}
   })
   function usePlan(plan) {
-    if(mode==='paseo') {
+    if(following()) {
       walkOnMap=plan
-      go(active,'paseo')
+      go(active,mode)
     } else go(active,plan?'mapa':'tour')
   }
   $('tour-mode').onclick=()=>usePlan(false)
@@ -453,7 +484,7 @@ async function init() {
     }
     if(map.revu) {
       row('h3','Explora La Revu')
-      row('p','En Avenida Revolución, elige un punto de la lista o usa las flechas junto a su nombre. Vista de calle permite mirar la fachada. En Mapa, toca el nombre de un punto. Las distancias siguen el eje desde Primera.')
+      row('p','En Avenida Revolución, elige un punto de la lista o usa las flechas junto a su nombre. Vista de calle permite mirar la fachada. En Mapa, toca el nombre de un punto. Recorrer 925 m permite avanzar por el eje con la barra o en saltos de 25 m. Las distancias se cuentan desde Primera.')
       row('button','Ir a la avenida',content,'textbutton').onclick=()=>{modal.close();go(avenue,'tour',0)}
     }
     row('h3','Gira y acerca')
@@ -477,10 +508,11 @@ async function init() {
     if(e.key==='Escape')$('unpick').click()
     if(/^[1-9]$/.test(e.key)&&Number(e.key)<=stops.length&&!['INPUT','SELECT'].includes(e.target.tagName))go(Number(e.key)-1)
     if(e.target!==flat&&e.target!==canvas)return
-    if(mode==='paseo'&&(e.key==='ArrowUp'||e.key==='ArrowDown')) {
+    if(following()&&(e.key==='ArrowUp'||e.key==='ArrowDown')) {
       e.preventDefault()
       const dir=backwards&&!onMap?-1:1
-      return moveAlong(metres+(e.key==='ArrowUp'?dir:-dir)*(e.shiftKey?25:1))
+      const delta=(e.key==='ArrowUp'?dir:-dir)*(e.shiftKey?25:1)
+      return mode==='eje'?follow(along+delta):moveAlong(metres+delta)
     }
     const actions={
       ArrowLeft:()=>engine().pan(-1,0),ArrowRight:()=>engine().pan(1,0),
@@ -495,7 +527,8 @@ async function init() {
     if(mode==='historia') mode='tour'
     setView()
     plan.dataView(colored)
-    if(mode==='paseo')moveAlong()
+    if(mode==='eje')follow()
+    else if(mode==='paseo')moveAlong()
     else plan.navigate(active,mode)
     report('ready',performance.now())
     ticks.renderer='2D'
@@ -507,6 +540,7 @@ async function init() {
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();downgrade()})
   window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,classified:colored,...(map.walk&&{metres,backwards}),
     ...(active===avenue&&{station:views[slot].id,stationM:views[slot].metres}),
+    ...(mode==='eje'&&{metres:along,backwards}),
     ...(onMap&&{mapTargets:plan.targets()}),...world?.metrics(),heapBytes:performance.memory?.usedJSHeapSize})
   if(multiple&&args.get('vista')==='region') showRegion()
   if(fallback||!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))return downgrade()
@@ -516,8 +550,9 @@ async function init() {
   setView()
   if(onMap){plan.dataView(colored);plan.navigate(active,mode)}
   await world.start(active,mode,colored)
-  if(mode==='paseo')moveAlong()
-  if(!onMap) inset()
+  if(mode==='eje')follow()
+  else if(mode==='paseo')moveAlong()
+  if(!onMap&&mode!=='eje') inset()
 }
 init().catch(e=>{
   console.error(e)

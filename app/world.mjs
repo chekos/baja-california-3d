@@ -5,6 +5,7 @@ import { clamp, mapArtwork, rad } from './map.mjs'
 import { treeSymbols } from './trees.mjs'
 import { paseo,promenade,breakers } from './paseo.mjs'
 import { populate } from './buildings.mjs'
+import { flightCamera } from './revu.mjs'
 import { terrainGeometry } from './terrain.mjs'
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -172,6 +173,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   const greenery=treeSymbols(map,land,streetTrees)
   scene.add(greenery)
   scene.add(floor)
+  const axis=map.revu?paseo(map.revu,land.height):null
   const route=map.walk?paseo(map.walk,land.height):null
   if(route)scene.add(promenade(route))
   let focus=0, mode='tour', colored=false, ready=false, dirty=false, playing=0, fixed=true
@@ -208,7 +210,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   }
   let lastShadowMetre=0
   function setSun() {
-    const a=here(focus)
+    const a=mode==='eje'?flightTile??here(focus):here(focus)
     textureAt(a,colored)
     const span=mode==='general'?map.reach:Math.max(52,a.stop.camera[1]*.61)
     if(map.sector) {
@@ -217,7 +219,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       sun.shadow.bias=-.00033
       sun.shadow.radius=1.23
     }
-    sun.target.position.copy(mode==='paseo'?controls.target:a.node.position)
+    sun.target.position.copy(mode==='paseo'||mode==='eje'?controls.target:a.node.position)
     // Keep light direction constant along La Revu so both sides read as one street.
     sun.position.copy(sun.target.position).add(new T.Vector3(-.7,1.07,1.17).multiplyScalar(span*1.8))
     Object.assign(sun.shadow.camera,{near:1,far:span*5,left:-span,right:span,top:span,bottom:-span})
@@ -234,7 +236,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     if(!w||!h) return
     renderer.setSize(w,h,false)
     camera.aspect=w/h
-    camera.fov=mode==='paseo'?(w<h?67:59):(w<h?50:43)
+    camera.fov=mode==='paseo'||mode==='eje'?(w<h?67:59):(w<h?50:43)
     camera.updateProjectionMatrix()
     if(fixed) navigate(focus,mode,true)
     else change()
@@ -258,7 +260,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   function setLevels() {
     for(const site of allSites) {
       const detailed=site.node.getObjectByName('lod1'), low=site.node.getObjectByName('lod0')
-      const past=site.node.getObjectByName('lod2'), selected=here(focus)===site&&mode!=='general'
+      const past=site.node.getObjectByName('lod2'), selected=mode==='eje'?site.index===focus:here(focus)===site&&mode!=='general'
       if(past)past.visible=selected&&mode==='historia'
       const historic=selected&&mode==='historia'
       if(detailed) detailed.visible=selected&&!historic
@@ -345,11 +347,45 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     }
     change()
   }
+  let flightTile=null,flightShadow=null
+  function fly(m,reverse) {
+    if(!axis)return
+    stopFlight()
+    const entering=mode!=='eje'||fixed||!flightTile
+    mode='eje'
+    focus=sites.findIndex(([s])=>s.stop.id==='avenida-revolucion')
+    if(entering) {
+      setLevels()
+      Promise.all(sites[focus].map(s=>detail(s,1)))
+        .then(()=>{if(mode==='eje')report('detail',true,focus)})
+        .catch(e=>report('warning',e.message,focus))
+    }
+    fixed=false
+    const {eye,look}=flightCamera(axis,m,reverse)
+    camera.fov=camera.aspect<1?67:59
+    camera.position.set(...eye)
+    controls.target.set(...look)
+    controls.update()
+    // Snap detailed texture windows to 200 m sections only. The actual camera
+    // stays on the OSM polyline at every metre, including short connectors.
+    const tile=Math.min(axis.max,Math.round(m/200)*200)
+    if(entering||flightTile?.tile!==tile) {
+      const {x,z}=axis.sample(axis.length*tile/axis.max)
+      flightTile={tile,x,z,stop:{id:'eje-'+tile,camera:[0,134,0]}}
+      flightShadow=null
+    }
+    if(!flightShadow||flightShadow.distanceTo(controls.target)>36) {
+      setSun()
+      flightShadow=controls.target.clone()
+    }
+    change()
+    return {x:eye[0],z:eye[2]}
+  }
   function dataView(v) {
     colored=v
     for(const tile of city.children) tile.userData.setColor(v)
     floor.material.map=surface(v)
-    textureAt(here(focus),v)
+    textureAt(mode==='eje'&&flightTile?flightTile:here(focus),v)
     change()
   }
   function rotate(a) {
@@ -433,11 +469,11 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     report('ready',performance.now())
   }
   return {start,resize,zoom,pan,point,rotate,north:()=>rotate(-controls.getAzimuthalAngle()),
-    navigate,stroll,dataView,draw:change,
+    navigate,stroll,fly,dataView,draw:change,
     metrics:()=>({geometryBytes:geometryBytes(scene),modelBytes,draws:renderer.info.render.calls,
       triangles:renderer.info.render.triangles,textureCount:renderer.info.memory.textures,
       sceneObjects:renderer.info.memory.geometries,materialPrograms:renderer.info.programs.length,
       backingCanvas:[canvas.width,canvas.height],clip:mode,classified:colored,
-      detail:here(focus).node.getObjectByName(mode==='historia'?'lod2':'lod1')?.visible??false,
+      detail:mode==='eje'?sites[focus].every(s=>!s.stop.model||s.node.getObjectByName('lod1')?.visible):here(focus).node.getObjectByName(mode==='historia'?'lod2':'lod1')?.visible??false,
       historic:here(focus).node.getObjectByName('lod2')?.visible??false})}
 }

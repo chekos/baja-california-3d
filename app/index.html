@@ -76,7 +76,18 @@
           </div>
           <button id="next-site" type="button" aria-label="Punto siguiente de La Revu"><svg class="icon"><use href="#i-next"/></svg></button>
         </div>
-        <div id="distance" aria-live="polite"></div>
+        <div class="route-info">
+          <span id="distance"></span>
+          <button type="button" id="follow" aria-pressed="false">Recorrer 925 m</button>
+        </div>
+        <div id="axis" hidden>
+          <div>
+            <button id="axis-minus" aria-label="Retroceder 25 metros">−25</button>
+            <input type="range" id="axis-m" min="0" step="1" aria-label="Metros desde Calle Primera">
+            <button id="axis-plus" aria-label="Avanzar 25 metros">+25</button>
+            <button id="reverse" title="Cambiar el sentido de la vista">Ver norte</button>
+          </div>
+        </div>
       </div>
       <p id="story"></p>
       <div class="meta" id="measure"></div>

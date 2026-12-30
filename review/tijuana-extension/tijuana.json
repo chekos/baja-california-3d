@@ -143,8 +143,8 @@
       },
       {
         "file": "revolucion.mjs",
-        "bytes": 11304,
-        "sha256": "91bb1986c3fd9de14dce8ec045cfa3dd6932145a8c8f57f058732e56b57fbfda",
+        "bytes": 11343,
+        "sha256": "1af0c27c1145e306d2fe45ca58fb256ea31c1e18fda437b97214f29897afc2f0",
         "source": "models/revolucion.mjs"
       },
       {
@@ -1197,7 +1197,8 @@
         "4": "Óxido rojo",
         "5": "Cristal",
         "8": "Marfil",
-        "9": "Ocre"
+        "9": "Ocre",
+        "16": "Rotulación"
       },
       "source": "models/revolucion.mjs",
       "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
@@ -1254,12 +1255,12 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 342576,
-          "sha256": "a900cf483ca48bea094f117878ef2e11691a60e6cef665c1d2881f2e4c0067b4",
+          "bytes": 343476,
+          "sha256": "bfa4878c45cb6b0973ffa67187b75d5c46ac5a139329b4df1c0c109d3e579172",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 138062,
-            "sha256": "72975b72d7b2c3651583394b8ed854940742ae8945477e2cc0a2d992e02bb19f"
+            "bytes": 138069,
+            "sha256": "fd6fb2201920dc0d77771ecc654cd5ec2bba3ca5492c6c6f96dcce15df3fee62"
           },
           "triangles": 11636,
           "boundsM": [
