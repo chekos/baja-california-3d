@@ -33,6 +33,23 @@ def verify(s):
     (dest/'subsequent-checks.json').write_text(json.dumps(results,indent=2)+'\n')
     print(s,results['passed'],results['build'])
 
+def initial_rosarito():
+    s='playas-de-rosarito'
+    source=LOG/('initial-'+s)
+    b=public(source/(s+'-build.log'))
+    local,base,head,tree,place=public(source/(s+'-integration.txt')).strip().splitlines()
+    rev=lambda ref:check_output(['git','-C',s,'rev-parse',ref],text=True).strip()
+    candidate=read(HERE/'candidate-checks.json')[s]
+    assert rev(local+'^1')==base and rev(local+'^2')==head==candidate['head']
+    assert rev(local+'^{tree}')==tree
+    assert place==candidate['placeTree']==rev(local+':places/mx/'+s)
+    assert 'Tree '+tree in b and 'build exit 0' in b and '12 places ready' in b
+    assert '(422/422)' in b
+    path=HERE/'evidence'/s
+    (path/'earlier-build.txt').write_text(b)
+    print(s,head,base,'422 pages. Main advanced before ready.')
+
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Enable assertions')
     verify('tijuana')
+    initial_rosarito()

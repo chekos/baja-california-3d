@@ -1,0 +1,91 @@
+{
+  "identity": {
+    "base": "9e3ae367a0b1a82c7aedb1844ef552551fb32e06",
+    "fork": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+    "integratedTree": "5b83c9233908cb0b1b12de8d5e414187865201a6",
+    "placeTree": "f70c9d428b24bb9d99d046d197170075b66f5c42"
+  },
+  "build": {
+    "exit": 0,
+    "places": 12,
+    "pages": 422
+  },
+  "staticPassed": [
+    "names in every language",
+    "check mx/playas-de-rosarito",
+    "neighbors mx/playas-de-rosarito",
+    "tests",
+    "typecheck"
+  ],
+  "browser": "AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "ready": {
+    "exit": 1,
+    "speed": {
+      "opensMs": 2013,
+      "allInMs": 81192,
+      "longestFreezeMs": 6067,
+      "shapesMB": 17,
+      "pageMB": 36,
+      "openingMB": 0.22,
+      "millionTriangles": 0.23,
+      "draws": 21
+    },
+    "thresholds": {
+      "opensMs": 2000,
+      "longestFreezeMs": 200,
+      "shapesMB": 250,
+      "pageMB": 150,
+      "openingMB": 2.5
+    },
+    "exceeded": [
+      "opensMs",
+      "longestFreezeMs"
+    ]
+  },
+  "desktopWithTourPins": {
+    "exit": 0,
+    "speed": {
+      "opensMs": 854,
+      "allInMs": 17082,
+      "longestFreezeMs": 2629,
+      "shapesMB": 18,
+      "pageMB": 20,
+      "openingMB": 0.26,
+      "millionTriangles": 0.3,
+      "draws": 30
+    }
+  },
+  "officialPictures": {
+    "viewport": [
+      1200,
+      750
+    ],
+    "individualSHA256": {
+      "0.jpg": "f667fcfbd96dcfc645aa63f579b599747d868e574e4d7fbe1386b94254ded599",
+      "1.jpg": "eef1c896a2ab58909d23a13164efb24a95e407fd04725e8b3d2fbea961f2c8a1",
+      "2.jpg": "5ae84f9be0619fb883279f1adcf3d840fd549cb526da20dab055b987d1da6491",
+      "3.jpg": "b334d49b4757319513c83cac4d1b419a30adc236f18d66ec1428a6c9d03564b8",
+      "4.jpg": "e6c0ffcfefccf866cd30b25d693c0dada1b3ae8d72c2643f5555c908f92be13e",
+      "5.jpg": "f8fab95840c6704b39e20cf5d6726922fed12313b6f024d8c5f6a50a99389bbe"
+    },
+    "sheetSHA256": "b58e009d40eb94b0ca0fb950bf6fb93262e44f4cc3d8665ad6683e1f20959158"
+  },
+  "tour": {
+    "ok": false,
+    "seen": 0,
+    "problem": "page.waitForFunction: Timeout 45000ms exceeded."
+  },
+  "server": {
+    "avatarProxyDNSFailures": 17,
+    "contributorImageDNSFailures": 10
+  },
+  "officialScripts": {
+    "ready": "b52379ffcfe0b85fa88aeebde09aa1243bd7a732",
+    "pull-request": "01c8bae62b751f56520947b07571da982578d3e6",
+    "speed": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4",
+    "lean": "3c983650a315551176ec2a72a279d7c6c52f9e6a"
+  },
+  "manualMobileTour": "not verified",
+  "physicalDevice": "not tested",
+  "suitableForSubmission": false
+}

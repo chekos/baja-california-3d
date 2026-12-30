@@ -1,0 +1,65 @@
+{
+  "tijuana": {
+    "candidate": "6d76e4732d159df442de710e84727b5d35ba7450",
+    "renderedHead": "6d76e4732d159df442de710e84727b5d35ba7450",
+    "base": "0e0424416ae8077020dbd130110bf3b151e54ea8",
+    "renderedPlaceTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba",
+    "script": "18b971a1b82d730316e895610ac2927faedb41ed",
+    "view": "32.512712,-117.007216,13,510,0.44",
+    "zoom": "0.85",
+    "files": {
+      "preview.jpg": {
+        "sha256": "63e06c67a295a3d09e9c9cf25ce0dcdcb6436e7c5dc9c2bf067113a1f0b66865",
+        "bytes": 139435,
+        "location": "evidence/tijuana/preview.jpg"
+      },
+      "preview-small.webp": {
+        "sha256": "62dd8df0b955a265d8456cbf659fdad8cbcb34506127ea6a759755e5f14c09a5",
+        "bytes": 30834,
+        "location": "evidence/tijuana/preview-small.webp"
+      }
+    }
+  },
+  "mexicali": {
+    "candidate": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+    "renderedHead": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+    "base": "0e0424416ae8077020dbd130110bf3b151e54ea8",
+    "renderedPlaceTree": "0d78bfdff0c4fa63fecee3172aad63a6702e20e8",
+    "script": "18b971a1b82d730316e895610ac2927faedb41ed",
+    "view": null,
+    "zoom": "1.08",
+    "files": {
+      "preview.jpg": {
+        "sha256": "9e624eb01cfa5ac56e9abb99f4c692ebbd0aa4ba513d118cf2c504f8f3f068f8",
+        "bytes": 62111,
+        "location": "evidence/mexicali/preview.jpg"
+      },
+      "preview-small.webp": {
+        "sha256": "8581db4b70df45e134a820272f945eb93480bb6257328057cc38b8b26b6ea5f5",
+        "bytes": 12242,
+        "location": "evidence/mexicali/preview-small.webp"
+      }
+    }
+  },
+  "playas-de-rosarito": {
+    "candidate": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+    "renderedHead": "d1047a4e61b6f24461955eab2fd3f877c5e7d6f4",
+    "base": "0e0424416ae8077020dbd130110bf3b151e54ea8",
+    "renderedPlaceTree": "b6eedee219f4035a168d5f5903eddabd35ade7b7",
+    "script": "18b971a1b82d730316e895610ac2927faedb41ed",
+    "view": "32.334878,-117.054256,283,560,0.55",
+    "zoom": "0.85",
+    "files": {
+      "preview.jpg": {
+        "sha256": "98fdc394e1d15a9fa84002a9428825344e4d5e57088c0479566684cd91209bb7",
+        "bytes": 97137,
+        "location": "https://github.com/chekos/opencities/blob/687a678a7662e40b919b3cda1415b76035f3e3b8/places/mx/playas-de-rosarito/preview.jpg"
+      },
+      "preview-small.webp": {
+        "sha256": "652b1921a0549c2b1f2930228484a7be39b7cd3ea3b6a899b125415db2420215",
+        "bytes": 17980,
+        "location": "https://github.com/chekos/opencities/blob/687a678a7662e40b919b3cda1415b76035f3e3b8/places/mx/playas-de-rosarito/preview-small.webp"
+      }
+    }
+  }
+}
