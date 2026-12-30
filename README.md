@@ -6,6 +6,8 @@ Recorre Baja California con mapas de datos abiertos y maquetas originales. Compa
 
 [![Vista oblicua del conjunto del CECUT](review/tijuana/desktop-cecut.jpg)](review/tijuana/README.md)
 
+**Para revisar la versión ampliada**, abre [los recorridos de Tijuana y Playas](https://github.com/chekos/baja-california-3d/tree/e1d3b81b5b347595acfcbc90ef8973abde2decb1/review/tijuana-extension) y [las cinco fichas para México 3D](review/upstream/mexico-3d/README.md). La guía PDF y las instrucciones locales de esta rama corresponden a los 25 puntos originales.
+
 ## Recorridos
 
 - [Tijuana](review/tijuana/README.md) · [Desde la plaza del CECUT](review/tijuana/phone-cecut-ground.jpg) · [Plano de alturas](review/tijuana/desktop-heights.jpg)
@@ -59,7 +61,7 @@ En teléfono, la [guía visual de 4 MB](review/collection/guia-visual.pdf) permi
 
 ## Reutilizar el proyecto
 
-**Tijuana en OpenCities queda en pausa.** El [registro de trabajo #1291](https://github.com/william-wei-zhu/opencities/issues/1291) corresponde a otra contribución en curso. El recorrido de este atlas sigue disponible. Consulta el [estado de los cuatro parches](contributions/opencities/README.md) antes de preparar cualquier envío.
+[Estado de los cuatro parches y pruebas](https://github.com/chekos/baja-california-3d/tree/e4b6c0eab4f25e8c8608bc1c13ac9b9bcd94b3b5/review/upstream). La propuesta independiente de [Tijuana #1411](https://github.com/william-wei-zhu/opencities/issues/1411) reconoce el registro previo [#1291](https://github.com/william-wei-zhu/opencities/issues/1291). Los cuatro mapas siguen pendientes de una prueba oficial de velocidad y del recorrido a pie completo en OpenCities.
 
 - [Mapa regional, guía y pruebas del conjunto](docs/collection.md)
 - [Datos, geometría, pruebas y exportaciones](docs/pipeline.md)

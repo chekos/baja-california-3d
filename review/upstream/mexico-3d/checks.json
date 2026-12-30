@@ -1,0 +1,78 @@
+{
+  "asOf": "2026-12-30T09:22:00Z",
+  "atlas": {
+    "head": "e1d3b81b5b347595acfcbc90ef8973abde2decb1",
+    "tree": "60c3a5cbba83faa3f723501852ac3466935c7a1e",
+    "source": "c8ad23014b06c19b56acd8b0be761891f335f6ef",
+    "web": {
+      "manifest": "review/tijuana-extension/web.sha256",
+      "sha256": "a4986a81f299244c4e53439be39f74ab1518729e555fc591fd911c1acd7d2705",
+      "files": 89,
+      "bytes": 12948371
+    }
+  },
+  "registry": {
+    "target": "https://github.com/CoyStan/mexico-3d/tree/main/cities",
+    "inspected": "10317389e51ce548bdc5648c9814126e31ce130b",
+    "live": "https://coystan.github.io/mexico-3d/",
+    "entryScript": "./assets/index-OKmWPQUb.js",
+    "entryScriptSha256": "cc72dce32b1ef30ac09983e1128cabbc75894ce861112a6f9ed71b802fec8b2e",
+    "validEntries": 24,
+    "idsFoundOnPortal": 24,
+    "matchingEntries": [],
+    "openPRsInspected": 9,
+    "matchingPRs": [],
+    "draftSchemaErrors": {
+      "allFive": [
+        "live_url"
+      ]
+    },
+    "openPRNumbers": [
+      31,
+      30,
+      29,
+      28,
+      27,
+      26,
+      25,
+      24,
+      23
+    ],
+    "schemaSha256": "0ef538201f3d605723379d443ad98e7881af7c0ddf8bbfe8d6138a2993398ac6",
+    "validatorSha256": "06c571adf059abc0e6c6ca3e82f3a5ca0193bbb43647d8d9408bf9f349962549",
+    "tests": [
+      {
+        "fixture": "Unchanged registry",
+        "cmd": "python3 scripts/validate_registry.py",
+        "result": "24 proyectos válidos"
+      },
+      {
+        "fixture": "Unchanged starter with its own template",
+        "cmd": "python3 starter/city_starter.py --name acapulco --bbox -99.96,16.78,-99.80,16.92 --dry-run",
+        "result": "success, no data requested"
+      },
+      {
+        "fixture": "Unchanged sparse portal, web/public excluded",
+        "cmd": "npm --prefix web run build",
+        "result": "tsc and Vite build successful. Warnings for the omitted mexico.webp and a chunk over 500 kB. No claim of a full modified portal build."
+      },
+      {
+        "fixture": "Five unpublished drafts",
+        "cmd": ".venv/bin/python tests/test_registry.py",
+        "result": "3 tests passed, including equality to all 5 stored drafts"
+      },
+      {
+        "fixture": "Five unpublished drafts",
+        "cmd": ".venv/bin/python pipeline/registry.py <slug> --release --show",
+        "result": "Five expected errors, one live_url per draft. No ready entry exported."
+      }
+    ]
+  },
+  "externalChanges": [],
+  "remaining": [
+    "Approved, public, signed-out HTTPS site",
+    "Fresh directory and conflict review",
+    "One complete real entry at a time, official validation and full portal build",
+    "Approval for registration and review of live attribution, center and route"
+  ]
+}
