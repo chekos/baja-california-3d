@@ -1,0 +1,13 @@
+56
+tijuana merge base 2e8c2c9aa599e3a1d2958c616d86f115af7de1f5
+tijuana integrated 07a85818495523cbf588930a95e19b2724143251
+Tree on 40214a8e844a0252a501460818a9012f1daa679d a953efb7814ffb08756ea2fbcf578db504d4e22b
+PR #1504 tijuana place-only, 29 original-to-candidate files, 17 additions to main, exact workflow trees unchanged on both sides
+mexicali merge base 6a6348770b5fb361a86bcc128bc538891ebf5f9e
+mexicali integrated 11b62b76faefb9e61955af49895c39c658a68549
+Tree on 40214a8e844a0252a501460818a9012f1daa679d 02450fe8dcca61ccc483c582c1282d0a1ecc0fff
+PR #1484 mexicali place-only, 25 original-to-candidate files, 13 additions to main, exact workflow trees unchanged on both sides
+playas-de-rosarito merge base da9021439ff1e51452ea404875942df13c5e748f
+playas-de-rosarito integrated 7d6887dd5940df61a6495e97604a8fd512e9342d
+Tree on 40214a8e844a0252a501460818a9012f1daa679d ecd17817991e6297d28dbb498b31bb25638633ac
+PR #1494 playas-de-rosarito place-only, 26 original-to-candidate files, 20 additions to main, exact workflow trees unchanged on both sides
