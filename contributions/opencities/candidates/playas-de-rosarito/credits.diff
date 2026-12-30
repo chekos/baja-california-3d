@@ -1,0 +1,148 @@
+diff --git a/places/mx/playas-de-rosarito/SOURCES.md b/places/mx/playas-de-rosarito/SOURCES.md
+index 9283a577579fe71345b88c90eed6dfe251d53559..211ecd61228c710ffdcdb4a537b9d7436d14a3ca 100644
+--- a/places/mx/playas-de-rosarito/SOURCES.md
++++ b/places/mx/playas-de-rosarito/SOURCES.md
+@@ -102,3 +102,29 @@ NO DATA PROVIDER SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ 5.3. "Data Recipient" means any person who receives Data directly or indirectly from a Data Provider and agrees to the terms of this agreement.
+
+ 5.4. "Results" means any outcome obtained by computational analysis of Data, including for example machine learning models and models' insights.
++
++## Original landmark models
++
++The five procedural designs are original work. The [model source](https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs) is licensed under MIT. The surrounding map and underlying OpenStreetMap geometry remain subject to ODbL 1.0. Photographs, diagrams and published renderings served as references only. No pixels or textures from them are included.
++
++MIT License
++
++Copyright (c) 2026 Baja California 3D contributors
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/places/mx/playas-de-rosarito/models/acuatico.json b/places/mx/playas-de-rosarito/models/acuatico.json
+index 81c17a59125377c5d9c7d5d7397730272f5af66f..849fe6ba948eda4d6d31101835640e7ddcbb5ce7 100644
+--- a/places/mx/playas-de-rosarito/models/acuatico.json
++++ b/places/mx/playas-de-rosarito/models/acuatico.json
+@@ -7,7 +7,7 @@
+     32.382604,
+     -117.058408
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/models/playas-de-rosarito.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/playas-de-rosarito/models/hotel.json b/places/mx/playas-de-rosarito/models/hotel.json
+index 1b2b1bae529ead30c72ea1ea406fc5b022145b99..ab0f821f2e8faa4b82f62169417942349bccc986 100644
+--- a/places/mx/playas-de-rosarito/models/hotel.json
++++ b/places/mx/playas-de-rosarito/models/hotel.json
+@@ -7,7 +7,7 @@
+     32.335336,
+     -117.055324
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/models/playas-de-rosarito.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [
+diff --git a/places/mx/playas-de-rosarito/models/mercado.json b/places/mx/playas-de-rosarito/models/mercado.json
+index 9650fef01b131bfce3251e6ae328d40c99f04e4f..50cc553cff947e662d74dc9f93558792b13c2cdf 100644
+--- a/places/mx/playas-de-rosarito/models/mercado.json
++++ b/places/mx/playas-de-rosarito/models/mercado.json
+@@ -7,7 +7,7 @@
+     32.339171,
+     -117.056333
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/models/playas-de-rosarito.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/playas-de-rosarito/models/palacio.json b/places/mx/playas-de-rosarito/models/palacio.json
+index 42c2f5afb2e7408ca980c2280dcaaa96d109c4e8..d3ad1fb42cf09584c16d7b19b0afacf1a4323e85 100644
+--- a/places/mx/playas-de-rosarito/models/palacio.json
++++ b/places/mx/playas-de-rosarito/models/palacio.json
+@@ -7,7 +7,7 @@
+     32.3637,
+     -117.05439
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/models/playas-de-rosarito.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/playas-de-rosarito/models/parque.json b/places/mx/playas-de-rosarito/models/parque.json
+index f55bab86677ab82b991bdf7aac8c3d604aa4ba14..68c87776200ed949c982d2c50c48785a9e7b6b4d 100644
+--- a/places/mx/playas-de-rosarito/models/parque.json
++++ b/places/mx/playas-de-rosarito/models/parque.json
+@@ -7,7 +7,7 @@
+     32.341652,
+     -117.058711
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/models/playas-de-rosarito.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [
+diff --git a/places/mx/playas-de-rosarito/place.json b/places/mx/playas-de-rosarito/place.json
+index a6f071a1343f79f8b359ca7eb8711b2c16b766ce..5067b1736188e69f8ba0ea43a0c768359e3b7bba 100644
+--- a/places/mx/playas-de-rosarito/place.json
++++ b/places/mx/playas-de-rosarito/place.json
+@@ -46,23 +46,28 @@
+   "landmarks": [
+     {
+       "id": "w892985276",
+-      "name": "Hotel Rosarito"
++      "name": "Hotel Rosarito",
++      "facing": 47
+     },
+     {
+       "id": "w561628755",
+-      "name": "Mercado de Artesanías"
++      "name": "Mercado de Artesanías",
++      "facing": 243
+     },
+     {
+       "id": "w285604273",
+-      "name": "Parque Abelardo L. Rodríguez"
++      "name": "Parque Abelardo L. Rodríguez",
++      "facing": 312
+     },
+     {
+       "id": "w558301231",
+-      "name": "Palacio Municipal"
++      "name": "Palacio Municipal",
++      "facing": 143
+     },
+     {
+       "id": "w559596428",
+-      "name": "Centro Acuático Rosarito"
++      "name": "Centro Acuático Rosarito",
++      "facing": 37
+     }
+   ],
+   "sources": [
+@@ -93,8 +98,8 @@
+     {
+       "name": "Baja California 3D",
+       "license": "MIT",
+-      "url": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/models/playas-de-rosarito.mjs",
+-      "used": "Shape of Hotel Rosarito"
++      "url": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
++      "used": "Shapes of the five landmarks listed in SOURCES.md"
+     }
+   ]
+ }
