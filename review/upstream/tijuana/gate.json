@@ -1,0 +1,233 @@
+{
+  "day": "2026-12-30",
+  "place": "mx/tijuana",
+  "issue": "https://github.com/william-wei-zhu/opencities/issues/1411",
+  "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "tree": "179dd644b456fb4fe4c1b74291b5c9ac51257e66",
+  "patchSha256": "204f77c533f4a929a6ba41610745d71d27fcadc32a773c9cc1914182ed53ebd5",
+  "node": "v24.24.0",
+  "openCitiesBlobs": {
+    "AGENTS.md": "bda4ac350f982fd4b6352d8a6d86abc996b0d262",
+    "CONTRIBUTING.md": "3338df14f589e1e659f47aed17dd48b83b6658cb",
+    "BUILDING.md": "42a599e946091fce21cf06ae5441012cf5f8773e",
+    ".agents/skills/submit-pr/SKILL.md": "123ba267eafe5db19c2d2c431d9e23747714ba17",
+    "packages/opencities/src/check.mjs": "28774c222eeb2705b8e61f2cd1034fdb397a9d36",
+    "site/scripts/ready.mjs": "94d3b84c2cb449af752b6f2417270bc297c53d60",
+    "site/scripts/pull-request.mjs": "09f2327a98c7dc9d9b471958bfadbeb7cde1e90d",
+    "site/scripts/speed.mjs": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4"
+  },
+  "commands": [
+    "npm run check -- places/mx/tijuana",
+    "npm run neighbors -- mx/tijuana",
+    "npm run ready -- mx/tijuana"
+  ],
+  "officialReady": {
+    "exit": 1,
+    "lines": [
+      "✓ places/mx/tijuana (5 contributed)",
+      "✓ names in every language",
+      "✓ neighbors mx/tijuana",
+      "✓ check mx/tijuana",
+      "✓ typecheck",
+      "✓ tests",
+      "✗ speed",
+      "✗ speed",
+      "✗ mx/tijuana is over the limit: opens ms 2227, at most 2000; longest freeze ms 6541, at most 200"
+    ],
+    "speed": {
+      "opensMs": 2227,
+      "allInMs": 254358,
+      "freezeMs": 6541,
+      "shapesMB": 60,
+      "pageMB": 29,
+      "openingMB": 0.33,
+      "millionTriangles": 0.81,
+      "draws": 29
+    },
+    "thresholdMs": 200,
+    "speedTable": [
+      "┌─────────┬──────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐",
+      "│ (index) │ place        │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │",
+      "├─────────┼──────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤",
+      "│ 0       │ 'mx/tijuana' │ 2227     │ 254358    │ 6541              │ 60        │ 29      │ 0.33            │ 0.81        │ 29    │",
+      "└─────────┴──────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘",
+      "Measured on AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "✗ mx/tijuana is over the limit: opens ms 2227, at most 2000; longest freeze ms 6541, at most 200"
+    ],
+    "advisories": [
+      "! La Bola del CECUT has no \"wikidata\" number, so its name can't be translated",
+      "! Casa de la Cultura has no \"wikidata\" number, so its name can't be translated",
+      "! Torre de Agua Caliente has no \"wikidata\" number, so its name can't be translated",
+      "! Las Torres de Agua Caliente has no \"wikidata\" number, so its name can't be translated",
+      "! Estadio Caliente has no \"wikidata\" number, so its name can't be translated"
+    ]
+  },
+  "renderer": "Chromium with SwiftShader on Linux, Playwright phone profile 390 x 844 CSS, DPR 2, 4x CPU slowdown. No physical device.",
+  "browserScript": "2c23a8be8d4b936fce37697cf3fc5fdb6d554e78b533d7d2959e8a3b402f6be8",
+  "siteTour": {
+    "id": "mx/tijuana",
+    "scenario": "desktop site tour, anonymous local assets only, external media and avatars blocked",
+    "runner": "site/scripts/pull-request.mjs tour()",
+    "viewport": [
+      1200,
+      750
+    ],
+    "ok": false,
+    "seen": 0,
+    "problem": "page.waitForFunction: Timeout 45000ms exceeded.",
+    "trail": [],
+    "uiErrors": [],
+    "missing": [
+      "404 /places/mx/tijuana/street.json"
+    ],
+    "blocked": [
+      "_next",
+      "avatars"
+    ]
+  },
+  "nativeCamera": {
+    "place": "mx/tijuana",
+    "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+    "tree": "179dd644b456fb4fe4c1b74291b5c9ac51257e66",
+    "runner": "mountCity, tour, show, select, setCamera",
+    "mode": "Native engine, free camera, motion reduced. No walking badge.",
+    "camera": [
+      {
+        "id": "w32455876",
+        "name": "La Bola del CECUT",
+        "facing": 57,
+        "at": [
+          32.530063,
+          -117.023849
+        ],
+        "spot": [
+          32.530094879626304,
+          -117.0234460040047
+        ],
+        "camera": {
+          "angle": -0.9948376736367678,
+          "rise": 0.4,
+          "distance": 271.8098409734275,
+          "at": [
+            32.530094879626304,
+            -117.0234460040047
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w743075883",
+        "name": "Casa de la Cultura",
+        "facing": 208,
+        "at": [
+          32.531905,
+          -117.052031
+        ],
+        "spot": [
+          32.53184523895077,
+          -117.05210721909967
+        ],
+        "camera": {
+          "angle": -3.6302848441482056,
+          "rise": 0.4,
+          "distance": 105.13295974621872,
+          "at": [
+            32.53184523895077,
+            -117.05210721909967
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w972113425",
+        "name": "Torre de Agua Caliente",
+        "facing": 331,
+        "at": [
+          32.522508,
+          -117.032971
+        ],
+        "spot": [
+          32.52250819259792,
+          -117.03297097728066
+        ],
+        "camera": {
+          "angle": -5.777039824101231,
+          "rise": 0.4,
+          "distance": 80,
+          "at": [
+            32.52250819259792,
+            -117.03297097728066
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w484667407",
+        "name": "Las Torres de Agua Caliente",
+        "facing": 13,
+        "at": [
+          32.512719,
+          -117.007206
+        ],
+        "spot": [
+          32.51271570247934,
+          -117.00717828078594
+        ],
+        "camera": {
+          "angle": -0.22689280275926293,
+          "rise": 0.4,
+          "distance": 342.37977992282197,
+          "at": [
+            32.51271570247934,
+            -117.00717828078594
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w415386530",
+        "name": "Estadio Caliente",
+        "facing": 33,
+        "at": [
+          32.506206,
+          -116.993119
+        ],
+        "spot": [
+          32.50612838663313,
+          -116.99318619572135
+        ],
+        "camera": {
+          "angle": -0.5759586531581288,
+          "rise": 0.4,
+          "distance": 322.46855106351063,
+          "at": [
+            32.50612838663313,
+            -116.99318619572135
+          ]
+        },
+        "centerDifferenceM": 0
+      }
+    ],
+    "fetched": [
+      "casa-de-la-cultura.bin",
+      "cecut.bin",
+      "estadio-caliente.bin",
+      "las-torres.bin",
+      "torre-agua-caliente.bin"
+    ],
+    "missed": [],
+    "errors": []
+  },
+  "pictureSha256": {
+    "site.jpg": "85957533eb2a3f5c699eef475d3645c2d172e5c83b588ce12f72af43674e6882",
+    "native.jpg": "a618388aaf88308979c5901a05ad8f42e2ea452ec2102ea6dd9bf4ab4377742e"
+  },
+  "officialImages": {
+    "0.jpg": "491f854f0b1d307590f2e275375bb3d728fcdd20c2a830a52ec0b83cca48eebd",
+    "1.jpg": "bd6fcdacd738495e434fb061557225535d1c8a69feb3c28cf68023c6f371ff86",
+    "2.jpg": "55197efb07eb3506e8ae3765a513f845ffa96e175718f4df0d9823dae7a16585",
+    "3.jpg": "c3fd901d30febf5c9a15842579261ce88c845ab07b9c800d403a64b0678cfdc3",
+    "4.jpg": "d8aa78b9ea988f46e3eb6841f702428f154fe200c22430f99e384b159ebd1a64",
+    "5.jpg": "e32fa4513522d5f193b852191460ae66f432488808a40269955d255616713805"
+  }
+}
