@@ -12,7 +12,7 @@ The CECUT note now cites the SIC ficha, the CECUT organization manual, and Wikim
 
 ## Picture
 
-PICTURE_URL
+https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/pictures/0.jpg
 
 ## Five landmarks
 
@@ -24,14 +24,14 @@ PICTURE_URL
 
 ## Tour and badge
 
-- Far view: FAR_URL
-- Close view: CLOSE_URL
-- Badge: BADGE_URL
-- Stop 1: STOP1_URL
-- Stop 2: STOP2_URL
-- Stop 3: STOP3_URL
-- Stop 4: STOP4_URL
-- Stop 5: STOP5_URL
+- Far view: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/far.png
+- Close view: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/close.png
+- Badge: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/badge.png
+- Stop 1: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/stop1-cecut.png
+- Stop 2: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/stop2-casa.png
+- Stop 3: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/stop3-torre.png
+- Stop 4: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/stop4-torres.png
+- Stop 5: https://raw.githubusercontent.com/chekos/baja-california-3d/4184186b7d8fbf9449a43edb0fb237c146c9c153/review/upstream/hardware-gate-20261230/tijuana-945058d3/tour/stop5-estadio.png
 
 The first stop 3 look did not show the tower. A later look showed Torre de Agua Caliente and its label.
 
