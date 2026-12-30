@@ -1,4 +1,4 @@
-// Four bounded windows on the real Playas chapter. All coordinates, surfaces,
+// Coastal cutaways on real Atlas geography. All coordinates, surfaces,
 // buildings and walk geometry originate in the viewer. Coordinates here are east,
 // north, up, in metres. No inferred heights for buildings with unknown values.
 import assert from 'node:assert/strict'
@@ -10,7 +10,7 @@ import { block } from '../app/buildings.mjs'
 import { paseo, promenade } from '../app/paseo.mjs'
 import { read, json, path, sha } from './catalog.mjs'
 
-const jobs=json('work/cards/plan.json').filter(j=>j.stop&&!j.lod)
+const jobs=json('work/cards/plan.json').filter(j=>j.style?.coast)
 const catalog=json('dist/catalog.json')
 const nice=x=>Math.round(x*10000)/10000
 const vector=new Vector3()
@@ -18,9 +18,11 @@ const ident=new Matrix4()
 const color=new Color()
 
 for(const job of jobs) {
-  const area=catalog.flatMap(c=>c.districts??[]).find(c=>c.id===job.area)
-  const bytes=read(job.source)
-  assert.equal(sha(bytes),job.digest)
+  const area=catalog.flatMap(c=>[c,...(c.districts??[])]).find(c=>c.id===job.area)
+  const folder='dist/data/'+job.area+'/'
+  const bytes=read(folder+'map.bin')
+  const mapDigest=json(folder+'receipt.json').map.sha256
+  assert.equal(sha(bytes),mapDigest)
   const map=JSON.parse(gunzipSync(bytes))
   const land=terrain(map,area)
   const [cx,cy,w,d]=job.style.coast
@@ -72,15 +74,14 @@ for(const job of jobs) {
       }
     }
   }
-  const walk=paseo(map.walk,land.height)
-  for(const part of promenade(walk).children) extract(part)
+  if(map.walk) for(const part of promenade(paseo(map.walk,land.height)).children) extract(part)
   const deck=Object.values(layers).reduce((n,l)=>n+l.f.length,0)
-  assert.ok(deck>200,'Missing promenade')
+  if(map.walk)assert.ok(deck>200,'Missing promenade')
   const inFrame=ring=>{
     const xs=ring.filter((_,i)=>!(i%2)),ys=ring.filter((_,i)=>i%2)
     return Math.max(...xs)>=2*x0&&Math.min(...xs)<=2*x1&&Math.max(...ys)>=2*y0&&Math.min(...ys)<=2*y1
   }
-  const buildings=map.buildings.filter(row=>row[1]&&inFrame(row[4]))
+  const buildings=map.walk?map.buildings.filter(row=>row[1]&&inFrame(row[4])):[]
   extract(block(buildings,land.height,new MeshLambertMaterial({vertexColors:true})))
   // Road strips use the viewer's half-metre centre lines and the original relief.
   for(const [,kind,,line] of map.roads) {
@@ -101,8 +102,10 @@ for(const job of jobs) {
   const masks=map.ground.filter(row=>inFrame(row[2]))
   function terrainType(x,y) {
     if(atSea(map.sea,x,-y))return 0
+    if(job.lod && Math.abs(x-anchor)<job.pad[2] && Math.abs(y+z)<job.pad[3])return 2
     for(const [,tags,ring] of masks) {
       if(!contains(ring,x,-y))continue
+      if(tags.natural==='water'||tags.leisure==='swimming_pool')return 9
       if(tags.leisure==='park'||tags.leisure==='pitch')return 3
       if(tags.natural==='grassland'||tags.landuse==='grass'||tags.natural==='scrub')return 4
       if(tags.natural==='beach')return 1
@@ -120,9 +123,9 @@ for(const job of jobs) {
   }
   assert.ok(types.includes(0)&&types.some(x=>x!==0))
   if(job.id==='parque-mexico')assert.ok(types.includes(3)&&masks.some(m=>m[0]==='w276418826'))
-  const stairs=map.walk.steps.filter(s=>inFrame(s.line.flat().map(x=>2*x))).map(s=>s.id)
+  const stairs=(map.walk?.steps??[]).filter(s=>inFrame(s.line.flat().map(x=>2*x))).map(s=>s.id)
   if(job.id==='mondragon')assert.ok(stairs.includes('w541794481'))
-  const info={source:job.digest,window:[cx,cy,w,d],id:job.id,deck,stairs,buildings:buildings.length}
+  const info={source:job.digest,mapDigest,anchor:[anchor,-z,land.height(anchor,z)],window:[cx,cy,w,d],id:job.id,deck,stairs,buildings:buildings.length}
   const data={info,nx,ny,zvals,types,layers}
   writeFileSync(path('work/cards/'+job.key+'.json'),JSON.stringify(data))
   console.log(job.key,deck,'promenade faces,',buildings.length,'footprints with height evidence,',stairs.length,'stair alignments')

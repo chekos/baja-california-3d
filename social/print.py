@@ -52,7 +52,7 @@ with sync_playwright() as p:
             assert report['key']==key and digest(frame)==report['sha256']
             if opt.install:assert report['samples']>=24
             layout=page.evaluate('paint',{'frame':frame.as_uri(),'caption':job['caption'],
-                'coast':job['area']=='tijuana-playas' and not job.get('lod')})
+                'coast':bool(job.get('style',{}).get('coast')) or job['key']=='tijuana-playas'})
             image=OUT/(key+'.jpg')
             page.screenshot(path=str(image),type='jpeg',quality=93,animations='disabled')
             assert 12_000 < image.stat().st_size < 1_000_000

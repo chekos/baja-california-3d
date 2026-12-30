@@ -2,6 +2,9 @@
 import json
 from math import radians, sin
 import random
+import bpy
+import hashlib
+from mathutils import Matrix
 import numpy as np
 
 
@@ -38,10 +41,10 @@ def shore(job, here, mesh, base, material, grove):
             idx=int(kinds[j,i])
             if idx==0:
                 delta=edge-i
-                if delta<2 or abs(delta-6-2*sin(j*.19))<.85 and rng.random()<.83:
+                if job['area']!='ensenada' and (delta<2 or abs(delta-6-2*sin(j*.19))<.85 and rng.random()<.83):
                     idx=6
                 elif delta<10:idx=7
-            if idx==3 and rng.random()<.02:
+            if idx==3 and rng.random()<.014:
                 leaves.append((*v[k],rng.uniform(.045,.115)))
             f.append((k,k+1,k+nx+2,k+nx+1))
             ids.append(idx)
@@ -52,7 +55,8 @@ def shore(job, here, mesh, base, material, grove):
           material('Dune','91a35c',.85,.15,36,.008),
           material('Car park','c29f7c'),material('Foam','dff9ef',.5,.16,65,.011),
           material('Breakers','3dabb2',.45,.19,18,.009),
-          material('Cut earth','c18a56',.93,.41,25,.014)]
+          material('Cut earth','c18a56',.93,.41,25,.014),
+          material('Pool','2ca9bc',.48)]
     for edge in [list(range(nx+1)),[j*(nx+1)+nx for j in range(ny+1)],
                  [ny*(nx+1)+i for i in range(nx,-1,-1)],
                  [j*(nx+1) for j in range(ny,-1,-1)]]:
@@ -66,4 +70,13 @@ def shore(job, here, mesh, base, material, grove):
     for color,layer in data['layers'].items():
         vs=[point(*v) for v in layer['v']]
         mesh('Walk and context',vs,layer['f'],[material('Shore '+color,color)])
+    if job['lod']:
+        source=here.parents[1]/job['source']
+        assert hashlib.sha256(source.read_bytes()).hexdigest()==job['digest']
+        bpy.ops.import_scene.gltf(filepath=str(source),import_shading='NORMALS')
+        hx,hy,hz=point(*info['anchor'])
+        transform=Matrix.Translation((hx,hy,hz+.003)) @ Matrix.Scale(scale,4)
+        bpy.context.view_layer.update()
+        for obj in bpy.context.selected_objects:
+            if obj.type=='MESH':obj.matrix_world=transform @ obj.matrix_world
     return radians(job['bearing']),depth

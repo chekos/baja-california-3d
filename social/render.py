@@ -222,7 +222,7 @@ def model(job):
 
 def orient_tile(job):
     previous=set(bpy.context.scene.objects)
-    if job['lod']:
+    if not job['style'].get('coast'):
         angle,depth=model(job)
     else:
         from shore import shore
