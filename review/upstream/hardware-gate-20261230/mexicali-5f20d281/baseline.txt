@@ -1,0 +1,34 @@
+time 2026-12-30T12:03:22Z
+main 6a6348770b5fb361a86bcc128bc538891ebf5f9e
+head 5f20d2816793dc558c3a9f6744ec86b7ab099eec
+base 6a6348770b5fb361a86bcc128bc538891ebf5f9e
+tree 62b53e2e6a59ddcf00272fd39074b9a7dc80b69f
+status 0
+ 4:03  up  1:33, 1 user, load averages: 1.81 1.65 1.73
+
+== Devices ==
+-- iOS 27.2 --
+export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/next dev -H 127.0.0.1 -p
+3517
+lume@Grok-Build site % export NEXT_TELEMETRY_DISABLED=1; ../node_modules/.bin/ne
+xt dev -H 127.0.0.1 -p 3517
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3517
+- Network:       http://127.0.0.1:3517
+✓ Ready in 119ms
+✓ Running next.config.ts took 652ms
+
+ GET / 200 in 173ms (next.js: 54ms, application-code: 119ms)
+
+
+
+
+
+
+
+
+
+
+
+
+
