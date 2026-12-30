@@ -1,0 +1,214 @@
+cd site
+node --test --test-reporter=tap tests/auto-merge.test.mjs tests/decide.test.mjs tests/dev.test.mjs tests/gpu-state.test.mjs tests/butter-result.test.mjs tests/post-butter.test.mjs
+
+ok 1 - a small change to one place goes in by itself
+ok 2 - code, maps, facts, models and other places wait for a person
+ok 3 - links, programs, deleted and large files wait for a person
+ok 4 - closed maps and private details wait for a person
+ok 5 - every check has to pass, and only GitHub's own count
+ok 6 - Claude has to pass it too
+ok 7 - drafts, held ones and ones that a person started wait
+ok 8 - only open ones for main go in
+ok 9 - everything is asked again right before the push
+ok 10 - the people who may clear one are those in the table, and only its first column
+ok 11 - a maintainer clears one commit for a train, also when it is code
+ok 12 - a mark names the main that was read, and stops counting once main changed one of its files
+ok 13 - only a train looks at the mark
+ok 14 - a mark from somebody else, a program or oneself doesn't count
+ok 15 - a renamed file counts where it came from, as git says when the train lands, also where GitHub lists only where it went
+ok 16 - those who merge only cities and parks clear only files of places, all of them known
+ok 17 - they also clear a place's own build script and drawing scripts, when the place itself changes and it is clear whose they are
+ok 18 - a train reads the places from the main that it goes onto, and counts a mark on a place with its own scripts
+ok 19 - a mark counts only for the pull request that it names, and never on a commit that another open one has
+ok 20 - who may clear comes from the exact main that is named, never from what is checked out
+ok 21 - a mark never counts for one that takes a change back, and a cleared one never gets the take-back's leave to delete
+ok 22 - a later mark takes it back, also for a small change
+ok 23 - a small change waits when somebody said not yet or took it off, and no other mark matters to it
+ok 24 - a cleared one still needs everything else
+ok 25 - whoever speaks up after the clearing stops it
+ok 26 - clearing decides only where Claude read it all and wasn't sure before it, never a no, a failed review or none
+ok 27 - what the review posts decides the train the same way: a mark overrules only a doubt about files that Claude read
+ok 28 - two mistakes stop everything
+ok 29 - people are thanked once, and not for what was taken back
+ok 30 - a batch goes in with one push, never forces, and leaves out another commit or a conflict
+ok 31 - checks count only when they ran for this very pull request
+ok 32 - Claude's yes counts only for this pull request, and when no other review overlapped
+ok 33 - no answer about one pull request doesn't stop the others
+ok 34 - a pull request that takes a change back lands by itself only as the job made it, and while nothing on main may build on that change
+ok 35 - only a number that doesn't exist is left out of an answer, never an error
+ok 36 - a Go on the board clears a commit that was read, and only by somebody who may
+ok 37 - a Go doesn't overrule what stops a train
+ok 38 - a Go on Claude's card is left alone, and says why
+ok 39 - a Go counts for the card it was made on
+ok 40 - where Claude isn't sure, a Go also needs the reason in a comment of the same person
+ok 41 - the comment that says whose Go it was takes nothing back, and has to stay as it is
+ok 42 - a Go is said, looked at again, marked and looked at once more, and whoever steps in stops it
+ok 43 - a reason that changes while it is being looked at counts as a new comment
+ok 44 - a take-back that comes in while it is being looked at still counts
+ok 45 - picture proofs use the same fixed instant for every place or all predate the clock field
+ok 46 - one confirmed slower measure outweighs speedups and any visual mismatch needs review
+ok 47 - a stall or low GPU state invalidates the entire run, including otherwise unanimous pairs
+ok 48 - links the exact attempt, report and optional comparison sheet
+ok 49 - reject stale identity, missing data, nonnumeric samples and contradictory pictures
+ok 50 - each choice is carried out on GitHub in the person's own name, and a merge train takes the Go
+ok 51 - sending the same again writes nothing twice
+ok 52 - a dry run says what can't be sent, and writes nothing
+ok 53 - a choice counts only for the card that was on the page
+ok 54 - a Go is enough on its own, whatever its card asks
+ok 55 - nobody can do more than Who can merge lets them
+ok 56 - Not yet and No need a note, and nobody asks themselves for changes
+ok 57 - when Claude isn't sure, a Go says so in a comment first, as a train asks for
+ok 58 - what somebody else says stops a Go, however late it comes
+ok 59 - one that fails leaves the others alone
+ok 60 - a mark that can't be checked again is taken off
+ok 61 - a mark that can't be taken off again says so, and doesn't say that nothing happened
+ok 62 - a mark that no train takes any more is written again, and a note is never lost
+ok 63 - every file counts, also in a long list and under the name that a file had
+ok 64 - a Go can be taken back while it waits, and a closed one opened again
+ok 65 - what a maintainer said after a choice stops that one, also when the page was read again since
+ok 66 - no choice counts for a newer commit, and no Go where GitHub doesn't show every word
+ok 67 - somebody else who has the name now can do nothing
+ok 68 - a choice keeps the main that was on the page when it was made, whatever the page reads later
+ok 69 - one that somebody closed later doesn't go on waiting
+ok 70 - two tabs never renew a sign-in at the same time
+ok 71 - the server takes only what our page sends
+ok 72 - a Go that is taken back while it is being sent never lands
+ok 73 - a Submit that had to wait never undoes a Take back that came after its question
+ok 74 - a newer Go doesn't hide that somebody else took it off since the page was read
+ok 75 - a slow GitHub leaves time to check every mark again
+ok 76 - no mark comes later than a minute after its request, however long the wait right before it was
+ok 77 - a Go that no answer came for can be taken back, and nothing else says that it may land
+ok 78 - what goes wrong with one is told, leaves the others alone, and never skips the last look
+ok 79 - every mark counts, also behind a hundred newer ones
+ok 80 - a Go that still lands is never passed off as refused because of what came before it
+ok 81 - an answer is only about the very choice that was sent
+ok 82 - a Go from before that still lands is told as such, whatever goes wrong with a new one
+ok 83 - a Go is looked at right before its own mark, however long the ones before it took
+ok 84 - reading many marks never uses up the time for the last look
+ok 85 - a pull request that changed since is never closed, and Claude's new answer never makes a note go out twice
+ok 86 - nothing is written on what changed a moment before
+ok 87 - without the server's time nothing can be submitted
+ok 88 - a take-back that GitHub refuses or doesn't answer says that the Go can still land
+ok 89 - Take back always takes a mark off, whatever stands there and wherever the branch is now
+ok 90 - a Go from before that would still land is never passed off as refused
+ok 91 - what anybody wrote since the page was read stops a Go, but no bot does
+ok 92 - a Go counts in spite of a conflict with main, and the page says so
+ok 93 - nobody has to write a note to themselves
+ok 94 - a note goes out once, also on a commit that says it is from tomorrow
+ok 95 - what another device posts while this one waits to write isn't posted twice
+ok 96 - one Submit at a time in all tabs, and Take back never waits for it
+ok 97 - nobody is signed in again by a renewal that answers after they left
+ok 98 - a pull request is a building, a place or the whole site, by its files
+ok 99 - the queue says which commit and which review of Claude's it is about
+ok 100 - a new place brings its own code and stays a place, as the guide asks
+ok 101 - each pull request waits for whoever has to act next
+ok 102 - a person is asked only about what nothing else will move
+ok 103 - what landed says whose decision it was
+ok 104 - an open page reads its list again by number, 25 at a time
+ok 105 - checks, Claude and who is asked are read as they are
+ok 106 - titles are shown without a country, as on the contributors page
+ok 107 - the queue is grouped by state, oldest first, with main, release and what merged
+ok 108 - the queue reads every page, and says when it is only a part
+ok 109 - the pulse counts each day, and people only once
+ok 110 - the pulse reads closed pull requests only until the pulse began
+ok 111 - a history too long to read leaves out only what is older
+ok 112 - ground that two maps share counts once
+ok 113 - the newest that merged are listed, from every page of GitHub's search
+ok 114 - a country leaves a title wherever it stands, and the place's own name takes over
+ok 115 - a name that only holds a country's stays whole
+ok 116 - a title that may still name a country isn't shown
+ok 117 - a window is compared with the one before it, with or without pull request 1
+ok 118 - the queue says when a maintainer spoke last about the newest commit, until its author answers
+ok 119 - the queue says how far a change reaches, and who holds it
+ok 120 - a low chip outside the timed parts never costs a visit, and the log says where it was
+ok 121 - a low chip in a flight stops the visit as that flight ends, also when it is short
+ok 122 - a low chip in the opening is kept and logged, because it always wakes from its rest there
+ok 123 - a start or an end that is heard late still counts from when it was
+ok 124 - a warm-up is never judged, because nobody keeps its numbers
+ok 125 - a moment without readings counts as low, because it could hide one
+ok 126 - frozen readings from a resting chip never count, however busy and slow they look
+ok 127 - in a flight the next util1 says whether readings without new work were low
+ok 128 - totals that stand still in a flight can't tell work from rest, so they stop the measurement
+ok 129 - only GPU interruptions get a bounded retry, with a rest before every attempt
+ok 130 - missing or incomplete samples stop the measurement
+ok 131 - scheduled attempts close before resting, including warm-ups and retries, without changing pair order
+ok 132 - a flagged visit in either set reaches its own place in butter's report
+ok 133 - a new place with only its own data files fits the paths
+ok 134 - anything outside the place, or a second place, needs a person
+ok 135 - an unknown kind of file, a link or a deletion in a new place need a person
+ok 136 - a place's own new code is allowed in place but always named for a person
+ok 137 - a builder file's box must hold its place alone
+ok 138 - data: five landmarks, its author as maintainer and credit, no private or closed things
+ok 139 - a country's name in a translated place name needs a person, unless the English name has it too
+ok 140 - checks must pass on GitHub's own runs, and Claude must be sure
+ok 141 - a whole version: in the lane only with no reason at all, and rules that changed on main count
+ok 142 - the rules are what the checks import, followed file by file
+ok 143 - deleting a file in a live place, or changing its style, goes to a person
+ok 144 - the summary keeps a pull request's own words on one line and lists those it couldn't read
+ok 145 - posts one comment last, from one results revision, without statuses or leaking the token
+ok 146 - keep an unchanged report pinned but link every new attempt at the current revision
+ok 147 - updates its earlier comment and leaves an unchanged one alone
+ok 148 - writes nothing when anything before the comment fails
+# tests 148
+# pass 148
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10000.736833
+
+python3 -B -m unittest discover -s tests -p test_butter.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.022s
+
+OK
+
+cd ..
+
+tijuana 07a85818495523cbf588930a95e19b2724143251
+BASE=ca30158235ec20e981168a5128f00c63cb0c87e7 AUTHOR=chekos npm run -s check -- places/mx/tijuana
+✓ places/mx/tijuana (8 contributed)
+    ! La Bola del CECUT has no "wikidata" number, so its name can't be translated
+    ! Casa de la Cultura has no "wikidata" number, so its name can't be translated
+    ! Torre de Agua Caliente has no "wikidata" number, so its name can't be translated
+    ! Las Torres de Agua Caliente has no "wikidata" number, so its name can't be translated
+    ! Estadio Caliente has no "wikidata" number, so its name can't be translated
+    An idea for later, never required: give Estadio Caliente a shape of their own
+
+Everything passes. Next, look at it on the running site and run npm test.
+BASE=ca30158235ec20e981168a5128f00c63cb0c87e7 AUTHOR=chekos npm run -s neighbors -- mx/tijuana
+No neighbors overlap here.
+
+mexicali 11b62b76faefb9e61955af49895c39c658a68549
+BASE=ca30158235ec20e981168a5128f00c63cb0c87e7 AUTHOR=chekos npm run -s check -- places/mx/mexicali
+✓ places/mx/mexicali (4 contributed)
+    ! Umbral de La Chinesca has no "wikidata" number, so its name can't be translated
+    ! Catedral de Guadalupe has no "wikidata" number, so its name can't be translated
+    ! Umbral de La Chinesca and Catedral de Guadalupe are 186 m apart, so arriving at one may check off both
+    ! Escuela Cuauhtémoc has no "wikidata" number, so its name can't be translated
+    ! Rectoría de la UABC has no "wikidata" number, so its name can't be translated
+    ! Plaza Calafia has no "wikidata" number, so its name can't be translated
+    An idea for later, never required: give Plaza Calafia a shape of their own
+
+Everything passes. Next, look at it on the running site and run npm test.
+BASE=ca30158235ec20e981168a5128f00c63cb0c87e7 AUTHOR=chekos npm run -s neighbors -- mx/mexicali
+No neighbors overlap here.
+
+playas-de-rosarito 7d6887dd5940df61a6495e97604a8fd512e9342d
+BASE=ca30158235ec20e981168a5128f00c63cb0c87e7 AUTHOR=chekos npm run -s check -- places/mx/playas-de-rosarito
+✓ places/mx/playas-de-rosarito (7 contributed)
+    ! Hotel Rosarito has no "wikidata" number, so its name can't be translated
+    ! Mercado de Artesanías has no "wikidata" number, so its name can't be translated
+    ! Parque Abelardo L. Rodríguez has no "wikidata" number, so its name can't be translated
+    ! Palacio Municipal has no "wikidata" number, so its name can't be translated
+    ! Centro Acuático Rosarito has no "wikidata" number, so its name can't be translated
+
+Everything passes. Next, look at it on the running site and run npm test.
+BASE=ca30158235ec20e981168a5128f00c63cb0c87e7 AUTHOR=chekos npm run -s neighbors -- mx/playas-de-rosarito
+No neighbors overlap here.
+
+npm run typecheck -w site
+> opencities-site@0.1.0 typecheck
+> tsc --noEmit && tsc -p tsconfig.scripts.json
+exit 0

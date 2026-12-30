@@ -160,8 +160,32 @@ def main():
     if not args.city and not args.current:
         check_runs(here / 'initial' / 'tijuana', 'tijuana', read(here / 'preflight.json'))
     for city in ((args.city,) if args.city else cities):
-        src = check_runs(data_dir / city, city, release)
-        check_build_and_draft(city, src, data_dir)
+        prior = check_runs(here / city, city, read(here / 'release.json'))
+        check_build_and_draft(city, prior, here)
+        src = prior
+        if args.current:
+            src = read(data_dir / 'trees.json')[city]
+            scope = read(data_dir / 'eligibility.json')[city]
+            assert src['hardwareTree'] == prior['integratedTree'] and src['hardwareBase'] == prior['base']
+            assert src['base'] == release['reviewedBase']
+            assert all(src[k] == prior[k] for k in ('candidate','placeTree','pr','submitted','branch','changedFiles'))
+            assert scope['onlyPlaces'] and scope['kind'] == 'place' and not scope['authorCanClear']
+            assert scope['eligibleCityReviewers'] > 0 and not (scope['code'] or scope['pathReasons'] or scope['dataReasons'])
+            assert scope['total'] == src['changedFiles'] == len(src['paths'])
+            assert all(p.startswith('places/mx/' + city + '/') for p in src['paths'])
+            details = (data_dir / 'tests.txt').read_text()
+            assert '# pass 148' in details and '# fail 0' in details and 'Ran 6 tests' in details
+            assert city + ' ' + src['integratedTree'] in details and details.count('Everything passes.') == 3
+            if city == 'tijuana':
+                newer = check_runs(data_dir / city, city, release)
+                assert newer['integratedTree'] == src['integratedTree']
+            if args.checkout:
+                def delta(left, right):
+                    return subprocess.check_output(['git','--no-lazy-fetch','-C',args.checkout,'diff-tree',
+                        '--raw','--no-commit-id','-r','--no-renames',left,right])
+                assert delta(src['hardwareBase'],src['hardwareTree']) == delta(src['base'],src['integratedTree'])
+                assert delta(src['hardwareBase'],src['base']) == delta(src['hardwareTree'],src['integratedTree'])
+            print(city, src['integratedTree'], 'same city diff on updated base, eligible for review')
         if args.checkout:
             check_local(args.checkout, city, src, release)
         up['refs/pull/' + src['pr'].split('/')[-1] + '/head'] = src['submitted']

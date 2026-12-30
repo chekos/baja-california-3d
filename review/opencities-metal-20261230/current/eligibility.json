@@ -1,0 +1,41 @@
+{
+  "tijuana": {
+    "total": 17,
+    "knownPlaces": 365,
+    "kind": "place",
+    "onlyPlaces": true,
+    "eligibleCityReviewers": 7,
+    "authorCanClear": false,
+    "pathReasons": [],
+    "dataReasons": [],
+    "code": [],
+    "scopeControls": "Site file and existing London drawing script both disqualified",
+    "clearance": "Eligibility only. The prospective commit has no GitHub checks or reviewer clearance yet."
+  },
+  "mexicali": {
+    "total": 13,
+    "knownPlaces": 365,
+    "kind": "place",
+    "onlyPlaces": true,
+    "eligibleCityReviewers": 7,
+    "authorCanClear": false,
+    "pathReasons": [],
+    "dataReasons": [],
+    "code": [],
+    "scopeControls": "Site file and existing London drawing script both disqualified",
+    "clearance": "Eligibility only. The prospective commit has no GitHub checks or reviewer clearance yet."
+  },
+  "playas-de-rosarito": {
+    "total": 20,
+    "knownPlaces": 365,
+    "kind": "place",
+    "onlyPlaces": true,
+    "eligibleCityReviewers": 7,
+    "authorCanClear": false,
+    "pathReasons": [],
+    "dataReasons": [],
+    "code": [],
+    "scopeControls": "Site file and existing London drawing script both disqualified",
+    "clearance": "Eligibility only. The prospective commit has no GitHub checks or reviewer clearance yet."
+  }
+}

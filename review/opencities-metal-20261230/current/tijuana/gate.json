@@ -1,0 +1,151 @@
+{
+  "place": "tijuana",
+  "source": {
+    "pr": "https://github.com/william-wei-zhu/opencities/pull/1504",
+    "submitted": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+    "candidate": "6d76e4732d159df442de710e84727b5d35ba7450",
+    "branch": "atlas/revision-tijuana-20261230",
+    "base": "ca30158235ec20e981168a5128f00c63cb0c87e7",
+    "placeTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba",
+    "localIntegration": "19a0fcc53bf0052b2d7bc638faac3279eba945d1",
+    "integratedTree": "07a85818495523cbf588930a95e19b2724143251",
+    "changedFiles": 17
+  },
+  "gate": {
+    "start": "2026-12-30T18:26:17+00:00",
+    "end": "2026-12-30T18:30:37+00:00",
+    "exit": 0
+  },
+  "readyStatement": true,
+  "first": {
+    "start": "2026-12-30T18:30:48+00:00",
+    "end": "2026-12-30T18:31:00+00:00",
+    "exit": 0
+  },
+  "checksPassed": [
+    "names in every language",
+    "check mx/tijuana",
+    "neighbors mx/tijuana",
+    "tests",
+    "typecheck"
+  ],
+  "limits": {
+    "opensMs": 2000,
+    "longestFreezeMs": 200,
+    "shapesMB": 250,
+    "pageMB": 150,
+    "openingMB": 2.5
+  },
+  "speeds": {
+    "ready": {
+      "mx/tijuana": {
+        "result": {
+          "opensMs": 622,
+          "allInMs": 1828,
+          "longestFreezeMs": 103,
+          "shapesMB": 59,
+          "pageMB": 24,
+          "openingMB": 0.33,
+          "millionTriangles": 0.79,
+          "draws": 30
+        },
+        "mobileExceeded": []
+      }
+    },
+    "comparison": {
+      "mx/tijuana": {
+        "result": {
+          "opensMs": 604,
+          "allInMs": 1774,
+          "longestFreezeMs": 102,
+          "shapesMB": 59,
+          "pageMB": 24,
+          "openingMB": 0.33,
+          "millionTriangles": 0.79,
+          "draws": 30
+        },
+        "mobileExceeded": []
+      },
+      "gb/london": {
+        "result": {
+          "opensMs": 1252,
+          "allInMs": 9140,
+          "longestFreezeMs": 138,
+          "shapesMB": 204,
+          "pageMB": 118,
+          "openingMB": 1.72,
+          "millionTriangles": 2.97,
+          "draws": 155
+        },
+        "mobileExceeded": []
+      }
+    },
+    "phonePins": {
+      "mx/tijuana": {
+        "result": {
+          "opensMs": 629,
+          "allInMs": 1847,
+          "longestFreezeMs": 105,
+          "shapesMB": 59,
+          "pageMB": 45,
+          "openingMB": 0.33,
+          "millionTriangles": 0.79,
+          "draws": 30
+        },
+        "mobileExceeded": []
+      }
+    },
+    "desktopPins": {
+      "mx/tijuana": {
+        "result": {
+          "opensMs": 215,
+          "allInMs": 724,
+          "longestFreezeMs": 0,
+          "shapesMB": 60,
+          "pageMB": 47,
+          "openingMB": 0.34,
+          "millionTriangles": 1.17,
+          "draws": 47
+        },
+        "mobileExceeded": null
+      }
+    },
+    "first": {
+      "mx/tijuana": {
+        "result": {
+          "opensMs": 779,
+          "allInMs": 2430,
+          "longestFreezeMs": 96,
+          "shapesMB": 59,
+          "pageMB": 24,
+          "openingMB": 0.33,
+          "millionTriangles": 0.8,
+          "draws": 30
+        },
+        "mobileExceeded": []
+      }
+    }
+  },
+  "officialTour": {
+    "start": "2026-12-30T18:31:06+00:00",
+    "end": "2026-12-30T18:31:41+00:00",
+    "exit": 0,
+    "ok": true,
+    "seen": 5
+  },
+  "namesQueue": {
+    "sha256": "b5fbb6173f5340b388d8fe6ffe605fd18520f5a67c3a61d9c7a978939998c4a0",
+    "count": 634
+  },
+  "officialPictures": {
+    "sha256": {
+      "0.jpg": "32ca835229bb6de88beeff57ff2aad5e7362dfa2faa50d539833eb23f5af889a",
+      "1.jpg": "062063443cc7efd994c8f2a7a50e2e4b0f4acc3ef6c7944a79ccadbc21b87a3e",
+      "2.jpg": "491c9c17e306c2fe7c11df738e275639db2880d85e2093ec7df3e34cf91626aa",
+      "3.jpg": "b6fe2732ce2fbfc4c048eb94691bb9ddd65946c7efb266d5e7a86ed79dbbc73c",
+      "4.jpg": "1a7f19661ffc326a9025dc26d3e484dac37169330bf730d200428cae0e9cad7f",
+      "5.jpg": "0cc6666c6bdcb4dba4c1c9227bc4961ec923b52489318014940c18c70d4394a5"
+    },
+    "sheetSHA256": "7f1f6f2b4672b36479c59dcc083f5bd02232fc03018c5c09c4eeca64bfd21e06"
+  }
+}
