@@ -1,0 +1,233 @@
+{
+  "day": "2026-12-30",
+  "place": "mx/playas-de-rosarito",
+  "issue": "https://github.com/william-wei-zhu/opencities/issues/1406",
+  "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "tree": "68b1c6894962e3501d5422e27a3d168cd9ee4d2a",
+  "patchSha256": "6b64cdbcb1bd232bd3b409508c018a1082f7d7d9e195e72ac510adbca2752f99",
+  "node": "v24.24.0",
+  "openCitiesBlobs": {
+    "AGENTS.md": "bda4ac350f982fd4b6352d8a6d86abc996b0d262",
+    "CONTRIBUTING.md": "3338df14f589e1e659f47aed17dd48b83b6658cb",
+    "BUILDING.md": "42a599e946091fce21cf06ae5441012cf5f8773e",
+    ".agents/skills/submit-pr/SKILL.md": "123ba267eafe5db19c2d2c431d9e23747714ba17",
+    "packages/opencities/src/check.mjs": "28774c222eeb2705b8e61f2cd1034fdb397a9d36",
+    "site/scripts/ready.mjs": "94d3b84c2cb449af752b6f2417270bc297c53d60",
+    "site/scripts/pull-request.mjs": "09f2327a98c7dc9d9b471958bfadbeb7cde1e90d",
+    "site/scripts/speed.mjs": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4"
+  },
+  "commands": [
+    "npm run check -- places/mx/playas-de-rosarito",
+    "npm run neighbors -- mx/playas-de-rosarito",
+    "npm run ready -- mx/playas-de-rosarito"
+  ],
+  "officialReady": {
+    "exit": 1,
+    "lines": [
+      "✓ places/mx/playas-de-rosarito (5 contributed)",
+      "✓ names in every language",
+      "✓ neighbors mx/playas-de-rosarito",
+      "✓ check mx/playas-de-rosarito",
+      "✓ typecheck",
+      "✓ tests",
+      "✗ speed",
+      "✗ speed",
+      "✗ mx/playas-de-rosarito is over the limit: opens ms 2259, at most 2000; longest freeze ms 6524, at most 200"
+    ],
+    "speed": {
+      "opensMs": 2259,
+      "allInMs": 105927,
+      "freezeMs": 6524,
+      "shapesMB": 19,
+      "pageMB": 24,
+      "openingMB": 0.22,
+      "millionTriangles": 0.26,
+      "draws": 21
+    },
+    "thresholdMs": 200,
+    "speedTable": [
+      "┌─────────┬─────────────────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐",
+      "│ (index) │ place                   │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │",
+      "├─────────┼─────────────────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤",
+      "│ 0       │ 'mx/playas-de-rosarito' │ 2259     │ 105927    │ 6524              │ 19        │ 24      │ 0.22            │ 0.26        │ 21    │",
+      "└─────────┴─────────────────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘",
+      "Measured on AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "✗ mx/playas-de-rosarito is over the limit: opens ms 2259, at most 2000; longest freeze ms 6524, at most 200"
+    ],
+    "advisories": [
+      "! Hotel Rosarito has no \"wikidata\" number, so its name can't be translated",
+      "! Mercado de Artesanías has no \"wikidata\" number, so its name can't be translated",
+      "! Parque Abelardo L. Rodríguez has no \"wikidata\" number, so its name can't be translated",
+      "! Palacio Municipal has no \"wikidata\" number, so its name can't be translated",
+      "! Centro Acuático Rosarito has no \"wikidata\" number, so its name can't be translated"
+    ]
+  },
+  "renderer": "Chromium with SwiftShader on Linux, Playwright phone profile 390 x 844 CSS, DPR 2, 4x CPU slowdown. No physical device.",
+  "browserScript": "2c23a8be8d4b936fce37697cf3fc5fdb6d554e78b533d7d2959e8a3b402f6be8",
+  "siteTour": {
+    "id": "mx/playas-de-rosarito",
+    "scenario": "desktop site tour, anonymous local assets only, external media and avatars blocked",
+    "runner": "site/scripts/pull-request.mjs tour()",
+    "viewport": [
+      1200,
+      750
+    ],
+    "ok": false,
+    "seen": 0,
+    "problem": "page.waitForFunction: Timeout 45000ms exceeded.",
+    "trail": [],
+    "uiErrors": [],
+    "missing": [
+      "404 /places/mx/playas-de-rosarito/street.json"
+    ],
+    "blocked": [
+      "_next",
+      "avatars"
+    ]
+  },
+  "nativeCamera": {
+    "place": "mx/playas-de-rosarito",
+    "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+    "tree": "68b1c6894962e3501d5422e27a3d168cd9ee4d2a",
+    "runner": "mountCity, tour, show, select, setCamera",
+    "mode": "Native engine, free camera, motion reduced. No walking badge.",
+    "camera": [
+      {
+        "id": "w892985276",
+        "name": "Hotel Rosarito",
+        "facing": 47,
+        "at": [
+          32.335147,
+          -117.05546
+        ],
+        "spot": [
+          32.33518783686669,
+          -117.05539320989656
+        ],
+        "camera": {
+          "angle": -0.8203047484373349,
+          "rise": 0.4,
+          "distance": 411.8521541463635,
+          "at": [
+            32.33518783686669,
+            -117.05539320989656
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w561628755",
+        "name": "Mercado de Artesanías",
+        "facing": 243,
+        "at": [
+          32.339301,
+          -117.056411
+        ],
+        "spot": [
+          32.33927380524614,
+          -117.05639069084879
+        ],
+        "camera": {
+          "angle": -4.241150082346221,
+          "rise": 0.4,
+          "distance": 170.63074378610662,
+          "at": [
+            32.33927380524614,
+            -117.05639069084879
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w285604273",
+        "name": "Parque Abelardo L. Rodríguez",
+        "facing": 312,
+        "at": [
+          32.341605,
+          -117.058721
+        ],
+        "spot": [
+          32.341651634926336,
+          -117.0587099935746
+        ],
+        "camera": {
+          "angle": -5.445427266222308,
+          "rise": 0.4,
+          "distance": 193.2786015703756,
+          "at": [
+            32.341651634926336,
+            -117.0587099935746
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w558301231",
+        "name": "Palacio Municipal",
+        "facing": 143,
+        "at": [
+          32.363819,
+          -117.054405
+        ],
+        "spot": [
+          32.36372673374057,
+          -117.05438403140653
+        ],
+        "camera": {
+          "angle": -2.4958208303518914,
+          "rise": 0.4,
+          "distance": 96.85171371741438,
+          "at": [
+            32.36372673374057,
+            -117.05438403140653
+          ]
+        },
+        "centerDifferenceM": 0
+      },
+      {
+        "id": "w559596428",
+        "name": "Centro Acuático Rosarito",
+        "facing": 37,
+        "at": [
+          32.382595,
+          -117.058429
+        ],
+        "spot": [
+          32.38259306503773,
+          -117.05840638929756
+        ],
+        "camera": {
+          "angle": -0.6457718232379019,
+          "rise": 0.4,
+          "distance": 95.60180398402514,
+          "at": [
+            32.38259306503773,
+            -117.05840638929756
+          ]
+        },
+        "centerDifferenceM": 0
+      }
+    ],
+    "fetched": [
+      "acuatico.bin",
+      "hotel.bin",
+      "mercado.bin",
+      "palacio.bin",
+      "parque.bin"
+    ],
+    "missed": [],
+    "errors": []
+  },
+  "pictureSha256": {
+    "site.jpg": "9b7c859ae5b33921fd35ec3d47f7c7661e790950a4fd5f38516b7fc801de7043",
+    "native.jpg": "6e6bb374bd2166f8ab9516060dd5faae0ef8783bfe8cf9f5a15c09881ba60960"
+  },
+  "officialImages": {
+    "0.jpg": "4477be3db8b76ea8490815363b1e1029ff8eaeb7b4e64a60cd9669451d864e8c",
+    "1.jpg": "a8112f5967b3e4c2e9ece6d7d26d8c4b9b389d9ef7dd5b4e2b3c588b0bd23c9e",
+    "2.jpg": "ec7d687a7fc4d747f7e2e4c92d06a56bdad84fe6fe7425891ec4ae4c3a50c4cf",
+    "3.jpg": "0441a4219a582beb34d60602535323aa2dc68db95ea7d7cbaa1a04ecac545e65",
+    "4.jpg": "00808254cacf6453ca9120e3c3a3c6c257f2082d72a0526ce743cf52769d3bfe",
+    "5.jpg": "6c594dfad6da33800feb06e1781dd4d0a32adc171db2c65456a48896d5c44f76"
+  }
+}
