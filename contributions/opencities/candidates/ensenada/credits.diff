@@ -1,0 +1,171 @@
+diff --git a/places/mx/ensenada/SOURCES.md b/places/mx/ensenada/SOURCES.md
+index 97f3573088161e7d26427ea5fa9e6a25b0ebf66b..fed07a6a11c07845d2324bac725d1cfe2bedaced 100644
+--- a/places/mx/ensenada/SOURCES.md
++++ b/places/mx/ensenada/SOURCES.md
+@@ -17,7 +17,8 @@ OSM tree points remain. Generated tree symbols are excluded from the modeled fou
+ Mapped compound rotated 47 degrees toward the waterfront. The historical hotel block detached from the main center is absent. White stucco, the square belvedere, tile roofs, ironwork and arches follow the external views. The arcade count, door positions, service wings, interior courtyards and heights are schematic. The Teatro Riviera is a separate structure. Three nested outlines are modeled as part of the whole. The eight-sided hall and three nested arches are described in the 2011 heritage declaration. The 2023 profile is a check on relative massing only.
+
+ - https://rivieradeensenada.com.mx/espacios/ (checked 2026-12-29)
+-- https://inba.gob.mx/multimedia/transparencia/inmuebles/36/36-ARCH-36_antiguo_hotel_playa.pdf#page=1 (checked 2026-12-29)
++- https://dof.gob.mx/index_113.php?day=04&month=02&year=2011 (heritage declaration, checked 2026-12-30)
++- https://inba.gob.mx/multimedia/transparencia/inmuebles/36/36-ARCH-36_antiguo_hotel_playa.pdf#page=1 (reference used 2026-12-29, automated recheck 2026-12-30 returned HTTP 403)
+ - https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=600 (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:Ex_Hotel_Riviera.jpg (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:Facade_of_Cultural_Center_-_Former_Hotel_Riviera_-_Ensenada,_BC_-_Mexico_(6778846050).jpg (checked 2026-12-29)
+@@ -28,8 +29,10 @@ Mapped compound rotated 47 degrees toward the waterfront. The historical hotel b
+ The long axis follows the mapped polygon at Club Rotario. Building massing, the bow at the northwest end and contrasting hall widths use the outline. Stairs, metal screens, glazing and stepped roof levels are informed by the published architecture study and public facilities description. The study includes a conceptual rendering. The plans were not traced. Curtain walls, ramps, doors and heights are approximate. The 2023 estimates are contextual and cannot establish the height of the museum.
+
+ - https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=620 (checked 2026-12-29)
+-- https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2780/1/mendozacoronadodanithl.pdf#page=71 (checked 2026-12-29)
+-- https://www.bajacalifornia.gob.mx/Documentos/coplade/planeacion/historico/2008-2013/Segundo_Informe_de_Gobierno_2009.pdf#page=236 (checked 2026-12-29)
++- https://www.loguer.com/projects/caracol-museo-de-ciencias-y-acuario/ (exhibit designer, checked 2026-12-30)
++- https://discoverbaja.com/2017/02/01/ensenadas-caracol-science-museum/ (facilities, checked 2026-12-30)
++- https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2780/1/mendozacoronadodanithl.pdf#page=71 (reference used 2026-12-29, automated recheck 2026-12-30 returned timeout)
++- https://www.bajacalifornia.gob.mx/Documentos/coplade/planeacion/historico/2008-2013/Segundo_Informe_de_Gobierno_2009.pdf#page=236 (reference used 2026-12-29, automated recheck 2026-12-30 returned HTTP 503)
+
+ ### Asta de Ventana al Mar
+
+@@ -100,3 +103,29 @@ NO DATA PROVIDER SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ 5.3. "Data Recipient" means any person who receives Data directly or indirectly from a Data Provider and agrees to the terms of this agreement.
+
+ 5.4. "Results" means any outcome obtained by computational analysis of Data, including for example machine learning models and models' insights.
++
++## Original landmark models
++
++The five procedural designs are original work. The [model source](https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs) is licensed under MIT. The surrounding map and underlying OpenStreetMap geometry remain subject to ODbL 1.0. Photographs, diagrams and published renderings served as references only. No pixels or textures from them are included.
++
++MIT License
++
++Copyright (c) 2026 Baja California 3D contributors
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/places/mx/ensenada/models/aduana.json b/places/mx/ensenada/models/aduana.json
+index e824510739c15c78b51ae4ce9d655d33f335f4aa..106f9e750857f8599908f33831518ae2f689c677 100644
+--- a/places/mx/ensenada/models/aduana.json
++++ b/places/mx/ensenada/models/aduana.json
+@@ -7,7 +7,7 @@
+     31.864111,
+     -116.630133
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/models/ensenada.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/ensenada/models/asta.json b/places/mx/ensenada/models/asta.json
+index 5b80d9cb8ad17b2d88247fc8054ebb3f4b204cae..c0b8a9ce8e81aa50629e975a165cac548a253a02 100644
+--- a/places/mx/ensenada/models/asta.json
++++ b/places/mx/ensenada/models/asta.json
+@@ -7,7 +7,7 @@
+     31.85935,
+     -116.624164
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/models/ensenada.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/ensenada/models/caracol.json b/places/mx/ensenada/models/caracol.json
+index f3668a0e231b5f62b94c0f5f134011899857f795..4a0fb706b3cd38b94247e41791502cfd15b5172c 100644
+--- a/places/mx/ensenada/models/caracol.json
++++ b/places/mx/ensenada/models/caracol.json
+@@ -7,7 +7,7 @@
+     31.857189,
+     -116.620383
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/models/ensenada.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/ensenada/models/mercado.json b/places/mx/ensenada/models/mercado.json
+index 178e63d56a1d855e0f3f4b00cae93c72c8c75758..9d3a9c6e850dce287f647a16919f815516ea6175 100644
+--- a/places/mx/ensenada/models/mercado.json
++++ b/places/mx/ensenada/models/mercado.json
+@@ -7,7 +7,7 @@
+     31.861303,
+     -116.628106
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/models/ensenada.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/ensenada/models/riviera.json b/places/mx/ensenada/models/riviera.json
+index 36d5564d664ab1b5b204887984e584a414962338..25af1d587d14db83be784183d7fbe701d77e84f5 100644
+--- a/places/mx/ensenada/models/riviera.json
++++ b/places/mx/ensenada/models/riviera.json
+@@ -7,7 +7,7 @@
+     31.858492,
+     -116.619339
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/models/ensenada.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [
+diff --git a/places/mx/ensenada/place.json b/places/mx/ensenada/place.json
+index 10b81dd6a13f9079e4adf2cb9191d2ead9c3808c..1525dd4440e4c5059a0cf3bbc2028f88c965501d 100644
+--- a/places/mx/ensenada/place.json
++++ b/places/mx/ensenada/place.json
+@@ -46,23 +46,28 @@
+   "landmarks": [
+     {
+       "id": "w706510983",
+-      "name": "Riviera de Ensenada"
++      "name": "Riviera de Ensenada",
++      "facing": 25
+     },
+     {
+       "id": "w1072389353",
+-      "name": "Caracol Museo de Ciencias"
++      "name": "Caracol Museo de Ciencias",
++      "facing": 31
+     },
+     {
+       "id": "n122124940",
+-      "name": "Asta de Ventana al Mar"
++      "name": "Asta de Ventana al Mar",
++      "facing": 254
+     },
+     {
+       "id": "w393302887",
+-      "name": "Mercado Negro"
++      "name": "Mercado Negro",
++      "facing": 40
+     },
+     {
+       "id": "w662505609",
+-      "name": "Antigua Aduana Marítima"
++      "name": "Antigua Aduana Marítima",
++      "facing": 312
+     }
+   ],
+   "sources": [
+@@ -93,8 +98,8 @@
+     {
+       "name": "Baja California 3D",
+       "license": "MIT",
+-      "url": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/models/ensenada.mjs",
+-      "used": "Shape of Riviera de Ensenada"
++      "url": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
++      "used": "Shapes of the five landmarks listed in SOURCES.md"
+     }
+   ]
+ }
