@@ -10,13 +10,15 @@
         "Las Torres",
         "Agua Caliente · Tijuana"
       ],
-      "pitch": 24
+      "pitch": 24,
+      "bearing": 218
     },
     "torre-agua-caliente": {
       "caption": [
         "Torre de Agua Caliente",
         "Tijuana"
-      ]
+      ],
+      "pitch": 24
     },
     "casa-de-la-cultura": {
       "pitch": 23
@@ -95,7 +97,8 @@
       "calafia"
     ],
     "arco": {
-      "pitch": 17
+      "pitch": 17,
+      "bearing": 118
     },
     "rectoria": {
       "pitch": 22
@@ -123,7 +126,8 @@
       "pitch": 25
     },
     "riviera": {
-      "pitch": 26
+      "pitch": 26,
+      "bearing": 194
     }
   },
   "playas-de-rosarito": {
@@ -153,6 +157,10 @@
     },
     "cetto": {
       "pitch": 33
+    },
+    "museo": {
+      "bearing": 149,
+      "pitch": 29
     }
   }
 }
