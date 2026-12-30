@@ -1,0 +1,125 @@
+{
+  "checkedAt": "2026-12-30T08:55Z",
+  "comparison": "https://github.com/william-wei-zhu/opencities/compare/01de663c1eadb0a5dfeecdab7286503462db58c0...8922693fa82557b454f6c1d50f6b383d320a60e4",
+  "priorBrowserRun": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "head": "8922693fa82557b454f6c1d50f6b383d320a60e4",
+  "changed": {
+    "commitCount": 48,
+    "files": 258,
+    "places": [
+      "br/rio-de-janeiro",
+      "de/frankfurt",
+      "ir/mashhad",
+      "ir/shiraz",
+      "kr/seoul",
+      "th/yala",
+      "us/miami-beach",
+      "us/thousand-oaks"
+    ],
+    "other": "Eight builder modules, a new Frankfurt test file and site art scripts. The 17 files recorded in pipeline/runner-base.json retained the same blobs."
+  },
+  "mainPlaces": 354,
+  "mainMexico": [
+    "mx/mexico-city"
+  ],
+  "live": {
+    "url": "https://opencities.dev/places/index.json",
+    "sha256": "5570b1d0bf52d5c993f88d78ffcea39f48a70210c7cf5d20084a5cf842e1fc70",
+    "places": 349,
+    "mexico": [
+      "mx/mexico-city"
+    ],
+    "onlyOnMain": [
+      "de/frankfurt",
+      "ir/mashhad",
+      "ir/shiraz",
+      "th/yala",
+      "us/thousand-oaks"
+    ]
+  },
+  "issues": {
+    "readAt": "2026-12-30 08:53:15 UTC",
+    "open": [
+      1404,
+      1405,
+      1406,
+      1411,
+      1291
+    ],
+    "matchingSearches": [
+      "(Tijuana OR Mexicali OR Ensenada OR Rosarito OR \"Valle de Guadalupe\")",
+      "(\"Francisco Zarco\" OR \"Villa de Juárez\" OR \"Baja California\" OR \"El Porvenir\" OR \"Guadalupe Valley\")"
+    ],
+    "otherTijuana": 1291,
+    "overlap": "The separately opened issues #1411 and #1291 overlap. No exclusive claim. No maintainer decision observed."
+  },
+  "pullRequests": {
+    "openReviewed": 132,
+    "matches": []
+  },
+  "verification": {
+    "scope": "Individual clean branches on head. For every city the 22-file Git tree and full-index binary patch SHA-256 matched the staged candidate. Check and neighbors used the current main as BASE and chekos as AUTHOR. The two new Frankfurt tests passed. No repeat of speed, tour, language, typecheck or full tests on this base.",
+    "commands": [
+      "npm run check -- places/mx/<slug>",
+      "npm run neighbors -- mx/<slug>",
+      "node --test packages/opencities/tests/frankfurt.test.mjs"
+    ],
+    "currentGate": "Not run here. Every previous full run failed speed. Await an accelerated runner."
+  },
+  "results": {
+    "mexicali": {
+      "tree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+      "patchSha256": "efafb51ffbab2beb24c8f2546c491ce14efb186830a59e6d79415bb22e5e3424",
+      "placeCheck": "pass",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "! Umbral de La Chinesca has no \"wikidata\" number, so its name can't be translated",
+        "! Catedral de Guadalupe has no \"wikidata\" number, so its name can't be translated",
+        "! Umbral de La Chinesca and Catedral de Guadalupe are 183 m apart, so arriving at one may check off both",
+        "! Escuela Cuauhtémoc has no \"wikidata\" number, so its name can't be translated",
+        "! Rectoría de la UABC has no \"wikidata\" number, so its name can't be translated",
+        "! Plaza Calafia has no \"wikidata\" number, so its name can't be translated"
+      ]
+    },
+    "ensenada": {
+      "tree": "1c485983053bc065fe501be1a0c45de85d18e791",
+      "patchSha256": "e828d60ce0016f8964ff574a45b2362818a60faee9798a16f6f0294a5f151892",
+      "placeCheck": "pass",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "! Riviera de Ensenada has no \"wikidata\" number, so its name can't be translated",
+        "! Caracol Museo de Ciencias has no \"wikidata\" number, so its name can't be translated",
+        "! Riviera de Ensenada and Caracol Museo de Ciencias are 171 m apart, so arriving at one may check off both",
+        "! Asta de Ventana al Mar has no \"wikidata\" number, so its name can't be translated",
+        "! Mercado Negro has no \"wikidata\" number, so its name can't be translated",
+        "! Antigua Aduana Marítima has no \"wikidata\" number, so its name can't be translated"
+      ]
+    },
+    "playas-de-rosarito": {
+      "tree": "68b1c6894962e3501d5422e27a3d168cd9ee4d2a",
+      "patchSha256": "6b64cdbcb1bd232bd3b409508c018a1082f7d7d9e195e72ac510adbca2752f99",
+      "placeCheck": "pass",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "! Hotel Rosarito has no \"wikidata\" number, so its name can't be translated",
+        "! Mercado de Artesanías has no \"wikidata\" number, so its name can't be translated",
+        "! Parque Abelardo L. Rodríguez has no \"wikidata\" number, so its name can't be translated",
+        "! Palacio Municipal has no \"wikidata\" number, so its name can't be translated",
+        "! Centro Acuático Rosarito has no \"wikidata\" number, so its name can't be translated"
+      ]
+    },
+    "tijuana": {
+      "tree": "179dd644b456fb4fe4c1b74291b5c9ac51257e66",
+      "patchSha256": "204f77c533f4a929a6ba41610745d71d27fcadc32a773c9cc1914182ed53ebd5",
+      "placeCheck": "pass",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "! La Bola del CECUT has no \"wikidata\" number, so its name can't be translated",
+        "! Casa de la Cultura has no \"wikidata\" number, so its name can't be translated",
+        "! Torre de Agua Caliente has no \"wikidata\" number, so its name can't be translated",
+        "! Las Torres de Agua Caliente has no \"wikidata\" number, so its name can't be translated",
+        "! Estadio Caliente has no \"wikidata\" number, so its name can't be translated"
+      ]
+    }
+  }
+}

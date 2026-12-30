@@ -2,7 +2,9 @@
 
 **All four are waiting for the official speed check, a complete walking tour with the badge and owner review.** [Run one on an accelerated machine](RUNNER.md). Start with Mexicali. No pull requests opened.
 
-The 30 December check used [OpenCities 01de663c](https://github.com/william-wei-zhu/opencities/commit/01de663c1eadb0a5dfeecdab7286503462db58c0). Each change contains exactly 22 files under its own place, including credits. [Fresh GitHub checkouts](staging.json) reproduced all four Git trees and SHA-256 digests. All four passed the name, place, neighbor, type and test checks. All produced the six site pictures. The native camera selected 20 of 20 intended landmarks. Click a city to inspect the actual site and engine images, the scene-specific caveats and the raw result. The generated texts retain failures until reviewed again.
+After 48 more upstream commits, all four binary patches applied unchanged on [8922693f](https://github.com/william-wei-zhu/opencities/commit/8922693fa82557b454f6c1d50f6b383d320a60e4). The individual place and neighbor checks passed on that base. See the [static recheck, advisories and live search](upstream-update.json). Browser evidence remains tied to the earlier revision.
+
+The 30 December browser check used [OpenCities 01de663c](https://github.com/william-wei-zhu/opencities/commit/01de663c1eadb0a5dfeecdab7286503462db58c0). Each change contains exactly 22 files under its own place, including credits. [Fresh GitHub checkouts](staging.json) reproduced all four Git trees and SHA-256 digests. All four passed the name, place, neighbor, type and test checks. All produced the six site pictures. The native camera selected 20 of 20 intended landmarks. Click a city to inspect the actual site and engine images, the scene-specific caveats and the raw result. The generated texts retain failures until reviewed again.
 
 | Area | Opens (ms) | All in (ms) | Longest pause (ms) | Shapes (MB) | Page (MB) | Data to open (MB) | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
