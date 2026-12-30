@@ -2,7 +2,7 @@
 
 [Issue #1411](https://github.com/william-wei-zhu/opencities/issues/1411) · [overlap #1291](https://github.com/william-wei-zhu/opencities/issues/1291) · [candidate manifest](../../../contributions/opencities/candidates/tijuana/candidate.json) · [measurements](gate.json)
 
-**Blocked on the official speed check and the walking tour.** This is an independent five-stop proposal. The other open issue predates #1411. The [first public export](https://github.com/chekos/baja-california-3d/tree/5e82310c990ddfd53638c0f4e93708fc92f4a16e) does not confer exclusivity. Check for a maintainer decision or a newly added city before further action.
+**Blocked on the official speed check and the walking tour.** This is an independent five-stop proposal. The other open issue predates #1411. The [first public export](https://github.com/chekos/baja-california-3d/blob/64c155c4f198502ebd6c705698f4a569061d93d1/contributions/opencities/tijuana.patch.gz) does not confer exclusivity. Check for a maintainer decision or a newly added city before further action.
 
 The unmodified site, on [01de663c](https://github.com/william-wei-zhu/opencities/commit/01de663c1eadb0a5dfeecdab7286503462db58c0), passed the place, language, neighbor, type and test checks and produced all six pictures. A 390 × 844 CSS mobile profile with Linux software rendering measured a 2,227 ms open and a 6,541 ms pause. Limits are 2,000 and 200 ms respectively. Data to open was 0.33 MB, shapes 60 MB and page memory 29 MB. No phone was tested.
 
