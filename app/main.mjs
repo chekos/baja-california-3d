@@ -267,6 +267,7 @@ async function init() {
     $('readout').textContent=metres.toLocaleString('es-MX')+' / '+map.walk.metres.toLocaleString('es-MX')+' m'
     $('metres').setAttribute('aria-valuetext',metres+' metros desde el norte')
     $('flip').textContent=backwards?'Norte ↕':'Sur ↕'
+    $('flip').setAttribute('aria-label',backwards?'Norte ↕ · Mirar al sur':'Sur ↕ · Mirar al norte')
     $('flip').hidden=onMap
     $('rewind').disabled=metres<=0
     $('advance').disabled=metres>=map.walk.metres
@@ -390,6 +391,11 @@ async function init() {
     row('h3',map.sector?'Recorre la región':'Recorre la ciudad')
     if(map.sector)row('p','El mapa marca el sector de 2018 con una línea discontinua color vino. Las áreas verdes incluyen los viñedos. Acércate y toca una parcela para consultar el uso de suelo de OSM.')
     row('p','Elige una parada en el recorrido. En el mapa, toca un número para abrir la vista correspondiente. Toca un edificio para consultar su altura o el suelo para conocer su elevación.')
+    if(map.walk) {
+      row('h3','Paseo virtual')
+      row('p','Caminar sigue el trazo del malecón. Arrastra la barra o usa los botones de 25 m. Sur y Norte cambian la dirección de la mirada. El mapa siempre señala la distancia desde el norte. Los peldaños no indican acceso ni condiciones de obra.')
+    }
+    if(stops.some(s=>s.past))row('p','En El Toreo, cambia de época para ver la plaza histórica en su manzana. Solo se sustituye el conjunto actual de esa manzana.')
     row('h3','Teclado')
     row('p','Con el mapa enfocado, usa las flechas para moverte, A y D para girar, + y − para acercar o alejar y 0 para volver al encuadre. Las teclas 1 a '+stops.length+' eligen una parada. Esc cierra una ficha.')
     if(!world)row('p','Esta sesión usa la vista 2D. Para ver las maquetas, abre la página con WebGL 2 habilitado.')
@@ -418,7 +424,8 @@ async function init() {
     else plan.navigate(active,mode)
     report('ready',performance.now())
     ticks.renderer='2D'
-    $('tour-mode').title='WebGL 2 no disponible'
+    $('tour-mode').title=fallback?'Vista 2D seleccionada':'WebGL 2 no disponible'
+    if(fallback)return notice('')
     notice('Vista 2D · WebGL 2 no disponible')
     setTimeout(()=>notice(''),3500)
   }

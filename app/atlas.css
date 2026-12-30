@@ -231,9 +231,9 @@ h1{font-size:24px}
 }
 @media(max-width:760px){
   .plan #tools{top:auto;bottom:32px;right:12px;transform:none}
-  .plan .group{display:flex;align-items:center}
-  .plan .group button:last-child{border-radius:0 23px 23px 0}
-  .plan .group button+button{border-top:0;border-left:var(--border)}
+  .plan:not(.strolling) .group{display:flex;align-items:center}
+  .plan:not(.strolling) .group button:last-child{border-radius:0 23px 23px 0}
+  .plan:not(.strolling) .group button+button{border-top:0;border-left:var(--border)}
 }
 
 /* The northern overview loads only on demand. */
@@ -314,7 +314,7 @@ h1{font-size:24px}
   .strolling #along{top:12px;bottom:auto;right:12px;left:auto}
   #era{min-height:36px;font-size:12px;margin:5px 0 0}
 }
-@media(max-width:390px){
+@media(max-width:418px){
   .strolling #along{top:64px;left:auto;right:12px}
 }
 @media(max-height:510px) and (orientation:landscape) {
@@ -322,4 +322,16 @@ h1{font-size:24px}
   #coastbar input{height:20px}
   #coastbar button{min-height:30px}
   .strolling #along{top:67px;left:12px;right:auto}
+}
+
+@media(max-width:760px){
+  .plan #along{top:64px;bottom:auto;left:auto;right:12px}
+  .plan.strolling #tools{bottom:38px}
+  .strolling #inspection,.strolling #status{bottom:152px}
+}
+@media(min-width:761px) and (max-width:899px){
+  #along{top:72px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .plan #along{top:64px;left:12px;right:auto}
 }

@@ -88,7 +88,14 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     const labels=[],exact=land.anchors.map(({x,z})=>at(x,z))
     // Map controls move when the viewport rotates or an extra credit line wraps.
     const originBox=canvas.getBoundingClientRect()
-    const avoid=[[0,h-65,126,h-22]]
+    const coast=document.getElementById('coastbar')
+    const scaleY=marker&&coast.getBoundingClientRect().left-originBox.x<120
+      ? coast.getBoundingClientRect().top-originBox.y-20 : h-40
+    const avoid=[[0,scaleY-25,126,scaleY+18]]
+    if(marker) {
+      const [x,z]=at(...marker)
+      avoid.push([x-11,z-11,x+11,z+11])
+    }
     for(const id of ['switches','tools','legend','mapcredit','position','along','coastbar']) {
       const {left,top,right,bottom,width}=document.getElementById(id).getBoundingClientRect()
       if(width)avoid.push([left-originBox.x-4,top-originBox.y-4,right-originBox.x+4,bottom-originBox.y+4])
@@ -128,7 +135,7 @@ export function makeFlat({canvas,map,land,select,location,inspect}) {
     if(map.sector)placeNames(ctx,map.sector.settlements,at,w,h,dots,labels,avoid)
     if(!shade)streetNames(ctx,lines??=streetLines(map.roads),at,span,w,h,dots,labels,avoid)
     const length=[10,20,50,100,200,500,1000,2000,5000,10000].filter(m=>m*span<=94).at(-1)??5
-    const bar=length*span,x=20,y=h-40
+    const bar=length*span,x=20,y=scaleY
     ctx.fillStyle='#fbf8f0e8'
     ctx.beginPath();ctx.roundRect(x-8,y-21,Math.max(56,bar+16),35,6);ctx.fill()
     ctx.fillStyle=ctx.strokeStyle='#173d39'

@@ -1,59 +1,119 @@
-import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateBytes } from 'gltf-validator'
-import { assemble } from '../pipeline/geometry.mjs'
-import { controls, edges, outline, way } from '../models/tijuana-sites.mjs'
-import plaza from '../models/plaza-rio.mjs'
-import toreo from '../models/toreo.mjs'
-import { historical, monumental } from '../models/tijuana-arenas.mjs'
-import market from '../models/mercado-hidalgo.mjs'
+import test from 'node:test'
+import { join } from 'node:path'
+import { json, root, record, source, validate, sortedAreas, versions } from '../pipeline/data.mjs'
+import { makeMap } from '../pipeline/compile.mjs'
+import { extend, extensionMetadata, playas } from '../pipeline/tijuana-extension.mjs'
+import { contains, terrain } from '../app/map.mjs'
+import { paseo, promenade } from '../app/paseo.mjs'
 
-test('the mapped walk has an exact join and stays on the selected two paths', () => {
-  const line = controls.features.find(f => f.id === 'walk')
-  const source = line.properties.fromWays.map(id => way(id.slice(1)).geometry.coordinates)
-  const [north,south] = source
-  const fork = north.findIndex(([x,y]) => x === south.at(-1)[0] && y === south.at(-1)[1])
-  assert.ok(fork > 0)
-  assert.deepEqual(line.geometry.coordinates, [...north.slice(0,fork), ...south.toReversed()])
-  assert.equal(line.properties.approxMetres, 1186)
+const place = sortedAreas().find(a=>a.id==='tijuana')
+const coast = playas()
+const receipt = slug=>json(join(root,'review/tijuana-extension/'+slug+'.json'))
+function compile(input) {
+  const {features,hills}=source(input)
+  const area=extend(input,features)
+  validate(area,features)
+  const {map,stats}=makeMap(area,features,hills)
+  return {area,map,stats,land:terrain(map,area)}
+}
+const centre=compile(place), district=compile(coast)
+const path=paseo(district.map.walk,district.land.height)
+
+test('the atlas adds a dated alternative, keeping the native five unchanged',()=>{
+  assert.equal(place.stops.length,5)
+  assert.deepEqual(centre.area.stops.slice(0,5),place.stops)
+  assert.deepEqual(centre.area.stops.slice(5).map(s=>s.id),['plaza-rio','mercado-hidalgo','toreo'])
+  assert.equal(centre.area.stops.filter(s=>s.past).length,1)
+  const toreo=centre.area.stops.at(-1)
+  assert.match(toreo.text,/demolido en 2007/)
+  assert.equal(toreo.past.id,'toreo-historico')
+  assert.match(toreo.past.name,/1957–2007/)
+  assert.match(toreo.past.text,/aproximada/)
+  assert.equal(toreo.past.measuredHeight,undefined)
+  assert.equal(coast.parent,place.id)
+  assert.equal(coast.kind,'district')
+  assert.equal(sortedAreas().length,5)
+  const [x,z]=centre.land.to(coast.stops[0].at)
+  assert.ok(Math.abs(x)>place.reach+coast.reach)
+  assert.ok(Math.hypot(x-centre.land.anchors.at(-1).x,z-centre.land.anchors.at(-1).z)>9500)
 })
 
-test('Mercado Hidalgo retains four mapped two-storey wings around a court', () => {
-  for(const id of [475552614,475552615,475552616,475552617]) {
-    assert.equal(way(id).properties['building:levels'], '2')
-    const ring = outline(id, [-117.0254978,32.5276237])
-    assert.ok(edges(ring).some(e => e.w > 30 && e.facing(0,0) > 0))
+test('removed OSM buildings are represented exactly once and the fountain stays open',()=>{
+  const shapes=centre.map.shapes
+  const ids=new Set(shapes.map(([id])=>id))
+  assert.equal(ids.size,28)
+  assert.equal(ids.size,shapes.length)
+  assert.ok(!centre.map.buildings.some(([id])=>ids.has(id)))
+  const [mall,market]=centre.area.stops.slice(5)
+  const buildings=stop=>shapes.filter(([id,t])=>stop.replace.includes(id)&&t.building)
+  assert.equal(buildings(mall).length,12)
+  assert.equal(buildings(market).length,6)
+  assert.equal(buildings(market).filter(([,t])=>+t['building:levels']===2).length,4)
+  const f=shapes.find(([,t])=>t.amenity==='fountain')
+  const anchor=centre.land.anchors.find(s=>s.stop===mall)
+  const x=anchor.x-73.2, z=anchor.z-92
+  assert.ok(contains(f[2],x,z))
+  assert.ok(!buildings(mall).some(([,t,p])=>contains(p,x,z)))
+})
+
+test('walking coordinates cover the two OSM paths with a single junction',()=>{
+  const {map,land,stats}=district
+  const line=map.walk
+  assert.equal(stats.footprints,8979)
+  assert.equal(stats.roads,788)
+  assert.deepEqual(line.ways,['w461310898','w1072083567'])
+  assert.equal(line.path.length,54)
+  assert.equal(line.steps.length,9)
+  assert.equal(line.steps.find(s=>s.id==='w541794481').line.length,3)
+  assert.equal(path.max,1186)
+  assert.ok(Math.abs(path.length-path.max)<.5)
+  assert.equal(path.junction,866)
+  assert.ok(path.position(0).eye[2]<path.position(path.max).eye[2])
+  assert.deepEqual(path.position(-20),path.position(0))
+  assert.deepEqual(path.position(2000),path.position(path.max))
+  let last
+  for(let m=0;m<=path.max;m++) {
+    const {eye,look}=path.position(m),back=path.position(m,true)
+    const [x,y,z]=eye
+    assert.ok([...eye,...look,...back.look].every(Number.isFinite))
+    assert.deepEqual(back.eye,eye)
+    assert.ok(contains(map.coverage,x,z))
+    assert.ok(!map.sea.some(r=>contains(r,x,z)))
+    assert.ok(y>land.height(x,z)+1.6)
+    assert.ok(Math.abs(Math.hypot(look[0]-x,look[2]-z)-15)<1e-4)
+    if(last)assert.ok(Math.hypot(last[0]-x,last[2]-z)<=1.001)
+    last=eye
   }
 })
 
-test('Plaza Río distinguishes the retail lot, its twelve structures and fountain', () => {
-  const mapped = controls.features.filter(f => f.properties.zone === 'rio')
-  assert.equal(mapped.filter(f => f.properties.building).length, 12)
-  assert.equal(way(546456744).properties.amenity, 'fountain')
-  assert.equal(way(546459818).properties.building, undefined)
+test('coastal furniture batches have a bounded draw cost',()=>{
+  const g=promenade(path)
+  assert.ok(g.children.length<=10)
+  let triangles=0
+  for(const m of g.children) {
+    const geometry=m.geometry
+    geometry.computeBoundingBox()
+    assert.ok(geometry.boundingBox.min.toArray().every(Number.isFinite))
+    assert.ok(geometry.boundingBox.max.toArray().every(Number.isFinite))
+    triangles+=(geometry.index?.count??geometry.getAttribute('position').count)/3*(m.count??1)
+  }
+  assert.ok(triangles<100000,triangles)
 })
 
-test('the 1957 interpretation and the surviving Monumental have separate origins and sizes', () => {
-  const coast = way(15584519)
-  assert.equal(coast.properties.zone, 'playas')
-  assert.equal(way(60323586).properties.zone, 'toreo')
-  assert.ok(coast.geometry.coordinates[0][0][0]<-117.12)
-  assert.ok(way(60323586).geometry.coordinates[0][0][0]>-117.02)
-  const width = fn => { const { box } = assemble(fn); return box[1][0]-box[0][0] }
-  assert.ok(Math.abs(width(monumental)-109)<1)
-  assert.ok(Math.abs(width(historical)-86)<1)
-  assert.ok(Math.abs(assemble(toreo).box[1][1] - Number(way(1173602709).properties.height))<.001)
+for(const {area} of [centre,district])test(area.id+' evidence covers all inputs and excludes history from startup',()=>{
+  const r=receipt(area.id)
+  assert.deepEqual(r.extension,extensionMetadata(area))
+  assert.equal(r.attribution.layers[0].license,'ODbL-1.0')
+  assert.equal(r.attribution.layers[0].extract.sha256,versions.osm.sha256)
+  for(const {source,file,bytes,sha256} of r.extension.inputs)assert.deepEqual(record(join(root,source)),{file,bytes,sha256})
+  assert.equal(r.stats.models,area.stops.filter(s=>s.model).length)
+  const first=r.assets.filter(a=>!a.historical)
+  assert.equal(r.baseAndLOD0Bytes,r.map.bytes+first.reduce((n,a)=>n+a.levels[0].bytes,0))
+  assert.ok(r.baseAndLOD0Bytes<(area.parent?500000:3000000))
+  for(const a of r.assets) {
+    assert.ok(a.levels[0].bytes<300000,a.name)
+    assert.ok(a.references.length>=1)
+    assert.ok(a.levels.every(l=>!l.errors&&!l.warnings))
+  }
 })
-
-for (const [name,make] of Object.entries({market,plaza,toreo,historical,monumental})) {
-  test(name + ' has two valid meter-scale models and a small initial download', async () => {
-    const levels = [assemble(make), assemble(make,true)]
-    assert.ok(levels[0].bytes.length < 300000)
-    assert.ok(levels[1].triangles > levels[0].triangles)
-    for(const level of levels) {
-      assert.ok(Math.abs(level.box[0][1]) < .001)
-      const { issues } = await validateBytes(level.bytes)
-      assert.deepEqual([issues.numErrors,issues.numWarnings], [0,0])
-    }
-  })
-}
