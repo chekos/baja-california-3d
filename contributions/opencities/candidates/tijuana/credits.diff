@@ -1,0 +1,99 @@
+diff --git a/places/mx/tijuana/SOURCES.md b/places/mx/tijuana/SOURCES.md
+index d3cea60dbeccfa419df2955380a18a434672c540..a4903bb268269d8b97905c34f9e54b3b60c1197e 100644
+--- a/places/mx/tijuana/SOURCES.md
++++ b/places/mx/tijuana/SOURCES.md
+@@ -19,7 +19,7 @@ The model distinguishes the dome, its two arc-shaped fountain basins, lateral st
+ - https://commons.wikimedia.org/wiki/File:Cecut.jpg (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:CECUT_9_-_Flickr_-_Arquitecto_Defecto.jpg (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:El_Cubo_Tijuana_II.jpg (checked 2026-12-29)
+-- https://www.jornada.com.mx/2022/08/02/cultura/a04n1cul (checked 2026-12-29)
++- https://www.jornada.com.mx/2022/08/02/cultura/a04n1cul (reference used 2026-12-29, automated recheck 2026-12-30 returned HTTP 403)
+
+ ### Casa de la Cultura
+
+@@ -32,7 +32,7 @@ The former school in Altamira has an entrance facing the mapped north-east footp
+
+ This is the 1988 replica at the sports hall of fame, distinct from the Minarete. The lantern orientation and four arm ends follow the mapped outline (© OpenStreetMap contributors, ODbL 1.0). Curved supports, arches, painted frieze, balconies and stepped eaves are visual estimates, including overall height.
+
+-- https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana (checked 2026-12-29)
++- https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana (reference used 2026-12-29, automated recheck 2026-12-30 returned HTTP 406)
+ - https://zetatijuana.com/2017/06/el-salon-de-la-fama/ (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:Torre_de_Agua_Caliente.jpg (checked 2026-12-29)
+
+@@ -50,3 +50,29 @@ The field and stands use separate local origins. Three side buildings use mapped
+
+ - https://www.xolos.com.mx/mas/club/estadio (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:Estadio_Caliente.JPG (checked 2026-12-29)
++
++## Original landmark models
++
++The five procedural designs are original work. The [model source](https://github.com/chekos/baja-california-3d/blob/5e82310c990ddfd53638c0f4e93708fc92f4a16e/models/tijuana.mjs) is licensed under MIT. The surrounding map and underlying OpenStreetMap geometry remain subject to ODbL 1.0. Photographs, diagrams and published renderings served as references only. No pixels or textures from them are included.
++
++MIT License
++
++Copyright (c) 2026 Baja California 3D contributors
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/places/mx/tijuana/place.json b/places/mx/tijuana/place.json
+index 74c79c1d7d6db4ea2c69a74581cc39f588daed07..86d431c9da81f560c13d149ca231283502e4d4a8 100644
+--- a/places/mx/tijuana/place.json
++++ b/places/mx/tijuana/place.json
+@@ -46,23 +46,28 @@
+   "landmarks": [
+     {
+       "id": "w32455876",
+-      "name": "La Bola del CECUT"
++      "name": "La Bola del CECUT",
++      "facing": 57
+     },
+     {
+       "id": "w743075883",
+-      "name": "Casa de la Cultura"
++      "name": "Casa de la Cultura",
++      "facing": 208
+     },
+     {
+       "id": "w972113425",
+-      "name": "Torre de Agua Caliente"
++      "name": "Torre de Agua Caliente",
++      "facing": 331
+     },
+     {
+       "id": "w484667407",
+-      "name": "Las Torres de Agua Caliente"
++      "name": "Las Torres de Agua Caliente",
++      "facing": 13
+     },
+     {
+       "id": "w415386530",
+-      "name": "Estadio Caliente"
++      "name": "Estadio Caliente",
++      "facing": 33
+     }
+   ],
+   "sources": [
+@@ -88,7 +93,7 @@
+       "name": "Baja California 3D",
+       "license": "MIT",
+       "url": "https://github.com/chekos/baja-california-3d/blob/5e82310c990ddfd53638c0f4e93708fc92f4a16e/models/tijuana.mjs",
+-      "used": "Shape of La Bola del CECUT"
++      "used": "Shapes of the five landmarks listed in SOURCES.md"
+     }
+   ]
+ }
