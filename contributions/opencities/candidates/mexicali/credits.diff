@@ -1,0 +1,122 @@
+diff --git a/places/mx/mexicali/SOURCES.md b/places/mx/mexicali/SOURCES.md
+index 8eece4fe47e5bad1045f05e8076a944b389d191f..18962a664b5536ed43e4b70bd7d3b71a88305788 100644
+--- a/places/mx/mexicali/SOURCES.md
++++ b/places/mx/mexicali/SOURCES.md
+@@ -47,7 +47,6 @@ The path toward the Álvaro Obregón monument establishes a western entrance. Th
+
+ The stadium and pitch are separate OSM leisure ways. The mapped outer width is about 83 m and the inner ring is about 39 m across. The study retains the open concrete arcade, sloping stands, green lower seats and red barrier visible in the photographs. Arch spacing, seating rows, entrances, lights and heights are illustrative. The model does not represent current operating condition.
+
+-- https://www.mexicali.gob.mx/24/pdf/CotucoGUM.pdf#page=46 (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:Plaza_de_Toros_Calafia.jpg (checked 2026-12-29)
+ - https://commons.wikimedia.org/wiki/File:Plazacalafia.jpg (checked 2026-12-29)
+ - https://www.elimparcial.com/mxl/mexicali/2025/11/16/el-almacen-del-fex-plaza-calafia-en-deterioro/ (checked 2026-12-29)
+@@ -96,3 +95,29 @@ NO DATA PROVIDER SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ 5.3. "Data Recipient" means any person who receives Data directly or indirectly from a Data Provider and agrees to the terms of this agreement.
+
+ 5.4. "Results" means any outcome obtained by computational analysis of Data, including for example machine learning models and models' insights.
++
++## Original landmark models
++
++The five procedural designs are original work. The [model source](https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs) is licensed under MIT. The surrounding map and underlying OpenStreetMap geometry remain subject to ODbL 1.0. Photographs, diagrams and published renderings served as references only. No pixels or textures from them are included.
++
++MIT License
++
++Copyright (c) 2026 Baja California 3D contributors
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/places/mx/mexicali/models/arco.json b/places/mx/mexicali/models/arco.json
+index 872c7a95a203ae33d13434a9ef802f9b2239db9a..ddc674baf09d2b6b07b09252221181b3ec3eefe8 100644
+--- a/places/mx/mexicali/models/arco.json
++++ b/places/mx/mexicali/models/arco.json
+@@ -7,7 +7,7 @@
+     32.661596,
+     -115.489714
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/models/mexicali.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/mexicali/models/calafia.json b/places/mx/mexicali/models/calafia.json
+index be63e22e066d71e20fea6b05aa3f332b640009ea..90d5d4fa6a19ef6232183ef783a385a3d3fb82e3 100644
+--- a/places/mx/mexicali/models/calafia.json
++++ b/places/mx/mexicali/models/calafia.json
+@@ -7,7 +7,7 @@
+     32.640692,
+     -115.472242
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/models/mexicali.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [
+diff --git a/places/mx/mexicali/models/catedral.json b/places/mx/mexicali/models/catedral.json
+index b71f057f1929150bb5e25acf17c7051445247e7c..196c0c47234b1e8ad92c5bdecb543e4e372d48e8 100644
+--- a/places/mx/mexicali/models/catedral.json
++++ b/places/mx/mexicali/models/catedral.json
+@@ -7,7 +7,7 @@
+     32.663227,
+     -115.489506
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/models/mexicali.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/mexicali/models/cuauhtemoc.json b/places/mx/mexicali/models/cuauhtemoc.json
+index 510c79c70a79400452329d875754a52c0994ffa0..0d6ef230cb6ac2a7baeea56e63069ad553367be3 100644
+--- a/places/mx/mexicali/models/cuauhtemoc.json
++++ b/places/mx/mexicali/models/cuauhtemoc.json
+@@ -7,7 +7,7 @@
+     32.664941,
+     -115.490906
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/models/mexicali.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/mexicali/models/rectoria.json b/places/mx/mexicali/models/rectoria.json
+index 1ea9ce6e2cd272800bc402a079732e71148741a1..af53ee3d2d756d00933a726c36e734a63d88279c 100644
+--- a/places/mx/mexicali/models/rectoria.json
++++ b/places/mx/mexicali/models/rectoria.json
+@@ -7,7 +7,7 @@
+     32.663408,
+     -115.468915
+   ],
+-  "source": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/models/mexicali.mjs",
++  "source": "https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs",
+   "license": "MIT",
+   "near": true,
+   "replaces": [],
+diff --git a/places/mx/mexicali/place.json b/places/mx/mexicali/place.json
+index a20d6328b7f8e8b64421ec4e00b421587d65db6c..bcc9f1d37a0af39370cd0d5bf28867789eb2f772 100644
+--- a/places/mx/mexicali/place.json
++++ b/places/mx/mexicali/place.json
+@@ -93,8 +93,8 @@
+     {
+       "name": "Baja California 3D",
+       "license": "MIT",
+-      "url": "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/models/mexicali.mjs",
+-      "used": "Shape of Umbral de La Chinesca"
++      "url": "https://github.com/chekos/baja-california-3d/blob/01ec4238f4f61dea5f27dab58c05866b0e015bc6/models/mexicali.mjs",
++      "used": "Shapes of the five landmarks listed in SOURCES.md"
+     }
+   ]
+ }
