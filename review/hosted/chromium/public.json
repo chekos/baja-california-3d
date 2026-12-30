@@ -1,0 +1,810 @@
+{
+  "origin": "https://atlas.bns.studio/",
+  "started": "2026-12-30T15:45:11.277467+00:00",
+  "authenticated": false,
+  "https": {
+    "?lugar=tijuana": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 11342,
+      "sha256": "ad2c9b1835ef02be147f6c0234b11b869a657c2b3e30a7b7a5331ea54c78092a"
+    },
+    "?lugar=mexicali": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 11342,
+      "sha256": "ad2c9b1835ef02be147f6c0234b11b869a657c2b3e30a7b7a5331ea54c78092a"
+    },
+    "?lugar=ensenada": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 11342,
+      "sha256": "ad2c9b1835ef02be147f6c0234b11b869a657c2b3e30a7b7a5331ea54c78092a"
+    },
+    "?lugar=playas-de-rosarito": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 11342,
+      "sha256": "ad2c9b1835ef02be147f6c0234b11b869a657c2b3e30a7b7a5331ea54c78092a"
+    },
+    "?lugar=valle-de-guadalupe": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 11342,
+      "sha256": "ad2c9b1835ef02be147f6c0234b11b869a657c2b3e30a7b7a5331ea54c78092a"
+    },
+    "?lugar=tijuana&zona=playas&parada=malecon": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 11342,
+      "sha256": "ad2c9b1835ef02be147f6c0234b11b869a657c2b3e30a7b7a5331ea54c78092a"
+    },
+    "?lugar=tijuana&motor=2d": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 11342,
+      "sha256": "ad2c9b1835ef02be147f6c0234b11b869a657c2b3e30a7b7a5331ea54c78092a"
+    },
+    "NOTICES.md": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 4981,
+      "sha256": "3f50bd03289c483df48a5e1be3efc24629c0ff37637d62d0cc508df4d6f40f0f"
+    },
+    "THIRD_PARTY.txt": {
+      "status": 200,
+      "tlsVerifyResult": 0,
+      "bytes": 17674,
+      "sha256": "4bf4578e3c1069b54bf2ce757ff1067cab0fe2fac1f441ef2d292b8c3881fe93"
+    }
+  },
+  "profiles": {
+    "desktop": {
+      "tijuana": {
+        "id": "tijuana",
+        "stop": "cecut",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=tijuana",
+        "viewport": {
+          "width": 1360,
+          "height": 860
+        },
+        "response": 200,
+        "view": {
+          "file": "desktop-tijuana.jpg",
+          "sha256": "414dab85a518d88f7dec3992d0f1b820d0d22e2d244383b17a446e77ffe91e76",
+          "bytes": 185447
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/review/tijuana-extension/tijuana.json",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/sources/tijuana/extension.md",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/tijuana-cuatro/sources/tijuana"
+        ],
+        "creditView": {
+          "file": "desktop-tijuana-credits.jpg",
+          "sha256": "f48be9ac0f193bb6d904dc9b4fc4780666e6a257a223bfe81d107c515ffda16b",
+          "bytes": 140889
+        },
+        "references": 8
+      },
+      "mexicali": {
+        "id": "mexicali",
+        "stop": "arco",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=mexicali",
+        "viewport": {
+          "width": 1360,
+          "height": 860
+        },
+        "response": 200,
+        "view": {
+          "file": "desktop-mexicali.jpg",
+          "sha256": "3c1eef7b87c674b2cc2eb69bf374d808b204bd48107c1eee6ad334e6aaafad5a",
+          "bytes": 142146
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/review/mexicali/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-03-mexicali/sources/mexicali"
+        ],
+        "references": 4
+      },
+      "ensenada": {
+        "id": "ensenada",
+        "stop": "riviera",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=ensenada",
+        "viewport": {
+          "width": 1360,
+          "height": 860
+        },
+        "response": 200,
+        "view": {
+          "file": "desktop-ensenada.jpg",
+          "sha256": "c5fa4205142914535591b3ad988f8b1c7bad83699928621de010c7ddd1c05ccb",
+          "bytes": 168542
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/review/ensenada/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-04-ensenada/sources/ensenada"
+        ],
+        "references": 8
+      },
+      "playas-de-rosarito": {
+        "id": "playas-de-rosarito",
+        "stop": "hotel",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=playas-de-rosarito",
+        "viewport": {
+          "width": 1360,
+          "height": 860
+        },
+        "response": 200,
+        "view": {
+          "file": "desktop-playas-de-rosarito.jpg",
+          "sha256": "3b78d67d69d0c018cbc9c3bd8af671866961ee83b0c401fc593b7cee8cb1834e",
+          "bytes": 203254
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/review/playas-de-rosarito/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-05-playas-de-rosarito/sources/playas-de-rosarito"
+        ],
+        "references": 10
+      },
+      "valle-de-guadalupe": {
+        "id": "valle-de-guadalupe",
+        "stop": "museo",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=valle-de-guadalupe",
+        "viewport": {
+          "width": 1360,
+          "height": 860
+        },
+        "response": 200,
+        "view": {
+          "file": "desktop-valle-de-guadalupe.jpg",
+          "sha256": "bd20a3d8b5cbf0b1d98e0d22e43f02cc060915d38af4a005e92f8b0696c683a2",
+          "bytes": 144507
+        },
+        "credits": [
+          "https://imipens.org/download/3274/#page=8",
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://imipens.org/caja-1/psduvvzne/",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-06-valle-de-guadalupe/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-06-valle-de-guadalupe/review/valle-de-guadalupe/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-06-valle-de-guadalupe/sources/valle-de-guadalupe"
+        ],
+        "creditView": {
+          "file": "desktop-valle-de-guadalupe-credits.jpg",
+          "sha256": "ff8e16d92e91cfc8bb18f278d5a037e982e9c657033c1bfc03c23093e8fd9339",
+          "bytes": 142644
+        },
+        "references": 9
+      },
+      "tijuana-playas": {
+        "id": "tijuana-playas",
+        "stop": "malecon",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=malecon",
+        "viewport": {
+          "width": 1360,
+          "height": 860
+        },
+        "response": 200,
+        "view": {
+          "file": "desktop-tijuana-playas.jpg",
+          "sha256": "ae426ab3c9307556c2a920b692bfc6f2252e037a6841d8710791f2d2fe55a00d",
+          "bytes": 147390
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/review/tijuana-extension/tijuana-playas.json",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/sources/tijuana/extension.md",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/tijuana-cuatro/sources/tijuana-playas"
+        ],
+        "creditView": {
+          "file": "desktop-tijuana-playas-credits.jpg",
+          "sha256": "c803a187014646ef91a3f98c240c60c86754eddb36e6e688f91a7058b1752f5f",
+          "bytes": 137620
+        },
+        "references": 7
+      },
+      "fallback": {
+        "id": "tijuana",
+        "stop": "cecut",
+        "renderer": "2D",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=tijuana&motor=2d",
+        "viewport": {
+          "width": 1360,
+          "height": 860
+        },
+        "response": 200,
+        "view": {
+          "file": "desktop-fallback.jpg",
+          "sha256": "8add7198a46e535d1feb352b94b9e509dc3236d86a04311eaa8b36b44f61823b",
+          "bytes": 233599
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/review/tijuana-extension/tijuana.json",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/sources/tijuana/extension.md",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/tijuana-cuatro/sources/tijuana"
+        ],
+        "references": 8
+      },
+      "requests": {
+        "errors": [],
+        "sameOriginPaths": 52
+      }
+    },
+    "phone": {
+      "tijuana": {
+        "id": "tijuana",
+        "stop": "cecut",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=tijuana",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "response": 200,
+        "view": {
+          "file": "phone-tijuana.jpg",
+          "sha256": "5664381023f79bbecccd0b8cc717098f5e940a8ea5b9e1db200297d4b14ed41f",
+          "bytes": 63360
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/review/tijuana-extension/tijuana.json",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/sources/tijuana/extension.md",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/tijuana-cuatro/sources/tijuana"
+        ],
+        "creditView": {
+          "file": "phone-tijuana-credits.jpg",
+          "sha256": "55065dace04a81832abc65c828d6bd76568a9ef780d36a4aabb86b4c4522f626",
+          "bytes": 53159
+        },
+        "references": 8
+      },
+      "mexicali": {
+        "id": "mexicali",
+        "stop": "arco",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=mexicali",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "response": 200,
+        "view": {
+          "file": "phone-mexicali.jpg",
+          "sha256": "fb85251a56352b12011591aca6e599f8b78fc763d697980e8110480531bd5cac",
+          "bytes": 52931
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-03-mexicali/review/mexicali/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-03-mexicali/sources/mexicali"
+        ],
+        "references": 4
+      },
+      "ensenada": {
+        "id": "ensenada",
+        "stop": "riviera",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=ensenada",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "response": 200,
+        "view": {
+          "file": "phone-ensenada.jpg",
+          "sha256": "4c7e14dbd79ffa3e15d2e1f2ebdce3c3e5fb2da2b1e4421f3a84b7fae8edb3d2",
+          "bytes": 59904
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-04-ensenada/review/ensenada/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-04-ensenada/sources/ensenada"
+        ],
+        "references": 8
+      },
+      "playas-de-rosarito": {
+        "id": "playas-de-rosarito",
+        "stop": "hotel",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=playas-de-rosarito",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "response": 200,
+        "view": {
+          "file": "phone-playas-de-rosarito.jpg",
+          "sha256": "946b06e9ee7e413292c30ef3b0aa54ecb6e448ba33b4e2a6825f01dd5b115756",
+          "bytes": 66992
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-05-playas-de-rosarito/review/playas-de-rosarito/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-05-playas-de-rosarito/sources/playas-de-rosarito"
+        ],
+        "references": 10
+      },
+      "valle-de-guadalupe": {
+        "id": "valle-de-guadalupe",
+        "stop": "museo",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=valle-de-guadalupe",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "response": 200,
+        "view": {
+          "file": "phone-valle-de-guadalupe.jpg",
+          "sha256": "661e397f0150f6718d6d8abaad984b2c70be259a0fea8dee0820a986c787494e",
+          "bytes": 53489
+        },
+        "credits": [
+          "https://imipens.org/download/3274/#page=8",
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/microsoft/GlobalMLBuildingFootprints",
+          "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+          "https://imipens.org/caja-1/psduvvzne/",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-06-valle-de-guadalupe/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/baja-06-valle-de-guadalupe/review/valle-de-guadalupe/assets.json",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/baja-06-valle-de-guadalupe/sources/valle-de-guadalupe"
+        ],
+        "creditView": {
+          "file": "phone-valle-de-guadalupe-credits.jpg",
+          "sha256": "d48e082ba143918fd61f10054312d60a3f547385645954cc1ad30dce0440f137",
+          "bytes": 59638
+        },
+        "references": 9
+      },
+      "tijuana-playas": {
+        "id": "tijuana-playas",
+        "stop": "malecon",
+        "renderer": "WebGL2",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=tijuana&zona=playas&parada=malecon",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "response": 200,
+        "view": {
+          "file": "phone-tijuana-playas.jpg",
+          "sha256": "8d51a520428440939ddd95d85b3a0732004795e61a6e4f7a6cacd27278fb3efe",
+          "bytes": 53207
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/review/tijuana-extension/tijuana-playas.json",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/sources/tijuana/extension.md",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/tijuana-cuatro/sources/tijuana-playas"
+        ],
+        "creditView": {
+          "file": "phone-tijuana-playas-credits.jpg",
+          "sha256": "aa1c22986a9016aba617305090d6c01055deedccdea5e67df8d988c67766ff75",
+          "bytes": 54175
+        },
+        "references": 7
+      },
+      "fallback": {
+        "id": "tijuana",
+        "stop": "cecut",
+        "renderer": "2D",
+        "warning": null,
+        "overflow": 0,
+        "url": "https://atlas.bns.studio/?lugar=tijuana&motor=2d",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "response": 200,
+        "view": {
+          "file": "phone-fallback.jpg",
+          "sha256": "08ef673645b5008c94430ff3a66c44d333af56ed14b5c24f443b30bf666a1b83",
+          "bytes": 73822
+        },
+        "credits": [
+          "https://www.openstreetmap.org/copyright",
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/NOTICES.md",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/review/tijuana-extension/tijuana.json",
+          "https://github.com/chekos/baja-california-3d/blob/atlas/tijuana-cuatro/sources/tijuana/extension.md",
+          "https://github.com/chekos/baja-california-3d/tree/atlas/tijuana-cuatro/sources/tijuana"
+        ],
+        "references": 8
+      },
+      "requests": {
+        "errors": [],
+        "sameOriginPaths": 52
+      }
+    }
+  },
+  "physicalDevice": false,
+  "hardwareGPU": false,
+  "passed": true,
+  "nativeDNS": {
+    "resolved": false,
+    "errno": -3
+  },
+  "environmentHttpsProxy": true,
+  "engine": "chromium 158.0.8127.0",
+  "tour": {
+    "samples": [
+      {
+        "name": "cecut",
+        "area": "tijuana",
+        "stop": "cecut",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 4911,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "39315bb20bb313de23f7d2fcd231193a96cb16a110f9f6e976c515e2c4f1acb1"
+      },
+      {
+        "name": "cecut-plaza",
+        "area": "tijuana",
+        "stop": "cecut",
+        "mode": "calle",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 4911,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "34c43f8ccd54fe64a95b46dac4a5b27e19463224adc7d3f10343f4514a569430"
+      },
+      {
+        "name": "cecut-orbit",
+        "area": "tijuana",
+        "stop": "cecut",
+        "mode": "calle",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 4911,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "3c6bcd8f97944e4e8d151164a9504c2c3f77bac83f7b7332ea59dc75e7cf6d02"
+      },
+      {
+        "name": "torre",
+        "area": "tijuana",
+        "stop": "torre-agua-caliente",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 4911,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "las-torres",
+        "area": "tijuana",
+        "stop": "las-torres",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 4911,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "321f5a8f59363e085e1b6b44b5b89c3c2a586f01df8ba30c5303bc1fb38f9f97"
+      },
+      {
+        "name": "valle",
+        "area": "valle-de-guadalupe",
+        "stop": "museo",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 864,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "return-mexicali",
+        "area": "mexicali",
+        "stop": "arco",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 1035,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "return-ensenada",
+        "area": "ensenada",
+        "stop": "riviera",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 912,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "return-playas-de-rosarito",
+        "area": "playas-de-rosarito",
+        "stop": "hotel",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 1235,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "return-tijuana",
+        "area": "tijuana",
+        "stop": "cecut",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 2606,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "plaza-rio",
+        "area": "tijuana",
+        "stop": "plaza-rio",
+        "mode": "calle",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 2606,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "ab4dd6db9f57d30a2ddfad2c83e34458a4c70c28ce8eb6dd94d701a4f6408e2e"
+      },
+      {
+        "name": "mercado-hidalgo",
+        "area": "tijuana",
+        "stop": "mercado-hidalgo",
+        "mode": "calle",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 2606,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "24892b8f9bb82ca7bf4f057bb01a30d6f1ffe4f8895fe12a16b41abc51e4a76c"
+      },
+      {
+        "name": "toreo",
+        "area": "tijuana",
+        "stop": "toreo",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 2606,
+        "metres": null,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "c579d865717d96d797d4f7d1d8550864f44fc3a694c5c92025d2132d56937748"
+      },
+      {
+        "name": "toreo-historico",
+        "area": "tijuana",
+        "stop": "toreo",
+        "mode": "historia",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 2606,
+        "metres": null,
+        "historic": true,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "e28e4988d6a0dabaf7d5cd3affd3ea545c6f8d0c7bcfb40eb8d087f70b547032"
+      },
+      {
+        "name": "malecon",
+        "area": "tijuana-playas",
+        "stop": "malecon",
+        "mode": "paseo",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 768,
+        "metres": 25,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "c3b3f91fcd95f8d37077925de83107b56bcd7e95af15937b6e29d5d3a997779d"
+      },
+      {
+        "name": "malecon-fin",
+        "area": "tijuana-playas",
+        "stop": "malecon",
+        "mode": "paseo",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 768,
+        "metres": 1186,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "playas-plano",
+        "area": "tijuana-playas",
+        "stop": "malecon",
+        "mode": "paseo",
+        "renderer": "WebGL2",
+        "canvas": "flat",
+        "warning": null,
+        "readyMs": 768,
+        "metres": 1186,
+        "historic": false,
+        "overflow": 0,
+        "collisions": []
+      },
+      {
+        "name": "monumental",
+        "area": "tijuana-playas",
+        "stop": "monumental",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "canvas": "world",
+        "warning": null,
+        "readyMs": 768,
+        "metres": 1186,
+        "historic": false,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "a26ec6e0998131ae5e50edc4b75218a9e5769c5bbe9731a156d895c241dbf29f"
+      },
+      {
+        "name": "fallback",
+        "area": "tijuana",
+        "stop": "cecut",
+        "mode": "tour",
+        "renderer": "2D",
+        "canvas": "flat",
+        "warning": null,
+        "readyMs": 735,
+        "metres": null,
+        "historic": null,
+        "overflow": 0,
+        "collisions": [],
+        "captureSHA256": "08ef673645b5008c94430ff3a66c44d333af56ed14b5c24f443b30bf666a1b83"
+      }
+    ],
+    "errors": [],
+    "viewport": {
+      "width": 390,
+      "height": 664
+    },
+    "dpr": 3,
+    "orbitDomeColorFraction": 1.0,
+    "sourceLinksChecked": 34,
+    "sourceCheck": "Inspected HTTP scheme, OSM and both tower references in dialogs. External sites not opened.",
+    "webgl2": true
+  },
+  "ended": "2026-12-30T15:47:04.456697+00:00"
+}

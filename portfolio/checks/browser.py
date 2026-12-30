@@ -1,15 +1,17 @@
-"""Unsigned public atlas checks. Default DNS, TLS verification and an empty browser profile."""
+"""Unsigned public atlas checks. Normal HTTPS environment, verified TLS and empty browser profiles."""
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 import os
 import socket
+import subprocess
+from time import monotonic
 import sys
 from urllib.parse import urlsplit
-from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler
+from urllib.request import getproxies, proxy_bypass
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline'))
@@ -23,23 +25,68 @@ ROUTES.update({'tijuana-playas': '?lugar=tijuana&zona=playas&parada=malecon',
                'fallback': '?lugar=tijuana&motor=2d'})
 
 
-class Direct(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise ValueError(f'Unexpected redirect {code} for {req.full_url}')
-
-
 def verify_https(report):
-    report['resolver'] = sorted({a[4][0] for a in socket.getaddrinfo(HOST, 443, type=socket.SOCK_STREAM)})
-    get = build_opener(ProxyHandler({}), Direct())
+    # Hosted runtimes may leave resolution to the standard HTTPS proxy.
+    try:
+        native = socket.getaddrinfo(HOST, 443, type=socket.SOCK_STREAM)
+        report['nativeDNS'] = {'resolved': bool(native)}
+    except socket.gaierror as exc:
+        report['nativeDNS'] = {'resolved': False, 'errno': exc.errno}
+    proxy = getproxies().get('https') if not proxy_bypass(HOST) else None
+    if proxy:
+        parts = urlsplit(proxy)
+        assert parts.scheme in ('http', 'https') and parts.hostname
+        assert not parts.username and not parts.password and not parts.query
+    else:
+        assert report['nativeDNS']['resolved']
+    report['environmentHttpsProxy'] = bool(proxy)
     for name in [*ROUTES.values(), 'NOTICES.md', 'THIRD_PARTY.txt']:
         url = BASE + name
         expected = ROOT / 'site' / ('index.html' if name.startswith('?') else name)
-        with get.open(url, timeout=30) as response:
-            assert response.status == 200 and response.geturl() == url
-            body = response.read()
-            assert body == expected.read_bytes(), name
-            report['https'][name] = {'status': 200, 'bytes': len(body), 'sha256': sha256(body).hexdigest()}
-    print('Default resolver, standard TLS, direct public responses for seven routes and two license files.')
+        output = subprocess.check_output([
+            'curl', '-q', '--silent', '--show-error', '--max-time', '30', '--proto', '=https',
+            '--write-out', r'\n%{response_code} %{ssl_verify_result} %{http_connect}', url])
+        body, codes = output.rsplit(b'\n', 1)
+        status, tls, tunnel = map(int, codes.split())
+        assert status == 200 and tls == 0 and tunnel == (200 if proxy else 0), name
+        assert body == expected.read_bytes(), name
+        report['https'][name] = dict(status=status, tlsVerifyResult=tls, bytes=len(body),
+                                      sha256=sha256(body).hexdigest())
+    print('Verified HTTPS GETs for seven routes and two license files.')
+    return {'server': proxy} if proxy else None
+
+
+class HostedPage:
+    """Poll from the test driver. Playwright's in-page waiter uses eval, blocked by site CSP."""
+    def __init__(self, page):
+        self.page = page
+
+    def __getattr__(self, name):
+        return getattr(self.page, name)
+
+    def wait_for_function(self, predicate, *, arg, timeout):
+        end = monotonic() + timeout / 1000
+        while monotonic() < end:
+            try:
+                if self.page.evaluate(predicate, arg):
+                    return
+            except PlaywrightError as exc:
+                # A region change can replace the document during this one read.
+                if 'Execution context was destroyed' not in str(exc):
+                    raise
+            self.page.wait_for_timeout(125)
+        raise TimeoutError(f'Atlas did not finish loading {arg}')
+
+
+class HostedContext:
+    def __init__(self, context):
+        self.context = context
+
+    def __getattr__(self, name):
+        return getattr(self.context, name)
+
+    def new_page(self):
+        return HostedPage(self.context.new_page())
 
 
 def route_check(context, profile, routes, record):
@@ -65,7 +112,9 @@ def route_check(context, profile, routes, record):
         try:
             url = BASE + query
             res = page.goto(url, wait_until='domcontentloaded')
-            assert res.status == 200 and page.url.startswith(BASE), key
+            assert res.status == 200 and not res.request.redirected_from and res.url == url, key
+            assert res.body() == (ROOT/'site/index.html').read_bytes(), key
+            assert "script-src 'self'" in res.headers['content-security-policy']
             page.wait_for_function("""slug => {
                 const m=window.atlasMetrics?.()
                 return m?.ready && !m.moving && m.id===slug && (m.detail || slug==='tijuana-playas' || m.renderer==='2D')
@@ -121,12 +170,12 @@ def main():
     result = dict(origin=BASE, started=datetime.now(timezone.utc).isoformat(), authenticated=False,
                   https={}, profiles={}, physicalDevice=False, hardwareGPU=False, passed=False)
     try:
-        verify_https(result)
+        proxy = verify_https(result)
         with sync_playwright() as p:
             engine = os.getenv('ATLAS_ENGINE', 'chromium')
             assert engine in ('chromium','webkit')
             executable = os.getenv('ATLAS_BROWSER') or None
-            browser = getattr(p,engine).launch(executable_path=executable, headless=True,
+            browser = getattr(p,engine).launch(executable_path=executable, headless=True, proxy=proxy,
                                                 args=FLAGS if engine=='chromium' else [])
             result['engine'] = engine+' '+browser.version
             for name, args in [('desktop',dict(viewport={'width':1360,'height':860})),
@@ -134,12 +183,13 @@ def main():
                 ctx = browser.new_context(**args, locale='es-MX', reduced_motion='reduce', service_workers='block')
                 assert not ctx.cookies()
                 result['profiles'][name] = {}
-                route_check(ctx,name,ROUTES,result['profiles'][name])
+                route_check(HostedContext(ctx),name,ROUTES,result['profiles'][name])
                 ctx.close()
             ctx = browser.new_context(**p.devices['iPhone 13'], locale='es-MX',
                                       reduced_motion='reduce', service_workers='block')
             result['tour'] = {}
-            exercise(ctx, BASE, result['tour'], OUT / 'phone-tour')
+            assert not ctx.cookies()
+            exercise(HostedContext(ctx), BASE, result['tour'], OUT / 'phone-tour')
             assert len(result['tour']['samples']) == 19 and result['tour']['webgl2']
             ctx.close()
             browser.close()
