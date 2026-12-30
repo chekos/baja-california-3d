@@ -1,0 +1,282 @@
+{
+  "upstream": "b3b11cbc8953e5a284d753a5877be00e0fa471e0",
+  "paths": 88,
+  "node": "v24.24.0",
+  "catalogBefore": 349,
+  "checkerBlob": "2fb07d033ae4ba05bb329c0e77285b99a220e342",
+  "candidates": {
+    "mexicali": {
+      "archiveDiffSha256": "9db9c8771ac524fb941bc718239d600fa6dc2873a4cf697f9057f488cda212a6",
+      "paths": 22,
+      "placeCheck": "passed",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "Umbral de La Chinesca has no \"wikidata\" number, so its name can't be translated",
+        "Catedral de Guadalupe has no \"wikidata\" number, so its name can't be translated",
+        "Umbral de La Chinesca and Catedral de Guadalupe are 183 m apart, so arriving at one may check off both",
+        "Escuela Cuauhtémoc has no \"wikidata\" number, so its name can't be translated",
+        "Rectoría de la UABC has no \"wikidata\" number, so its name can't be translated",
+        "Plaza Calafia has no \"wikidata\" number, so its name can't be translated"
+      ],
+      "population": 854186,
+      "populationSource": "https://www.openstreetmap.org/node/213601095",
+      "counts": {
+        "mapped": 750,
+        "drawn": 26324,
+        "recorded": 1,
+        "floors": 26,
+        "guessed": 26297,
+        "sections": 11,
+        "bridges": 247,
+        "trees": 7826,
+        "mappedTrees": 29
+      },
+      "landmarks": {
+        "w1230836990": {
+          "id": "arco",
+          "name": "Umbral de La Chinesca",
+          "fullBytes": 62722,
+          "mobileBytes": 64325
+        },
+        "w558315991": {
+          "id": "catedral",
+          "name": "Catedral de Guadalupe",
+          "fullBytes": 39114,
+          "mobileBytes": 28499
+        },
+        "w373200189": {
+          "id": "cuauhtemoc",
+          "name": "Escuela Cuauhtémoc",
+          "fullBytes": 49502,
+          "mobileBytes": 42817
+        },
+        "w194026755": {
+          "id": "rectoria",
+          "name": "Rectoría de la UABC",
+          "fullBytes": 41239,
+          "mobileBytes": 43620
+        },
+        "w194043382": {
+          "id": "calafia",
+          "name": "Plaza Calafia",
+          "fullBytes": 157677,
+          "mobileBytes": 132408
+        }
+      },
+      "licenses": {
+        "OpenStreetMap contributors": "ODbL-1.0",
+        "Mapzen Terrain Tiles via AWS": "Various open licenses",
+        "INEGI, Relieve continental, 2016": "Libre uso de la información",
+        "Microsoft Global ML Building Footprints": "CDLA-Permissive-2.0",
+        "Baja California 3D": "MIT"
+      },
+      "graphicsBytes": 42549582,
+      "graphicsLimit": 250000000,
+      "openingBytes": 989477
+    },
+    "ensenada": {
+      "archiveDiffSha256": "94f9eb4e0290e8be0e401255e84c7602055f11487f295ee6cf374a88f9e842bd",
+      "paths": 22,
+      "placeCheck": "passed",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "Riviera de Ensenada has no \"wikidata\" number, so its name can't be translated",
+        "Caracol Museo de Ciencias has no \"wikidata\" number, so its name can't be translated",
+        "Riviera de Ensenada and Caracol Museo de Ciencias are 171 m apart, so arriving at one may check off both",
+        "Asta de Ventana al Mar has no \"wikidata\" number, so its name can't be translated",
+        "Mercado Negro has no \"wikidata\" number, so its name can't be translated",
+        "Antigua Aduana Marítima has no \"wikidata\" number, so its name can't be translated"
+      ],
+      "population": 330652,
+      "populationSource": "https://www.openstreetmap.org/node/122136160",
+      "counts": {
+        "mapped": 1010,
+        "drawn": 26513,
+        "recorded": 5,
+        "floors": 18,
+        "guessed": 26490,
+        "sections": 6,
+        "bridges": 73,
+        "trees": 1084,
+        "mappedTrees": 236
+      },
+      "landmarks": {
+        "w706510983": {
+          "id": "riviera",
+          "name": "Riviera de Ensenada",
+          "fullBytes": 73654,
+          "mobileBytes": 77946
+        },
+        "w1072389353": {
+          "id": "caracol",
+          "name": "Caracol Museo de Ciencias",
+          "fullBytes": 55837,
+          "mobileBytes": 59672
+        },
+        "n122124940": {
+          "id": "asta",
+          "name": "Asta de Ventana al Mar",
+          "fullBytes": 18330,
+          "mobileBytes": 13585
+        },
+        "w393302887": {
+          "id": "mercado",
+          "name": "Mercado Negro",
+          "fullBytes": 21023,
+          "mobileBytes": 32251
+        },
+        "w662505609": {
+          "id": "aduana",
+          "name": "Antigua Aduana Marítima",
+          "fullBytes": 27447,
+          "mobileBytes": 23568
+        }
+      },
+      "licenses": {
+        "OpenStreetMap contributors": "ODbL-1.0",
+        "Mapzen Terrain Tiles via AWS": "Various open licenses",
+        "INEGI, Relieve continental, 2016": "Libre uso de la información",
+        "Microsoft Global ML Building Footprints": "CDLA-Permissive-2.0",
+        "Baja California 3D": "MIT"
+      },
+      "graphicsBytes": 34393734,
+      "graphicsLimit": 250000000,
+      "openingBytes": 919332
+    },
+    "playas-de-rosarito": {
+      "archiveDiffSha256": "520c6ff1ee67f6acb2dc1c06e8f531a7e9122ff0a3a3a2b5487f3afebd709dd5",
+      "paths": 22,
+      "placeCheck": "passed",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "Hotel Rosarito has no \"wikidata\" number, so its name can't be translated",
+        "Mercado de Artesanías has no \"wikidata\" number, so its name can't be translated",
+        "Parque Abelardo L. Rodríguez has no \"wikidata\" number, so its name can't be translated",
+        "Palacio Municipal has no \"wikidata\" number, so its name can't be translated",
+        "Centro Acuático Rosarito has no \"wikidata\" number, so its name can't be translated"
+      ],
+      "population": 100660,
+      "populationSource": "https://www.openstreetmap.org/node/3602376339",
+      "counts": {
+        "mapped": 1869,
+        "drawn": 11477,
+        "recorded": 3,
+        "floors": 380,
+        "guessed": 11094,
+        "sections": 6,
+        "bridges": 118,
+        "trees": 1353,
+        "mappedTrees": 0
+      },
+      "landmarks": {
+        "w892985276": {
+          "id": "hotel",
+          "name": "Hotel Rosarito",
+          "fullBytes": 79060,
+          "mobileBytes": 61882
+        },
+        "w561628755": {
+          "id": "mercado",
+          "name": "Mercado de Artesanías",
+          "fullBytes": 63664,
+          "mobileBytes": 96966
+        },
+        "w285604273": {
+          "id": "parque",
+          "name": "Parque Abelardo L. Rodríguez",
+          "fullBytes": 60521,
+          "mobileBytes": 55045
+        },
+        "w558301231": {
+          "id": "palacio",
+          "name": "Palacio Municipal",
+          "fullBytes": 48138,
+          "mobileBytes": 36531
+        },
+        "w559596428": {
+          "id": "acuatico",
+          "name": "Centro Acuático Rosarito",
+          "fullBytes": 34031,
+          "mobileBytes": 37956
+        }
+      },
+      "licenses": {
+        "OpenStreetMap contributors": "ODbL-1.0",
+        "Mapzen Terrain Tiles via AWS": "Various open licenses",
+        "INEGI, Relieve continental, 2016": "Libre uso de la información",
+        "Microsoft Global ML Building Footprints": "CDLA-Permissive-2.0",
+        "Baja California 3D": "MIT"
+      },
+      "graphicsBytes": 15078950,
+      "graphicsLimit": 250000000,
+      "openingBytes": 427377
+    },
+    "tijuana": {
+      "archiveDiffSha256": "81c9919bbe5d2c351887c9d75be84f402ea4ed9746b35f6c26cc532c712db9d7",
+      "paths": 22,
+      "placeCheck": "passed",
+      "neighbors": "No neighbors overlap here.",
+      "advisories": [
+        "La Bola del CECUT has no \"wikidata\" number, so its name can't be translated",
+        "Casa de la Cultura has no \"wikidata\" number, so its name can't be translated",
+        "Torre de Agua Caliente has no \"wikidata\" number, so its name can't be translated",
+        "Las Torres de Agua Caliente has no \"wikidata\" number, so its name can't be translated",
+        "Estadio Caliente has no \"wikidata\" number, so its name can't be translated"
+      ],
+      "population": 1810645,
+      "populationSource": "https://www.openstreetmap.org/node/4145201092",
+      "counts": {
+        "mapped": 29870,
+        "drawn": 29870,
+        "recorded": 513,
+        "floors": 28069,
+        "guessed": 1288,
+        "sections": 18,
+        "bridges": 464,
+        "trees": 5497,
+        "mappedTrees": 2938
+      },
+      "landmarks": {
+        "w32455876": {
+          "id": "cecut",
+          "name": "La Bola del CECUT",
+          "fullBytes": 103759,
+          "mobileBytes": 79299
+        },
+        "w743075883": {
+          "id": "casa-de-la-cultura",
+          "name": "Casa de la Cultura",
+          "fullBytes": 51214,
+          "mobileBytes": 44837
+        },
+        "w972113425": {
+          "id": "torre-agua-caliente",
+          "name": "Torre de Agua Caliente",
+          "fullBytes": 39172,
+          "mobileBytes": 37276
+        },
+        "w484667407": {
+          "id": "las-torres",
+          "name": "Las Torres de Agua Caliente",
+          "fullBytes": 31066,
+          "mobileBytes": 37707
+        },
+        "w415386530": {
+          "id": "estadio-caliente",
+          "name": "Estadio Caliente",
+          "fullBytes": 54187,
+          "mobileBytes": 43047
+        }
+      },
+      "licenses": {
+        "OpenStreetMap contributors": "ODbL-1.0",
+        "Mapzen Terrain Tiles via AWS": "Various open licenses",
+        "INEGI, Relieve continental, 2016": "Libre uso de la información",
+        "Baja California 3D": "MIT"
+      },
+      "graphicsBytes": 56565722,
+      "graphicsLimit": 250000000,
+      "openingBytes": 1259540
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "window": "2026-12-30 07:16 to 07:22 UTC",
+  "purpose": "Public reference availability for the archived OpenCities candidates. A responding site is not proof of rights or measurements.",
+  "method": "Sequential HTTPS GET. 20 s deadline per page, 4.2 MB cap. No photography, page bodies or credentials retained here.",
+  "rows": [
+    {
+      "reference": "mexicali-arco-0",
+      "url": "https://www.bajacalifornia.gob.mx/rutacentrohistoricomexicali",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-arco-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Arco_chino_en_La_Chinesca,_Mexicali.jpg",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-catedral-0",
+      "url": "https://sic.cultura.gob.mx/ficha.php?table=catedral&table_id=2",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-catedral-1",
+      "url": "https://diocesisdemexicali.org/locations/catedral-de-nuestra-senora-de-guadalupe/",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-catedral-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_de_Mexicali_01.jpg",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-catedral-3",
+      "url": "https://commons.wikimedia.org/wiki/File:CdrlSraGdpeMexicali.JPG",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-cuauhtemoc-0",
+      "url": "https://sic.gob.mx/ficha.php?table=centro_cultural&table_id=2603",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-cuauhtemoc-1",
+      "url": "https://bajacalifornia.gob.mx/Cultura/Secciones/PatrimonioCultural",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-cuauhtemoc-2",
+      "url": "https://commons.wikimedia.org/wiki/File:CasaCulturalMexicali.JPG",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-cuauhtemoc-3",
+      "url": "https://commons.wikimedia.org/wiki/File:EscuelaCuauhtemocMexicali.JPG",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-rectoria-1",
+      "url": "https://www.uabc.mx/acerca-de-rectoria/",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-rectoria-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Rectoria-uabc.JPG",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-calafia-0",
+      "url": "https://www.mexicali.gob.mx/24/pdf/CotucoGUM.pdf#page=46",
+      "status": 404
+    },
+    {
+      "reference": "mexicali-calafia-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_Toros_Calafia.jpg",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-calafia-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Plazacalafia.jpg",
+      "status": 200
+    },
+    {
+      "reference": "mexicali-calafia-3",
+      "url": "https://www.elimparcial.com/mxl/mexicali/2025/11/16/el-almacen-del-fex-plaza-calafia-en-deterioro/",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-riviera-0",
+      "url": "https://rivieradeensenada.com.mx/espacios/",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-riviera-1",
+      "url": "https://inba.gob.mx/multimedia/transparencia/inmuebles/36/36-ARCH-36_antiguo_hotel_playa.pdf#page=1",
+      "status": 403
+    },
+    {
+      "reference": "ensenada-riviera-2",
+      "url": "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=600",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-riviera-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Ex_Hotel_Riviera.jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-riviera-4",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_Cultural_Center_-_Former_Hotel_Riviera_-_Ensenada,_BC_-_Mexico_(6778846050).jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-riviera-5",
+      "url": "https://commons.wikimedia.org/wiki/File:Mexico-Ensenada-Riviera_del_Pacifico_Cultural_and_Convention_Center.jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-caracol-0",
+      "url": "https://sic.cultura.gob.mx/ficha.php?table=museo&table_id=620",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-caracol-1",
+      "url": "https://repositorioinstitucional.uson.mx/bitstream/20.500.12984/2780/1/mendozacoronadodanithl.pdf#page=71",
+      "status": "timeout"
+    },
+    {
+      "reference": "ensenada-caracol-2",
+      "url": "https://www.bajacalifornia.gob.mx/Documentos/coplade/planeacion/historico/2008-2013/Segundo_Informe_de_Gobierno_2009.pdf#page=236",
+      "status": 503
+    },
+    {
+      "reference": "ensenada-asta-0",
+      "url": "https://es.puertoensenada.com.mx/malecon-y-ventana-al-mar",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-asta-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Cruiseport_Village,_Bahia_Ensenada,_Ensenada,_B.C.,_Mexico_-_panoramio_(cropped).jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-asta-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Malecón_en_Ensenada,_Baja_California.JPG",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-asta-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Asta_Bandera_en_Ensenada,_Baja_California_02.jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-mercado-0",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_the_fish_market_(4371531454).jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-mercado-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercado_negro,_Ensenada_(11863835083).jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-mercado-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Mercado_de_mariscos.jpg",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-aduana-0",
+      "url": "https://sic.gob.mx/ficha.php?table=museo&table_id=1281",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-aduana-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Maritima.JPG",
+      "status": 200
+    },
+    {
+      "reference": "ensenada-aduana-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Antigua_Aduana_Marítima_Ensenada.jpg",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-0",
+      "url": "https://www.rosaritobeachhotel.com/100-years",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-1",
+      "url": "https://www.rosaritobeachhotel.com/rooms-suites",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel_and_Pier.jpg",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel.jpg",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-4",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,_Baja_California,_Mexico.jpg",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-5",
+      "url": "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,B.C.Mexico._-_panoramio.jpg",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-6",
+      "url": "https://zetatijuana.com/2026/11/hotel-rosarito-demolera-75-de-su-muelle-por-danos-del-oleaje/",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-hotel-7",
+      "url": "https://www.bajatimes.com.mx/2026/12/04/rosarito-beach-hotel-to-keep-part-of-its-pier-open-to-the-public/",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-mercado-0",
+      "url": "https://ecosderosarito.com/repuntan-ventas-en-mercado-de-artesanias/",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-mercado-1",
+      "url": "https://www.elimparcial.com/tij/rosarito/2022/09/23/disminuyen-ventas-de-mercado-de-artesanias-de-rosarito/",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-mercado-2",
+      "url": "https://tijuanaenruta.com/es/que-hacer/mercado-de-artesanias-rosarito",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-parque-0",
+      "url": "https://imacrosarito.wixsite.com/archivorosarito/post/cemac-un-antecedente-del-desarrollo-art%C3%ADstico-y-cultural-de-playas-de-rosarito",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-parque-1",
+      "url": "https://www.rosarito.gob.mx/archivo_nuevo/2026-04/06-enero-2026%2C-1120058826000004%2C-informacion-del-parque-abelardo-l.-rodriguez..pdf#page=4",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-parque-2",
+      "url": "https://ecosderosarito.com/reactivan-biblioteca-del-parque-abelardo-l-rodriguez/",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-parque-3",
+      "url": "https://ecosderosarito.com/prepara-ayuntamiento-festival-cultural-de-apertura-del-nuevo-centro-cultural-rosarito/",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-palacio-0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_municipal_Playas_de_Rosarito.png",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-palacio-1",
+      "url": "https://www.rosarito.gob.mx/archivo_nuevo/2022-02/22-de-octubre-del-2021%2C-020058821000038%2C-informacion-de-oficialia-mayor.pdf#page=7",
+      "status": 200,
+      "truncated": true
+    },
+    {
+      "reference": "playas-de-rosarito-palacio-2",
+      "url": "https://ecosderosarito.com/wp/wp-content/uploads/2026/04/ECOS-2038.pdf#page=1",
+      "status": 200,
+      "truncated": true
+    },
+    {
+      "reference": "playas-de-rosarito-acuatico-0",
+      "url": "https://www.rosarito.gob.mx/archivo_nuevo/2023-08/informe-del-programa-de-obra-al-segundo-trimestre-2023.pptx.pdf#page=6",
+      "status": 200,
+      "truncated": true
+    },
+    {
+      "reference": "playas-de-rosarito-acuatico-1",
+      "url": "https://rosaritoenlanoticia.blogspot.com/2010/09/",
+      "status": 200
+    },
+    {
+      "reference": "playas-de-rosarito-acuatico-2",
+      "url": "https://www.places2swim.com/locations/centro-acuatico-rosarito-in-rosarito-mexico/ce484976-d2b0-482f-b3f0-e18d2b7f2e4f",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-cecut-0",
+      "url": "https://www.cecut.gob.mx/pdf/cartelera/febrero_2025.pdf#page=3",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-cecut-1",
+      "url": "https://www.cecut.gob.mx/oit/pdf/rendicioncuentas_etapa1.pdf#page=75",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-cecut-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Cecut.jpg",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-cecut-3",
+      "url": "https://commons.wikimedia.org/wiki/File:CECUT_9_-_Flickr_-_Arquitecto_Defecto.jpg",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-cecut-4",
+      "url": "https://commons.wikimedia.org/wiki/File:El_Cubo_Tijuana_II.jpg",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-cecut-5",
+      "url": "https://www.jornada.com.mx/2022/08/02/cultura/a04n1cul",
+      "status": 403
+    },
+    {
+      "reference": "tijuana-casa-de-la-cultura-0",
+      "url": "https://sic.cultura.gob.mx/ficha.php?estado_id=2&table=centro_cultural&table_id=876",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-casa-de-la-cultura-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_de_la_Cultura_en_Tijuana..jpg",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-torre-agua-caliente-0",
+      "url": "https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana",
+      "status": 406
+    },
+    {
+      "reference": "tijuana-torre-agua-caliente-1",
+      "url": "https://zetatijuana.com/2017/06/el-salon-de-la-fama/",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-torre-agua-caliente-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Agua_Caliente.jpg",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-las-torres-0",
+      "url": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-las-torres-1",
+      "url": "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-las-torres-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Tijuana_Twin_Towers.jpg",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-estadio-caliente-0",
+      "url": "https://www.xolos.com.mx/mas/club/estadio",
+      "status": 200
+    },
+    {
+      "reference": "tijuana-estadio-caliente-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Estadio_Caliente.JPG",
+      "status": 200
+    }
+  ]
+}
