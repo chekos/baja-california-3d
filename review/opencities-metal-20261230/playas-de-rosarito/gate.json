@@ -1,0 +1,151 @@
+{
+  "place": "playas-de-rosarito",
+  "source": {
+    "pr": "https://github.com/william-wei-zhu/opencities/pull/1494",
+    "submitted": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+    "candidate": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+    "branch": "atlas/revision-playas-de-rosarito-20261230-clean",
+    "base": "604651ec9a70b02e906e12b404e0994760fe3e29",
+    "placeTree": "f70c9d428b24bb9d99d046d197170075b66f5c42",
+    "localIntegration": "f1bdb0a49879d41d557379251f4980443e621d50",
+    "integratedTree": "a897287d5e39dbbab15d884cf7bd73fcb80dc20b",
+    "changedFiles": 20
+  },
+  "gate": {
+    "start": "2026-12-30T18:01:47+00:00",
+    "end": "2026-12-30T18:06:00+00:00",
+    "exit": 0
+  },
+  "readyStatement": true,
+  "first": {
+    "start": "2026-12-30T18:06:11+00:00",
+    "end": "2026-12-30T18:06:22+00:00",
+    "exit": 0
+  },
+  "checksPassed": [
+    "names in every language",
+    "check mx/playas-de-rosarito",
+    "neighbors mx/playas-de-rosarito",
+    "tests",
+    "typecheck"
+  ],
+  "limits": {
+    "opensMs": 2000,
+    "longestFreezeMs": 200,
+    "shapesMB": 250,
+    "pageMB": 150,
+    "openingMB": 2.5
+  },
+  "speeds": {
+    "ready": {
+      "mx/playas-de-rosarito": {
+        "result": {
+          "opensMs": 519,
+          "allInMs": 952,
+          "longestFreezeMs": 84,
+          "shapesMB": 19,
+          "pageMB": 17,
+          "openingMB": 0.22,
+          "millionTriangles": 0.25,
+          "draws": 22
+        },
+        "mobileExceeded": []
+      }
+    },
+    "comparison": {
+      "mx/playas-de-rosarito": {
+        "result": {
+          "opensMs": 480,
+          "allInMs": 762,
+          "longestFreezeMs": 83,
+          "shapesMB": 19,
+          "pageMB": 17,
+          "openingMB": 0.22,
+          "millionTriangles": 0.25,
+          "draws": 22
+        },
+        "mobileExceeded": []
+      },
+      "gb/london": {
+        "result": {
+          "opensMs": 1182,
+          "allInMs": 8339,
+          "longestFreezeMs": 128,
+          "shapesMB": 204,
+          "pageMB": 118,
+          "openingMB": 1.72,
+          "millionTriangles": 2.94,
+          "draws": 154
+        },
+        "mobileExceeded": []
+      }
+    },
+    "phonePins": {
+      "mx/playas-de-rosarito": {
+        "result": {
+          "opensMs": 490,
+          "allInMs": 792,
+          "longestFreezeMs": 81,
+          "shapesMB": 19,
+          "pageMB": 18,
+          "openingMB": 0.22,
+          "millionTriangles": 0.25,
+          "draws": 22
+        },
+        "mobileExceeded": []
+      }
+    },
+    "desktopPins": {
+      "mx/playas-de-rosarito": {
+        "result": {
+          "opensMs": 173,
+          "allInMs": 322,
+          "longestFreezeMs": 0,
+          "shapesMB": 19,
+          "pageMB": 18,
+          "openingMB": 0.26,
+          "millionTriangles": 0.32,
+          "draws": 30
+        },
+        "mobileExceeded": null
+      }
+    },
+    "first": {
+      "mx/playas-de-rosarito": {
+        "result": {
+          "opensMs": 654,
+          "allInMs": 1805,
+          "longestFreezeMs": 75,
+          "shapesMB": 19,
+          "pageMB": 17,
+          "openingMB": 0.22,
+          "millionTriangles": 0.25,
+          "draws": 22
+        },
+        "mobileExceeded": []
+      }
+    }
+  },
+  "officialTour": {
+    "start": "2026-12-30T18:06:27+00:00",
+    "end": "2026-12-30T18:06:54+00:00",
+    "exit": 0,
+    "ok": true,
+    "seen": 5
+  },
+  "namesQueue": {
+    "sha256": "a30d8861a86fa98fcec12e3e1943a0867dbdafb8f546940f497596d19e075a66",
+    "count": 103
+  },
+  "officialPictures": {
+    "sha256": {
+      "0.jpg": "7b36e4d305324454a7f4656d5f1f91080e7e02d6833606894c328a3ec41a95e6",
+      "1.jpg": "0134a4ad5e7552ca68bc5e9faf46a21a1a9b345c7acda5e3674be7169cc61baa",
+      "2.jpg": "48fd14cb4ef91d2d81926de311e0f8030b0585deb301e0628ef7695a25aecbf4",
+      "3.jpg": "bae18cef86e7a2f20b565b04e75ab4bfb73dd62e396a4c5793fb3b7beda0bfc1",
+      "4.jpg": "e41f56821175e7936b5d1d0237a5313c01519201e533755d908d5a68963776ae",
+      "5.jpg": "8c2490d6725bb68d0b2921eff0a1e0b948b4f3ab4da041eaf34d8a858cd9e67b"
+    },
+    "sheetSHA256": "4f8f4d7b963389d5c1108310880e92bf155c2d816cadb4af1442977ba9188d79"
+  }
+}

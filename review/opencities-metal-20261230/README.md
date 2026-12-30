@@ -11,6 +11,7 @@
 | City | Ready ms | Pause ms | First visit ms | First pause ms | With London ms | London ms | Tours with badge |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Mexicali | 659 | 84 | 684 | 82 | 502 | 1179 | 3 / 3 |
+| Playas de Rosarito | 519 | 84 | 654 | 75 | 480 | 1182 | 3 / 3 |
 
 Ready and first visit report the time to open and the longest pause. The comparison times measure opening in the same process as London. Each tour had five stops. The three tours are the official test, a desktop visit and a touch-emulated phone visit.
 
@@ -21,6 +22,14 @@ Ready and first visit report the time to open and the longest pause. The compari
 The opening shows the two red supports and the clearance under the gate. The cathedral has a low nave and one tower. The school lies beside the northern edge of the extract. The Rectoría is a plain block, and Plaza Calafia has an open center. All five detail pages opened and returned to the map in both layouts. All 258 entries in the privacy review matched the earlier queue and were checked again.
 
 The gate and the cathedral registered as separate stops. The earlier distance estimate used the opening camera's center. The [actual tour anchors](mexicali-anchors.json) are 194.3 m apart. The opening center is 186.5 m from the cathedral. Both estimates use a spherical Earth radius of 6,371 km.
+
+### Playas de Rosarito
+
+[687a678a](https://github.com/chekos/opencities/tree/687a678a7662e40b919b3cda1415b76035f3e3b8/places/mx/playas-de-rosarito) · [Desktop](playas-de-rosarito/views.jpg) · [Phone](playas-de-rosarito/phone.jpg) · [Badge](playas-de-rosarito/badge.jpg) · [Measurements](playas-de-rosarito/measurements.txt) · [Gate](playas-de-rosarito/gate.json) · [Visible tours](playas-de-rosarito/visible.json)
+
+The hotel detail targets the entrance. The wider map frames the coast and the larger wings. The market view shows the booth rows and open aisles. The park view has sparse greenery and a short building near the label. Its full name appears in the detail panel. The Palacio Municipal and Centro Acuático are plain envelopes. The roof fills much of each close view. The [source decisions](../opencities-revision/SOURCES.md#playas-de-rosarito) document the coarse shapes and estimated heights.
+
+The guided tours marked the park as stop three on desktop and phone. All five pages opened and returned at both sizes. All 103 entries matched the earlier privacy review and were read again. The runner used the clean branch descended from the submitted head.
 
 ## First Tijuana check
 
@@ -52,3 +61,9 @@ The working checkout has no key for the optional [additional search](https://git
 The screenshots are cropped to the actual map viewport or badge, with no replacement geometry. Avatar files, contributor portraits, raw browser profiles and privacy review lists are excluded. [OpenCities](https://github.com/william-wei-zhu/opencities) supplies the viewer and interface. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Terrain includes Mapzen Terrain Tiles via AWS and INEGI Relieve continental 2016. [Additional sources, footprint and model licences](../opencities-revision/SOURCES.md).
 
 Verify from this folder with `shasum -a 256 -c SHA256SUMS`. This branch records local tests and does not update the open pull requests.
+
+## Reproduce the checks
+
+Run `python3 check.py` for all published results once all three city folders are present. Use `python3 check.py --city mexicali` for one. Add `--checkout "$D/oc"` to compare the retained Git trees with their recorded sources. The `--remote` flag additionally checks main, fork and PR refs against their recorded revisions and stops when any changes.
+
+London uses the [official place subtree](https://github.com/william-wei-zhu/opencities/tree/604651ec9a70b02e906e12b404e0994760fe3e29/places/gb/london) `8e7e9f91d1699f6ca73dbfba74b2f50fa1129f4a`. Each server check compared its local and served `place.json` byte for byte for that city and London. The scripts are [the original runner](../opencities-revision/accelerated.sh), the [visible interaction harness](visible.mjs), the [capture exporter](maps.mjs) and the [collector](collect.py). Only the three target cities and the London comparison are in scope. Each local server prepared one city and London.

@@ -1,0 +1,83 @@
+== npm run ready ==
+> ready
+> node site/scripts/ready.mjs mx/playas-de-rosarito
+
+Reading the newest rules...
+✓ names in every language
+✓ neighbors mx/playas-de-rosarito
+✓ check mx/playas-de-rosarito
+✓ typecheck
+✓ tests
+Using the site that is already running at http://localhost:3517. If you changed the place since, start it again first.
+✓ speed
+  Drawn by ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+
+Read every name in ./.cache/ready/mx-playas-de-rosarito/names.txt yourself, 4 on buildings that can be a home and 99 on shops. A script can't tell a family's name. "Keep private homes out" in AGENTS.md says what to do with one.
+
+Worth a look:
+    ! Hotel Rosarito has no "wikidata" number, so its name can't be translated
+    ! Mercado de Artesanías has no "wikidata" number, so its name can't be translated
+    ! Parque Abelardo L. Rodríguez has no "wikidata" number, so its name can't be translated
+    ! Palacio Municipal has no "wikidata" number, so its name can't be translated
+    ! Centro Acuático Rosarito has no "wikidata" number, so its name can't be translated
+
+Ready. Take the tour once yourself, then open the pull request.
+Pictures and description: ./.cache/ready/mx-playas-de-rosarito
+
+== Default speed table from the generated description ==
+┌─────────┬─────────────────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place                   │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼─────────────────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/playas-de-rosarito' │ 519      │ 952       │ 84                │ 19        │ 17      │ 0.22            │ 0.25        │ 22    │
+└─────────┴─────────────────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/playas-de-rosarito is within every limit
+
+== npm run speed with London ==
+> speed
+> node site/scripts/speed.mjs mx/playas-de-rosarito gb/london
+
+┌─────────┬─────────────────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place                   │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼─────────────────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/playas-de-rosarito' │ 480      │ 762       │ 83                │ 19        │ 17      │ 0.22            │ 0.25        │ 22    │
+│ 1       │ 'gb/london'             │ 1182     │ 8339      │ 128               │ 204       │ 118     │ 1.72            │ 2.94        │ 154   │
+└─────────┴─────────────────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/playas-de-rosarito is within every limit
+✓ gb/london is within every limit
+
+== Mobile with pins ==
+> speed
+> node site/scripts/speed.mjs mx/playas-de-rosarito
+
+┌─────────┬─────────────────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place                   │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼─────────────────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/playas-de-rosarito' │ 490      │ 792       │ 81                │ 19        │ 18      │ 0.22            │ 0.25        │ 22    │
+└─────────┴─────────────────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/playas-de-rosarito is within every limit
+
+== Desktop with pins ==
+> speed
+> node site/scripts/speed.mjs mx/playas-de-rosarito
+
+┌─────────┬─────────────────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place                   │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼─────────────────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/playas-de-rosarito' │ 173      │ 322       │ 0                 │ 19        │ 18      │ 0.26            │ 0.32        │ 30    │
+└─────────┴─────────────────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+
+== First visit ==
+> speed
+> node site/scripts/speed.mjs mx/playas-de-rosarito
+
+┌─────────┬─────────────────────────┬──────────┬───────────┬───────────────────┬───────────┬─────────┬─────────────────┬─────────────┬───────┐
+│ (index) │ place                   │ opens ms │ all in ms │ longest freeze ms │ shapes MB │ page MB │ data to open MB │ M triangles │ draws │
+├─────────┼─────────────────────────┼──────────┼───────────┼───────────────────┼───────────┼─────────┼─────────────────┼─────────────┼───────┤
+│ 0       │ 'mx/playas-de-rosarito' │ 654      │ 1805      │ 75                │ 19        │ 17      │ 0.22            │ 0.25        │ 22    │
+└─────────┴─────────────────────────┴──────────┴───────────┴───────────────────┴───────────┴─────────┴─────────────────┴─────────────┴───────┘
+Measured on Apple M1 Pro, Darwin 27.2.0 arm64, chrome 159.0.8154.113, graphics: ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)
+✓ mx/playas-de-rosarito is within every limit
