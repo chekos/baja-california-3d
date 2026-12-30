@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 import { validateBytes } from 'gltf-validator'
 import { root, save, record, height, validate, source, relief, sortedAreas, zip } from './data.mjs'
+import { extraModels, extend, extensionMetadata, playas } from './tijuana-extension.mjs'
 import { assemble } from './geometry.mjs'
 
 export const repo = 'https://github.com/chekos/baja-california-3d'
@@ -59,20 +60,23 @@ export function makeMap(area, features, hills) {
   }
   return { map: { version: 1, center: area.center, reach: area.reach, buildings, roads, ground, hills,
     ...(features.sector && { sector:features.sector }),
+    ...(features.shapes && { shapes: features.shapes }),
+    ...(features.walk && { walk: features.walk }),
     ...(features.trees && { trees: features.trees }),
     ...(features.sea && { sea: features.sea }), ...(features.coverage && { coverage: features.coverage }) }, stats }
 }
 
 async function models(area, out) {
-  const selected = area.stops.filter(s => s.model)
+  const selected = area.stops.filter(s => s.model).flatMap(s=>s.past?[s,{...s,...s.past, historical:true}]:[s])
   if (!selected.length) return []
-  const maker = await import(pathToFileURL(join(root, 'models', area.id + '.mjs')))
+  const maker = area.kind==='district' ? null : await import(pathToFileURL(join(root, 'models', area.id + '.mjs')))
   const entries = []
   for (const s of selected) {
+    const [build, sourceFile] = extraModels[s.id] ?? [maker?.default[s.id], 'models/' + area.id + '.mjs']
     const panels = {}, levels = []
     for (const lod of [0, 1]) {
       const path = join(out, s.id, 'lod' + lod + '.glb')
-      const result = assemble(maker.default[s.id], lod === 1)
+      const result = assemble(build, lod === 1)
       const { issues } = await validateBytes(result.bytes)
       assert.equal(issues.numErrors, 0, s.id + ' ' + JSON.stringify(issues.messages.slice(0, 4)))
       if (s.measuredHeight) assert.ok(Math.abs(result.box[1][1] - s.measuredHeight) < .01)
@@ -91,7 +95,7 @@ async function models(area, out) {
     if (s.measuredHeight) save(join(out, s.id, 'manifest.json'), {
       ...meta, height_m: s.measuredHeight, height_source: s.heightSource
     })
-    entries.push({ ...meta, source: 'models/' + area.id + '.mjs', credit: s.credit, checked: area.checked,
+    entries.push({ ...meta, source:sourceFile, ...(s.historical && {historical:true}), credit: s.credit, checked: area.checked,
       notes: s.notes, references: s.sources, osm: [s.osm, ...(s.replace ?? [])], levels,
       ...(s.replaceML && { replacedDetections:s.replaceML }),
       heightStatus: s.measuredHeight ? 'published' : 'study only · no verified height',
@@ -102,16 +106,19 @@ async function models(area, out) {
 
 export async function compile(area) {
   const { features, hills, manifest } = source(area)
-  validate(area, features)
+  if(area.kind!=='district') validate(area,features)
+  area = extend(area, features)
+  if(area.extension) validate(area,features)
   const out = join(root, 'dist/data', area.id)
   const { map, stats } = makeMap(area, features, hills)
   const mapFile = join(out, 'map.bin')
   save(mapFile, zip(map))
   const assets = await models(area, out)
   const bytes = record(mapFile)
-  const initial = bytes.bytes + assets.reduce((n, asset) => n + asset.levels[0].bytes, 0)
+  const opening = assets.filter(a=>!a.historical)
+  const initial = bytes.bytes + opening.reduce((n, asset) => n + asset.levels[0].bytes, 0)
   assert.ok(initial < 10000000)
-  const transfer = bytes.bytes + assets.reduce((n, asset) => n + asset.levels[0].web.bytes, 0)
+  const transfer = bytes.bytes + opening.reduce((n, asset) => n + asset.levels[0].web.bytes, 0)
   const firstStop = transfer + (assets[0]?.levels[1].web.bytes ?? 0)
   const receipt = { version: 1, id: area.id, checked: area.checked, bbox: manifest.bbox,
     ...(manifest.context && { context:manifest.context }),
@@ -129,9 +136,12 @@ export async function compile(area) {
       ]
     },
     sources: record(join(root, 'sources', area.id, 'manifest.json')), credits: [...geoCredit, ...(area.dataSources ?? [])],
-    index: record(join(root, 'places', area.id + '.json')), stats, map: bytes, baseAndLOD0Bytes: initial, webBaseBytes: transfer, webFirstStopBytes: firstStop, assets }
+    ...(area.extension && {extension:extensionMetadata(area)}),
+    index: record(join(root, area.kind==='district' ? 'extensions/tijuana/playas.json' : 'places/'+area.id+'.json')), stats, map: bytes, baseAndLOD0Bytes: initial, webBaseBytes: transfer, webFirstStopBytes: firstStop, assets }
   save(join(out, 'receipt.json'), receipt)
-  if (process.argv.includes('--receipts')) {
+  if (area.extension) {
+    if (process.argv.includes('--extension-receipts')) save(join(root,area.assetReceipt),receipt)
+  } else if (process.argv.includes('--receipts')) {
     save(join(root, 'review', area.id, 'assets.json'), receipt)
     save(join(root, 'contributions/mexico-3d', 'baja-' + area.id + '.draft.json'), registry(area, stats))
   }
@@ -142,7 +152,11 @@ export async function compile(area) {
 
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   const catalog = []
-  for (const area of sortedAreas()) catalog.push(await compile(area))
+  for (const area of sortedAreas()) {
+    const result = await compile(area)
+    if(area.id==='tijuana') result.districts = [await compile(playas())]
+    catalog.push(result)
+  }
   assert.ok(catalog.length)
   save(join(root, 'dist/catalog.json'), catalog)
   save(join(root, 'dist/NOTICES.md'), readFileSync(join(root, 'NOTICES.md')))

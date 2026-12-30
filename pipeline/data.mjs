@@ -142,13 +142,15 @@ export function source(area, folder = join(root, 'sources', area.id)) {
 export function validate(area, features) {
   assert.match(area.id, /^[a-z][a-z0-9-]*$/)
   assert.ok(Number.isInteger(area.order) && area.order > 0)
-  assert.ok(['city', 'region'].includes(area.kind))
+  assert.ok(['city', 'region'].includes(area.kind) || (area.kind==='district' && area.parent==='tijuana' && area.id==='tijuana-playas'))
   assert.ok(area.center[0] < -110 && area.center[0] > -119 && area.center[1] >= 28 && area.center[1] < 33)
   assert.ok(area.reach >= 1000 && area.reach <= 15000)
   const { to } = project(area.center)
   const known = new Set([...features.buildings, ...features.ground, ...(features.points??[])].map(row => row[0]))
-  assert.equal(area.stops.length, 5)
-  assert.equal(new Set(area.stops.map(s => s.id)).size, 5)
+  if(area.kind==='district') for(const [id] of features.roads) known.add(id)
+  const expected = area.extension && area.id==='tijuana' ? 8 : 5
+  assert.equal(area.stops.length, expected)
+  assert.equal(new Set(area.stops.map(s => s.id)).size, expected)
   for (const stop of area.stops) {
     assert.match(stop.id, /^[a-z0-9-]+$/)
     assert.ok(known.has(stop.osm), 'Missing geometry for ' + stop.osm)
