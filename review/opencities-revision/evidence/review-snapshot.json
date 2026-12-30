@@ -1,0 +1,53 @@
+{
+  "checkedUTC": "2026-12-30T17:12:33+00:00",
+  "remoteMainAtReadback": "9e3ae367a0b1a82c7aedb1844ef552551fb32e06",
+  "pullHeads": {
+    "refs/pull/1484/head": "60b61947887251ceec74986555dfc3a069960411",
+    "refs/pull/1493/head": "be1c24ce3aa22d91fdf6f8041e307e558ac2b17c",
+    "refs/pull/1494/head": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+    "refs/pull/1504/head": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627"
+  },
+  "forkHeads": {
+    "chekos/tijuana": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+    "chekos/mexicali": "60b61947887251ceec74986555dfc3a069960411",
+    "chekos/playas-de-rosarito": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+    "chekos/ensenada": "be1c24ce3aa22d91fdf6f8041e307e558ac2b17c",
+    "atlas/revision-tijuana-20261230": "6d76e4732d159df442de710e84727b5d35ba7450",
+    "atlas/revision-mexicali-20261230": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+    "atlas/revision-playas-de-rosarito-20261230-clean": "687a678a7662e40b919b3cda1415b76035f3e3b8"
+  },
+  "places": {
+    "tijuana": {
+      "auditOnly": false,
+      "head": "6d76e4732d159df442de710e84727b5d35ba7450",
+      "prior": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+      "ancestryVerified": true,
+      "scope": "places/mx/tijuana/",
+      "changedFiles": 29,
+      "commitsSinceSubmission": 3
+    },
+    "mexicali": {
+      "auditOnly": false,
+      "head": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+      "prior": "60b61947887251ceec74986555dfc3a069960411",
+      "ancestryVerified": true,
+      "scope": "places/mx/mexicali/",
+      "changedFiles": 25,
+      "commitsSinceSubmission": 5
+    },
+    "playas-de-rosarito": {
+      "auditOnly": false,
+      "head": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+      "prior": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+      "ancestryVerified": true,
+      "scope": "places/mx/playas-de-rosarito/",
+      "changedFiles": 26,
+      "commitsSinceSubmission": 2
+    },
+    "ensenada": {
+      "auditOnly": true,
+      "head": "be1c24ce3aa22d91fdf6f8041e307e558ac2b17c",
+      "changedFiles": 0
+    }
+  }
+}
