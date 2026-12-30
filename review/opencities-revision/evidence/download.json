@@ -1,0 +1,122 @@
+{
+  "upstream": "0e0424416ae8077020dbd130110bf3b151e54ea8",
+  "calc": "873c9c7559596b8688e6de7ce39b85aeb9d7d783",
+  "mapLimit": 10485760,
+  "lateLimit": 6291456,
+  "places": {
+    "tijuana": {
+      "before": {
+        "head": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+        "placeTree": "96ba169798d258ace91a16751aacd4154120c516",
+        "files": 22,
+        "raw": 2931643,
+        "mapBytes": 730240,
+        "open": {
+          "facts.json": 257,
+          "place.json": 988,
+          "scene.json": 701028,
+          "trees.bin": 27967
+        },
+        "later": {
+          "road-facts.json": 58870
+        },
+        "otherFiles": 17
+      },
+      "after": {
+        "head": "6d76e4732d159df442de710e84727b5d35ba7450",
+        "placeTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba",
+        "files": 17,
+        "raw": 3895677,
+        "mapBytes": 1209410,
+        "open": {
+          "facts.json": 257,
+          "place.json": 1036,
+          "scene.json": 1180150,
+          "trees.bin": 27967
+        },
+        "later": {
+          "about.json": 5835,
+          "road-facts.json": 58870,
+          "street.json": 106997
+        },
+        "otherFiles": 10
+      }
+    },
+    "mexicali": {
+      "before": {
+        "head": "60b61947887251ceec74986555dfc3a069960411",
+        "placeTree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+        "files": 22,
+        "raw": 3728239,
+        "mapBytes": 989530,
+        "open": {
+          "facts.json": 316,
+          "place.json": 1087,
+          "scene.json": 949254,
+          "trees.bin": 38873
+        },
+        "later": {
+          "road-facts.json": 40025
+        },
+        "otherFiles": 17
+      },
+      "after": {
+        "head": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+        "placeTree": "0d78bfdff0c4fa63fecee3172aad63a6702e20e8",
+        "files": 13,
+        "raw": 2692373,
+        "mapBytes": 935519,
+        "open": {
+          "facts.json": 316,
+          "place.json": 1075,
+          "scene.json": 895255,
+          "trees.bin": 38873
+        },
+        "later": {
+          "about.json": 2549,
+          "road-facts.json": 40025,
+          "street.json": 42534
+        },
+        "otherFiles": 6
+      }
+    },
+    "playas-de-rosarito": {
+      "before": {
+        "head": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+        "placeTree": "68b1c6894962e3501d5422e27a3d168cd9ee4d2a",
+        "files": 22,
+        "raw": 2018181,
+        "mapBytes": 427431,
+        "open": {
+          "facts.json": 244,
+          "place.json": 1105,
+          "scene.json": 419111,
+          "trees.bin": 6971
+        },
+        "later": {
+          "road-facts.json": 20164
+        },
+        "otherFiles": 17
+      },
+      "after": {
+        "head": "d1047a4e61b6f24461955eab2fd3f877c5e7d6f4",
+        "placeTree": "b6eedee219f4035a168d5f5903eddabd35ade7b7",
+        "files": 18,
+        "raw": 1316758,
+        "mapBytes": 390791,
+        "open": {
+          "facts.json": 244,
+          "place.json": 1357,
+          "scene.json": 382219,
+          "trees.bin": 6971
+        },
+        "later": {
+          "about.json": 1261,
+          "road-facts.json": 20164,
+          "street.json": 18845
+        },
+        "otherFiles": 11
+      }
+    }
+  }
+}
