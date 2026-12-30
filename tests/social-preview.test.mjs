@@ -4,12 +4,12 @@ import { readFileSync } from 'node:fs'
 const read = path => readFileSync(new URL('../'+path,import.meta.url))
 const html=read('app/index.html').toString()
 const host='https://atlas.bns.studio/'
-const pngs={'atlas-cecut-v1.png':[1200,630],'favicon-32.png':[32,32],'apple-touch-icon.png':[180,180],'icon-192.png':[192,192],'icon-512.png':[512,512]}
+const pngs={'atlas-cecut-v1.png':[1200,630],'atlas-cecut-v2.png':[1200,630],'favicon-32.png':[32,32],'apple-touch-icon.png':[180,180],'icon-192.png':[192,192],'icon-512.png':[512,512]}
 test('direct HTML exposes valid Open Graph and large Twitter preview',()=>{
   for(const tag of ['description','og:title','og:description','og:locale','og:url','og:image','og:image:width','og:image:height','og:image:alt','twitter:card','twitter:title','twitter:description','twitter:image','twitter:image:alt']) assert.match(html,new RegExp('(?:name|property)="'+tag+'" content="[^"]+"'))
   assert.ok(html.includes('content="summary_large_image"'))
   assert.ok(html.includes('href="'+host+'"'))
-  assert.ok(html.includes('content="'+host+'social/atlas-cecut-v1.png"'))
+  assert.ok(html.includes('content="'+host+'social/atlas-cecut-v2.png"'))
   assert.ok(html.includes('property="og:image:width" content="1200"'))
   assert.ok(html.includes('property="og:image:height" content="630"'))
   assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]).url,host)
