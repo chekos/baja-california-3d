@@ -1,0 +1,67 @@
+{
+  "day": "2026-12-30",
+  "runnerCommit": "fab7a2c2b7241b78d71dc80f9f9617c135b673b0",
+  "runnerChecksums": {
+    "SHA256SUMS": "ff687a5e16fa847b9df4e07e1c95ecf76431908e7662e6eccfaf3e14ac1e9dda",
+    "accelerated.sh": "c54b3f895c710c240645c8ca15c7aba6271e2585b05034126d074c0118055265",
+    "sparse.txt": "1d9e002411357899eb0f1f9b5d061ed0e535121f71e7c0eb2c3cb087b951f224",
+    "candidate-checks.json": "969f81ee7526f85e371123347d2a32d12a739b8d0e21dd5320798c86a3c14586",
+    "name-review.json": "6a496e6fded17889c0639d79beccee5c84417c66ed81e0830d53d063e5ad0b72"
+  },
+  "reviewedBase": "9e3ae367a0b1a82c7aedb1844ef552551fb32e06",
+  "scripts": {
+    "AGENTS.md": "d298755dec5aaff2f62c3777523b07485193dad9",
+    "CONTRIBUTING.md": "3338df14f589e1e659f47aed17dd48b83b6658cb",
+    "BUILDING.md": "effefe2c8a6623da3c9b48d29f8b693c0fa6853e",
+    ".agents/skills/submit-pr/SKILL.md": "ab447c1ce21996eca54d91819f9cc130e2169acc",
+    "package-lock.json": "eb651b99a99eb1b44fea81ab68cfec92f4420d1b",
+    "site/scripts/ready.mjs": "b52379ffcfe0b85fa88aeebde09aa1243bd7a732",
+    "site/scripts/pull-request.mjs": "01c8bae62b751f56520947b07571da982578d3e6",
+    "site/scripts/speed.mjs": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4",
+    "packages/opencities/src/private.mjs": "55185fcf86eaf3d4c4c8b1389fbed116f3ed0a43"
+  },
+  "candidates": {
+    "tijuana": {
+      "pr": "https://github.com/william-wei-zhu/opencities/pull/1504",
+      "prior": "bc5e0f74803d9f505d3d45e1eb5326ace4d3b627",
+      "branch": "atlas/revision-tijuana-20261230",
+      "head": "6d76e4732d159df442de710e84727b5d35ba7450",
+      "placeTree": "d85b78ecf9ea3dfbbcc3dba185989517592399ba"
+    },
+    "mexicali": {
+      "pr": "https://github.com/william-wei-zhu/opencities/pull/1484",
+      "prior": "60b61947887251ceec74986555dfc3a069960411",
+      "branch": "atlas/revision-mexicali-20261230",
+      "head": "2dd7e06f3acd37fc1794ae2a8b338eee4801cf99",
+      "placeTree": "0d78bfdff0c4fa63fecee3172aad63a6702e20e8"
+    },
+    "playas-de-rosarito": {
+      "pr": "https://github.com/william-wei-zhu/opencities/pull/1494",
+      "prior": "22fa734ed363814ebea0d90d04ca8fa48fa9575a",
+      "branch": "atlas/revision-playas-de-rosarito-20261230-clean",
+      "head": "687a678a7662e40b919b3cda1415b76035f3e3b8",
+      "placeTree": "f70c9d428b24bb9d99d046d197170075b66f5c42"
+    }
+  },
+  "ordinaryNameResolution": [
+    "github.com",
+    "3aab9avraqevzutu.public.blob.vercel-storage.com"
+  ],
+  "system": {
+    "os": "macOS 27.2.1",
+    "arch": "arm64",
+    "chip": "Apple M1 Pro",
+    "node": "v24.23.0",
+    "npm": "11.21.3",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "browser": {
+    "visible": true,
+    "freshProfile": true,
+    "hardwareWebGL": true,
+    "chrome": "Chrome/159",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+  },
+  "physicalPhone": false
+}
