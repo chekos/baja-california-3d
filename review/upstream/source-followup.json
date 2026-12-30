@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-30",
+  "scope": "Supplement to references.json. Only metadata and checksums. No third-party document files or image textures.",
+  "responses": 72,
+  "documents": [
+    {
+      "reference": "playas-de-rosarito-palacio-1",
+      "url": "https://www.rosarito.gob.mx/archivo_nuevo/2022-02/22-de-octubre-del-2021%2C-020058821000038%2C-informacion-de-oficialia-mayor.pdf#page=7",
+      "status": 200,
+      "bytes": 9395501,
+      "sha256": "491dedd0117892bca4653da45001626c3bcc7b9f655362ee42c7627d02a0aab9",
+      "reviewed": "Page 7, municipal address. No dimensions."
+    },
+    {
+      "reference": "playas-de-rosarito-palacio-2",
+      "url": "https://ecosderosarito.com/wp/wp-content/uploads/2026/04/ECOS-2038.pdf#page=1",
+      "status": 200,
+      "bytes": 22771225,
+      "sha256": "20e725f64cf49cd4823fe8af070331f093cdc7173c49c76e6dbdb1d2b650f4ff",
+      "reviewed": "Page 1 of Ecos 2038, facade reference. No dimensions."
+    },
+    {
+      "reference": "playas-de-rosarito-acuatico-0",
+      "url": "https://www.rosarito.gob.mx/archivo_nuevo/2023-08/informe-del-programa-de-obra-al-segundo-trimestre-2023.pptx.pdf#page=6",
+      "status": 200,
+      "bytes": 18738495,
+      "sha256": "d7f7b0d15f7356d21f6455be7f79f5f58b0e69c33c309605dcd26998de0f8807",
+      "reviewed": "Page 6, public works report on the pool and truss structure. No surveyed height."
+    }
+  ],
+  "cases": {
+    "mexicali-calafia-0": "HTTP 404. Removed from the candidate. Retain two Commons views, mapped stadium and pitch plus local reporting.",
+    "ensenada-riviera-1": "HTTP 403. Credit the earlier study and add the available DOF declaration.",
+    "ensenada-caracol-1": "Timeout on repeat. Credit the earlier study. Add the project designer and facilities account.",
+    "ensenada-caracol-2": "HTTP 503. Keep as dated historical reference only.",
+    "tijuana-cecut-5": "HTTP 403. Keep the dated reference. Campus relationships are independently documented by CECUT.",
+    "tijuana-torre-agua-caliente-0": "HTTP 406. Keep the dated reference. Separate open photographs support the replica study."
+  },
+  "replacements": [
+    {
+      "url": "https://dof.gob.mx/index_113.php?day=04&month=02&year=2011",
+      "title": "DOF - Diario Oficial de la Federación",
+      "bytes": 126513,
+      "sha256": "ab2e22435ca761a62c4b4dbfc8d8b0cfaf1c0fc406a0b136e20ed3d0e289646a"
+    },
+    {
+      "url": "https://www.loguer.com/projects/caracol-museo-de-ciencias-y-acuario/",
+      "title": "Loguer | Caracol Museo de Ciencias y Acuario",
+      "bytes": 41628,
+      "sha256": "b11f21a9bd45f61ce2cfec9b53d8e71b5e8c75a7d45a1e65cf1a3fef9b38407e"
+    },
+    {
+      "url": "https://discoverbaja.com/2017/02/01/ensenadas-caracol-science-museum/",
+      "title": "Ensenada’s Caracol Science Museum",
+      "bytes": 100374,
+      "sha256": "268d0aa0aab1a82e500933e07707b138709c76ab9a2c1002135c82696fcc16e5"
+    }
+  ]
+}
