@@ -1,0 +1,57 @@
+{
+  "id": "mercado-hidalgo",
+  "name": "Mercado Hidalgo",
+  "district": "Zona Río · Mercado",
+  "model": "mercado-hidalgo",
+  "osm": "w439652905",
+  "at": [
+    -117.0254978,
+    32.5276237
+  ],
+  "replace": [
+    "w475552614",
+    "w475552615",
+    "w475552616",
+    "w475552617",
+    "w545612517",
+    "w547778839"
+  ],
+  "camera": [
+    313,
+    238,
+    50
+  ],
+  "focus": [
+    0,
+    4,
+    -4
+  ],
+  "ground": [
+    257,
+    26,
+    2.1
+  ],
+  "groundFocus": [
+    14,
+    5,
+    12
+  ],
+  "groundLabel": "Desde el patio",
+  "pad": [
+    0,
+    0,
+    73,
+    108,
+    37
+  ],
+  "text": "Cuatro naves de dos plantas se abren a un patio. Entre sus toldos de colores asoma la pequeña cúpula azul de la capilla de Guadalupe.",
+  "credit": "OpenStreetMap. Foto de VitaleBaby (dominio público). Descripciones de San Diego Reader y Gustavo Arellano para Alta.",
+  "notes": "Open rings and mapped wings, not a single block. The four primary outlines carry two levels. The small chapel is placed over the mapped unit closest to the public toilets. The 2000 account documents its blue dome. Its current finish and exact footprint, display colors, crate count, pennants, stall spacing and all heights are estimates. No business names or original signage reproduced.",
+  "evidence": "OSM registra dos niveles en las cuatro naves. La crónica de 2000 describe la capilla sobre los sanitarios. Su posición es aproximada, junto al nodo de baños. La foto orienta los toldos, no el inventario de puestos ni sus colores actuales.",
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:MercadoHidalgoTJ.JPG",
+    "https://www.sandiegoreader.com/news/2000/dec/28/best-2000-best-market-square-tj/",
+    "https://www.altaonline.com/culture/food-drink/a45977027/tijuana-mexico-market-mercado-hidalgo-gustavo-arellano/",
+    "https://www.openstreetmap.org/node/5861422389"
+  ]
+}
