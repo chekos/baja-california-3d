@@ -28,13 +28,19 @@ def sha(content):
     return hashlib.sha256(content).hexdigest()
 
 
-def read_patch(slug):
+def read_patch(slug, archive_file=None):
     item = CITIES[slug]
     ref = item["archiveCommit"]
-    assert oid(ROOT, ref + "^") == item["source"]
-    gz = git(ROOT, "show", ref + ":" + item["archive"])
+    if archive_file is None:
+        assert oid(ROOT, ref + "^") == item["source"]
+        gz = git(ROOT, "show", ref + ":" + item["archive"])
+    else:
+        if archive_file.stat().st_size != item["bytes"]:
+            raise ValueError("Unexpected archive size")
+        gz = archive_file.read_bytes()
+    if len(gz) != item["bytes"] or sha(gz) != item["gzipSha256"]:
+        raise ValueError("Archive digest mismatch")
     raw = gzip.decompress(gz)
-    assert len(gz) == item["bytes"] and sha(gz) == item["gzipSha256"]
     assert sha(raw) == item["patchSha256"]
     prefix = "places/" + item["id"] + "/"
     paths = []

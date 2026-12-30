@@ -7,10 +7,12 @@ from tempfile import TemporaryDirectory
 from upstream import CITIES, ROOT, git, oid, read_patch, sha
 
 
-def assemble(slug, dest):
+def assemble(slug, dest, archive_file=None):
+    if not __debug__:
+        raise RuntimeError("Validation requires normal Python without -O")
     folder = ROOT / "contributions/opencities/candidates" / slug
     record = json.loads((folder / "candidate.json").read_text())
-    archive, paths = read_patch(slug)
+    archive, paths = read_patch(slug, archive_file)
     patch = (folder / "credits.diff").read_bytes()
     assert record["place"] == CITIES[slug]["id"]
     assert record["archiveCommit"] == CITIES[slug]["archiveCommit"]
@@ -41,6 +43,7 @@ if __name__ == "__main__":
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("slug", choices=list(CITIES))
     ap.add_argument("--out", type=Path, help="a new, uncompressed .patch file")
+    ap.add_argument("--archive", type=Path, help="optional matching .patch.gz from the pinned public archive")
     args = ap.parse_args()
-    r = assemble(args.slug, args.out)
+    r = assemble(args.slug, args.out, args.archive)
     print(r["place"], len(r["files"]), "files", r["candidateDiffSha256"], "for", r["base"])
