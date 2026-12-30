@@ -1,0 +1,178 @@
+{
+  "id": "tijuana-playas",
+  "name": "Playas de Tijuana",
+  "parent": "tijuana",
+  "kind": "district",
+  "order": 1,
+  "branch": "atlas/tijuana-cuatro",
+  "checked": "2026-12-30",
+  "description": "Del ruedo de la Monumental al acantilado del malecón. Sigue el sendero cartografiado junto al Pacífico.",
+  "scope": "Ventana de 2.2 km al oeste de Tijuana. La línea internacional recorta el norte. Las obras pueden afectar al paso peatonal. Este recorrido es virtual.",
+  "center": [
+    -117.1215,
+    32.5283
+  ],
+  "reach": 1100,
+  "border": true,
+  "coast": true,
+  "stops": [
+    {
+      "id": "monumental",
+      "name": "Plaza Monumental",
+      "osm": "w15584519",
+      "at": [
+        -117.1215805,
+        32.5335291
+      ],
+      "district": "Playas · Monumental",
+      "model": "monumental",
+      "camera": [
+        320,
+        219,
+        39
+      ],
+      "focus": [
+        0,
+        8,
+        0
+      ],
+      "ground": [
+        337,
+        90,
+        3
+      ],
+      "groundFocus": [
+        0,
+        10,
+        0
+      ],
+      "groundLabel": "Desde el acceso",
+      "pad": [
+        0,
+        0,
+        57,
+        57,
+        0
+      ],
+      "text": "El gran anillo frente al mar queda junto a la frontera. Sus gradas se abren en dos niveles sobre una estructura de columnas. El antiguo Toreo de Agua Caliente estaba en otro punto de la ciudad.",
+      "credit": "OpenStreetMap y vista aérea de Phil Konstantin (CC BY-SA 3.0).",
+      "notes": "Approximate 109 m mapped diameter. Aerial evidence supports two seating bands, an open frame and radial aisles. The height, bowl profile, tier count and concourses are visual estimates.",
+      "evidence": "La huella de OSM mide unos 109 m de diámetro. La foto aérea muestra los dos graderíos, escaleras y apoyos abiertos. El perfil, la altura y la cantidad de filas son aproximaciones.",
+      "sources": [
+        "https://www.openstreetmap.org/way/15584519",
+        "https://commons.wikimedia.org/wiki/File:TijuanaPlazaDeTorosByPhilKonstantin.JPG"
+      ]
+    },
+    {
+      "id": "malecon",
+      "name": "Malecón de Playas",
+      "osm": "w461310898",
+      "at": [
+        -117.1236008,
+        32.5336276
+      ],
+      "district": "Paseo Costero · Norte",
+      "camera": [
+        315,
+        180,
+        27
+      ],
+      "focus": [
+        0,
+        0,
+        42
+      ],
+      "text": "Aquí empieza la caminata virtual hacia el sur. El Pacífico queda al oeste, a tu derecha al avanzar. Las obras pueden cerrar tramos del malecón.",
+      "credit": "OpenStreetMap, Paseo Costero. Tijuana Diario, 28 de diciembre de 2026.",
+      "evidence": "Seguimos la línea peatonal cartografiada, sin extenderla al norte hasta la frontera. La configuración del paseo puede cambiar con las obras. El terreno proviene de una malla regional.",
+      "sources": [
+        "https://www.openstreetmap.org/way/461310898",
+        "https://tijuanadiario.com.mx/2026/12/28/boletin-b956-playas-diciembre-2026-tijuana/"
+      ]
+    },
+    {
+      "id": "mondragon",
+      "name": "Pasaje Mondragón",
+      "osm": "w541794481",
+      "at": [
+        -117.1236777,
+        32.528769
+      ],
+      "district": "Paseo Costero · Escaleras",
+      "camera": [
+        267,
+        168,
+        30
+      ],
+      "focus": [
+        21,
+        1,
+        0
+      ],
+      "text": "Estas escaleras conectan la calle con la costa. La línea de la caminata sigue el sendero costero y deja la escalinata al lado. No supone que haya un acceso sin escalones.",
+      "credit": "OpenStreetMap, Pasaje Mondragón de Valle y Paseo Costero.",
+      "evidence": "El trazo lateral mide aproximadamente 56 m. La etiqueta de OSM identifica escaleras. No se conocen su número, altura ni estado actual.",
+      "sources": [
+        "https://www.openstreetmap.org/way/541794481",
+        "https://www.openstreetmap.org/way/461310898"
+      ]
+    },
+    {
+      "id": "parque-mexico",
+      "name": "Parque México",
+      "osm": "w276418826",
+      "at": [
+        -117.1217704,
+        32.5272586
+      ],
+      "district": "Playas · Frente al mar",
+      "camera": [
+        250,
+        330,
+        46
+      ],
+      "focus": [
+        0,
+        1,
+        0
+      ],
+      "text": "El parque ocupa una franja larga frente al océano. Se ve la profundidad de la manzana y cómo cambian de altura las calles al separarse de la costa.",
+      "credit": "OpenStreetMap, Parque México. Elevación de Mapzen Terrain Tiles.",
+      "evidence": "Se respeta el contorno cartografiado. La malla de terreno describe la pendiente general. No se han inventariado árboles ni equipamiento.",
+      "sources": [
+        "https://www.openstreetmap.org/way/276418826",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ]
+    },
+    {
+      "id": "acantilado",
+      "name": "Malecón sur",
+      "osm": "w1072083567",
+      "at": [
+        -117.1239328,
+        32.5258878
+      ],
+      "named": [
+        "w1072083568"
+      ],
+      "district": "Malecón · Acantilado",
+      "camera": [
+        320,
+        224,
+        32
+      ],
+      "focus": [
+        0,
+        1,
+        57
+      ],
+      "text": "El Paseo Costero y el malecón comparten un punto junto al talud. La caminata continúa unos 320 metros por la línea del sur. La costa sigue más allá del tramo documentado.",
+      "credit": "OpenStreetMap, Malecón de Tijuana y acantilado.",
+      "evidence": "El sendero y el borde del talud son trazos distintos. El relieve regional no identifica derrumbes, protecciones ni el estado del paso. No es una guía de navegación.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1072083567",
+        "https://www.openstreetmap.org/way/1072083568"
+      ]
+    }
+  ]
+}
