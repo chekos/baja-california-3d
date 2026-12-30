@@ -1,6 +1,6 @@
 # Previews for the public Baja California atlas
 
-[Avenida Revolución](art/tijuana--avenida-revolucion.jpg) · [42 routes and model digests](review/cards.json) · [Previous release](review/live-20261230/README.md)
+[Avenida Revolución](art/tijuana--avenida-revolucion.jpg) · [42 routes and model digests](review/cards.json) · [Live verification](../review/tijuana-extension/revolucion-live.json) · [Previous release](review/live-20261230/README.md)
 
 The root represents the whole region. Five area pages, Playas de Tijuana, 34 present-day stops and a separate historic view of El Toreo each have their own title, description, canonical URL, alternative text and 1200 × 630 image. The original regional and CECUT illustrations retain their approved v3 PNG paths and bytes. The other 40 images come from the atlas geometry.
 
@@ -82,7 +82,9 @@ node social/release.mjs --check
 npm test
 ```
 
-The avenue miniature uses 96 samples. To reproduce it alone, use `--only tijuana--avenida-revolucion --samples 96` after the Blender separator, then `python3 social/print.py --only tijuana--avenida-revolucion`. The `--add` option installs a single new key in an otherwise complete collection and refuses to overwrite existing cards. After a public release, `python3 social/verify-public.py` checks the signed-out route HTML and asset bytes, and `python3 pipeline/revolucion_qa.py --public` exercises the hosted controls.
+To check a hosted build, run `python3 social/verify-public.py` for all route and asset hashes, then `python3 pipeline/revolucion_qa.py --public` for the interactive checks. Where a network requires an existing HTTPS proxy, add `--system-proxy` to the browser command. Use a browser configured for that network’s trust store and keep certificate verification enabled.
+
+The avenue miniature uses 96 samples. To reproduce it alone, use `--only tijuana--avenida-revolucion --samples 96` after the Blender separator, then `python3 social/print.py --only tijuana--avenida-revolucion`. The `--add` option installs a single new key in an otherwise complete collection and refuses to overwrite existing cards.
 
 Append `--draft --only tijuana-playas--malecon` to the Blender command for a quick proof. The installer rejects draft frames. To reproduce the final JPEG composition without modifying the tracked files, run `python3 social/print.py` with the full local frame set. Compare `work/cards/printed/` to `social/art/`. Renderer and browser versions can affect pixels. The committed cards and their recorded SHA-256 hashes are the release originals.
 

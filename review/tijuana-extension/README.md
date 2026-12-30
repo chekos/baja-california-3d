@@ -18,6 +18,10 @@ El recorrido urbano mantiene las cinco paradas originales. Entre el estadio y el
 
 Los [controles cartográficos y referencias](../../sources/tijuana/revolucion.md) distinguen las plantas trazadas en el mapa, las alturas publicadas o etiquetadas y los acabados ilustrativos. El [plano de la avenida](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion&motor=2d) señala en verde discontinuo la vía peatonal entre Díaz Mirón y Galeana. En otros tramos hay tráfico.
 
+[Pruebas y versión publicada](revolucion-live.json) · [Tarjeta de Avenida Revolución](../../social/art/tijuana--avenida-revolucion.jpg) · [Código publicado](https://github.com/chekos/baja-california-3d/tree/de5108734987a54b7379b323b4ea37a0a4472dd4)
+
+La tarjeta es una maqueta ilustrativa. Muestra el Arco, el eje de la avenida y el espacio cercano a Primera. El enlace conserva el punto y la vista al compartirlos. Los cinco puntos de La Revu comparten esta misma tarjeta. Las pruebas en teléfono usan emulación de pantalla y tacto en Chromium.
+
 ## El Toreo y la Monumental
 
 | Conjunto actual | El Toreo, interpretación histórica | Monumental de Playas |

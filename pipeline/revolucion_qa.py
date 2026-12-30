@@ -23,6 +23,7 @@ DIGESTS = {name:digest for digest,name in
            (line.split('  ') for line in (ROOT/'social/review/web.sha256').read_text().splitlines())}
 cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument('--public', action='store_true')
+cli.add_argument('--system-proxy', action='store_true',help='Use the existing HTTPS proxy for this signed-out public check')
 cli.add_argument('--visual', action='store_true', help='Temporary ignored files in work/revu only')
 cli.add_argument('--extras', action='store_true',help='Check the new route controls with axe-core and open both offline editions locally')
 cli.add_argument('--screens', nargs='+', default=['1280x800','320x568','390x844'])
@@ -241,14 +242,22 @@ def verify(bot,base):
 
 if __name__=='__main__':
     origin = nullcontext(PUBLIC) if args.public else runpy.run_path(str(ROOT/'social/check-browser.py'))['local']()
+    network={}
+    if args.system_proxy:
+        if not args.public:cli.error('Use the system proxy only with --public')
+        server=os.environ['HTTPS_PROXY']
+        parsed=urlsplit(server)
+        if parsed.scheme not in ('http','https') or not parsed.hostname or parsed.username or parsed.password:
+            cli.error('This check accepts only a plain proxy address with no credentials')
+        network={'proxy':{'server':server}}
     with origin as base, sync_playwright() as pw:
         summary=dict(target='public' if args.public else 'loopback',webSha256=REPORT['webSha256'])
-        bot=pw.request.new_context(user_agent='Twitterbot/1.0')
+        bot=pw.request.new_context(user_agent='Twitterbot/1.0',**network)
         try:
             summary['bot']=verify(bot,base)
         finally:
             bot.dispose()
-        browser=pw.chromium.launch(executable_path=os.getenv('ATLAS_CHROMIUM'),
+        browser=pw.chromium.launch(executable_path=os.getenv('ATLAS_CHROMIUM'),**network,
             args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
         try:
             summary.update(chromium=browser.version,webgl='SwiftShader',screens={})
