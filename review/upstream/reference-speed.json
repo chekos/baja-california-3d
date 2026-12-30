@@ -1,0 +1,48 @@
+{
+  "day": "2026-12-30",
+  "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "place": "mx/mexico-city",
+  "tree": "e0baebcfe3b22d141bbb365a8b2aab89d967c12c",
+  "node": "v24.24.0",
+  "command": "npm run speed -- mx/mexico-city",
+  "runs": 1,
+  "startedAt": "2026-12-30T08:33:48.000Z",
+  "endedAt": "2026-12-30T08:41:16.000Z",
+  "unmodifiedUpstream": true,
+  "comparedWith": {
+    "place": "mx/mexicali",
+    "reach": 3100,
+    "drawn": 26324,
+    "tour": 5
+  },
+  "reach": 3200,
+  "drawn": 26000,
+  "tour": 5,
+  "siteEngineSha256": "2c23a8be8d4b936fce37697cf3fc5fdb6d554e78b533d7d2959e8a3b402f6be8",
+  "candidateMatchingEngine": [
+    "mexicali",
+    "ensenada",
+    "playas-de-rosarito",
+    "tijuana"
+  ],
+  "speedScriptBlob": "27c44b55fdc7fab279206b51fcb5d7ce38fe7bd4",
+  "environment": "Measured on AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "renderer": "Chromium with SwiftShader on Linux, Playwright phone profile 390 x 844 CSS, DPR 2, 4x CPU slowdown. No physical device.",
+  "limitsMs": {
+    "opensMs": 2000,
+    "freezeMs": 200
+  },
+  "speed": {
+    "opensMs": 2066,
+    "allInMs": 384036,
+    "freezeMs": 8874,
+    "shapesMB": 50,
+    "pageMB": 32,
+    "openingMB": 0.44,
+    "millionTriangles": 1.03,
+    "draws": 59
+  },
+  "exit": 1,
+  "result": "✗ mx/mexico-city is over the limit: opens ms 2066, at most 2000; longest freeze ms 8874, at most 200",
+  "scope": "Single local control. No target was exempted from upstream requirements. London comparison deferred to accelerated runner."
+}

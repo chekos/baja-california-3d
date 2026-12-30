@@ -8,7 +8,7 @@ Target [william-wei-zhu/opencities on main](https://github.com/william-wei-zhu/o
 | --- | --- | --- | --- | --- |
 | Add Mexicali, Baja California | [#1404](https://github.com/william-wei-zhu/opencities/issues/1404) | [baja/mexicali](../../contributions/opencities/candidates/mexicali/candidate.json) | `62b53e2e6a59ddcf00272fd39074b9a7dc80b69f` | [draft](mexicali/pull-request.md) |
 | Add Ensenada, Baja California | [#1405](https://github.com/william-wei-zhu/opencities/issues/1405) | [baja/ensenada](../../contributions/opencities/candidates/ensenada/candidate.json) | `1c485983053bc065fe501be1a0c45de85d18e791` | [draft](ensenada/pull-request.md) |
-| Add Playas de Rosarito, Baja California | [#1406](https://github.com/william-wei-zhu/opencities/issues/1406) | [baja/playas-de-rosarito](../../contributions/opencities/candidates/playas-de-rosarito/candidate.json) | `68b1c6894962e3501d5422e27a3d168cd9ee4d2a` | See the generated file below |
+| Add Playas de Rosarito, Baja California | [#1406](https://github.com/william-wei-zhu/opencities/issues/1406) | [baja/playas-de-rosarito](../../contributions/opencities/candidates/playas-de-rosarito/candidate.json) | `68b1c6894962e3501d5422e27a3d168cd9ee4d2a` | [draft](playas-de-rosarito/pull-request.md) |
 | Add Tijuana, Baja California | [#1411](https://github.com/william-wei-zhu/opencities/issues/1411) | [baja/tijuana](../../contributions/opencities/candidates/tijuana/candidate.json) | `179dd644b456fb4fe4c1b74291b5c9ac51257e66` | [draft](tijuana/pull-request.md) |
 
 ## First run
@@ -26,7 +26,7 @@ git -C "oc-$slug" checkout
 bash atlas-handoff/pipeline/stage-candidate.sh "$slug" "oc-$slug"
 ```
 
-The sparse list includes the real site, upstream test fixtures, all scene files needed for the tests and the London comparator. Allow several GB with dependencies. Reuse the same public atlas metadata for subsequent slugs. A filtered GitHub rehearsal verified the Mexicali stage on a fresh checkout. A local shared clone of a previously filtered checkout failed at tree construction due to an absent, unrelated symlink object. Use a real filtered clone. The script refuses an existing branch, existing place, a dirty checkout or changed upstream main. It stages the diff and leaves it for inspection.
+The sparse list includes the real site, upstream test fixtures, all scene files needed for the tests and the London comparator. Allow several GB with dependencies. Reuse the same public atlas metadata for subsequent slugs. [Four clean GitHub rehearsals](staging.json) reproduced all 88 paths and the four exact binary diffs on separate branches. A local shared clone of a previously filtered checkout failed at tree construction due to an absent, unrelated symlink object. Use a real filtered clone. The script refuses an existing branch, existing place, a dirty checkout or changed upstream main. It stages the diff and leaves it for inspection.
 
 ```sh
 cd "oc-$slug"
@@ -58,6 +58,12 @@ The full gate must print **Ready**. If the profile reports a software renderer o
 | Ensenada | [open](http://localhost:3517/ensenada) | `npm run ready -- mx/ensenada` | `.cache/ready/mx-ensenada/pull-request.md` |
 | Playas de Rosarito | [open](http://localhost:3517/playas-de-rosarito) | `npm run ready -- mx/playas-de-rosarito` | `.cache/ready/mx-playas-de-rosarito/pull-request.md` |
 | Tijuana | [open](http://localhost:3517/tijuana) | `npm run ready -- mx/tijuana` | `.cache/ready/mx-tijuana/pull-request.md` |
+
+## Before the tour
+
+Use a network on which the stock site can resolve its public Vercel Blob destination in [the Next.js rewrite](https://github.com/william-wei-zhu/opencities/blob/01de663c1eadb0a5dfeecdab7286503462db58c0/site/next.config.ts#L66). Look at the site server log and the browser network panel during the normal tour if the picker stalls. The [additional Mexicali probe](avatar-check.json) found 17 HTTP 500 responses and DNS error `EAI_AGAIN` on this Linux runner. Do not change the application, add placeholders, bypass the picker or include its media in any submission.
+
+The [single stock control](reference-speed.json) also failed on that runner. Never copy this control's results into a target's performance table. The [city table](README.md) shows the actual results. The upstream speed script chooses its graphics backend. Check the final graphics line on the new runner even when Chrome is installed.
 
 ## In the visible browser
 

@@ -1,0 +1,38 @@
+{
+  "day": "2026-12-30",
+  "base": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "place": "mx/mexicali",
+  "tree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+  "probe": "Additional check, separate from npm run ready. Stock local Next.js rewrite for /avatars/, normal character routes allowed for viewing. No external images or audio collected. Screenshot capture disabled for this probe.",
+  "scriptBlob": "09f2327a98c7dc9d9b471958bfadbeb7cde1e90d",
+  "runner": "site/scripts/pull-request.mjs tour()",
+  "viewport": [
+    1200,
+    750
+  ],
+  "seen": 0,
+  "ok": false,
+  "problem": "page.waitForFunction: Timeout 45000ms exceeded.",
+  "responses": [
+    {
+      "resource": "character",
+      "count": 4,
+      "observedStatuses": [
+        500
+      ]
+    },
+    {
+      "resource": "picker",
+      "count": 13,
+      "observedStatuses": [
+        500
+      ]
+    }
+  ],
+  "nextError": "getaddrinfo EAI_AGAIN",
+  "destination": "*.public.blob.vercel-storage.com",
+  "other": [
+    "404 /places/mx/mexicali/street.json"
+  ],
+  "scope": "The chooser could not load avatar assets via the public site's rewrite on this runner. No badge verified. This does not establish the status of the public host on other networks."
+}

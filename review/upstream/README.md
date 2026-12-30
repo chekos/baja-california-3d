@@ -1,5 +1,25 @@
 # Four OpenCities candidates
 
+**All four are waiting for the official speed check, a complete walking tour with the badge and owner review.** [Run one on an accelerated machine](RUNNER.md). Start with Mexicali. No pull requests opened.
+
+The 30 December check used [OpenCities 01de663c](https://github.com/william-wei-zhu/opencities/commit/01de663c1eadb0a5dfeecdab7286503462db58c0). Each change contains exactly 22 files under its own place, including credits. [Fresh GitHub checkouts](staging.json) reproduced all four Git trees and SHA-256 digests. All four passed the name, place, neighbor, type and test checks. All produced the six site pictures. The native camera selected 20 of 20 intended landmarks. Click a city to inspect the actual site and engine images, the scene-specific caveats and the raw result. The generated texts retain failures until reviewed again.
+
+| Area | Opens (ms) | All in (ms) | Longest pause (ms) | Shapes (MB) | Page (MB) | Data to open (MB) | Description |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [Mexicali](mexicali/README.md) | 1618 | 139598 | 4572 | 47 | 49 | 0.16 | [draft](mexicali/pull-request.md) |
+| [Ensenada](ensenada/README.md) | 1746 | 229692 | 8857 | 39 | 54 | 0.39 | [draft](ensenada/pull-request.md) |
+| [Playas de Rosarito](playas-de-rosarito/README.md) | 2259 | 105927 | 6524 | 19 | 24 | 0.22 | [draft](playas-de-rosarito/pull-request.md) |
+| [Tijuana](tijuana/README.md) | 2227 | 254358 | 6541 | 60 | 29 | 0.33 | [draft](tijuana/pull-request.md) |
+| [Mexico City](reference-speed.json) | 2066 | 384036 | 8874 | 50 | 32 | 0.44 | Unmodified upstream control |
+
+The stock phone profile uses 390 × 844 CSS pixels at DPR 2 and 4× CPU slowdown. The limits are 2,000 ms to open and 200 ms per pause. On this Linux machine, Chromium 158 used SwiftShader. The [single comparison](../../pipeline/speed-reference.sh) used an unchanged upstream city with 26,000 buildings and a 3,200 m reach, similar to Mexicali's 26,324 and 3,100 m. Its engine hash matched all candidates. This demonstrates that the pauses also occur with upstream geometry. It does not identify the cause of each pause or certify the candidates on hardware. The separate London comparison remains pending.
+
+The initial restricted site walks stopped at the chooser. A [separate Mexicali probe](avatar-check.json) allowed the site's normal avatar route for viewing. The server could not resolve the public Vercel Blob host. Four character requests and thirteen picker requests returned HTTP 500. No visits in 45 seconds, no badge. Keep the official result and repeat on a runner that can display the chooser normally.
+
+All [four issues](claims.json) and [#1291](https://github.com/william-wei-zhu/opencities/issues/1291) remained open without comments at 08:47 UTC. The independent Tijuana draft discloses the overlap. Check again before submission. Review source exceptions in [the follow-up](source-followup.json). The original transport audit below predates the final credit updates.
+
+## Archive audit
+
 [Current issues, branch names and archive digests](claims.json) · [Checks at b3b11cb](archives.json) · [Citation availability](references.json)
 
 This is an archive verification run on 30 December 2026. It covers file integrity, attribution, estimated size, and the current place and neighbor scripts. The site's full tests, speed, screenshots and in-person review have separate outcomes. Each change goes on its own branch based on [upstream main](https://github.com/william-wei-zhu/opencities/tree/b3b11cbc8953e5a284d753a5877be00e0fa471e0). The archive branches in this repository contain transport files and cannot serve as PR heads.
@@ -28,6 +48,6 @@ In the checkout, the 10 MB limit applies to compressed opening files. The table 
 - Preserve the visible credit for [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep city data under ODbL. The original code and authored geometry have MIT terms. Keep [the license](../../LICENSE) with reused source.
 - Credit the 23 December OSM France extract and the resampled Mapzen Skadi terrain, INEGI Relieve continental 2016, USGS 3DEP, GMTED2010, SRTM and NOAA ETOPO1. The three supplemental footprint exports carry the full [Microsoft CDLA Permissive 2.0](../../licenses/CDLA-Permissive-2.0.txt) text in each `SOURCES.md`. No Overture data, commercial map traces, photographs, logos, music or avatar files are in these patches.
 - The independent viewer also has a 2023 research layer in some areas, with its own ODbL and modified Copernicus Sentinel credits. OpenCities estimates heights by its own method. A recorded tag is not proof of a survey. Keep the Tijuana [OSM control geometry](../../sources/landmark-controls.geojson) credited.
-- The [source check](references.json) found 72 unique URLs. Keep independent supporting references for every model. Remove or replace unavailable pages before a PR. The only unreviewed response bodies with HTTP 200 in this availability scan were three large Rosarito PDFs cut off by the transfer cap. Read the relevant pages separately. No permission to reproduce reference material is inferred.
+- The [source check](references.json) found 72 unique URLs. Keep independent supporting references for every model. Remove or replace unavailable pages before a PR. The [source follow-up](source-followup.json) records the complete Rosarito PDF hashes, specific pages reviewed and responses for other references. No permission to reproduce reference material is inferred.
 
 Use the [live rules](https://github.com/william-wei-zhu/opencities/blob/main/AGENTS.md#before-you-open-a-pull-request) and [submission instructions](https://github.com/william-wei-zhu/opencities/blob/main/.agents/skills/submit-pr/SKILL.md) for the release check. Preserve any warnings. A new city requires the description produced by `npm run ready -- mx/<slug>`, screenshots of the current result, a far and close inspection and a complete running-site tour. The [actual tour](https://github.com/william-wei-zhu/opencities/blob/b3b11cbc8953e5a284d753a5877be00e0fa471e0/site/scripts/pull-request.mjs#L539-L575) accepts a jump of more than one visit during flight and verifies the final badge.

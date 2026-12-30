@@ -1,0 +1,42 @@
+{
+  "day": "2026-12-30",
+  "source": "eec1884fc44353d5ba376479c4afa2c5808fa0ff",
+  "upstream": "01de663c1eadb0a5dfeecdab7286503462db58c0",
+  "scope": "Fresh filtered GitHub clones. Each city staged on its own branch in a clean worktree. No gates rerun. No fork or remote PR branches created.",
+  "command": "bash pipeline/stage-candidate.sh <slug> <checkout>",
+  "verification": "git write-tree and git diff --cached --full-index --binary | sha256sum",
+  "results": [
+    {
+      "branch": "baja/mexicali",
+      "place": "mx/mexicali",
+      "tree": "62b53e2e6a59ddcf00272fd39074b9a7dc80b69f",
+      "files": 22,
+      "insertions": 333,
+      "patchSha256": "efafb51ffbab2beb24c8f2546c491ce14efb186830a59e6d79415bb22e5e3424"
+    },
+    {
+      "branch": "baja/ensenada",
+      "place": "mx/ensenada",
+      "tree": "1c485983053bc065fe501be1a0c45de85d18e791",
+      "files": 22,
+      "insertions": 338,
+      "patchSha256": "e828d60ce0016f8964ff574a45b2362818a60faee9798a16f6f0294a5f151892"
+    },
+    {
+      "branch": "baja/playas-de-rosarito",
+      "place": "mx/playas-de-rosarito",
+      "tree": "68b1c6894962e3501d5422e27a3d168cd9ee4d2a",
+      "files": 22,
+      "insertions": 346,
+      "patchSha256": "6b64cdbcb1bd232bd3b409508c018a1082f7d7d9e195e72ac510adbca2752f99"
+    },
+    {
+      "branch": "baja/tijuana",
+      "place": "mx/tijuana",
+      "tree": "179dd644b456fb4fe4c1b74291b5c9ac51257e66",
+      "files": 22,
+      "insertions": 292,
+      "patchSha256": "204f77c533f4a929a6ba41610745d71d27fcadc32a773c9cc1914182ed53ebd5"
+    }
+  ]
+}
