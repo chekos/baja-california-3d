@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import threading
+import time
 from urllib.parse import urlsplit, parse_qs
 
 from playwright.sync_api import sync_playwright
@@ -61,7 +62,15 @@ def tour(browser, base, area, width, height, args):
             page.screenshot(path=OUT/f'{prefix}-{name}.jpg',quality=87,type='jpeg')
     def check(js):
         try:
-            page.wait_for_function(js,timeout=40000)
+            if browser.browser_type.name=='webkit':
+                # WPE implements waitForFunction via eval. Keep the actual CSP intact.
+                deadline=time.monotonic()+40
+                while not page.evaluate(js):
+                    if time.monotonic()>=deadline:
+                        raise TimeoutError(js)
+                    page.wait_for_timeout(75)
+            else:
+                page.wait_for_function(js,timeout=40000)
         except Exception:
             print(city,js,problems,page.evaluate("window.atlasMetrics?.()"),flush=True)
             view('failure')
@@ -76,7 +85,9 @@ def tour(browser, base, area, width, height, args):
         settle()
         metrics=page.evaluate('atlasMetrics()')
         assert metrics['renderer']=='WebGL2',metrics
-        samples.append({k:metrics[k] for k in ['stop','mode','triangles','draws','geometryBytes','modelBytes','heapBytes']})
+        samples.append({k:metrics[k] for k in ['stop','mode','triangles','draws','geometryBytes','modelBytes']})
+        # WebKit does not expose performance.memory.
+        samples[-1]['heapBytes']=metrics.get('heapBytes')
         assert el('#world').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         view(stop+'-'+viewpoint)

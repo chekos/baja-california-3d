@@ -71,6 +71,9 @@ def crawler(browser):
         q=card['query']
         r=page.goto(base+q,wait_until='domcontentloaded')
         assert r.status==200 and r.headers['cache-control']=='no-store'
+        policy=next(v.partition(':')[2].strip() for v in (SITE/'_headers').read_text().splitlines()
+                    if v.strip().lower().startswith('content-security-policy:'))
+        assert r.headers['content-security-policy']==policy
         assert r.request.headers['user-agent']=='Twitterbot/1.0'
         assert body(r.body())==body(static)
         assert page.locator('link[rel=canonical]').get_attribute('href')==PUBLIC+q
@@ -136,7 +139,9 @@ def screens(browser,mobile):
             previous=area
         print(profile,area,stop,flush=True)
         viewer(page,q,area,stop)
-        assert page.locator('meta[property="og:image"]').get_attribute('content')==PUBLIC+card['image']
+        # The meta element belongs to server HTML, and must be present immediately.
+        actual=page.evaluate('''document.querySelector('meta[property="og:image"]')?.content''')
+        assert actual==PUBLIC+card['image'],(q,actual,card['image'])
         count+=1
     viewer(page,'?lugar=tijuana&parada=toreo&vista=historia','tijuana','toreo')
     walk=viewer(page,'?vista=paseo&lugar=tijuana&zona=playas&m=87&rumbo=norte',
@@ -156,14 +161,30 @@ def screens(browser,mobile):
     page.wait_for_function('() => window.atlasMetrics?.().ready')
     assert 'Catedral' in page.locator('meta[property="og:title"]').get_attribute('content')
     page.locator('#places').select_option('region')
-    page.locator('#region[open]').wait_for()
+    def relief(key,count):
+        page.locator('#region[open]').wait_for()
+        page.wait_for_function('''([key,count])=>!document.querySelector('#terrain').hidden &&
+          document.querySelector('#relief').naturalWidth>0 &&
+          document.querySelector('#region-links').children.length===count &&
+          document.querySelector('#region-choices [aria-pressed="true"]').dataset.region===key''',arg=[key,count])
+    relief('norte',5)
     assert parse_qs(urlsplit(page.url).query)['vista']==['region']
     page.reload(wait_until='domcontentloaded')
-    page.locator('#region[open]').wait_for()
+    relief('norte',5)
     assert page.locator('link[rel=canonical]').get_attribute('href')==PUBLIC
+    page.locator('#region-choices [data-region="occidente"]').click()
+    relief('occidente',2)
+    page.locator('#region-links [data-area="nochistlan"]').click()
+    page.wait_for_function("() => window.atlasMetrics?.().id==='nochistlan' && window.atlasMetrics().ready")
+    page.locator('#places').select_option('region')
+    relief('occidente',2)
+    page.reload(wait_until='domcontentloaded')
+    relief('occidente',2)
+    page.locator('#region-choices [data-region="norte"]').click()
+    relief('norte',5)
     stats['destinations'][profile]={'viewport':size,'twoDimensional':count,
         'currentSiteFallback':True,'walkMetres':87,'credits':True,
-        'citySwitchNextAndReload':True,'regionalReload':True}
+        'citySwitchNextAndReload':True,'regionalReload':True,'reliefDecodedBothRegions':True}
     page.context.close()
     print(profile,count,'2D links, walk and viewer controls passed',flush=True)
 

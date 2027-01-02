@@ -2,7 +2,7 @@
 
 En [el atlas local](../../README.md#abrir-en-local), abre **Mapa regional** y cambia de Baja California al occidente. Puedes desplazar el perfil de elevación entre los dos pueblos. Los recortes cubren el entorno de cada cabecera. Sus claves de localidad y las cifras censales de 2020 identifican los asentamientos, sin delimitar el municipio.
 
-[Relieve de la zona](../../sources/occidente/occidente.svg) · [Mediciones de la versión local](verification.json) · [Créditos y licencias](../../NOTICES.md)
+[Relieve de la zona](../../sources/occidente/occidente.svg) · [Mediciones de la versión local](verification.json) · [Pruebas en navegadores](navegadores.md) · [Créditos y licencias](../../NOTICES.md)
 
 ## Teocaltiche
 

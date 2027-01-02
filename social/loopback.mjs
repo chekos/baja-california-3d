@@ -12,7 +12,13 @@ const base='work/public-social/site/'
 const policy=read(base+'_headers')
 assert.equal(sha(policy),receipt.headersSha256)
 const headers=Object.fromEntries(policy.toString().trimEnd().split('\n').slice(1)
-  .map(line=>line.trim().split(': ')))
+  .map(line=>{
+    // Header values can themselves contain a colon and a space (data: blob:).
+    const i=line.indexOf(':')
+    assert.ok(i>0)
+    return [line.slice(0,i).trim(),line.slice(i+1).trim()]
+  }))
+assert.match(headers['Content-Security-Policy'],/img-src 'self' data: blob:/)
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
   '.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png',
   '.jpg':'image/jpeg','.webmanifest':'application/manifest+json','.txt':'text/plain','.md':'text/markdown'}
