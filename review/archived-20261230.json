@@ -1,0 +1,669 @@
+{
+  "revision": "3a3b5fefaec5d1a84111ee36f262c023cfc80afc",
+  "files": {
+    "review/alignment/cecut.svg": [
+      17057,
+      "8a43b7b7d5e87184353e396d3bbab20689e460befa57f302f1589684a388aa29"
+    ],
+    "review/alignment/ensenada.svg": [
+      43798,
+      "422a379862bdad5d806978a0b5e5aaa0e777ee75fb2dfd27e5a47e6faf5c39a1"
+    ],
+    "review/alignment/mexicali.svg": [
+      37545,
+      "3a4dd45687cea228c2fae305542f0425829f8d0d8e0b386ceef8f7ec49493a9b"
+    ],
+    "review/alignment/playas-de-rosarito.svg": [
+      69332,
+      "99194e56898f193ce216fd62a6ca7c4a0bfe4b26eada69ff4bba1521ca58eb70"
+    ],
+    "review/alignment/tijuana-ajustes.svg": [
+      11077,
+      "af495ab5d136ae272e31b1d4ebc6c0172fb35a528bab9620472234d418725571"
+    ],
+    "review/alignment/tijuana.svg": [
+      65669,
+      "12152971a9423b9002a4c8b9f3bc3a733921dccfcc1d92b69762b15080038719"
+    ],
+    "review/alignment/valle-de-guadalupe.svg": [
+      36522,
+      "83e6e300b07704a6b2b00c0cf0d9c91ec329629fb14fd94c7e13fe12cad71c38"
+    ],
+    "review/collection/desktop-region.jpg": [
+      247912,
+      "0c6667acd66e5b80fa7ceff41a181958272f239415054bbcc16930e6e70f2895"
+    ],
+    "review/collection/guia-visual.pdf": [
+      3991870,
+      "1b47975eca8a9f18ade1e74ce235b08a19c8da82eb28bfc72d3eef8a8c93f20e"
+    ],
+    "review/collection/phone-region.jpg": [
+      83473,
+      "203cd7867e2b7090663a2f529fb144325c819e8b46ae9ee006524be7e8d14adb"
+    ],
+    "review/ensenada/desktop-aduana-ground.jpg": [
+      119564,
+      "84e7700c1e49a4ac405ba3cb6a7e1f8dd5b679b015a6361e76831c6f26692249"
+    ],
+    "review/ensenada/desktop-aduana.jpg": [
+      133902,
+      "b45132f3270fe1253b84dcad3f8b1b0e36f2d167cb3226fdf5931745ab772ba1"
+    ],
+    "review/ensenada/desktop-asta.jpg": [
+      121855,
+      "5a9dc252344014d3a2979f51393661978d507b142bab03e8a678ae723f867683"
+    ],
+    "review/ensenada/desktop-caracol-ground.jpg": [
+      116663,
+      "a76c96efaaeb709ef6f5fa1a3db00549ea1a20b6803829eaf1ec34dc5e85dd44"
+    ],
+    "review/ensenada/desktop-caracol.jpg": [
+      157296,
+      "daa92d164c1c835abac1b85804a80a08e7b8b92ff5affd5599e28c2595cc10d7"
+    ],
+    "review/ensenada/desktop-heights.jpg": [
+      264853,
+      "5ab7765e722c1ea5d28048fbf4c69c4982c60d720e21631036a42773f844bf8e"
+    ],
+    "review/ensenada/desktop-map.jpg": [
+      214351,
+      "afe3888ecc6971d6d117bc4996a2fb4219e375cd14dd8ada7f5d019a4ce06bf7"
+    ],
+    "review/ensenada/desktop-mercado-ground.jpg": [
+      121646,
+      "f8f832b372ca9793dad1798c26a93c4e9416d1abc91f9171edf5a0e0133a8f33"
+    ],
+    "review/ensenada/desktop-mercado.jpg": [
+      124356,
+      "8bccca35bc39257219238c761460f289f644a4919d11bff30334e7313c6ecd1e"
+    ],
+    "review/ensenada/desktop-overview.jpg": [
+      112903,
+      "a2f0ca900930ee41d33ddd1bba6dcb8b1e18cd18dfb31f5d2e0a608a6fba983b"
+    ],
+    "review/ensenada/desktop-riviera-ground.jpg": [
+      129983,
+      "f5dcf435dc400a8fa9ba829e9b4dc0df195337698312c870677ad8e3b29218c8"
+    ],
+    "review/ensenada/desktop-riviera.jpg": [
+      157069,
+      "51d40c4245bdd128d01b55ad32be0c59b11263d8ad68a1e3d9dfd14592bff939"
+    ],
+    "review/ensenada/opencities-aduana.jpg": [
+      68426,
+      "6fb19a22acc44c850130f5c5d808e840bfcf9a7dc129d1b0f01e8fd99bcac60b"
+    ],
+    "review/ensenada/opencities-asta.jpg": [
+      59120,
+      "2375ae6b737849008cd1b22084813e9dc72df9237c4b081488d307b3b07deb18"
+    ],
+    "review/ensenada/opencities-caracol.jpg": [
+      83878,
+      "57d1ff1a6b0ff8e4affb727331d0844892632c81cb17ba15e912392a5692418a"
+    ],
+    "review/ensenada/opencities-mercado.jpg": [
+      66040,
+      "c6c683af9fca022bf8865faac5f3916e94c03056596adef12b9ab984d81cf3d7"
+    ],
+    "review/ensenada/opencities-riviera.jpg": [
+      88305,
+      "c9b1e303e32a6fc32a7bd669fd5fb0f93a3b24a26f471b720273b65bfacc91b2"
+    ],
+    "review/ensenada/phone-aduana-ground.jpg": [
+      56336,
+      "8c2785676e1b18d427b4b436f3fe7c5ab51c44c84c1ce3faa3b97bd5b2bc28a8"
+    ],
+    "review/ensenada/phone-aduana.jpg": [
+      61084,
+      "42881b186028aa5a7732ad56236530bdf6c19339948ca3bc0f2720defee29528"
+    ],
+    "review/ensenada/phone-asta.jpg": [
+      58024,
+      "3fd697f9fabb046056984e102023aa189ab3317e0615ee9b002b3f25b41a10d9"
+    ],
+    "review/ensenada/phone-caracol-ground.jpg": [
+      55656,
+      "6e8787fd647b035590a66e1d5ab34a43c386a3316730aee788b49cbbeee626ac"
+    ],
+    "review/ensenada/phone-caracol.jpg": [
+      66236,
+      "7b75e875a9889f46d8d6ee1a54ef9eefd0285367dc5730427cd81b1e3adc7356"
+    ],
+    "review/ensenada/phone-map.jpg": [
+      78780,
+      "8f16869e2753864740764332f8eb9beed978b83e27312ff8baf010ca515c2179"
+    ],
+    "review/ensenada/phone-mercado-ground.jpg": [
+      58486,
+      "fbc39a2c66c9ef2d7866b172ecb99c54b807cd9ccf2ec598d5b5459ba1151d3d"
+    ],
+    "review/ensenada/phone-mercado.jpg": [
+      52662,
+      "4006defa54b07ce0fd2d5ebb09fb79e3a296a27c640d757abe43920531d93db8"
+    ],
+    "review/ensenada/phone-riviera-ground.jpg": [
+      58242,
+      "318944410beb65b2ce64f3de771d5013acd7b06bdc3c1a2d5437ff5a69c00422"
+    ],
+    "review/ensenada/phone-riviera.jpg": [
+      68332,
+      "af066fc23c2502a2b66ce4bc850806aebb1c0dfcf7428c98da251891b872e1dc"
+    ],
+    "review/mexicali/desktop-arco-ground.jpg": [
+      122221,
+      "229fefa135ac9a206a6172d99a09a61105e0fe9e03cdb38ac7708a7ded4c43e2"
+    ],
+    "review/mexicali/desktop-arco.jpg": [
+      132693,
+      "4763108ddc69f83e2c9b64e537f44bb6a5ca45441fc5ffa1ac65cde3c33ed5f4"
+    ],
+    "review/mexicali/desktop-calafia-ground.jpg": [
+      114533,
+      "b9fa1f7b0b0fc9b2a228fc54b5206053986a6ee9e45908669b314e9f6043db19"
+    ],
+    "review/mexicali/desktop-calafia.jpg": [
+      140804,
+      "27a2c40fa36c6af768c95e8483c2d10b8642fd23bc814a5309066b6ab108dfd7"
+    ],
+    "review/mexicali/desktop-catedral.jpg": [
+      126804,
+      "71d9179e44f2fc3413a3f2b818d656866f1d604a72e87f7e85e75081372f978b"
+    ],
+    "review/mexicali/desktop-cuauhtemoc.jpg": [
+      126139,
+      "ac05d16469998cf344dfa6225a9d9eb11d774a2a482fb926ccde8fe6bdd35d3e"
+    ],
+    "review/mexicali/desktop-heights.jpg": [
+      317122,
+      "ef7400d6c10abbcd9ce82424e80f333ebf91e72fc64038df1ca902d3268eee2c"
+    ],
+    "review/mexicali/desktop-map.jpg": [
+      250056,
+      "b80354deae6d919900c1df08a833ed9c10582fcbb254fa3fcffe67383eeaf086"
+    ],
+    "review/mexicali/desktop-overview.jpg": [
+      122156,
+      "a7b36714a27f22c63222271066bd561a32c54e66a227f08f72a441389715afde"
+    ],
+    "review/mexicali/desktop-rectoria.jpg": [
+      139019,
+      "4a9da52a493eea3261beee9eb71f2df008a4c7bbd8ba1435bccccdf062e9748d"
+    ],
+    "review/mexicali/opencities-arco.jpg": [
+      46669,
+      "0b1a77c15b230378b4d4c932a76d461f4c7ba3675ceb7e30d16afab11fc6708d"
+    ],
+    "review/mexicali/opencities-calafia.jpg": [
+      67168,
+      "88851e644305b99a0367caf9a31e1c333cd64ce16d622e84b506665afe388004"
+    ],
+    "review/mexicali/opencities-catedral.jpg": [
+      68458,
+      "b7b2bc84b7aaadf8ff87d8015e122ccb412e9bfe3929a576d99900aed0b138f0"
+    ],
+    "review/mexicali/opencities-cuauhtemoc.jpg": [
+      45766,
+      "1b06582596df95c7b4d83c80a887886166e1ccccc1e6fbfd06d05f224e3280a4"
+    ],
+    "review/mexicali/opencities-rectoria.jpg": [
+      58938,
+      "dbcb55332b2d74e9af2ed9ed1201ecb612b4f1a3ee8c6f9b91be415b9c4e230d"
+    ],
+    "review/mexicali/phone-arco-ground.jpg": [
+      58227,
+      "1b8122964410360b8cef0e4bf2c8a3065fcb549872378322223a2bb771821bb5"
+    ],
+    "review/mexicali/phone-arco.jpg": [
+      58812,
+      "81aa731d9a4fd351fff9a06dedc6b6aaab3d048957746c7a7e1ca4ee870037ed"
+    ],
+    "review/mexicali/phone-calafia-ground.jpg": [
+      53483,
+      "8a9eabfdeb16e9f6d22be192d4315d50b084d3b72c01da5569a8de8218e9a7b6"
+    ],
+    "review/mexicali/phone-calafia.jpg": [
+      59999,
+      "7c7cda674daa95a3319fa161d9886379f7c3cc2d94ff61b6eb7430cbb4236895"
+    ],
+    "review/mexicali/phone-catedral.jpg": [
+      56342,
+      "eb6e5a506f15f5f78a38201448fbc09ec7a981c75b73c5e0036fe5fa6c91a65d"
+    ],
+    "review/mexicali/phone-cuauhtemoc.jpg": [
+      55786,
+      "dfdb99c8254457d9dc18e3111cd200d443bdb9d1a105e38f2276535d3bb32f73"
+    ],
+    "review/mexicali/phone-map.jpg": [
+      86348,
+      "e18ea2cc7544e2f1862fee86b7935427aa4748ab36522bf5566c80345504ed32"
+    ],
+    "review/mexicali/phone-rectoria.jpg": [
+      57939,
+      "0f0324c9929c350f58b4c700df2dabce6dd8a7ec7a06f0347f8e55c1461beadc"
+    ],
+    "review/playas-de-rosarito/desktop-acuatico-ground.jpg": [
+      162804,
+      "74308632a551fe625d3993b7cbaffc4eb0c1fbfe7552108a34c6b802bd8bde39"
+    ],
+    "review/playas-de-rosarito/desktop-acuatico.jpg": [
+      133588,
+      "75a9e1f3dcbc526f97c23408a63433c9bfc61406e4d8fb673cc1c9267c3b14bd"
+    ],
+    "review/playas-de-rosarito/desktop-heights.jpg": [
+      192096,
+      "e2ad272d29dcaf77c1fd1ea23af774b768dd8b4417ade304a97aefe2ad990607"
+    ],
+    "review/playas-de-rosarito/desktop-hotel-ground.jpg": [
+      155847,
+      "9038aa98474b5c8194c030225c262d13c796557ad65b7af092a03021429485d1"
+    ],
+    "review/playas-de-rosarito/desktop-hotel.jpg": [
+      188985,
+      "7c7328cd0759998f87571c5b0bae4b17330c54db7094164a4d7fc1d1bae58bce"
+    ],
+    "review/playas-de-rosarito/desktop-map.jpg": [
+      164886,
+      "093cc9f20078bf3f4b58ba077184a4ddcdc08a13eabcc2cec3aac4aa12f239b2"
+    ],
+    "review/playas-de-rosarito/desktop-mercado-ground.jpg": [
+      125320,
+      "ba002005a32b7bcda0a9b4f6790cb9b3fc18420b2c1e346e06a48c26858c8a91"
+    ],
+    "review/playas-de-rosarito/desktop-mercado.jpg": [
+      152966,
+      "e893956b4da7693e8d847d5821e1090601a937f1bf96fcacfb39357e12a656b2"
+    ],
+    "review/playas-de-rosarito/desktop-overview.jpg": [
+      103214,
+      "a400c909ebfd151022ec1bca8e78a481388621cfa431cda5f2b24a74015a79b7"
+    ],
+    "review/playas-de-rosarito/desktop-palacio-ground.jpg": [
+      126198,
+      "f31a7cef4220f8dae15774d0f92ee322d853e2d011186857cd66711ff4c669e4"
+    ],
+    "review/playas-de-rosarito/desktop-palacio.jpg": [
+      158125,
+      "898d1dc8d6c5ae74cade689ddd7773b148be645f9428d3b1cc6a53a180ccc5ec"
+    ],
+    "review/playas-de-rosarito/desktop-parque.jpg": [
+      150517,
+      "a79e369954ee05cc3b50d92093d74b14829084be62dabf42ea29f8703a8437b9"
+    ],
+    "review/playas-de-rosarito/opencities-acuatico.jpg": [
+      68764,
+      "b4b6044f7cb57e9c14c7a882b9a4f1972c92d825ce24d48b29bf5dcd052b46b7"
+    ],
+    "review/playas-de-rosarito/opencities-hotel.jpg": [
+      100941,
+      "4085db26ed526067e9cbf35a48ec4887ecf1e1813bcc51a7673b98c8857c3bd5"
+    ],
+    "review/playas-de-rosarito/opencities-mercado.jpg": [
+      70505,
+      "4c830a917280e3d3fbb8bc83b60e1dc0012335bbbc556432a95b5924a9d61f1e"
+    ],
+    "review/playas-de-rosarito/opencities-palacio.jpg": [
+      77381,
+      "75e5e79609b7341caca4d9d4ab313218ffaf01b2efe217f9707e2b844bab3a3d"
+    ],
+    "review/playas-de-rosarito/opencities-parque.jpg": [
+      76526,
+      "9316428a4ec9a01d59d49b6eb597482e09f382a9dce09b216a27979b89c9329d"
+    ],
+    "review/playas-de-rosarito/phone-acuatico-ground.jpg": [
+      69599,
+      "316c26ed06fdc898467ddb592ede0cfe59f42d085e8fcc025ec71ab35286d9fd"
+    ],
+    "review/playas-de-rosarito/phone-acuatico.jpg": [
+      60791,
+      "4152baf50b5cf212b35b7ba1614c542502b5875051c23f4ab1116b5410dc7a4a"
+    ],
+    "review/playas-de-rosarito/phone-hotel-ground.jpg": [
+      65768,
+      "f46b2ced5dc4b04522fab556f8a082f4be986932c423c041463f6968d2078a54"
+    ],
+    "review/playas-de-rosarito/phone-hotel.jpg": [
+      70473,
+      "ab0d1474db5f3f94b1f8bb679baae661c0d4120719f177f2f3135614272c4992"
+    ],
+    "review/playas-de-rosarito/phone-map.jpg": [
+      67037,
+      "939896230f5a4f51bdc915b9b77c24c8641d128e0a31338e2d15233b35562be1"
+    ],
+    "review/playas-de-rosarito/phone-mercado-ground.jpg": [
+      62840,
+      "b66e9d8bce8112529dae150f05a9c0cb51ae7345a88dfd5065d09888d956f94e"
+    ],
+    "review/playas-de-rosarito/phone-mercado.jpg": [
+      66592,
+      "85f46ede6f1ad88a87304fe84b763a87052c7bb73938e45665377a2ca363c20a"
+    ],
+    "review/playas-de-rosarito/phone-palacio-ground.jpg": [
+      56676,
+      "c03823bb4287effc50e726a7217121ae42532522a3224f7fa28c278c1b519756"
+    ],
+    "review/playas-de-rosarito/phone-palacio.jpg": [
+      68431,
+      "198f319e353ce29c8923714e3a85bb77dbb4ce8b63caeaacaabbc25695194991"
+    ],
+    "review/playas-de-rosarito/phone-parque.jpg": [
+      67111,
+      "593f70b485e6e224f5d9fb44ce7704ded3967eb6cf7985904c19b611f7c6d187"
+    ],
+    "review/social-preview-20261230/README.md": [
+      2827,
+      "fba2fd27f48383c8829bbef0333155b953c944098bb17faa77a3547e84659304"
+    ],
+    "review/social-preview-20261230/card-v2.html": [
+      2043,
+      "a24588e566e91a3bd29cb984e803b0721bb78d5e4949669cc7ff7b45760e1184"
+    ],
+    "review/social-preview-20261230/card.html": [
+      2853,
+      "4ca0badebb20788cb098bf79439f9e8792184cce37c21dc1ba79c4abbb370531"
+    ],
+    "review/social-preview-20261230/directions/README.md": [
+      2059,
+      "4fe505e56af2815d16ac9306b798073d5816363af23cfa0e885b5e95243c8e82"
+    ],
+    "review/social-preview-20261230/directions/contact-sheet.png": [
+      2880470,
+      "22cd84be829b40ebb4f66db741487244d6e7371251e0def61e9ad25ba6c63dcc"
+    ],
+    "review/social-preview-20261230/directions/final-candidates/README.md": [
+      990,
+      "374182592d3e9b1ea342bf5724a29d0533323a90b1116447867c7da2dc92ba45"
+    ],
+    "review/social-preview-20261230/directions/final-candidates/cecut-1200x630.png": [
+      1354879,
+      "9b3658a73e63aa3fa86147faeecd9f58b68ed5b343a51d75b7a7f7bd1ef276f1"
+    ],
+    "review/social-preview-20261230/directions/final-candidates/cecut-original.png": [
+      2797112,
+      "3cca0354b5dc404be878d51138c860c90a0267d992a64af2d949ae9b18156cd1"
+    ],
+    "review/social-preview-20261230/directions/final-candidates/regional-1200x630.png": [
+      1408167,
+      "9ede3bb1ca2519617d0a152d20ccbe4611e1fa0635fbc50ad996ff4acc94ecc3"
+    ],
+    "review/social-preview-20261230/directions/final-candidates/regional-original.png": [
+      2931439,
+      "2627d6f2c0a051b540eeb4a18cfbd655b158ba37337a025bb1b49c60d9994cfe"
+    ],
+    "review/social-preview-20261230/live-assets.json": [
+      25920,
+      "c7d77cbcf2de65816b49085d433b66225a8acb20896a14453ec47e1e37e394c4"
+    ],
+    "review/social-preview-20261230/web-two-route.sha256": [
+      9977,
+      "e2793d84efe2d34f63b1fc808d9bd18ffad2f65e36ea9915d21eeba9d55c590a"
+    ],
+    "review/social-preview-20261230/web-v2.sha256": [
+      9774,
+      "3f13c8c7743bab8e664d10f5594c7c1bf16f73fbbe0e319bd24e0f53b2c80958"
+    ],
+    "review/social-preview-20261230/web.sha256": [
+      9682,
+      "c4b9b1fd6bcf5901a7f312b7c9b1b3d0012d5f554855f53a9e0bf3a645a359e3"
+    ],
+    "review/tijuana-extension/desktop-mercado-hidalgo.jpg": [
+      171231,
+      "e4c19636a8e3f4424c530b9aee979cd0da314c578d1c656696337e21b9c73299"
+    ],
+    "review/tijuana-extension/desktop-monumental.jpg": [
+      144473,
+      "158c96b440af442b40c91355fd4fd304715413d59b283506f09aa25e4f1bbaec"
+    ],
+    "review/tijuana-extension/desktop-playas-map.jpg": [
+      184424,
+      "30f53a47e3ec89a29eb530b4d9aa93d5bc1658b2a0d91509f536cdb6f7b050d5"
+    ],
+    "review/tijuana-extension/desktop-plaza-rio.jpg": [
+      198043,
+      "9d050d85eda02269d62f2c724df2c9f4e731cff18494580f393b59b328567c8a"
+    ],
+    "review/tijuana-extension/desktop-toreo.jpg": [
+      196862,
+      "457f8db2dca2523139a6dba6c1fe6b99a7b59c6ae5563ec656e97e081a47da6c"
+    ],
+    "review/tijuana-extension/narrow-walk-resumed.jpg": [
+      42347,
+      "015ba5891647cac6787c3995dec64201e25c836f8b5b308de692f5d5b02f6e80"
+    ],
+    "review/tijuana-extension/phone-mercado-hidalgo-street.jpg": [
+      57411,
+      "fe958a2c5aa0f3cb70f5c2f2df43e05824d617b2d7525550e5cce1eb5c48c7e6"
+    ],
+    "review/tijuana-extension/phone-monumental.jpg": [
+      66913,
+      "bf948bdf26d47c9b677981ecc0178e92cb9d0704cb9dcfae148d066dbdde124f"
+    ],
+    "review/tijuana-extension/phone-plaza-rio-street.jpg": [
+      57261,
+      "a770c2356dafd43616265bfe358810e8edbe53ff3dc0f411e859ada2749de3d2"
+    ],
+    "review/tijuana-extension/phone-toreo-historico.jpg": [
+      60366,
+      "e41fdd78f07bd607531241da945cd3e199d215694852fe7756968aacdb8fbf8c"
+    ],
+    "review/tijuana-extension/phone-toreo.jpg": [
+      74364,
+      "2e88fe933161dfb160d2f9289d5a4acdd2ff0caab037d277ed93d66430a39b5f"
+    ],
+    "review/tijuana-extension/phone-walk-mid-map.jpg": [
+      66998,
+      "41e412806655996ed9a1dd969181f34e1c3aae6e844a0892a99d3e86d94e224e"
+    ],
+    "review/tijuana-extension/phone-walk-mid.jpg": [
+      57583,
+      "ae9a6137276c9d1fdaeb1370e6ae8522f871959b685e698cd022dc792e443378"
+    ],
+    "review/tijuana-extension/phone-walk-start.jpg": [
+      52793,
+      "ea0474098975d1c9d4149fdb497ef3fc0aa1a34d658f331f90ffe67eebea7f2c"
+    ],
+    "review/tijuana-extension/webkit-cecut-orbit.jpg": [
+      53124,
+      "565c54840c1264515f62d74435189c4d0c0e91b8c5a38b9c253edad6d6b20dc2"
+    ],
+    "review/tijuana-extension/webkit-cecut-plaza.jpg": [
+      50564,
+      "99eb4ee7ad269fd0e8bd9c52a6d4f55cd37fe7b4d5ae72ff3e8baa4862ea82ef"
+    ],
+    "review/tijuana-extension/webkit-cecut.jpg": [
+      64292,
+      "07034a8638fac420b7c093c954dc3dcb06815a0f0a213301268b013ad0deea71"
+    ],
+    "review/tijuana-extension/webkit-las-torres.jpg": [
+      58941,
+      "6c718b1ddce7357a8326088d5db3a6e6531e82377ba443fe96e616db0137526a"
+    ],
+    "review/tijuana-extension/webkit-malecon.jpg": [
+      48619,
+      "27e99262901debdc630adb229f709dd5be8acadbed7a6c82dad7d6fc40a253f7"
+    ],
+    "review/tijuana/desktop-casa-de-la-cultura.jpg": [
+      160314,
+      "2895d0d7cbc67eecbb5fca6fb8f36841a0d194daddb235430d651e4c9238a3ad"
+    ],
+    "review/tijuana/desktop-cecut-ground.jpg": [
+      126399,
+      "32dedcd3658ab686fd96051d579514a1f0e8a74af360f70f88d360b15737b905"
+    ],
+    "review/tijuana/desktop-cecut.jpg": [
+      170240,
+      "502d6f9470f1490d3ec553207bfb4c87688cce0c5230159b37b8b05bd142f8c9"
+    ],
+    "review/tijuana/desktop-estadio-caliente.jpg": [
+      171250,
+      "592ddc9148505d212288390f151ae13700a20d138b3bab5181fd8e90af1e52db"
+    ],
+    "review/tijuana/desktop-heights.jpg": [
+      294424,
+      "78608ee1367aef9fffa2015d8cc712fa9f3aa1738c527cab7ba1de27f7f7a584"
+    ],
+    "review/tijuana/desktop-las-torres.jpg": [
+      171157,
+      "d65cc2dc848038c002dabfa1c656226ba7222af14804ab382f3cada4a6d563df"
+    ],
+    "review/tijuana/desktop-map.jpg": [
+      243299,
+      "dc4b0db02b275cdec9b017531b39b0d938312715097e9f97823578c2738228da"
+    ],
+    "review/tijuana/desktop-overview.jpg": [
+      119091,
+      "6103e0c469944f63b9e4677ecedca2c761260fe8913b08a88ca015e9fbbc4de7"
+    ],
+    "review/tijuana/desktop-torre-agua-caliente.jpg": [
+      136785,
+      "30eaee5da73a1c1e722acce5e6b95e4d24e7d7190e14b4ca17cd08c4923adc61"
+    ],
+    "review/tijuana/opencities-casa-de-la-cultura.jpg": [
+      71754,
+      "85c0d4e842fb0dddbca805abacffbcbd0d331084f1b067fda20e1747be946d09"
+    ],
+    "review/tijuana/opencities-cecut.jpg": [
+      90214,
+      "c7209e11cdaec02a21618a759993ec2301f1c13157b07f340b189b72886f45dc"
+    ],
+    "review/tijuana/opencities-estadio-caliente.jpg": [
+      82643,
+      "e4432dce8a13d02223239ead9ce8e5accb3634ce2a1265e7622de791ca8d5cf7"
+    ],
+    "review/tijuana/opencities-las-torres.jpg": [
+      91642,
+      "030448c45128beafdb6e3ccf747f0569437ebc303cb03b7141f00ae7c0abaed7"
+    ],
+    "review/tijuana/opencities-torre-agua-caliente.jpg": [
+      70119,
+      "fd4e7be10955a09c6ba3bd0c558716b4371788deaf0656ff0907d89c5a99f86f"
+    ],
+    "review/tijuana/phone-casa-de-la-cultura.jpg": [
+      64619,
+      "8e10c6a62572b15a402c43af753cf85a222adc86cb468a1144cf462478a3ff55"
+    ],
+    "review/tijuana/phone-cecut-ground.jpg": [
+      54094,
+      "aa2c7af4fcf4812dd7a6de282ece8eb49f25d9337f9a600172fd2cd2bc1e1a2b"
+    ],
+    "review/tijuana/phone-cecut.jpg": [
+      71171,
+      "24039a1c03431b2890fa988a7886ba45a376c169e8de1e15b2665077721a5ad0"
+    ],
+    "review/tijuana/phone-estadio-caliente.jpg": [
+      69085,
+      "69837de75362b59e0e6388fe88791d090436b38223e87bc0cd166fc38b932fbf"
+    ],
+    "review/tijuana/phone-las-torres.jpg": [
+      65423,
+      "f34badfe7bc35c1cddc186f89628cc627cbb8f26e8c7523971877960c5288fe4"
+    ],
+    "review/tijuana/phone-map.jpg": [
+      82526,
+      "a886a4c64cbb4d0369f58d4abb874639ead03ed880fbcee5197b3040d0f623a8"
+    ],
+    "review/tijuana/phone-torre-agua-caliente.jpg": [
+      62640,
+      "9a2c6878d49f122bb66d70abf227cb8b3fee733ddcfb10530725ea1cbcc56bbc"
+    ],
+    "review/valle-de-guadalupe/desktop-cetto-ground.jpg": [
+      112437,
+      "33c33ed3de2de82e4b07b74f3f7fcf131f18afcd79872f18f7afc46b597c1395"
+    ],
+    "review/valle-de-guadalupe/desktop-cetto.jpg": [
+      156349,
+      "143532c395ac3fe5e1d550f4e934ea0c23f815baaa04abbcae853f80077e181d"
+    ],
+    "review/valle-de-guadalupe/desktop-heights.jpg": [
+      196708,
+      "5d4a1701fe0c15000c476c9fa073c2f2c073c3db553954abf4ac7963f4ab645b"
+    ],
+    "review/valle-de-guadalupe/desktop-liceaga-ground.jpg": [
+      115219,
+      "25b6ee672ed19a45bdd35901b73eaa55ea3fc565e25f7ce1f954fa4d0dabe8e6"
+    ],
+    "review/valle-de-guadalupe/desktop-liceaga.jpg": [
+      160239,
+      "a07429ce79df7568317fd99d35e0f7144bdbaf8c9da528ad439e79f9ad074e25"
+    ],
+    "review/valle-de-guadalupe/desktop-map.jpg": [
+      194401,
+      "2fc5c4ace67f3ed80263947e874dc5b077ecf1df1dc35053253097a654630c45"
+    ],
+    "review/valle-de-guadalupe/desktop-museo-ground.jpg": [
+      111913,
+      "ffa37cec09a8fce3fb5361429405b00c33cf95739e609640cb3123959dd4f94f"
+    ],
+    "review/valle-de-guadalupe/desktop-museo.jpg": [
+      133663,
+      "7a9ac6065fbce27ce05c891f51bad210985fe8f9881c00768cffa585b6619f4d"
+    ],
+    "review/valle-de-guadalupe/desktop-overview.jpg": [
+      123411,
+      "9c2a39517e8eea18e177532b6cb5cdb6021d4017ffcd325b04bc7274f4405a61"
+    ],
+    "review/valle-de-guadalupe/desktop-parcel.jpg": [
+      136904,
+      "58874992a5e07a2aa8097ae276af6190bef57c5013e8237e19b5206ea0c10503"
+    ],
+    "review/valle-de-guadalupe/desktop-porvenir.jpg": [
+      108358,
+      "19b8af2399745d2885dc394526c98f695bd9c2c5fb776466c8eebd3684ebd201"
+    ],
+    "review/valle-de-guadalupe/desktop-ruso-ground.jpg": [
+      112456,
+      "8a3c20a0e9084e675304fa5a8956936f319aa5792e6c421036aa7e6a9a69c716"
+    ],
+    "review/valle-de-guadalupe/desktop-ruso.jpg": [
+      124773,
+      "0fefdf8fb4931e668b45bfbf397a04183b13c96dac168f1f0b40ad7c066c534e"
+    ],
+    "review/valle-de-guadalupe/phone-cetto-ground.jpg": [
+      52930,
+      "ea58cd1a7c3867eb53f8f3d2362f12c7e013b27e34441cc8776a904c4fd68361"
+    ],
+    "review/valle-de-guadalupe/phone-cetto.jpg": [
+      62452,
+      "ee0ee5bc29297e9a22f8fc3f7283959822babe638e2ea6167bcdf139fb3253ce"
+    ],
+    "review/valle-de-guadalupe/phone-liceaga-ground.jpg": [
+      54368,
+      "976798db19fb001c0c29973699aa00995ac33fc59cf2ff0174693fdec1386afb"
+    ],
+    "review/valle-de-guadalupe/phone-liceaga.jpg": [
+      68324,
+      "3d7bc68cb9d1b27b47a306f84bbf529c433ae6a08bf17ea2a3cf931e63c82dc2"
+    ],
+    "review/valle-de-guadalupe/phone-map.jpg": [
+      81451,
+      "0fda01d8bdd705588dd637bc61e881c02edfecd72b84708823118537b71c3223"
+    ],
+    "review/valle-de-guadalupe/phone-museo-ground.jpg": [
+      53355,
+      "345a3abdec3a69e93e3d788a507ae023106472179461704e41d3a92779764168"
+    ],
+    "review/valle-de-guadalupe/phone-museo.jpg": [
+      59727,
+      "30560cbb6ee7d7834531e291a18b8e704b28041fdbf2cdd08f1b64301d428008"
+    ],
+    "review/valle-de-guadalupe/phone-parcel.jpg": [
+      68717,
+      "cafb62bf6bb627cbde7e5e833ffc29b03d75131ec4e2900102ec0ad74878315f"
+    ],
+    "review/valle-de-guadalupe/phone-porvenir.jpg": [
+      53047,
+      "52c680a40ba8c5390f24278db5f54567d2d0cc9d1302cae7a26040f60a3eb315"
+    ],
+    "review/valle-de-guadalupe/phone-ruso-ground.jpg": [
+      54491,
+      "8897383ac2d7534bebec3275a91a701207dc6626d4fd6133ab44893eedb6aa4c"
+    ],
+    "review/valle-de-guadalupe/phone-ruso.jpg": [
+      59716,
+      "b63027c80068d38a07d74515106c2c74dc61fb17926f228abd86779c710e4650"
+    ],
+    "social/review/contact.jpg": [
+      917445,
+      "23eda2d164018dcc474e90a3ec32de3aa60474589c355205ef2f00feb8141ef8"
+    ]
+  }
+}

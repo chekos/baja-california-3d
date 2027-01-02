@@ -32,6 +32,13 @@ def fetch(name, url, digest):
     return dest
 
 
+def extract_for(area):
+    """Bind a study to a specific state extract. Preserve the original Baja pin."""
+    key = area.get("extract")
+    source = PINS["stateExtracts"][key] if key else PINS["osm"]
+    return source, fetch((key or "baja") + ".osm.pbf", source["url"], source["sha256"])
+
+
 def checkout(key):
     src = PINS["upstream"][key]
     dst = ROOT / "work" / key

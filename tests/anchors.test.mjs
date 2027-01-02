@@ -9,7 +9,7 @@ for (const area of sortedAreas()) {
     const check = json(path)
     assert.equal(check.area, area.id)
     assert.equal(check.version, 1)
-    assert.deepEqual(check.osm, versions.osm)
+    assert.deepEqual(check.osm, area.extract ? versions.stateExtracts[area.extract] : versions.osm)
     const stops = Object.fromEntries(area.stops.map(s => [
       s.id, [...new Set([s.osm, ...s.replace ?? [], ...s.named ?? []])]
     ]))
@@ -18,7 +18,7 @@ for (const area of sortedAreas()) {
     for (const [key, entry] of Object.entries(check.objects)) {
       assert.match(key, /^[wn]\d+$/)
       assert.ok(Number.isInteger(entry.version) && entry.version > 0)
-      assert.ok(Date.parse(entry.edited) <= Date.parse(versions.osm.asOf))
+      assert.ok(Date.parse(entry.edited) <= Date.parse(check.osm.asOf))
     }
   })
 }

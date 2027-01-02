@@ -38,7 +38,7 @@ export function source(area, folder = join(root, 'sources', area.id)) {
   const manifest = json(join(folder, 'manifest.json'))
   assert.equal(manifest.version, 1)
   for (const key of ['center', 'reach', 'id']) assert.deepEqual(manifest[key], area[key], key)
-  assert.equal(manifest.osm.sha256, versions.osm.sha256)
+  assert.deepEqual(manifest.osm, area.extract ? versions.stateExtracts[area.extract] : versions.osm)
   for (const t of manifest.terrain) assert.equal(versions.terrain.sha256[t.tile], t.sha256)
   const read = name => {
     const file = join(folder, name + '.json.gz')
@@ -65,7 +65,7 @@ export function source(area, folder = join(root, 'sources', area.id)) {
   if (area.temporal) {
     const layer=json(join(folder,'heights.json'))
     const inputs=json(join(folder,'height-ranges.json'))
-    assert.deepEqual(inputs.dataset,versions.openBuildings)
+    assert.deepEqual(inputs.dataset,versions.temporalSources[area.collection] ?? versions.openBuildings)
     assert.deepEqual(record(join(folder,'height-ranges.json')),layer.samples)
     assert.deepEqual(record(join(folder,'heights.json.gz')),layer.data)
     assert.deepEqual(layer.sources,manifest.artifacts.filter(a=>a.file==='osm.json.gz'||a.file==='ml.json.gz'))
@@ -143,12 +143,16 @@ export function validate(area, features) {
   assert.match(area.id, /^[a-z][a-z0-9-]*$/)
   assert.ok(Number.isInteger(area.order) && area.order > 0)
   assert.ok(['city', 'region'].includes(area.kind) || (area.kind==='district' && area.parent==='tijuana' && area.id==='tijuana-playas'))
-  assert.ok(area.center[0] < -110 && area.center[0] > -119 && area.center[1] >= 28 && area.center[1] < 33)
+  const box = { jalisco: [-105.72,18.9,-101.46,22.76], zacatecas: [-104.4,21.04,-100.71,25.15] }[area.extract]
+  if (area.extract) {
+    assert.ok(box && area.center[0]>box[0] && area.center[0]<box[2] && area.center[1]>box[1] && area.center[1]<box[3], 'Outside state study range')
+    assert.equal(area.state, {jalisco:'Jalisco',zacatecas:'Zacatecas'}[area.extract])
+  } else assert.ok(area.center[0] < -110 && area.center[0] > -119 && area.center[1] >= 28 && area.center[1] < 33)
   assert.ok(area.reach >= 1000 && area.reach <= 15000)
   const { to } = project(area.center)
   const known = new Set([...features.buildings, ...features.ground, ...(features.points??[])].map(row => row[0]))
   if(area.kind==='district') for(const [id] of features.roads) known.add(id)
-  const expected = area.extension && area.id==='tijuana' ? 9 : 5
+  const expected = area.extract ? 6 : area.extension && area.id==='tijuana' ? 9 : 5
   assert.equal(area.stops.length, expected)
   assert.equal(new Set(area.stops.map(s => s.id)).size, expected)
   for (const stop of area.stops) {

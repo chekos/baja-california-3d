@@ -27,12 +27,12 @@ CFG = PINS["openBuildings"]
 MAX_TRANSFER = 85_000_000
 
 
-def projection():
+def projection(config=CFG):
     src = osr.SpatialReference()
     src.ImportFromEPSG(4326)
     src.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
     dst = osr.SpatialReference()
-    dst.ImportFromEPSG(32611)
+    dst.ImportFromEPSG(int(config.get("grid", "EPSG:32611").split(":")[1]))
     return osr.CoordinateTransformation(src, dst)
 
 
@@ -60,14 +60,14 @@ def download(url, start, length, name, expected):
     return path, [start, length, fingerprint]
 
 
-def windows(bounds):
-    cfg = CFG["index"]
+def windows(bounds, config=CFG):
+    cfg = config["index"]
     path = fetch(cfg["file"], cfg["url"], cfg["sha256"])
     manifest = json.loads(path.read_text())
     assert [b["id"] for b in manifest["bands"][1:3]] == list(BANDS.values())
     assert len(manifest["tilesets"]) == 1
     tiles = manifest["tilesets"][0]
-    assert tiles["crs"] == "EPSG:32611"
+    assert tiles["crs"] == config.get("grid", "EPSG:32611")
     west, south, east, north = bounds
     for tile in tiles["sources"]:
         a = tile["affineTransform"]
@@ -144,7 +144,7 @@ def crop(tile, reviewed, budget, limit=MAX_TRANSFER):
     return receipt, data
 
 
-def raster(bounds, reviewed, limit=MAX_TRANSFER):
+def raster(bounds, reviewed, limit=MAX_TRANSFER, config=CFG):
     west, south, east, north = bounds
     columns = math.ceil((east-west)/CELL)
     rows = math.ceil((north-south)/CELL)
@@ -153,7 +153,7 @@ def raster(bounds, reviewed, limit=MAX_TRANSFER):
     data = np.full((2, rows, columns), -99, dtype=np.float32)
     budget = [0]
     pieces = []
-    for tile in windows(bounds):
+    for tile in windows(bounds, config):
         prior = reviewed[len(pieces)] if reviewed else None
         receipt, fragment = crop(tile, prior, budget, limit)
         pieces.append(receipt)
@@ -218,7 +218,8 @@ def strips(bounds):
 
 def capture(folder, record=False):
     receipt = json.loads((folder / "manifest.json").read_text())
-    coords = projection()
+    config = PINS["temporalSources"].get(receipt.get("collection"), CFG)
+    coords = projection(config)
     bounds = bbox(receipt["bbox"], coords)
     location = folder / "height-ranges.json"
     prior = None if record else json.loads(location.read_text())
@@ -256,7 +257,7 @@ def capture(folder, record=False):
         saved = prior["pieces"] if prior else None
         if prior and len(parts) > 1:
             saved = saved[i]["pieces"]
-        items, data, used = raster(part, saved, MAX_TRANSFER - size)
+        items, data, used = raster(part, saved, MAX_TRANSFER - size, config)
         size += used
         if len(parts) == 1:
             fragments = items
@@ -269,7 +270,7 @@ def capture(folder, record=False):
             if h is not None:
                 heights[key] = h
         del data
-    ranges_used = {"version": 2 if len(parts) > 1 else 1, "dataset": CFG, "grid": "EPSG:32611", "cellMeters": CELL,
+    ranges_used = {"version": 2 if len(parts) > 1 else 1, "dataset": config, "grid": config.get("grid", "EPSG:32611"), "cellMeters": CELL,
                    "bounds": bounds, "bands": list(BANDS.values()), "pieces": fragments, "sourceBytes": size}
     if prior is not None and prior != ranges_used:
         raise ValueError("Review new ranges explicitly")
@@ -282,8 +283,8 @@ def capture(folder, record=False):
     meta = folder / "heights.json"
     if record:
         location.write_text(json.dumps(ranges_used, indent=2)+"\n")
-    output = {"version": 1, "name": "Inferred heights within footprints", "source": CFG["name"],
-              "date": CFG["date"], "license": CFG["license"], "url": CFG["url"], "input": CFG["input"],
+    output = {"version": 1, "name": "Inferred heights within footprints", "source": config["name"],
+              "date": config["date"], "license": config["license"], "url": config["url"], "input": config["input"],
               "sources": inputs, "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
               "minPresenceScore": MIN_SCORE, "validMeters": [2, 100], "counts": dict(sorted(counts.items())),
               "samples": {"file": location.name, "sha256": sha(location), "bytes": location.stat().st_size},

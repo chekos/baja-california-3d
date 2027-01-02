@@ -5,7 +5,7 @@ from pathlib import Path
 
 import osmium
 
-from setup import ROOT, PINS, fetch
+from setup import ROOT, PINS, extract_for
 
 
 def collect(path, area):
@@ -26,7 +26,7 @@ def collect(path, area):
             versions[key] = {"version": item.version, "edited": item.timestamp.isoformat().replace("+00:00", "Z")}
     if set(versions) != wanted:
         raise ValueError("Check source IDs " + str(sorted(set(versions) ^ wanted)))
-    return {"version": 1, "area": area["id"], "osm": PINS["osm"],
+    return {"version": 1, "area": area["id"], "osm": PINS["stateExtracts"][area["extract"]] if area.get("extract") else PINS["osm"],
             "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
             "stops": by_stop, "objects": dict(sorted(versions.items()))}
 
@@ -37,8 +37,7 @@ def main():
     parser.add_argument("--record", action="store_true")
     args = parser.parse_args()
     area = json.loads(args.place.read_text())
-    source = PINS["osm"]
-    path = fetch("baja.osm.pbf", source["url"], source["sha256"])
+    _, path = extract_for(area)
     result = collect(path, area)
     out = ROOT / "sources" / area["id"] / "anchors.json"
     if args.record:

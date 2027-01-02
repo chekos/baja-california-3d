@@ -57,7 +57,8 @@
       "N32W116": "36225a561457be53bf4f69ed6d9c087f9a66583801c93e71c0906a3fc9461895",
       "N31W117": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4",
       "N31W116": "84c5b873712b5920a55f54419937fadcaf634dbb5db27f32142b24dc0c78c703",
-      "N31W118": "f0d1a92f29115d7ac994122ded81253e8cefd2f0038ba8709023bbf18626c0e9"
+      "N31W118": "f0d1a92f29115d7ac994122ded81253e8cefd2f0038ba8709023bbf18626c0e9",
+      "N21W103": "a96662b6212f26c2eb30d54d6abab14e07b4b1228b0c7f5c78361316af5aea02"
     }
   },
   "microsoft": {
@@ -88,6 +89,16 @@
         "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
         "uploadDate": "2026-02-23",
         "sha256": "33b4aa3b63e76b07135faf177f33948b7454158284d4de79be56d5c2d637390b"
+      },
+      "023301101": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301101/part-00106-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "18c1767556d3ba6db3414e1bf5873cdefc69e589bf58f1a0b3a14d15365701af"
+      },
+      "023301110": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301110/part-00151-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "2dd6c9af7b2f436af329fcc2c87d504328f40f59ab1aa91e957713b2ba8a5377"
       }
     }
   },
@@ -101,6 +112,35 @@
       "file": "81_EPSG_32611_2023_06_30.json",
       "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/81_EPSG_32611_2023_06_30.json",
       "sha256": "8df51a5a2a1118c0cd1dfba1534fa477906127954e465b0727f934f5b8e8ac3f"
+    }
+  },
+  "stateExtracts": {
+    "jalisco": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/jalisco-latest.osm.pbf",
+      "asOf": "2027-01-01T01:05:59Z",
+      "sha256": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
+      "license": "ODbL-1.0"
+    },
+    "zacatecas": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/zacatecas-latest.osm.pbf",
+      "asOf": "2027-01-01T01:01:51Z",
+      "sha256": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+      "license": "ODbL-1.0"
+    }
+  },
+  "temporalSources": {
+    "occidente": {
+      "name": "Google Research Open Buildings 2.5D Temporal V1",
+      "license": "ODbL-1.0",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+      "input": "Contains modified Copernicus Sentinel data (2023)",
+      "date": "2023-06-30",
+      "index": {
+        "file": "85_EPSG_32613_2023_06_30.json",
+        "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/85_EPSG_32613_2023_06_30.json",
+        "sha256": "0d38acf02ecde5df6c16427110037d4330040c2ac38b548d84f255a334f8bf76"
+      },
+      "grid": "EPSG:32613"
     }
   }
 }

@@ -13,7 +13,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.prepared import prep
 from shapely.ops import polygonize, unary_union
 
-from setup import ROOT, PINS, fetch, sha
+from setup import ROOT, PINS, fetch, sha, extract_for
 
 M = 111320
 KEYS = set("""building building:part building:levels height min_height roof:height roof:shape
@@ -248,8 +248,7 @@ def extract(path, place):
 
 def capture(place, dest):
     dest.mkdir(parents=True, exist_ok=True)
-    src = PINS["osm"]
-    path = fetch("baja.osm.pbf", src["url"], src["sha256"])
+    src, path = extract_for(place)
     if osmium.FileProcessor(path).header.get("osmosis_replication_timestamp") != src["asOf"]:
         raise ValueError("OSM timestamp mismatch")
     reach = place["reach"]
@@ -264,6 +263,8 @@ def capture(place, dest):
                "candidates": candidates, "features": {k: len(v) for k, v in features.items()
                                                      if k != "coverage"},
                "artifacts": [pack(dest / "osm.json.gz", features), pack(dest / "terrain.json.gz", hills)]}
+    if place.get("collection"):
+        receipt["collection"] = place["collection"]
     if place.get("footprintTiles"):
         from footprints import collect
         if candidates > len(features["buildings"]):

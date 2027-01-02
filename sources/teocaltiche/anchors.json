@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "area": "teocaltiche",
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/jalisco-latest.osm.pbf",
+    "asOf": "2027-01-01T01:05:59Z",
+    "sha256": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
+    "license": "ODbL-1.0"
+  },
+  "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
+  "stops": {
+    "kiosco": [
+      "w625104959"
+    ],
+    "hospitalito": [
+      "w595242309"
+    ],
+    "dolores": [
+      "w317596014",
+      "n5849951486"
+    ],
+    "santuario": [
+      "n5849935734"
+    ],
+    "renacimiento": [
+      "w317714607"
+    ],
+    "mercado": [
+      "w597932806"
+    ]
+  },
+  "objects": {
+    "n5849935734": {
+      "version": 1,
+      "edited": "2018-08-22T21:37:20Z"
+    },
+    "n5849951486": {
+      "version": 1,
+      "edited": "2018-08-22T21:54:06Z"
+    },
+    "w317596014": {
+      "version": 8,
+      "edited": "2022-10-24T18:10:02Z"
+    },
+    "w317714607": {
+      "version": 2,
+      "edited": "2018-08-19T09:21:31Z"
+    },
+    "w595242309": {
+      "version": 8,
+      "edited": "2022-04-28T19:36:10Z"
+    },
+    "w597932806": {
+      "version": 3,
+      "edited": "2020-11-10T10:37:55Z"
+    },
+    "w625104959": {
+      "version": 1,
+      "edited": "2018-09-12T16:17:55Z"
+    }
+  }
+}

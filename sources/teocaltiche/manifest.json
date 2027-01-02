@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "id": "teocaltiche",
+  "center": [
+    -102.57619,
+    21.43698
+  ],
+  "reach": 2150,
+  "bbox": [
+    -102.5969391,
+    21.4176663,
+    -102.5554409,
+    21.4562937
+  ],
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/jalisco-latest.osm.pbf",
+    "asOf": "2027-01-01T01:05:59Z",
+    "sha256": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N21W103",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N21/N21W103.hgt.gz",
+      "sha256": "a96662b6212f26c2eb30d54d6abab14e07b4b1228b0c7f5c78361316af5aea02"
+    }
+  ],
+  "candidates": 74,
+  "features": {
+    "roads": 781,
+    "ground": 48,
+    "points": 2,
+    "buildings": 74
+  },
+  "artifacts": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 37168,
+      "sha256": "944193078b14855c0a6c80a05b3a173d83f26d7d053f30782e0a10db7eefdcc4"
+    },
+    {
+      "file": "terrain.json.gz",
+      "bytes": 22028,
+      "sha256": "334e398c3719d173fdbd5af615a41416e41a4631848bb7b48e52ac38c9a6c792"
+    },
+    {
+      "file": "ml.json.gz",
+      "bytes": 199903,
+      "sha256": "d10f5e185994f821d57913e41189decf62559f8e7a45438ab41d3173e30988dc"
+    }
+  ],
+  "extraLayers": [
+    {
+      "name": "Supplementary building outlines",
+      "source": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0",
+      "agreement": "licenses/CDLA-Permissive-2.0.txt",
+      "releaseFiles": [
+        {
+          "quadkey": "023301110",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301110/part-00151-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "2dd6c9af7b2f436af329fcc2c87d504328f40f59ab1aa91e957713b2ba8a5377"
+        }
+      ],
+      "count": 6271,
+      "positiveHeights": 0,
+      "localExclusions": {
+        "detectionOverlap": 538,
+        "osmOverlap": 87,
+        "outside": 450,
+        "smallOrInvalid": 17,
+        "street": 95
+      }
+    }
+  ]
+}
