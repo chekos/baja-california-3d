@@ -1,0 +1,405 @@
+{
+  "id": "nochistlan",
+  "name": "Nochistlán de Mejía",
+  "kind": "city",
+  "order": 7,
+  "state": "Zacatecas",
+  "extract": "zacatecas",
+  "collection": "occidente",
+  "checked": "2027-01-02",
+  "center": [
+    -102.846996,
+    21.36356
+  ],
+  "reach": 2350,
+  "node": 3206723363,
+  "locality": "320340001",
+  "population": 16814,
+  "wikidata": "Q10977548",
+  "footprintTiles": [
+    "023301101"
+  ],
+  "dataSources": [
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research Open Buildings v3 · HDX / Source Cooperative · ODbL 1.0",
+    "Google Research Open Buildings 2.5D Temporal V1 · ODbL 1.0 · Contains modified Copernicus Sentinel data (2023)"
+  ],
+  "extraCredits": [
+    {
+      "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "short": "Microsoft",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+    },
+    {
+      "name": "Google Research Open Buildings v3 · ODbL 1.0",
+      "short": "Google Research",
+      "url": "https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "name": "Humanitarian Data Exchange · GeoParquet",
+      "short": "HDX",
+      "url": "https://source.coop/hdx/google-open-buildings"
+    },
+    {
+      "name": "Open Buildings 2.5D Temporal V1 · ODbL 1.0 · Contains modified Copernicus Sentinel data (2023)",
+      "short": "Temporal V1",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+    },
+    {
+      "short": "Población",
+      "name": "INEGI · población de la localidad en 2020",
+      "url": "https://www.inegi.org.mx/contenido/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825198053.pdf#page=43"
+    }
+  ],
+  "stops": [
+    {
+      "id": "san-francisco",
+      "name": "San Francisco de Asís",
+      "osm": "w623589419",
+      "model": "san-francisco",
+      "at": [
+        -102.84650898,
+        21.36385662
+      ],
+      "replace": [
+        "w623589420",
+        "w623589421"
+      ],
+      "named": [
+        "n1223346399"
+      ],
+      "street": [
+        "w624188648",
+        13,
+        49
+      ],
+      "district": "Portal Abasolo",
+      "camera": [
+        316,
+        98,
+        27
+      ],
+      "focus": [
+        -3.464,
+        11,
+        -2.0
+      ],
+      "ground": [
+        293.11426,
+        40.85683,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        -16.021,
+        10.5,
+        -12.252
+      ],
+      "groundLabel": "Desde Portal Abasolo",
+      "pad": [
+        0,
+        0,
+        21,
+        24,
+        -120
+      ],
+      "text": "De frente a San Francisco de Asís, el campanario queda a la izquierda. A la derecha, el reloj y los tres vanos de la espadaña dan a la fachada su silueta asimétrica.",
+      "credit": "Secretaría de Cultura y Universidad Autónoma de Zacatecas. Consulta arquitectónica y visual.",
+      "evidence": "La planta de cruz y los anexos siguen tres polígonos de OSM. La posición del reloj se leyó en la vista frontal. El volumen de la torre y la cúpula es aproximado.",
+      "notes": "Map-derived nave, transept and two rear annexes. The frontal reference guides the placement of the clock. The temporal median describes the roof area, not the tower top.",
+      "sources": [
+        "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/san-francisco-de-asis-63/",
+        "https://labestad.reduaz.mx/web/turismo/patrimonew/ejecutivo/034.pdf#page=25"
+      ]
+    },
+    {
+      "id": "jardin",
+      "name": "Jardín Morelos",
+      "osm": "w106291727",
+      "model": "jardin",
+      "at": [
+        -102.84718892,
+        21.36330964
+      ],
+      "street": [
+        "w1093904239",
+        -21,
+        22
+      ],
+      "district": "Jardín Morelos",
+      "camera": [
+        37,
+        79,
+        30
+      ],
+      "focus": [
+        0.0,
+        3.2,
+        0.0
+      ],
+      "ground": [
+        359.0247,
+        50.11326,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "groundLabel": "Desde Independencia",
+      "pad": [
+        0,
+        0,
+        40,
+        34,
+        -32
+      ],
+      "text": "Ocho andadores convergen en el kiosco de cantera rosa. La vista desde Independencia permite comparar la anchura del jardín con las calles que lo rodean.",
+      "credit": "Periódico Oficial del Estado de Zacatecas y Gaceta Municipal de Nochistlán, marzo de 2023.",
+      "evidence": "El perímetro procede de OSM. El kiosco se sitúa en el centro aproximado del jardín según la descripción del Periódico Oficial. Su planta, arbolado y mobiliario son ilustrativos.",
+      "notes": "Park perimeter mapped. No separately surveyed kiosk point. Eight paths, stone plinth and columns interpret the official description and a municipal view.",
+      "sources": [
+        "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Zacatecas/Todos%20los%20Municipios/wo104997.pdf#page=23",
+        "https://nochistlan.gob.mx/wp-content/uploads/2023/05/3GACETA-MUNICIPAL-MARZO-2023.pdf#page=1"
+      ]
+    },
+    {
+      "id": "parian",
+      "name": "El Parián",
+      "osm": "w623591411",
+      "model": "parian",
+      "at": [
+        -102.84698616,
+        21.36409575
+      ],
+      "street": [
+        "w906634163",
+        -26,
+        52
+      ],
+      "district": "Miguel Hidalgo",
+      "camera": [
+        241,
+        122,
+        26
+      ],
+      "focus": [
+        0.0,
+        5,
+        0.0
+      ],
+      "ground": [
+        254.30846,
+        28.11894,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        -16.303,
+        4.1,
+        3.234
+      ],
+      "groundLabel": "Desde Hidalgo",
+      "pad": [
+        0,
+        0,
+        38,
+        12.3,
+        55
+      ],
+      "text": "Entre Hidalgo y el Portal Abasolo se alarga El Parián. Sigue la arquería a ras de calle y busca los balcones de cantera sobre el corredor.",
+      "credit": "Programa de desarrollo urbano de Nochistlán. Vista de Sinuhé Reyes, Wikimedia Commons, CC BY-SA 3.0.",
+      "evidence": "La planta comercial mide cerca de 76 por 24 m en OSM. El ritmo de arcos, la herrería y las crujías son interpretativos. La mediana del modelo de 2023 ronda los 7 m.",
+      "notes": "Mapped long axis. Open arcade, quarry trim and balconies are an interpretation. Arch count, parapet heights, shop bays and finishes are approximate.",
+      "sources": [
+        "https://nochistlan.gob.mx/wp-content/uploads/2019/12/PROGRAMA-DE-DESARROLLO-URBANO-DE-NOCHISTLAN-1.pdf#page=25",
+        "https://commons.wikimedia.org/wiki/File:Pari%C3%A1n_Nochistl%C3%A1n.jpg"
+      ]
+    },
+    {
+      "id": "san-jose",
+      "name": "Templo de San José",
+      "osm": "w623591412",
+      "model": "san-jose",
+      "at": [
+        -102.84639448,
+        21.36467669
+      ],
+      "named": [
+        "n1223346283"
+      ],
+      "street": [
+        "w906634155",
+        49,
+        81
+      ],
+      "district": "Esperanza Quezada",
+      "camera": [
+        194,
+        72,
+        26
+      ],
+      "focus": [
+        -1.678,
+        9,
+        2.487
+      ],
+      "ground": [
+        196.97322,
+        44.88828,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        -7.27,
+        10,
+        10.777
+      ],
+      "groundLabel": "Desde Esperanza Quezada",
+      "pad": [
+        0,
+        1,
+        9,
+        19,
+        -34
+      ],
+      "text": "Dos torres de ladrillo rojo flanquean el paño blanco de San José. Mira el contraste entre los vanos apuntados y el frontón triangular sobre el acceso.",
+      "credit": "Inventario federal de la Secretaría de Cultura. Vista de Efrain Jimenez, Wikimedia Commons, CC BY-SA 3.0.",
+      "evidence": "La nave y el crucero siguen la forma de la iglesia en OSM. La reja y las torres retoman la ficha federal y la vista exterior. Las alturas no están verificadas.",
+      "notes": "The cruciform footprint sets the span of the facade and twin towers. Atrium fence and pinnacles are schematic. No measured heights.",
+      "sources": [
+        "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/san-jose-110/",
+        "https://commons.wikimedia.org/wiki/File:Nochistlan,_Zacatecas.JPG"
+      ]
+    },
+    {
+      "id": "san-sebastian",
+      "name": "Templo de San Sebastián",
+      "osm": "n3105788956",
+      "model": "san-sebastian",
+      "at": [
+        -102.84815312,
+        21.36979123
+      ],
+      "street": [
+        "w312473279",
+        -138,
+        656
+      ],
+      "district": "Barrio de San Sebastián",
+      "camera": [
+        178,
+        76,
+        23
+      ],
+      "focus": [
+        -1.144,
+        8,
+        0.831
+      ],
+      "ground": [
+        205.59549,
+        41.75784,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        -3.301,
+        8.6,
+        10.614
+      ],
+      "groundLabel": "Desde Daniel Camarena",
+      "pad": [
+        0,
+        0,
+        9,
+        16,
+        -9
+      ],
+      "text": "La capilla amarilla del barrio mira hacia el atrio. La crónica municipal fecha el fin de la obra en 1743 y sitúa la construcción de la torre en una etapa posterior.",
+      "credit": "Ayuntamiento de Nochistlán y ZonaTurística. Referencia documental y visual.",
+      "evidence": "El punto de OSM identifica el templo. Se interpreta sólo la capilla antigua, con una torre a la izquierda. La planta, el ancho del atrio y la orientación son aproximados.",
+      "notes": "The point does not establish a surveyed footprint or separate the old chapel from newer construction. Only the historic volume is interpreted here.",
+      "sources": [
+        "https://vive.nochistlan.gob.mx/portfolio-view/templo-de-san-sebastian/",
+        "https://www.zonaturistica.com/que-hacer-en/zacatecas/nochistlan/templo-de-san-sebastian"
+      ]
+    },
+    {
+      "id": "los-arcos",
+      "name": "Acueducto Los Arcos",
+      "osm": "w313717155",
+      "model": "los-arcos",
+      "at": [
+        -102.85218145,
+        21.37526526
+      ],
+      "street": [
+        "w305994431",
+        -530,
+        1318
+      ],
+      "district": "Avenida Los Arcos",
+      "camera": [
+        96,
+        141,
+        21
+      ],
+      "focus": [
+        0.0,
+        4,
+        -0.0
+      ],
+      "ground": [
+        27.02506,
+        16.87794,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        5.162,
+        4,
+        7.372
+      ],
+      "groundLabel": "Junto al acueducto",
+      "pad": [
+        0,
+        0,
+        51,
+        3,
+        125
+      ],
+      "text": "El acueducto llevó agua de la Mesa del Agua hasta las pilas del pueblo. La obra terminó en 1793. La Pila Azul y la Pila Colorada aún dan nombre a calles cercanas.",
+      "credit": "Plan Municipal de Desarrollo de Nochistlán y Periódico Oficial del Estado de Zacatecas.",
+      "evidence": "El mapa conserva todo el trazo de las ruinas. La maqueta interpreta unos 100 m del tramo recto. Los vanos muestran el sistema constructivo sin afirmar cuántos arcos se conservan.",
+      "notes": "The OSM polygon runs about 330 m with a bend. The central 99 m interpret piers and a water channel. No surveyed bay count, exact surviving span or hydraulic grade is asserted.",
+      "sources": [
+        "https://nochistlan.gob.mx/wp-content/uploads/2017/02/Plan-Municipal-de-Desarrollo-Nochistlan-de-Mejia-2016-2018.pdf#page=52",
+        "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Zacatecas/Todos%20los%20Municipios/wo104997.pdf#page=14",
+        "https://www.openstreetmap.org/way/313717155"
+      ]
+    }
+  ],
+  "researchTiles": [
+    "843"
+  ],
+  "temporal": true,
+  "branch": "main",
+  "description": "Del Portal Abasolo al acueducto por el Jardín Morelos, las arcadas de El Parián y los templos de San José y San Sebastián.",
+  "scope": "Ventana de 4.7 km de lado en la cabecera de Nochistlán de Mejía, Zacatecas. Desde el centro se extiende al noroeste hasta Los Arcos. No delimita el municipio.",
+  "lesson": "El antiguo sistema de agua enlaza el jardín y el acueducto. El recorrido virtual sigue los ejes de calles. Confirma los accesos en sitio.",
+  "populationSource": "https://www.inegi.org.mx/contenido/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825198053.pdf#page=43",
+  "streetTour": true,
+  "view": {
+    "at": [
+      21.36385662,
+      -102.84650898
+    ],
+    "facing": 136,
+    "distance": 98,
+    "rise": 0.42,
+    "lookUp": 6
+  }
+}

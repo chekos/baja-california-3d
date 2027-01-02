@@ -14,6 +14,8 @@ const geoCredit = [
   'Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA'
 ]
 
+export const registryId=area=>area.extract ? area.id : 'baja-'+area.id
+
 export function registry(area, stats, liveURL = null) {
   if (liveURL) {
     const u = new URL(liveURL)
@@ -22,7 +24,7 @@ export function registry(area, stats, liveURL = null) {
     assert.equal(u.searchParams.get('lugar'), area.id, 'A deep link to this area is required')
   }
   return {
-    id: 'baja-' + area.id, name: area.name, state: 'Baja California', kind: 'atlas',
+    id: registryId(area), name: area.name, state: area.state ?? 'Baja California', kind: 'atlas',
     center: area.center, summary: area.description, stats: {
       'Edificios en la capa base': stats.footprints, 'Tramos viales': stats.roads, 'Paradas': area.stops.length
     },
@@ -52,6 +54,10 @@ export function makeMap(area, features, hills) {
     footprints: buildings.length, roads: roads.length, mappedTrees: features.trees?.length ?? 0, heights: counts, measuredBaseHeights: 0,
     models: area.stops.filter(s => s.model).length, relief: relief(hills),
     ...(features.revu && { companionModels:area.stops.flatMap(s=>s.stations??[]).filter(v=>v.model).length })
+  }
+  if(features.walk?.kind==='streets') {
+    stats.tourMetres=features.walk.metres
+    stats.outlines=Object.fromEntries(['w','m','g'].map(k=>[k,buildings.filter(([id])=>id.startsWith(k)).length]))
   }
   if (features.sector) stats.landscape = {
     vineyards: ground.filter(([,t])=>t.landuse==='vineyard').length,
@@ -97,7 +103,7 @@ async function models(area, out) {
       save(compressed, gzipSync(result.bytes, { level: 9 }))
       levels.push({ ...record(path), web: record(compressed), triangles: result.triangles, boundsM: result.box, errors: issues.numErrors, warnings: issues.numWarnings })
     }
-    const meta = { version: 1, id: s.id, name: s.name, city_id: 'baja-' + area.id,
+    const meta = { version: 1, id: s.id, name: s.name, city_id: registryId(area),
       center: s.at, author: 'chekos', license: 'MIT', units: 'm', up: 'Y', base_y: 0,
       lod0: 'lod0.glb', lod1: 'lod1.glb', attributes: ['NORMAL', '_PANEL'], panels }
     if (s.measuredHeight) save(join(out, s.id, 'manifest.json'), {
@@ -152,7 +158,7 @@ export async function compile(area) {
     if (process.argv.includes('--extension-receipts')) save(join(root,area.assetReceipt),receipt)
   } else if (process.argv.includes('--receipts')) {
     save(join(root, 'review', area.id, 'assets.json'), receipt)
-    save(join(root, 'contributions/mexico-3d', 'baja-' + area.id + '.draft.json'), registry(area, stats))
+    if(!area.streetTour || process.argv.includes('--registry-drafts'))save(join(root, 'contributions/mexico-3d', registryId(area) + '.draft.json'), registry(area, stats))
   }
   console.log(area.id, stats.footprints, 'footprints,', stats.roads, 'road segments,', initial, 'bytes including LOD0')
   return { ...area, stats, bbox: manifest.bbox, revision: bytes.sha256.slice(0, 12), dataBytes: transfer,

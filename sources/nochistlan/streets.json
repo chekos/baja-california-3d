@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "kind": "streets",
+  "area": "nochistlan",
+  "source": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+  "map": "a6d6c0d89907cf6915c5ca9ba649b7b36f09392706b566c6615a704437ecb125",
+  "license": "ODbL-1.0",
+  "loop": false,
+  "metres": 1960,
+  "stops": [
+    {
+      "id": "san-francisco",
+      "vertex": 0,
+      "metres": 0
+    },
+    {
+      "id": "jardin",
+      "vertex": 2,
+      "metres": 53
+    },
+    {
+      "id": "parian",
+      "vertex": 4,
+      "metres": 97
+    },
+    {
+      "id": "san-jose",
+      "vertex": 8,
+      "metres": 209
+    },
+    {
+      "id": "san-sebastian",
+      "vertex": 22,
+      "metres": 1024
+    },
+    {
+      "id": "los-arcos",
+      "vertex": 51,
+      "metres": 1960
+    }
+  ],
+  "sections": [
+    {
+      "start": 0,
+      "way": "w624188648",
+      "name": "Calle Portal Abasolo",
+      "metres": 0
+    },
+    {
+      "start": 1,
+      "way": "w1093904239",
+      "name": "Calle Independencia",
+      "metres": 41
+    },
+    {
+      "start": 3,
+      "way": "w906634163",
+      "name": "Miguel Hidalgo",
+      "metres": 75
+    },
+    {
+      "start": 5,
+      "way": "w906634155",
+      "name": "Calle Esperanza Quezada Ruiz",
+      "metres": 164
+    },
+    {
+      "start": 11,
+      "way": "w906634172",
+      "name": "Calle Trinidad García de la Cadena",
+      "metres": 254
+    },
+    {
+      "start": 14,
+      "way": "w906634159",
+      "name": "Calle Peñol",
+      "metres": 510
+    },
+    {
+      "start": 15,
+      "way": "w1093003244",
+      "name": "Avenida Licenciado José Minero Roque Poniente",
+      "metres": 598
+    },
+    {
+      "start": 16,
+      "way": "w906634175",
+      "name": "Calle Daniel Camarena",
+      "metres": 727
+    },
+    {
+      "start": 17,
+      "way": "w906634174",
+      "name": "Calle Daniel Camarena",
+      "metres": 839
+    },
+    {
+      "start": 18,
+      "way": "w1093268809",
+      "name": "Calle Daniel Camarena",
+      "metres": 942
+    },
+    {
+      "start": 19,
+      "way": "w312473279",
+      "name": "Calle Daniel Camarena",
+      "metres": 991
+    },
+    {
+      "start": 25,
+      "way": "w1093268809",
+      "name": "Calle Daniel Camarena",
+      "metres": 1056
+    },
+    {
+      "start": 26,
+      "way": "w1092733834",
+      "name": "Calle Ramón López Velarde",
+      "metres": 1105
+    },
+    {
+      "start": 28,
+      "way": "w623587915",
+      "name": "Prolongación Ramón López Velarde",
+      "metres": 1179
+    },
+    {
+      "start": 35,
+      "way": "w335825221",
+      "name": "Prolongación Ramón López Velarde",
+      "metres": 1451
+    },
+    {
+      "start": 40,
+      "way": "w305994215",
+      "name": "",
+      "metres": 1603
+    },
+    {
+      "start": 49,
+      "way": "w305994431",
+      "name": "Avenida los Arcos",
+      "metres": 1640
+    }
+  ],
+  "path": [
+    [
+      12.913,
+      49.059
+    ],
+    [
+      -10.0,
+      15.5
+    ],
+    [
+      -20.853,
+      22.236
+    ],
+    [
+      -39.0,
+      33.5
+    ],
+    [
+      -26.051,
+      52.035
+    ],
+    [
+      12.0,
+      106.5
+    ],
+    [
+      17.5,
+      102.5
+    ],
+    [
+      39.5,
+      88.0
+    ],
+    [
+      49.256,
+      81.377
+    ],
+    [
+      39.5,
+      88.0
+    ],
+    [
+      17.5,
+      102.5
+    ],
+    [
+      12.0,
+      106.5
+    ],
+    [
+      -54.0,
+      151.5
+    ],
+    [
+      -131.5,
+      202.5
+    ],
+    [
+      -202.5,
+      247.0
+    ],
+    [
+      -154.5,
+      320.0
+    ],
+    [
+      -264.5,
+      389.0
+    ],
+    [
+      -214.0,
+      489.0
+    ],
+    [
+      -173.5,
+      583.5
+    ],
+    [
+      -154.0,
+      628.0
+    ],
+    [
+      -148.5,
+      641.0
+    ],
+    [
+      -145.0,
+      649.0
+    ],
+    [
+      -138.0,
+      656.0
+    ],
+    [
+      -145.0,
+      649.0
+    ],
+    [
+      -148.5,
+      641.0
+    ],
+    [
+      -154.0,
+      628.0
+    ],
+    [
+      -173.5,
+      583.5
+    ],
+    [
+      -224.0,
+      615.5
+    ],
+    [
+      -233.5,
+      626.5
+    ],
+    [
+      -237.0,
+      642.0
+    ],
+    [
+      -239.0,
+      666.0
+    ],
+    [
+      -245.5,
+      773.5
+    ],
+    [
+      -247.5,
+      799.5
+    ],
+    [
+      -248.0,
+      810.5
+    ],
+    [
+      -248.5,
+      815.5
+    ],
+    [
+      -262.5,
+      896.5
+    ],
+    [
+      -265.0,
+      904.5
+    ],
+    [
+      -295.5,
+      957.5
+    ],
+    [
+      -313.0,
+      989.0
+    ],
+    [
+      -327.0,
+      1018.5
+    ],
+    [
+      -330.0,
+      1032.0
+    ],
+    [
+      -328.5,
+      1036.5
+    ],
+    [
+      -328.0,
+      1041.0
+    ],
+    [
+      -329.0,
+      1045.5
+    ],
+    [
+      -331.0,
+      1049.5
+    ],
+    [
+      -334.5,
+      1052.5
+    ],
+    [
+      -338.5,
+      1054.5
+    ],
+    [
+      -343.5,
+      1055.0
+    ],
+    [
+      -345.5,
+      1054.5
+    ],
+    [
+      -348.0,
+      1054.5
+    ],
+    [
+      -529.5,
+      1317.5
+    ],
+    [
+      -529.911,
+      1318.065
+    ]
+  ]
+}

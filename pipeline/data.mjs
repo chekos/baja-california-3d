@@ -1,3 +1,4 @@
+import {addTour} from './street-map.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
@@ -151,6 +152,7 @@ export function source(area, folder = join(root, 'sources', area.id)) {
       provenance:record(join(folder,'scope.json')),publishedHa:p.publishedHa,simplifiedHa:p.simplifiedHa
     }]
   }
+  if(area.streetTour) addTour(area,features,manifest,folder,{json,record,project})
   return { features, hills, manifest }
 }
 
