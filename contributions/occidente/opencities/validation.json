@@ -1,0 +1,172 @@
+{
+  "atlas": "f56ba076ec3048fcef114be0bc7c26afe74f7652",
+  "plain": "48a08fdb2163c1d599925a0aa475cb62030cbe6e",
+  "node": "v24.24.0",
+  "status": "Offline conversion only. No upstream claim, ready run, site tour or PR.",
+  "results": {
+    "teocaltiche": {
+      "pin": "fa94462cc238abb7ad1868af67e8ec33afb7f6b9",
+      "path": "places/mx/teocaltiche",
+      "counts": {
+        "mapped": 74,
+        "drawn": 6566,
+        "recorded": 0,
+        "floors": 2,
+        "guessed": 6564,
+        "sections": 4,
+        "bridges": 0,
+        "trees": 445,
+        "mappedTrees": 0
+      },
+      "ground": {
+        "inland": true,
+        "masks": 1,
+        "roads": 611,
+        "green": 35,
+        "water": 4
+      },
+      "graphicsBytes": 7731654,
+      "graphicsLimit": 250000000,
+      "openingBytes": 223977,
+      "patchBytes": 1057759,
+      "sha256": "ee628f0ba57015cea5027e7c4af389a7f26fb6bd71a6bf52661c260b21f668f4",
+      "files": 22,
+      "check": "passed",
+      "apply": "passed",
+      "layersPending": [
+        "sites",
+        "border",
+        "street",
+        "gardens",
+        "pools",
+        "solar",
+        "stairs",
+        "fences",
+        "power",
+        "footpaths",
+        "parks",
+        "piers",
+        "ports",
+        "lifts",
+        "trains",
+        "airports",
+        "furniture",
+        "signs",
+        "about"
+      ],
+      "landmarks": {
+        "kiosco": {
+          "osm": "w625104959",
+          "nearBytes": 774,
+          "phoneBytes": 695
+        },
+        "hospitalito": {
+          "osm": "w595242309",
+          "nearBytes": 26309,
+          "phoneBytes": 22386
+        },
+        "dolores": {
+          "osm": "w317596014",
+          "nearBytes": 109568,
+          "phoneBytes": 111277
+        },
+        "renacimiento": {
+          "osm": "w317714607",
+          "nearBytes": 3540,
+          "phoneBytes": 2430
+        },
+        "mercado": {
+          "osm": "w597932806",
+          "nearBytes": 2169,
+          "phoneBytes": 1357
+        }
+      },
+      "locality": "140910001",
+      "sceneBuildings": 6559,
+      "anonymous": 6492,
+      "namedFacts": 5
+    },
+    "nochistlan": {
+      "pin": "fa94462cc238abb7ad1868af67e8ec33afb7f6b9",
+      "path": "places/mx/nochistlan",
+      "counts": {
+        "mapped": 23,
+        "drawn": 6219,
+        "recorded": 0,
+        "floors": 0,
+        "guessed": 6219,
+        "sections": 6,
+        "bridges": 0,
+        "trees": 3941,
+        "mappedTrees": 0
+      },
+      "ground": {
+        "inland": true,
+        "masks": 1,
+        "roads": 888,
+        "green": 128,
+        "water": 15
+      },
+      "graphicsBytes": 6632068,
+      "graphicsLimit": 250000000,
+      "openingBytes": 246644,
+      "patchBytes": 1169511,
+      "sha256": "86fdcc3a3f2cc5ec5701be4a97895d56c6caa0397d8c3128d27ad0a3b50c5cce",
+      "files": 22,
+      "check": "passed",
+      "apply": "passed",
+      "layersPending": [
+        "sites",
+        "border",
+        "street",
+        "gardens",
+        "pools",
+        "solar",
+        "stairs",
+        "fences",
+        "power",
+        "footpaths",
+        "parks",
+        "piers",
+        "ports",
+        "lifts",
+        "trains",
+        "airports",
+        "furniture",
+        "signs",
+        "about"
+      ],
+      "landmarks": {
+        "san-francisco": {
+          "osm": "w623589419",
+          "nearBytes": 81225,
+          "phoneBytes": 73160
+        },
+        "jardin": {
+          "osm": "w106291727",
+          "nearBytes": 669,
+          "phoneBytes": 586
+        },
+        "parian": {
+          "osm": "w623591411",
+          "nearBytes": 4215,
+          "phoneBytes": 2923
+        },
+        "san-jose": {
+          "osm": "w623591412",
+          "nearBytes": 33504,
+          "phoneBytes": 33700
+        },
+        "los-arcos": {
+          "osm": "w313717155",
+          "nearBytes": 27804,
+          "phoneBytes": 31032
+        }
+      },
+      "locality": "320340001",
+      "sceneBuildings": 6212,
+      "anonymous": 6196,
+      "namedFacts": 5
+    }
+  }
+}

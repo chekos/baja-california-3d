@@ -6,12 +6,9 @@ import assert from 'node:assert/strict'
 import { terrain, rad, pierStrokeM } from '../app/map.mjs'
 import { digest, project, relief, root, save, sortedAreas, source, validate, versions } from './data.mjs'
 
-const oc = join(root, 'work/oc')
-const engine = join(oc, 'packages/opencities/src')
 const git = (cwd, args) => execFileSync('git', args, { cwd, maxBuffer: 50000000 })
 const flip = ([lon, lat]) => [lat, lon]
 const compact = x => JSON.stringify(x) + '\n'
-const pin = versions.upstream.oc.revision
 
 // The place branch is the first accepted checkpoint of this atlas. A revised
 // model must link to a commit that contains its actual geometry and inputs.
@@ -88,10 +85,10 @@ export function keepTrees(raw,points,area) {
 // Only the OSM ways go through the normal way importer. Non-OSM footprints
 // enter through buildScene's anonymous house list. The engine supplies its
 // own display estimates for missing heights. None of them become OSM IDs.
-export function extraOutlines(features,from) {
+export function extraOutlines(features,from,google=false) {
   const result=[]
   for (const [key,t,pts] of features.buildings) {
-    if (!t.ml || !key.startsWith('m')) continue
+    if (!t.ml || !(key.startsWith('m') || (google && key.startsWith('g')))) continue
     const ring=[]
     for(let i=0;i<pts.length-2;i+=2)ring.push(from([pts[i]/2,pts[i+1]/2]))
     if(ring.length>=3)result.push({ring})
@@ -121,11 +118,19 @@ export function pierStrokes(rows,reach) {
   return strokes
 }
 
-export async function exportPlace(area, input, models) {
+export async function exportPlace(area, input, models, options = {}) {
+  const oc = options.checkout ?? join(root, 'work/oc')
+  const engine = join(oc, 'packages/opencities/src')
+  const pin = options.pin ?? versions.upstream.oc.revision
+  const attribution = options.attribution
+  if (area.researchTiles) {
+    assert.ok(attribution?.layers?.length && attribution?.notices?.length,
+      'Use contributions/occidente/opencities/export.mjs for the extra layer credits and landmark review')
+  }
   assert.equal(area.kind, 'city', 'A region needs explicit upstream review before a city or park classification')
   assert.equal(git(oc, ['rev-parse', 'HEAD']).toString().trim(), pin)
   const { features, hills, manifest } = input
-  const geometrySource = modelSource(area)
+  const geometrySource = options.geometrySource ?? modelSource(area)
   const { buildScene } = await import(join(engine, 'builder/scene.mjs'))
   const { roadFactsFrom } = await import(join(engine, 'builder/road-facts.mjs'))
   const { addLandmark } = await import(join(engine, 'builder/landmark.mjs'))
@@ -152,7 +157,7 @@ export async function exportPlace(area, input, models) {
     parts: [], ground: [...mapped, ...roads, ...features.ground.filter(row=>!area.coast||!linePier(row)).map(way), ...(area.coast ? features.coast.map(way) : [])],
     beyond: !area.coast
   }
-  const more = extraOutlines(features,from)
+  const more = extraOutlines(features,from,!!area.researchTiles)
   const id = 'mx/' + area.id
   const center = flip(area.center), reach = area.reach
   const { scene, half, trees:rawTrees, facts, counts } = buildScene({ center, reach, kind: 'city', map, hills:modelGround(hills,area,features.sea),
@@ -171,9 +176,9 @@ export async function exportPlace(area, input, models) {
   const levels = relief(hills)
   const first = area.stops[0]
   const place = {
-    id, name: area.name, region: 'Baja California', country: 'Mexico', kind: 'city', center, reach,
-    population: area.population, populationSource: 'https://www.openstreetmap.org/node/' + area.node,
-    qualifies: area.name + ' has ' + area.population + ' residents according to the 2020 population tag.',
+    id, name: area.name, region: area.state ?? 'Baja California', country: 'Mexico', kind: 'city', center, reach,
+    population: area.population, populationSource: area.populationSource ?? 'https://www.openstreetmap.org/node/' + area.node,
+    qualifies: options.qualifies ?? area.name + ' has ' + area.population + ' residents according to the 2020 population tag.',
     osm: 'node/' + area.node, wikidata: area.wikidata, style: 'city', maintainers: ['chekos'],
     photos: null, counts, relief: Math.round(levels.p98 - levels.p02), built: area.checked, added: area.checked,
     view: area.view ?? { at: flip(first.at), facing: (first.camera[0] + 180) % 360, distance: first.camera[1], rise: .37, lookUp: 12 },
@@ -188,6 +193,7 @@ export async function exportPlace(area, input, models) {
     name: 'Microsoft Global ML Building Footprints', license: 'CDLA-Permissive-2.0',
     url: versions.microsoft.source, used: 'Supplemental building outlines. License in SOURCES.md.'
   })
+  if (attribution) place.sources.push(...attribution.layers)
   for (const stop of area.stops) facts[stop.osm] = { ...facts[stop.osm], name: stop.name }
   save(join(folder, 'place.json'), place)
   save(join(folder, 'scene.json'), JSON.stringify(scene))
@@ -205,15 +211,15 @@ export async function exportPlace(area, input, models) {
     ...(area.coast?['The shoreline sets the display water surface to zero. Negative coastal land samples are shown at zero. No depths or tides are modeled.']:[]),
     ...(pierLines.length?['OpenStreetMap supplies '+pierLines.length+' pier centerlines. Drawn as '+pierStrokeM+' m map strokes. Their widths are symbolic. Closed pier outlines retain their mapped widths.']:[]),
     'OSM tree points remain. Generated tree symbols are excluded from the modeled foundations.',
-    '', '## Landmark references', '']
+    ...(attribution?.notices ?? []), '', '## Landmark references', '']
   for (const s of area.stops) {
-    sources.push('### ' + s.name, '', ...(s.notes ? [s.notes, ''] : []), ...s.sources.map(u => '- ' + u + ' (checked ' + area.checked + ')'), '')
+    sources.push('### ' + s.name, '', ...(attribution && s.credit ? [s.credit, ''] : []), ...(s.notes ? [s.notes, ''] : []), ...s.sources.map(u => '- ' + u + ' (checked ' + area.checked + ')'), '')
     if (!s.model) continue
     await addLandmark(folder, join(models, s.id, 'lod1.glb'), {
       id: s.id, building: s.osm, name: s.name, by: 'chekos', at: flip(s.at),
       replaces: s.replace ?? [], ...(s.open && {open:true}), plain: join(models, s.id, 'lod0.glb'),
-      source: geometrySource,
-      notes: modelNotes(s.notes), credit: 'Baja California 3D', license: 'MIT'
+      source: s.geometrySource ?? geometrySource,
+      notes: modelNotes(s.notes), credit: options.credit ?? 'Baja California 3D', license: 'MIT'
     }, console.log)
   }
   if(more.length) sources.push('## Supplemental building outlines', '',
@@ -223,25 +229,29 @@ export async function exportPlace(area, input, models) {
     versions.microsoft.source,'',
     ...manifest.extraLayers[0].releaseFiles.map(x=>'- '+x.url+' (SHA-256 '+x.sha256+')'), '',
     readFileSync(join(root,'licenses/CDLA-Permissive-2.0.txt'),'utf8'))
-  save(join(folder, 'SOURCES.md'), sources.join('\n'))
+  save(join(folder, 'SOURCES.md'), attribution
+    ? sources.join('\n').replace(/[ \t]+$/gm,'').trimEnd() + '\n'
+    : sources.join('\n'))
   save(join(folder, 'LESSONS.md'), '# ' + area.name + '\n\n' + area.lesson + '\n')
   // No tracked file in the upstream checkout is edited. Only the generated city can enter the patch.
   git(staging, ['init', '-q'])
   git(staging, ['add', '--', path])
+  git(staging, ['diff', '--cached', '--check'])
   const patch = git(staging, ['diff', '--cached', '--binary', '--full-index', '--no-color', '--', path])
   const patchFile = join(out, area.id + '.patch')
   save(patchFile, patch)
-  git(oc, ['apply', '--check', '--cached', patchFile])
+  git(oc, ['apply', '--check', '--cached', '--whitespace=error-all', patchFile])
   const checked = execFileSync('npm', ['run', '-s', 'check', '--', folder], { cwd: oc, encoding: 'utf8' })
   const { weightOfPlace, MOST } = await import(join(engine, 'weight.mjs'))
-  const { downloadOf } = await import(join(engine, 'check.mjs'))
+  const { downloadOf, downloadOfPlace } = await import(join(engine, 'check.mjs'))
   const graphicsBytes = weightOfPlace(folder)
-  const openingBytes = ['place.json', 'scene.json', 'facts.json', 'trees.bin']
+  const openingBytes = downloadOfPlace ? downloadOfPlace(folder) : ['place.json', 'scene.json', 'facts.json', 'trees.bin']
     .reduce((sum, file) => sum + downloadOf(file, readFileSync(join(folder, file))), 0)
   const result = { pin, path, counts, ground: { inland:!!scene.inland, masks:scene.land.length, roads:scene.roads.length, green:scene.green.length, water:scene.water.length, ...(area.coast&&{pierLines:pierLines.length,pierSegments:strokes.length,pierPolygons:scene.piers.length-strokes.length}) }, graphicsBytes, graphicsLimit: MOST, openingBytes, patchBytes: patch.length, sha256: digest(patch),
     files: git(staging, ['ls-files']).toString().trim().split('\n'), check: 'passed', apply: 'passed' }
   console.log(checked.slice(0, 900))
   console.log('Patch ready for local review', patchFile, result.sha256)
+  options.inspect?.(folder, result, checked)
   return result
 }
 
