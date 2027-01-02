@@ -1,0 +1,1449 @@
+{
+  "version": 1,
+  "epoch": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "attribution": "© OpenStreetMap contributors",
+  "dataLicense": "ODbL-1.0",
+  "controlSha256": "272acea9b11bb769bf45ec789ed87460a69cb68dd057eb2759d91f5b8bd64db9",
+  "controls": 72,
+  "axes": [
+    "east",
+    "south"
+  ],
+  "unit": "metre",
+  "projection": "atlas local, north up",
+  "layers": [
+    "full geometry",
+    "at or above 2 m",
+    "at or above 65% of model height"
+  ],
+  "caveat": "Plan agreement only. No independent survey or height inference.",
+  "areas": [
+    {
+      "id": "tijuana",
+      "latitude": 32.5216,
+      "stops": [
+        {
+          "id": "cecut",
+          "name": "La Bola del CECUT",
+          "lonLat": [
+            -117.0238672,
+            32.5300896
+          ],
+          "glbSha256": "9277c192f968138df8b58587d60f0c7fce79b4acf3e9756916d8df5952f6501a",
+          "triangles": 21200,
+          "primary": "w32455876",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w32455876": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            },
+            "w511176426": {
+              "role": "building",
+              "distanceFromAnchorM": 44.491
+            },
+            "w685729073": {
+              "role": "building",
+              "distanceFromAnchorM": 71.345
+            },
+            "w685729074": {
+              "role": "building",
+              "distanceFromAnchorM": 61.791
+            },
+            "w546464907": {
+              "role": "water",
+              "distanceFromAnchorM": 21.864
+            },
+            "w546464908": {
+              "role": "water",
+              "distanceFromAnchorM": 21.839
+            }
+          },
+          "modelBoundsM": [
+            -40.991,
+            -85.668,
+            120.017,
+            84.829
+          ],
+          "upperBandModelM": 20.059,
+          "planAreaM2": [
+            16393.69,
+            12422.95,
+            2822.1
+          ],
+          "components": {
+            "Domo": {
+              "osm": [
+                "w32455876"
+              ],
+              "modelBoundsM": [
+                -17.995,
+                -17.995,
+                17.995,
+                17.995
+              ],
+              "mappedBoundsM": [
+                -21.974,
+                -21.886,
+                21.974,
+                21.886
+              ],
+              "centroidSeparationM": 0.13,
+              "projectedM2": 1016.43,
+              "mappedM2": 1498.27,
+              "overlapM2": 1016.43,
+              "intersectionOverUnion": 0.67841
+            },
+            "Vasos de la fuente": {
+              "osm": [
+                "w546464907",
+                "w546464908"
+              ],
+              "modelBoundsM": [
+                -37.608,
+                -25.556,
+                -15.93,
+                25.513
+              ],
+              "mappedBoundsM": [
+                -38.259,
+                -26.394,
+                -15.225,
+                26.539
+              ],
+              "centroidSeparationM": 0.899,
+              "projectedM2": 531.04,
+              "mappedM2": 578.3,
+              "overlapM2": 504.92,
+              "intersectionOverUnion": 0.83536
+            },
+            "El Cubo": {
+              "osm": [
+                "w685729073"
+              ],
+              "modelBoundsM": [
+                41.86,
+                55.593,
+                67.64,
+                81.907
+              ],
+              "mappedBoundsM": [
+                41.798,
+                55.482,
+                67.31,
+                82.132
+              ],
+              "centroidSeparationM": 0.204,
+              "projectedM2": 561.59,
+              "mappedM2": 566.01,
+              "overlapM2": 553.91,
+              "intersectionOverUnion": 0.96551
+            }
+          },
+          "campusPlate": {
+            "visible": [
+              "w32455876",
+              "w511176426",
+              "w685729073",
+              "w685729074",
+              "w546464907",
+              "w546464908"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 2.36,
+            "origin": [
+              196.75,
+              385.08
+            ]
+          },
+          "plate": {
+            "visible": [
+              "w32455876",
+              "w511176426",
+              "w685729073",
+              "w685729074",
+              "w546464907",
+              "w546464908"
+            ],
+            "scaleBarM": 50,
+            "unitsPerM": 1.884932,
+            "origin": [
+              215.52,
+              482.37
+            ]
+          }
+        },
+        {
+          "id": "casa-de-la-cultura",
+          "name": "Casa de la Cultura",
+          "lonLat": [
+            -117.0521083,
+            32.5318439
+          ],
+          "glbSha256": "1f3f87803cb3cae87262b50cf68afe0e0de37cc630358399d7d2ffa3147f5ed5",
+          "triangles": 10884,
+          "primary": "w743075883",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w743075883": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -31.197,
+            -32.448,
+            31.422,
+            32.192
+          ],
+          "upperBandModelM": 10.426,
+          "planAreaM2": [
+            1839.76,
+            1669.78,
+            1645.59
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w743075883"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 5.058787,
+            "origin": [
+              289.43,
+              1022.15
+            ]
+          }
+        },
+        {
+          "id": "torre-agua-caliente",
+          "name": "Torre de Agua Caliente",
+          "lonLat": [
+            -117.0329709,
+            32.5225077
+          ],
+          "glbSha256": "97d9248e63f66ba3f0b559aa45d38defd79b117c25cee204e154e3a12308aa84",
+          "triangles": 8588,
+          "primary": "w972113425",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w972113425": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -13.299,
+            -13.299,
+            13.299,
+            13.299
+          ],
+          "upperBandModelM": 14.138,
+          "planAreaM2": [
+            554.12,
+            156.37,
+            119.72
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w972113425"
+            ],
+            "scaleBarM": 5,
+            "unitsPerM": 12.294157,
+            "origin": [
+              290.0,
+              1559.5
+            ]
+          }
+        },
+        {
+          "id": "las-torres",
+          "name": "Las Torres de Agua Caliente",
+          "lonLat": [
+            -117.0071777,
+            32.5127157
+          ],
+          "glbSha256": "16e3453a77a7aa571c579ddc740614a0ecc795d65e3438a9e9f57443539d383a",
+          "triangles": 9832,
+          "primary": "w484667407",
+          "heightStatus": "published",
+          "controls": {
+            "w484667407": {
+              "role": "building",
+              "distanceFromAnchorM": 31.191
+            },
+            "w413771906": {
+              "role": "building",
+              "distanceFromAnchorM": 24.26
+            },
+            "w60788236": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -130.657,
+            -55.411,
+            130.659,
+            55.406
+          ],
+          "upperBandModelM": 58.435,
+          "planAreaM2": [
+            13735.29,
+            13735.21,
+            1662.04
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w484667407",
+              "w413771906",
+              "w60788236"
+            ],
+            "scaleBarM": 50,
+            "unitsPerM": 1.637864,
+            "origin": [
+              290.0,
+              2097.5
+            ]
+          }
+        },
+        {
+          "id": "estadio-caliente",
+          "name": "Estadio Caliente",
+          "lonLat": [
+            -116.9932234,
+            32.5062006
+          ],
+          "glbSha256": "10f9759fac10c2baef5e6f82c58cd17c577e1c5bc661dead851428ef9b24bab8",
+          "triangles": 7788,
+          "primary": "w415386530",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w415386530": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w685700132": {
+              "role": "building",
+              "distanceFromAnchorM": 74.888
+            },
+            "w1067732003": {
+              "role": "building",
+              "distanceFromAnchorM": 93.433
+            },
+            "w1067732004": {
+              "role": "building",
+              "distanceFromAnchorM": 87.928
+            },
+            "w224519515": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w1067728914": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -93.457,
+            -92.245,
+            100.454,
+            107.524
+          ],
+          "upperBandModelM": 26.325,
+          "planAreaM2": [
+            28805.15,
+            19082.82,
+            5418.29
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w415386530",
+              "w685700132",
+              "w1067732003",
+              "w1067732004",
+              "w224519515",
+              "w1067728914"
+            ],
+            "scaleBarM": 50,
+            "unitsPerM": 1.590405,
+            "origin": [
+              284.44,
+              2627.99
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mexicali",
+      "latitude": 32.6443,
+      "stops": [
+        {
+          "id": "arco",
+          "name": "Umbral de La Chinesca",
+          "lonLat": [
+            -115.4897137,
+            32.6615956
+          ],
+          "glbSha256": "71a7562e57aef7b2be70a1ca49bf08ae6a29ae5180ac2b88826ea5ac77ce623f",
+          "triangles": 22108,
+          "primary": "w1230836990",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w1230836990": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -1.995,
+            -8.405,
+            1.995,
+            8.405
+          ],
+          "upperBandModelM": 6.929,
+          "planAreaM2": [
+            62.77,
+            62.15,
+            62.15
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w1230836990"
+            ],
+            "scaleBarM": 5,
+            "unitsPerM": 19.04979,
+            "origin": [
+              290.09,
+              483.5
+            ]
+          }
+        },
+        {
+          "id": "catedral",
+          "name": "Catedral de Guadalupe",
+          "lonLat": [
+            -115.489506,
+            32.6632272
+          ],
+          "glbSha256": "9856f35d3b1a7ccf02bf118e8a0d1a53bbba484b803ee230bbbcc474ba148007",
+          "triangles": 6496,
+          "primary": "w558315991",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w558315991": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -21.5,
+            -29.15,
+            22.5,
+            29.0
+          ],
+          "upperBandModelM": 17.855,
+          "planAreaM2": [
+            2558.2,
+            2387.35,
+            45.16
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w558315991"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 5.623388,
+            "origin": [
+              287.72,
+              1021.92
+            ]
+          }
+        },
+        {
+          "id": "cuauhtemoc",
+          "name": "Escuela Cuauhtémoc",
+          "lonLat": [
+            -115.4909058,
+            32.6649415
+          ],
+          "glbSha256": "201ce5611a90438c01aa56e3d0f2ce99ee421bb71e6a1f4093b432f6098529bc",
+          "triangles": 19300,
+          "primary": "w373200189",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w373200189": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -37.598,
+            -23.755,
+            26.063,
+            25.784
+          ],
+          "upperBandModelM": 7.287,
+          "planAreaM2": [
+            2620.81,
+            1463.42,
+            1358.75
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w373200189"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 6.505745,
+            "origin": [
+              327.52,
+              1555.26
+            ]
+          }
+        },
+        {
+          "id": "rectoria",
+          "name": "Rectoría de la UABC",
+          "lonLat": [
+            -115.4689155,
+            32.6634079
+          ],
+          "glbSha256": "965984316d17e4a771ca31bfd07f00145f1141a5ad748a49fdec5743664b02c5",
+          "triangles": 13656,
+          "primary": "w194026755",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w194026755": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -24.454,
+            -24.111,
+            23.177,
+            24.078
+          ],
+          "upperBandModelM": 13.201,
+          "planAreaM2": [
+            1612.3,
+            1590.62,
+            13.38
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w194026755"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 6.785781,
+            "origin": [
+              294.26,
+              2097.61
+            ]
+          }
+        },
+        {
+          "id": "calafia",
+          "name": "Plaza Calafia",
+          "lonLat": [
+            -115.4722417,
+            32.6406915
+          ],
+          "glbSha256": "d7844beec495a75d76337aa91267d6578599ecefb4651fa9350d8450dd1b503f",
+          "triangles": 35920,
+          "primary": "w194043382",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w194043382": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w610293952": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -45.0,
+            -45.0,
+            45.0,
+            45.0
+          ],
+          "upperBandModelM": 13.826,
+          "planAreaM2": [
+            6358.14,
+            3960.57,
+            1559.11
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w194043382",
+              "w610293952"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 3.633333,
+            "origin": [
+              290.0,
+              2635.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ensenada",
+      "latitude": 31.861,
+      "stops": [
+        {
+          "id": "riviera",
+          "name": "Riviera de Ensenada",
+          "lonLat": [
+            -116.6193387,
+            31.8584917
+          ],
+          "glbSha256": "d1849aa8d8b70062b5c4166560a8fa70b31bab5b1b2741344f5800210bfcfdf6",
+          "triangles": 11006,
+          "primary": "w706510983",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w706510983": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            },
+            "w706511004": {
+              "role": "building",
+              "distanceFromAnchorM": 22.0
+            },
+            "w706511005": {
+              "role": "building",
+              "distanceFromAnchorM": 1.825
+            },
+            "w706511006": {
+              "role": "building",
+              "distanceFromAnchorM": 44.279
+            }
+          },
+          "modelBoundsM": [
+            -68.998,
+            -56.491,
+            55.321,
+            58.33
+          ],
+          "upperBandModelM": 13.208,
+          "planAreaM2": [
+            5860.71,
+            4961.45,
+            382.86
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w706510983",
+              "w706511004",
+              "w706511005",
+              "w706511006"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 2.844505,
+            "origin": [
+              309.45,
+              481.08
+            ]
+          }
+        },
+        {
+          "id": "caracol",
+          "name": "Caracol Museo de Ciencias",
+          "lonLat": [
+            -116.6203832,
+            31.8571886
+          ],
+          "glbSha256": "30281d78992c4c394705ecbce72357aa6ec8635d18252f15616f739d82fb9426",
+          "triangles": 10156,
+          "primary": "w1072389353",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w1072389353": {
+              "role": "building",
+              "distanceFromAnchorM": 0.432
+            }
+          },
+          "modelBoundsM": [
+            -59.805,
+            -87.742,
+            60.067,
+            88.22
+          ],
+          "upperBandModelM": 10.309,
+          "planAreaM2": [
+            5623.74,
+            5313.19,
+            4705.59
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w1072389353"
+            ],
+            "scaleBarM": 50,
+            "unitsPerM": 1.857411,
+            "origin": [
+              289.76,
+              1021.14
+            ]
+          }
+        },
+        {
+          "id": "asta",
+          "name": "Asta de Ventana al Mar",
+          "lonLat": [
+            -116.6241639,
+            31.8593503
+          ],
+          "glbSha256": "84e61fb3415e71fc053e47ce39c9838f35a494eb3ca46f876f719ad00113ca07",
+          "triangles": 4072,
+          "primary": "n122124940",
+          "heightStatus": "published",
+          "controls": {
+            "n122124940": {
+              "role": "point",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -19.375,
+            -19.621,
+            19.375,
+            19.621
+          ],
+          "upperBandModelM": 68.25,
+          "planAreaM2": [
+            782.98,
+            5.31,
+            1.15
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "n122124940"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 8.332909,
+            "origin": [
+              290.0,
+              1559.5
+            ]
+          }
+        },
+        {
+          "id": "mercado",
+          "name": "Mercado Negro",
+          "lonLat": [
+            -116.6281059,
+            31.8613027
+          ],
+          "glbSha256": "343f3d72a05a32729d783e820a0728fc709443b74f6341e6bc4d2975668f3114",
+          "triangles": 10036,
+          "primary": "w393302887",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w393302887": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -12.604,
+            -17.153,
+            12.604,
+            17.153
+          ],
+          "upperBandModelM": 3.933,
+          "planAreaM2": [
+            508.57,
+            508.58,
+            506.91
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w393302887"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 9.53186,
+            "origin": [
+              290.0,
+              2097.5
+            ]
+          }
+        },
+        {
+          "id": "aduana",
+          "name": "Antigua Aduana Marítima",
+          "lonLat": [
+            -116.6301333,
+            31.864111
+          ],
+          "glbSha256": "b228881e9fd3e1f7f963a0326102d83fc0091eb4bb649b5582ca9a0bdf86a5e8",
+          "triangles": 6024,
+          "primary": "w662505609",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w662505609": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -22.367,
+            -20.526,
+            18.345,
+            19.09
+          ],
+          "upperBandModelM": 8.952,
+          "planAreaM2": [
+            999.07,
+            976.11,
+            294.03
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w662505609"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 7.890082,
+            "origin": [
+              290.0,
+              2635.54
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "playas-de-rosarito",
+      "latitude": 32.3555,
+      "stops": [
+        {
+          "id": "hotel",
+          "name": "Hotel Rosarito",
+          "lonLat": [
+            -117.0553244,
+            32.3353358
+          ],
+          "glbSha256": "9bee2bf12486c1327d925b7d7fda0c37509a4e40899fde86835a92683f0a2277",
+          "triangles": 17222,
+          "primary": "w892985276",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w892985276": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w561630241": {
+              "role": "building",
+              "distanceFromAnchorM": 61.902
+            },
+            "w563942702": {
+              "role": "building",
+              "distanceFromAnchorM": 39.915
+            },
+            "w563942704": {
+              "role": "building",
+              "distanceFromAnchorM": 53.453
+            },
+            "w563942707": {
+              "role": "building",
+              "distanceFromAnchorM": 30.495
+            },
+            "w443094828": {
+              "role": "building",
+              "distanceFromAnchorM": 72.948
+            },
+            "w39644535": {
+              "role": "line",
+              "distanceFromAnchorM": 60.436
+            }
+          },
+          "modelBoundsM": [
+            -131.712,
+            -108.2,
+            118.601,
+            140.694
+          ],
+          "upperBandModelM": 40.243,
+          "planAreaM2": [
+            20484.67,
+            12206.04,
+            2295.09
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w892985276",
+              "w561630241",
+              "w563942702",
+              "w563942704",
+              "w563942707",
+              "w443094828",
+              "w39644535"
+            ],
+            "scaleBarM": 50,
+            "unitsPerM": 1.09391,
+            "origin": [
+              289.99,
+              483.51
+            ]
+          }
+        },
+        {
+          "id": "mercado",
+          "name": "Mercado de Artesanías",
+          "lonLat": [
+            -117.0563332,
+            32.3391706
+          ],
+          "glbSha256": "0ba5728bf2701fd7257385a1ba5031efe7c0b2d2f3a0b7a146a7dd5186d3fe5c",
+          "triangles": 23604,
+          "primary": "w561628755",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w561628755": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w563960070": {
+              "role": "line",
+              "distanceFromAnchorM": 12.238
+            },
+            "w563960072": {
+              "role": "line",
+              "distanceFromAnchorM": 31.278
+            },
+            "w563960074": {
+              "role": "line",
+              "distanceFromAnchorM": 15.939
+            },
+            "w563960076": {
+              "role": "line",
+              "distanceFromAnchorM": 1.231
+            },
+            "w563960080": {
+              "role": "line",
+              "distanceFromAnchorM": 4.46
+            },
+            "w563960083": {
+              "role": "line",
+              "distanceFromAnchorM": 10.931
+            },
+            "w563960085": {
+              "role": "line",
+              "distanceFromAnchorM": 14.29
+            }
+          },
+          "modelBoundsM": [
+            -54.906,
+            -66.96,
+            43.855,
+            43.855
+          ],
+          "upperBandModelM": 3.972,
+          "planAreaM2": [
+            6134.25,
+            3955.09,
+            1188.78
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w561628755",
+              "w563960070",
+              "w563960072",
+              "w563960074",
+              "w563960076",
+              "w563960080",
+              "w563960083",
+              "w563960085"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 2.413704,
+            "origin": [
+              290.01,
+              1021.5
+            ]
+          }
+        },
+        {
+          "id": "parque",
+          "name": "Parque Abelardo L. Rodríguez",
+          "lonLat": [
+            -117.0587111,
+            32.3416517
+          ],
+          "glbSha256": "5957b230b918cc3bef28ca4db7d733732161aa38a3a5116636070d5ad4560557",
+          "triangles": 8072,
+          "primary": "w285604273",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w285604273": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w561626201": {
+              "role": "building",
+              "distanceFromAnchorM": 10.296
+            },
+            "w561390089": {
+              "role": "building",
+              "distanceFromAnchorM": 28.173
+            },
+            "w561390091": {
+              "role": "building",
+              "distanceFromAnchorM": 4.631
+            }
+          },
+          "modelBoundsM": [
+            -58.467,
+            -59.994,
+            58.55,
+            60.001
+          ],
+          "upperBandModelM": 8.352,
+          "planAreaM2": [
+            8058.57,
+            1941.94,
+            561.93
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w285604273",
+              "w561626201",
+              "w561390089",
+              "w561390091"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 2.718376,
+            "origin": [
+              289.89,
+              1559.5
+            ]
+          }
+        },
+        {
+          "id": "palacio",
+          "name": "Palacio Municipal",
+          "lonLat": [
+            -117.05439,
+            32.3636999
+          ],
+          "glbSha256": "a6c394bbe13c920b7c0d54cd84870bad2bd7c63d2c48f8693ee93300c11c523a",
+          "triangles": 11924,
+          "primary": "w558301231",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w558301231": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -28.933,
+            -36.874,
+            27.57,
+            28.165
+          ],
+          "upperBandModelM": 10.578,
+          "planAreaM2": [
+            2455.08,
+            2423.02,
+            2372.19
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w558301231"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 5.027753,
+            "origin": [
+              293.43,
+              2119.39
+            ]
+          }
+        },
+        {
+          "id": "acuatico",
+          "name": "Centro Acuático Rosarito",
+          "lonLat": [
+            -117.0584085,
+            32.382604
+          ],
+          "glbSha256": "5fc7283eae819ad1bee8b7902eb9f88f91c200d47373753377a1b1df97f78e15",
+          "triangles": 13740,
+          "primary": "w559596428",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w559596428": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -34.505,
+            -21.019,
+            34.896,
+            23.441
+          ],
+          "upperBandModelM": 7.046,
+          "planAreaM2": [
+            2806.55,
+            2806.55,
+            2194.28
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w559596428"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 6.159801,
+            "origin": [
+              289.05,
+              2628.04
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "valle-de-guadalupe",
+      "latitude": 32.069,
+      "stops": [
+        {
+          "id": "museo",
+          "name": "Museo de la Vid y el Vino",
+          "lonLat": [
+            -116.5867871,
+            32.069961
+          ],
+          "glbSha256": "e246e54acb7a6a05cac364ed584bc1b2eef23e47aa110a62c844a962ed77d150",
+          "triangles": 5744,
+          "primary": "w715064988",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w715064988": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w109994538": {
+              "role": "line",
+              "distanceFromAnchorM": 709.319
+            },
+            "w714943108": {
+              "role": "site",
+              "distanceFromAnchorM": 38.821
+            },
+            "w980688076": {
+              "role": "site",
+              "distanceFromAnchorM": 43.785
+            }
+          },
+          "modelBoundsM": [
+            -29.281,
+            -32.716,
+            31.617,
+            32.298
+          ],
+          "upperBandModelM": 8.407,
+          "planAreaM2": [
+            2400.71,
+            2321.41,
+            1394.61
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w715064988",
+              "w714943108",
+              "w980688076"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 5.005146,
+            "origin": [
+              284.15,
+              483.75
+            ]
+          }
+        },
+        {
+          "id": "liceaga",
+          "name": "Viña de Liceaga",
+          "lonLat": [
+            -116.6480851,
+            31.9811017
+          ],
+          "glbSha256": "109d4c12cd92faa3c818179766da5fcbacb68d965bac70d8db7096eb0c77183e",
+          "triangles": 7882,
+          "primary": "w543891110",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w543891110": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            },
+            "w337483709": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w673279987": {
+              "role": "line",
+              "distanceFromAnchorM": 961.038
+            },
+            "w955858496": {
+              "role": "line",
+              "distanceFromAnchorM": 17.136
+            }
+          },
+          "modelBoundsM": [
+            -29.296,
+            -29.267,
+            22.319,
+            29.698
+          ],
+          "upperBandModelM": 5.07,
+          "planAreaM2": [
+            1465.58,
+            1238.76,
+            1207.42
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w543891110",
+              "w337483709",
+              "w955858496"
+            ],
+            "scaleBarM": 10,
+            "unitsPerM": 5.545663,
+            "origin": [
+              309.35,
+              1020.3
+            ]
+          }
+        },
+        {
+          "id": "porvenir",
+          "name": "Parque Ejidal El Porvenir",
+          "lonLat": [
+            -116.6232934,
+            32.0776943
+          ],
+          "glbSha256": "4305173ce874c9733defa87c3b64c91165078b1ed9931c891fe5f2ba0284b977",
+          "triangles": 3142,
+          "primary": "w626968006",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w626968006": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            },
+            "w626967649": {
+              "role": "site",
+              "distanceFromAnchorM": 62.904
+            },
+            "w626968906": {
+              "role": "line",
+              "distanceFromAnchorM": 6.324
+            },
+            "w626968910": {
+              "role": "line",
+              "distanceFromAnchorM": 6.969
+            },
+            "w626968912": {
+              "role": "line",
+              "distanceFromAnchorM": 9.746
+            },
+            "w626968913": {
+              "role": "line",
+              "distanceFromAnchorM": 6.642
+            },
+            "w626968915": {
+              "role": "line",
+              "distanceFromAnchorM": 12.348
+            },
+            "w626968917": {
+              "role": "line",
+              "distanceFromAnchorM": 13.616
+            },
+            "w626968919": {
+              "role": "line",
+              "distanceFromAnchorM": 11.854
+            }
+          },
+          "modelBoundsM": [
+            -66.494,
+            -65.426,
+            66.347,
+            65.509
+          ],
+          "upperBandModelM": 2.936,
+          "planAreaM2": [
+            9815.63,
+            64.39,
+            64.4
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w626968006",
+              "w626967649",
+              "w626968906",
+              "w626968910",
+              "w626968912",
+              "w626968913",
+              "w626968915",
+              "w626968917",
+              "w626968919"
+            ],
+            "scaleBarM": 20,
+            "unitsPerM": 2.497422,
+            "origin": [
+              290.18,
+              1559.4
+            ]
+          }
+        },
+        {
+          "id": "ruso",
+          "name": "Museo Comunitario Ruso",
+          "lonLat": [
+            -116.5832534,
+            32.0911709
+          ],
+          "glbSha256": "69546aaf249bcab3a4643410a69d34a49e2d0cdc6830bcb10dedad52be79005b",
+          "triangles": 2272,
+          "primary": "n4931599778",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "n4931599778": {
+              "role": "point",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -9.78,
+            -5.349,
+            10.509,
+            16.886
+          ],
+          "upperBandModelM": 3.87,
+          "planAreaM2": [
+            253.58,
+            253.12,
+            191.83
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "n4931599778"
+            ],
+            "scaleBarM": 5,
+            "unitsPerM": 14.706544,
+            "origin": [
+              284.64,
+              2012.67
+            ]
+          }
+        },
+        {
+          "id": "cetto",
+          "name": "Bodega L.A. Cetto",
+          "lonLat": [
+            -116.5179834,
+            32.117778
+          ],
+          "glbSha256": "e113ebc8b5ac8b23f5089f26137c044c2af631d21a144e9aedef87968761ae15",
+          "triangles": 13940,
+          "primary": "w313453484",
+          "heightStatus": "study only · no verified height",
+          "controls": {
+            "w313453484": {
+              "role": "building",
+              "distanceFromAnchorM": 0.0
+            },
+            "w314277697": {
+              "role": "site",
+              "distanceFromAnchorM": 0.0
+            }
+          },
+          "modelBoundsM": [
+            -101.934,
+            -99.628,
+            101.934,
+            116.51
+          ],
+          "upperBandModelM": 10.381,
+          "planAreaM2": [
+            24597.28,
+            10317.74,
+            4234.69
+          ],
+          "components": {},
+          "plate": {
+            "visible": [
+              "w313453484"
+            ],
+            "scaleBarM": 50,
+            "unitsPerM": 1.51212,
+            "origin": [
+              290.0,
+              2622.82
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "plates": {
+    "cecut.svg": {
+      "sha256": "8a43b7b7d5e87184353e396d3bbab20689e460befa57f302f1589684a388aa29",
+      "bytes": 17057
+    },
+    "tijuana.svg": {
+      "sha256": "12152971a9423b9002a4c8b9f3bc3a733921dccfcc1d92b69762b15080038719",
+      "bytes": 65669
+    },
+    "mexicali.svg": {
+      "sha256": "3a4dd45687cea228c2fae305542f0425829f8d0d8e0b386ceef8f7ec49493a9b",
+      "bytes": 37545
+    },
+    "ensenada.svg": {
+      "sha256": "422a379862bdad5d806978a0b5e5aaa0e777ee75fb2dfd27e5a47e6faf5c39a1",
+      "bytes": 43798
+    },
+    "playas-de-rosarito.svg": {
+      "sha256": "99194e56898f193ce216fd62a6ca7c4a0bfe4b26eada69ff4bba1521ca58eb70",
+      "bytes": 69332
+    },
+    "valle-de-guadalupe.svg": {
+      "sha256": "83e6e300b07704a6b2b00c0cf0d9c91ec329629fb14fd94c7e13fe12cad71c38",
+      "bytes": 36522
+    }
+  }
+}

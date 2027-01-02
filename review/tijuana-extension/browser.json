@@ -1,0 +1,2039 @@
+{
+  "source": "c8ad23014b06c19b56acd8b0be761891f335f6ef",
+  "staticFiles": 151,
+  "staticBytes": 39697114,
+  "staticManifestSHA256": "89f6d0073cded4fc8a26c5f984df70b605a4e952b2013ec1202c344c5d1a74a2",
+  "packages": {
+    "tijuana": {
+      "stats": {
+        "footprints": 29962,
+        "roads": 8798,
+        "mappedTrees": 2938,
+        "heights": {
+          "tag": 513,
+          "levels": 175,
+          "municipal": 27933,
+          "ml": 0,
+          "unknown": 1341
+        },
+        "measuredBaseHeights": 0,
+        "models": 8,
+        "relief": {
+          "min": 9.9,
+          "p02": 14.2,
+          "median": 85.6,
+          "p98": 246,
+          "max": 288.5
+        }
+      },
+      "mapBytes": 1708379,
+      "baseAndLOD0Bytes": 2904343,
+      "webBaseBytes": 1937091,
+      "webFirstStopBytes": 2168157
+    },
+    "tijuana-playas": {
+      "stats": {
+        "footprints": 8979,
+        "roads": 788,
+        "mappedTrees": 0,
+        "heights": {
+          "tag": 15,
+          "levels": 0,
+          "municipal": 8841,
+          "ml": 0,
+          "unknown": 123
+        },
+        "measuredBaseHeights": 0,
+        "models": 1,
+        "relief": {
+          "min": -11.2,
+          "p02": -10,
+          "median": 9.6,
+          "p98": 48.9,
+          "max": 64.8
+        }
+      },
+      "mapBytes": 298085,
+      "baseAndLOD0Bytes": 459057,
+      "webBaseBytes": 338085,
+      "webFirstStopBytes": 525105
+    }
+  },
+  "webManifestSHA256": "a4986a81f299244c4e53439be39f74ab1518729e555fc591fd911c1acd7d2705",
+  "webFiles": 89,
+  "webBytes": 12948371,
+  "environment": "Local static build. Chromium on Linux with SwiftShader. Touch and scale emulated.",
+  "measurement": "Maxima across sampled frames per chapter. JS heap excludes GPU memory. Durations are milliseconds. Long tasks include initialisation, automation and accessibility checks. Network totals cover Resource Timing encodedBodySize entries before interaction, excluding the main HTML document.",
+  "liveSamples": 104,
+  "accessibilityScans": 23,
+  "runs": [
+    {
+      "profile": "desktop",
+      "chapter": "centro",
+      "motion": "reduce",
+      "viewport": [
+        1360,
+        860
+      ],
+      "dpr": 1,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "plaza-rio",
+        "toreo-historico"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {
+        "centro": {
+          "bytes": 3113733,
+          "assets": [
+            "/data/tijuana/map.bin",
+            "/data/tijuana/cecut/lod0.glb.bin",
+            "/data/tijuana/casa-de-la-cultura/lod0.glb.bin",
+            "/data/tijuana/torre-agua-caliente/lod0.glb.bin",
+            "/data/tijuana/las-torres/lod0.glb.bin",
+            "/data/tijuana/estadio-caliente/lod0.glb.bin",
+            "/data/tijuana/plaza-rio/lod0.glb.bin",
+            "/data/tijuana/mercado-hidalgo/lod0.glb.bin",
+            "/data/tijuana/toreo/lod0.glb.bin",
+            "/data/tijuana/plaza-rio/lod1.glb.bin"
+          ]
+        }
+      },
+      "sampleCount": 8,
+      "ready": 2298.3,
+      "first": 947.8,
+      "heapBytes": 80158046,
+      "geometryBytes": 42852659,
+      "triangles": 361295,
+      "draws": 148,
+      "maxTask": 338,
+      "views": [
+        {
+          "name": "plaza-rio",
+          "stop": "plaza-rio",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 148,
+          "triangles": 361295,
+          "geometryBytes": 39853943,
+          "heapBytes": 69375624,
+          "maxTask": 300
+        },
+        {
+          "name": "plaza-rio-street",
+          "stop": "plaza-rio",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 125,
+          "triangles": 296541,
+          "geometryBytes": 39853943,
+          "heapBytes": 71489740,
+          "maxTask": 300
+        },
+        {
+          "name": "mercado-hidalgo",
+          "stop": "mercado-hidalgo",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 97,
+          "triangles": 220561,
+          "geometryBytes": 41159723,
+          "heapBytes": 79035982,
+          "maxTask": 300
+        },
+        {
+          "name": "mercado-hidalgo-street",
+          "stop": "mercado-hidalgo",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 101,
+          "triangles": 236911,
+          "geometryBytes": 41159723,
+          "heapBytes": 80158046,
+          "maxTask": 300
+        },
+        {
+          "name": "toreo",
+          "stop": "toreo",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 62,
+          "triangles": 240826,
+          "geometryBytes": 42227455,
+          "heapBytes": 75076712,
+          "maxTask": 300
+        },
+        {
+          "name": "toreo-street",
+          "stop": "toreo",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 69,
+          "triangles": 251550,
+          "geometryBytes": 42227455,
+          "heapBytes": 76197014,
+          "maxTask": 300
+        },
+        {
+          "name": "toreo-historico",
+          "stop": "toreo",
+          "mode": "historia",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": true,
+          "draws": 39,
+          "triangles": 213994,
+          "geometryBytes": 42852659,
+          "heapBytes": 78493079,
+          "maxTask": 300
+        },
+        {
+          "name": "centro-map",
+          "stop": "toreo",
+          "mode": "mapa",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "historic": false,
+          "draws": 62,
+          "triangles": 240826,
+          "geometryBytes": 42852659,
+          "heapBytes": 78940174,
+          "maxTask": 338
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "chapter": "playas",
+      "motion": "reduce",
+      "viewport": [
+        1360,
+        860
+      ],
+      "dpr": 1,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "malecon",
+        "walk-start"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {
+        "playas": {
+          "bytes": 1249642,
+          "assets": [
+            "/data/tijuana-playas/map.bin",
+            "/data/tijuana-playas/monumental/lod0.glb.bin"
+          ]
+        }
+      },
+      "sampleCount": 14,
+      "ready": 535.9,
+      "first": 452.5,
+      "heapBytes": 40756065,
+      "geometryBytes": 11579269,
+      "triangles": 314102,
+      "draws": 57,
+      "maxTask": 183,
+      "views": [
+        {
+          "name": "malecon",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 48,
+          "triangles": 248564,
+          "geometryBytes": 10835345,
+          "heapBytes": 31718383,
+          "maxTask": 183
+        },
+        {
+          "name": "walk-start",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 36,
+          "triangles": 207034,
+          "geometryBytes": 10835345,
+          "heapBytes": 30922286,
+          "maxTask": 183
+        },
+        {
+          "name": "walk-mid",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": false,
+          "historic": false,
+          "draws": 22,
+          "triangles": 157946,
+          "geometryBytes": 10835345,
+          "heapBytes": 30490003,
+          "maxTask": 183
+        },
+        {
+          "name": "walk-reverse",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": true,
+          "historic": false,
+          "draws": 18,
+          "triangles": 103630,
+          "geometryBytes": 10835345,
+          "heapBytes": 30664060,
+          "maxTask": 183
+        },
+        {
+          "name": "walk-in-plan",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 18,
+          "triangles": 103630,
+          "geometryBytes": 10835345,
+          "heapBytes": 34725725,
+          "maxTask": 183
+        },
+        {
+          "name": "walk-resumed",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 18,
+          "triangles": 103630,
+          "geometryBytes": 10835345,
+          "heapBytes": 34952588,
+          "maxTask": 183
+        },
+        {
+          "name": "walk-end",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 13,
+          "triangles": 114921,
+          "geometryBytes": 10835345,
+          "heapBytes": 35113594,
+          "maxTask": 183
+        },
+        {
+          "name": "monumental",
+          "stop": "monumental",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 37,
+          "triangles": 209787,
+          "geometryBytes": 11579269,
+          "heapBytes": 40425845,
+          "maxTask": 183
+        },
+        {
+          "name": "monumental-street",
+          "stop": "monumental",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 57,
+          "triangles": 314102,
+          "geometryBytes": 11579269,
+          "heapBytes": 40756065,
+          "maxTask": 183
+        },
+        {
+          "name": "malecon-tour",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 48,
+          "triangles": 248564,
+          "geometryBytes": 11579269,
+          "heapBytes": 28861943,
+          "maxTask": 183
+        },
+        {
+          "name": "mondragon-tour",
+          "stop": "mondragon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 33,
+          "triangles": 222660,
+          "geometryBytes": 11579269,
+          "heapBytes": 35745826,
+          "maxTask": 183
+        },
+        {
+          "name": "parque-mexico-tour",
+          "stop": "parque-mexico",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 29,
+          "triangles": 202371,
+          "geometryBytes": 11579269,
+          "heapBytes": 26370965,
+          "maxTask": 183
+        },
+        {
+          "name": "acantilado-tour",
+          "stop": "acantilado",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 31,
+          "triangles": 206826,
+          "geometryBytes": 11579269,
+          "heapBytes": 30560279,
+          "maxTask": 183
+        },
+        {
+          "name": "playas-map",
+          "stop": "acantilado",
+          "mode": "mapa",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 31,
+          "triangles": 206826,
+          "geometryBytes": 11579269,
+          "heapBytes": 31768268,
+          "maxTask": 183
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "chapter": "plano",
+      "motion": "reduce",
+      "viewport": [
+        1360,
+        860
+      ],
+      "dpr": 1,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "flat-centro",
+        "regional",
+        "walk-start-map"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {},
+      "sampleCount": 6,
+      "ready": 519.2,
+      "heapBytes": 52176997,
+      "maxTask": 407,
+      "views": [
+        {
+          "name": "flat-centro",
+          "stop": "toreo",
+          "mode": "tour",
+          "renderer": "2D",
+          "canvas": "flat",
+          "heapBytes": 28842264,
+          "maxTask": 407
+        },
+        {
+          "name": "flat-playas",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 0,
+          "backwards": false,
+          "heapBytes": 51182885,
+          "maxTask": 90
+        },
+        {
+          "name": "walk-start-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 0,
+          "backwards": false,
+          "heapBytes": 52176997,
+          "maxTask": 90
+        },
+        {
+          "name": "walk-mid-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 565,
+          "backwards": false,
+          "heapBytes": 17527258,
+          "maxTask": 90
+        },
+        {
+          "name": "walk-end-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": false,
+          "heapBytes": 17723025,
+          "maxTask": 90
+        },
+        {
+          "name": "regional",
+          "stop": "malecon",
+          "mode": "mapa",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": false,
+          "heapBytes": 22011271,
+          "maxTask": 90
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "chapter": "centro",
+      "motion": "reduce",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "plaza-rio",
+        "toreo-historico"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {
+        "centro": {
+          "bytes": 3113733,
+          "assets": [
+            "/data/tijuana/map.bin",
+            "/data/tijuana/cecut/lod0.glb.bin",
+            "/data/tijuana/casa-de-la-cultura/lod0.glb.bin",
+            "/data/tijuana/torre-agua-caliente/lod0.glb.bin",
+            "/data/tijuana/las-torres/lod0.glb.bin",
+            "/data/tijuana/estadio-caliente/lod0.glb.bin",
+            "/data/tijuana/plaza-rio/lod0.glb.bin",
+            "/data/tijuana/mercado-hidalgo/lod0.glb.bin",
+            "/data/tijuana/toreo/lod0.glb.bin",
+            "/data/tijuana/plaza-rio/lod1.glb.bin"
+          ]
+        }
+      },
+      "sampleCount": 8,
+      "ready": 951.5,
+      "first": 626.2,
+      "heapBytes": 97246786,
+      "geometryBytes": 42852659,
+      "triangles": 368926,
+      "draws": 159,
+      "maxTask": 376,
+      "views": [
+        {
+          "name": "plaza-rio",
+          "stop": "plaza-rio",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 159,
+          "triangles": 368926,
+          "geometryBytes": 39853943,
+          "heapBytes": 84814653,
+          "maxTask": 212
+        },
+        {
+          "name": "plaza-rio-street",
+          "stop": "plaza-rio",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 121,
+          "triangles": 292309,
+          "geometryBytes": 39853943,
+          "heapBytes": 85582377,
+          "maxTask": 212
+        },
+        {
+          "name": "mercado-hidalgo",
+          "stop": "mercado-hidalgo",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 106,
+          "triangles": 232702,
+          "geometryBytes": 41159723,
+          "heapBytes": 85752795,
+          "maxTask": 212
+        },
+        {
+          "name": "mercado-hidalgo-street",
+          "stop": "mercado-hidalgo",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 93,
+          "triangles": 224000,
+          "geometryBytes": 41159723,
+          "heapBytes": 86781903,
+          "maxTask": 212
+        },
+        {
+          "name": "toreo",
+          "stop": "toreo",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 67,
+          "triangles": 239351,
+          "geometryBytes": 42227455,
+          "heapBytes": 78585228,
+          "maxTask": 212
+        },
+        {
+          "name": "toreo-street",
+          "stop": "toreo",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 50,
+          "triangles": 241197,
+          "geometryBytes": 42227455,
+          "heapBytes": 79606153,
+          "maxTask": 212
+        },
+        {
+          "name": "toreo-historico",
+          "stop": "toreo",
+          "mode": "historia",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": true,
+          "draws": 40,
+          "triangles": 219538,
+          "geometryBytes": 42852659,
+          "heapBytes": 72664477,
+          "maxTask": 212
+        },
+        {
+          "name": "centro-map",
+          "stop": "toreo",
+          "mode": "mapa",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "historic": false,
+          "draws": 67,
+          "triangles": 239351,
+          "geometryBytes": 42852659,
+          "heapBytes": 97246786,
+          "maxTask": 376
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "chapter": "playas",
+      "motion": "reduce",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "malecon",
+        "walk-start"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {
+        "playas": {
+          "bytes": 1249642,
+          "assets": [
+            "/data/tijuana-playas/map.bin",
+            "/data/tijuana-playas/monumental/lod0.glb.bin"
+          ]
+        }
+      },
+      "sampleCount": 14,
+      "ready": 462.4,
+      "first": 374.6,
+      "heapBytes": 41377323,
+      "geometryBytes": 11579269,
+      "triangles": 305933,
+      "draws": 56,
+      "maxTask": 153,
+      "views": [
+        {
+          "name": "malecon",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 42,
+          "triangles": 224834,
+          "geometryBytes": 10835345,
+          "heapBytes": 31598571,
+          "maxTask": 153
+        },
+        {
+          "name": "walk-start",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 32,
+          "triangles": 189099,
+          "geometryBytes": 10835345,
+          "heapBytes": 30604808,
+          "maxTask": 153
+        },
+        {
+          "name": "walk-mid",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": false,
+          "historic": false,
+          "draws": 18,
+          "triangles": 134925,
+          "geometryBytes": 10835345,
+          "heapBytes": 30668787,
+          "maxTask": 153
+        },
+        {
+          "name": "walk-reverse",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": true,
+          "historic": false,
+          "draws": 17,
+          "triangles": 95949,
+          "geometryBytes": 10835345,
+          "heapBytes": 30936580,
+          "maxTask": 153
+        },
+        {
+          "name": "walk-in-plan",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 17,
+          "triangles": 95949,
+          "geometryBytes": 10835345,
+          "heapBytes": 25248715,
+          "maxTask": 153
+        },
+        {
+          "name": "walk-resumed",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 17,
+          "triangles": 95949,
+          "geometryBytes": 10835345,
+          "heapBytes": 25491246,
+          "maxTask": 153
+        },
+        {
+          "name": "walk-end",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 13,
+          "triangles": 114921,
+          "geometryBytes": 10835345,
+          "heapBytes": 25656613,
+          "maxTask": 153
+        },
+        {
+          "name": "monumental",
+          "stop": "monumental",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 44,
+          "triangles": 255394,
+          "geometryBytes": 11579269,
+          "heapBytes": 34861382,
+          "maxTask": 153
+        },
+        {
+          "name": "monumental-street",
+          "stop": "monumental",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 56,
+          "triangles": 305933,
+          "geometryBytes": 11579269,
+          "heapBytes": 35183976,
+          "maxTask": 153
+        },
+        {
+          "name": "malecon-tour",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 42,
+          "triangles": 224834,
+          "geometryBytes": 11579269,
+          "heapBytes": 37244104,
+          "maxTask": 153
+        },
+        {
+          "name": "mondragon-tour",
+          "stop": "mondragon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 29,
+          "triangles": 208184,
+          "geometryBytes": 11579269,
+          "heapBytes": 39265882,
+          "maxTask": 153
+        },
+        {
+          "name": "parque-mexico-tour",
+          "stop": "parque-mexico",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 221640,
+          "geometryBytes": 11579269,
+          "heapBytes": 41377323,
+          "maxTask": 153
+        },
+        {
+          "name": "acantilado-tour",
+          "stop": "acantilado",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 207965,
+          "geometryBytes": 11579269,
+          "heapBytes": 29244718,
+          "maxTask": 153
+        },
+        {
+          "name": "playas-map",
+          "stop": "acantilado",
+          "mode": "mapa",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 207965,
+          "geometryBytes": 11579269,
+          "heapBytes": 30167670,
+          "maxTask": 153
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "chapter": "plano",
+      "motion": "reduce",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "flat-centro",
+        "regional",
+        "walk-start-map"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {},
+      "sampleCount": 6,
+      "ready": 429.1,
+      "heapBytes": 49691612,
+      "maxTask": 321,
+      "views": [
+        {
+          "name": "flat-centro",
+          "stop": "toreo",
+          "mode": "tour",
+          "renderer": "2D",
+          "canvas": "flat",
+          "heapBytes": 28929123,
+          "maxTask": 321
+        },
+        {
+          "name": "flat-playas",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 0,
+          "backwards": false,
+          "heapBytes": 48701234,
+          "maxTask": 84
+        },
+        {
+          "name": "walk-start-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 0,
+          "backwards": false,
+          "heapBytes": 49691612,
+          "maxTask": 84
+        },
+        {
+          "name": "walk-mid-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 565,
+          "backwards": false,
+          "heapBytes": 30800501,
+          "maxTask": 84
+        },
+        {
+          "name": "walk-end-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": false,
+          "heapBytes": 31013581,
+          "maxTask": 84
+        },
+        {
+          "name": "regional",
+          "stop": "malecon",
+          "mode": "mapa",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": false,
+          "heapBytes": 35038937,
+          "maxTask": 84
+        }
+      ]
+    },
+    {
+      "profile": "narrow",
+      "chapter": "centro",
+      "motion": "reduce",
+      "viewport": [
+        320,
+        640
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "plaza-rio",
+        "toreo-historico"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {
+        "centro": {
+          "bytes": 3113733,
+          "assets": [
+            "/data/tijuana/map.bin",
+            "/data/tijuana/cecut/lod0.glb.bin",
+            "/data/tijuana/casa-de-la-cultura/lod0.glb.bin",
+            "/data/tijuana/torre-agua-caliente/lod0.glb.bin",
+            "/data/tijuana/las-torres/lod0.glb.bin",
+            "/data/tijuana/estadio-caliente/lod0.glb.bin",
+            "/data/tijuana/plaza-rio/lod0.glb.bin",
+            "/data/tijuana/mercado-hidalgo/lod0.glb.bin",
+            "/data/tijuana/toreo/lod0.glb.bin",
+            "/data/tijuana/plaza-rio/lod1.glb.bin"
+          ]
+        }
+      },
+      "sampleCount": 8,
+      "ready": 933.6,
+      "first": 594.3,
+      "heapBytes": 94164179,
+      "geometryBytes": 42852659,
+      "triangles": 367267,
+      "draws": 154,
+      "maxTask": 307,
+      "views": [
+        {
+          "name": "plaza-rio",
+          "stop": "plaza-rio",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 154,
+          "triangles": 367267,
+          "geometryBytes": 39853943,
+          "heapBytes": 69561501,
+          "maxTask": 186
+        },
+        {
+          "name": "plaza-rio-street",
+          "stop": "plaza-rio",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 125,
+          "triangles": 296541,
+          "geometryBytes": 39853943,
+          "heapBytes": 77407754,
+          "maxTask": 186
+        },
+        {
+          "name": "mercado-hidalgo",
+          "stop": "mercado-hidalgo",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 105,
+          "triangles": 242116,
+          "geometryBytes": 41159723,
+          "heapBytes": 91140512,
+          "maxTask": 186
+        },
+        {
+          "name": "mercado-hidalgo-street",
+          "stop": "mercado-hidalgo",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 94,
+          "triangles": 227860,
+          "geometryBytes": 41159723,
+          "heapBytes": 92159116,
+          "maxTask": 186
+        },
+        {
+          "name": "toreo",
+          "stop": "toreo",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 67,
+          "triangles": 241876,
+          "geometryBytes": 42227455,
+          "heapBytes": 88526238,
+          "maxTask": 186
+        },
+        {
+          "name": "toreo-street",
+          "stop": "toreo",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 61,
+          "triangles": 247118,
+          "geometryBytes": 42227455,
+          "heapBytes": 89473892,
+          "maxTask": 186
+        },
+        {
+          "name": "toreo-historico",
+          "stop": "toreo",
+          "mode": "historia",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": true,
+          "draws": 40,
+          "triangles": 221307,
+          "geometryBytes": 42852659,
+          "heapBytes": 94164179,
+          "maxTask": 186
+        },
+        {
+          "name": "centro-map",
+          "stop": "toreo",
+          "mode": "mapa",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "historic": false,
+          "draws": 67,
+          "triangles": 241876,
+          "geometryBytes": 42852659,
+          "heapBytes": 87659898,
+          "maxTask": 307
+        }
+      ]
+    },
+    {
+      "profile": "narrow",
+      "chapter": "playas",
+      "motion": "reduce",
+      "viewport": [
+        320,
+        640
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "malecon",
+        "walk-start"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {
+        "playas": {
+          "bytes": 1249642,
+          "assets": [
+            "/data/tijuana-playas/map.bin",
+            "/data/tijuana-playas/monumental/lod0.glb.bin"
+          ]
+        }
+      },
+      "sampleCount": 14,
+      "ready": 594.2,
+      "first": 505.5,
+      "heapBytes": 42211410,
+      "geometryBytes": 11579269,
+      "triangles": 305933,
+      "draws": 56,
+      "maxTask": 151,
+      "views": [
+        {
+          "name": "malecon",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 44,
+          "triangles": 225392,
+          "geometryBytes": 10835345,
+          "heapBytes": 37451559,
+          "maxTask": 151
+        },
+        {
+          "name": "walk-start",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 35,
+          "triangles": 200152,
+          "geometryBytes": 10835345,
+          "heapBytes": 40933385,
+          "maxTask": 151
+        },
+        {
+          "name": "walk-mid",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": false,
+          "historic": false,
+          "draws": 20,
+          "triangles": 146619,
+          "geometryBytes": 10835345,
+          "heapBytes": 29675949,
+          "maxTask": 151
+        },
+        {
+          "name": "walk-reverse",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": true,
+          "historic": false,
+          "draws": 18,
+          "triangles": 103630,
+          "geometryBytes": 10835345,
+          "heapBytes": 29902910,
+          "maxTask": 151
+        },
+        {
+          "name": "walk-in-plan",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 18,
+          "triangles": 103630,
+          "geometryBytes": 10835345,
+          "heapBytes": 33689505,
+          "maxTask": 151
+        },
+        {
+          "name": "walk-resumed",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 18,
+          "triangles": 103630,
+          "geometryBytes": 10835345,
+          "heapBytes": 33919904,
+          "maxTask": 151
+        },
+        {
+          "name": "walk-end",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 13,
+          "triangles": 114921,
+          "geometryBytes": 10835345,
+          "heapBytes": 34096738,
+          "maxTask": 151
+        },
+        {
+          "name": "monumental",
+          "stop": "monumental",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 45,
+          "triangles": 262751,
+          "geometryBytes": 11579269,
+          "heapBytes": 40976841,
+          "maxTask": 151
+        },
+        {
+          "name": "monumental-street",
+          "stop": "monumental",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 56,
+          "triangles": 305933,
+          "geometryBytes": 11579269,
+          "heapBytes": 41293209,
+          "maxTask": 151
+        },
+        {
+          "name": "malecon-tour",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 44,
+          "triangles": 225392,
+          "geometryBytes": 11579269,
+          "heapBytes": 42211410,
+          "maxTask": 151
+        },
+        {
+          "name": "mondragon-tour",
+          "stop": "mondragon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 31,
+          "triangles": 215305,
+          "geometryBytes": 11579269,
+          "heapBytes": 33794742,
+          "maxTask": 151
+        },
+        {
+          "name": "parque-mexico-tour",
+          "stop": "parque-mexico",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 31,
+          "triangles": 214591,
+          "geometryBytes": 11579269,
+          "heapBytes": 34501066,
+          "maxTask": 151
+        },
+        {
+          "name": "acantilado-tour",
+          "stop": "acantilado",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 207965,
+          "geometryBytes": 11579269,
+          "heapBytes": 35183929,
+          "maxTask": 151
+        },
+        {
+          "name": "playas-map",
+          "stop": "acantilado",
+          "mode": "mapa",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 207965,
+          "geometryBytes": 11579269,
+          "heapBytes": 27189161,
+          "maxTask": 151
+        }
+      ]
+    },
+    {
+      "profile": "narrow",
+      "chapter": "plano",
+      "motion": "reduce",
+      "viewport": [
+        320,
+        640
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "flat-centro",
+        "regional",
+        "walk-start-map"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {},
+      "sampleCount": 6,
+      "ready": 442.3,
+      "heapBytes": 49626508,
+      "maxTask": 336,
+      "views": [
+        {
+          "name": "flat-centro",
+          "stop": "toreo",
+          "mode": "tour",
+          "renderer": "2D",
+          "canvas": "flat",
+          "heapBytes": 28891197,
+          "maxTask": 336
+        },
+        {
+          "name": "flat-playas",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 0,
+          "backwards": false,
+          "heapBytes": 48638606,
+          "maxTask": 82
+        },
+        {
+          "name": "walk-start-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 0,
+          "backwards": false,
+          "heapBytes": 49626508,
+          "maxTask": 82
+        },
+        {
+          "name": "walk-mid-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 565,
+          "backwards": false,
+          "heapBytes": 31030202,
+          "maxTask": 82
+        },
+        {
+          "name": "walk-end-map",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": false,
+          "heapBytes": 31217624,
+          "maxTask": 82
+        },
+        {
+          "name": "regional",
+          "stop": "malecon",
+          "mode": "mapa",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": false,
+          "heapBytes": 35245360,
+          "maxTask": 82
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "chapter": "links",
+      "motion": "no-preference",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {},
+      "sampleCount": 6,
+      "ready": 3831.3,
+      "first": 3671,
+      "heapBytes": 178348802,
+      "geometryBytes": 40058107,
+      "triangles": 242064,
+      "draws": 106,
+      "maxTask": 369,
+      "views": [
+        {
+          "name": "direct-history",
+          "stop": "toreo",
+          "mode": "historia",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": true,
+          "draws": 40,
+          "triangles": 219538,
+          "geometryBytes": 39377531,
+          "heapBytes": 81598417,
+          "maxTask": 226
+        },
+        {
+          "name": "direct-walk",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": true,
+          "historic": false,
+          "draws": 21,
+          "triangles": 117075,
+          "geometryBytes": 10835345,
+          "heapBytes": 127471676,
+          "maxTask": 194
+        },
+        {
+          "name": "direct-junction",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 866,
+          "backwards": false,
+          "historic": false,
+          "draws": 0,
+          "triangles": 0,
+          "geometryBytes": 10835345,
+          "heapBytes": 152609852,
+          "maxTask": 250
+        },
+        {
+          "name": "direct-flat",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "2D",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": false,
+          "heapBytes": 120976506,
+          "maxTask": 79
+        },
+        {
+          "name": "direct-rejected-history",
+          "stop": "mercado-hidalgo",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 106,
+          "triangles": 232702,
+          "geometryBytes": 40058107,
+          "heapBytes": 94701955,
+          "maxTask": 369
+        },
+        {
+          "name": "direct-return",
+          "stop": "cecut",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "historic": false,
+          "draws": 84,
+          "triangles": 242064,
+          "geometryBytes": 39620967,
+          "heapBytes": 178348802,
+          "maxTask": 232
+        }
+      ]
+    },
+    {
+      "profile": "phone",
+      "chapter": "playas",
+      "motion": "no-preference",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "browser": "158.0.8127.0",
+      "accessibility": [
+        "malecon",
+        "walk-start"
+      ],
+      "violations": 0,
+      "errors": 0,
+      "transfers": {
+        "playas": {
+          "bytes": 1249642,
+          "assets": [
+            "/data/tijuana-playas/map.bin",
+            "/data/tijuana-playas/monumental/lod0.glb.bin"
+          ]
+        }
+      },
+      "sampleCount": 14,
+      "ready": 629.2,
+      "first": 520.8,
+      "heapBytes": 43872991,
+      "geometryBytes": 11579269,
+      "triangles": 305933,
+      "draws": 56,
+      "maxTask": 286,
+      "views": [
+        {
+          "name": "malecon",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 42,
+          "triangles": 224834,
+          "geometryBytes": 10835345,
+          "heapBytes": 32079375,
+          "maxTask": 286
+        },
+        {
+          "name": "walk-start",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 0,
+          "backwards": false,
+          "historic": false,
+          "draws": 32,
+          "triangles": 189099,
+          "geometryBytes": 10835345,
+          "heapBytes": 43872991,
+          "maxTask": 286
+        },
+        {
+          "name": "walk-mid",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": false,
+          "historic": false,
+          "draws": 18,
+          "triangles": 134925,
+          "geometryBytes": 10835345,
+          "heapBytes": 37102959,
+          "maxTask": 286
+        },
+        {
+          "name": "walk-reverse",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 565,
+          "backwards": true,
+          "historic": false,
+          "draws": 17,
+          "triangles": 95949,
+          "geometryBytes": 10835345,
+          "heapBytes": 37370088,
+          "maxTask": 286
+        },
+        {
+          "name": "walk-in-plan",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 17,
+          "triangles": 95949,
+          "geometryBytes": 10835345,
+          "heapBytes": 27902171,
+          "maxTask": 286
+        },
+        {
+          "name": "walk-resumed",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 564,
+          "backwards": true,
+          "historic": false,
+          "draws": 17,
+          "triangles": 95949,
+          "geometryBytes": 10835345,
+          "heapBytes": 28125482,
+          "maxTask": 286
+        },
+        {
+          "name": "walk-end",
+          "stop": "malecon",
+          "mode": "paseo",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 13,
+          "triangles": 114921,
+          "geometryBytes": 10835345,
+          "heapBytes": 28305864,
+          "maxTask": 286
+        },
+        {
+          "name": "monumental",
+          "stop": "monumental",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 44,
+          "triangles": 255394,
+          "geometryBytes": 11579269,
+          "heapBytes": 38025697,
+          "maxTask": 286
+        },
+        {
+          "name": "monumental-street",
+          "stop": "monumental",
+          "mode": "calle",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 56,
+          "triangles": 305933,
+          "geometryBytes": 11579269,
+          "heapBytes": 40135257,
+          "maxTask": 286
+        },
+        {
+          "name": "malecon-tour",
+          "stop": "malecon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 42,
+          "triangles": 224834,
+          "geometryBytes": 11579269,
+          "heapBytes": 41087802,
+          "maxTask": 286
+        },
+        {
+          "name": "mondragon-tour",
+          "stop": "mondragon",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 29,
+          "triangles": 208184,
+          "geometryBytes": 11579269,
+          "heapBytes": 28872786,
+          "maxTask": 286
+        },
+        {
+          "name": "parque-mexico-tour",
+          "stop": "parque-mexico",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 221640,
+          "geometryBytes": 11579269,
+          "heapBytes": 31186428,
+          "maxTask": 286
+        },
+        {
+          "name": "acantilado-tour",
+          "stop": "acantilado",
+          "mode": "tour",
+          "renderer": "WebGL2",
+          "canvas": "world",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 207965,
+          "geometryBytes": 11579269,
+          "heapBytes": 31949087,
+          "maxTask": 286
+        },
+        {
+          "name": "playas-map",
+          "stop": "acantilado",
+          "mode": "mapa",
+          "renderer": "WebGL2",
+          "canvas": "flat",
+          "metres": 1186,
+          "backwards": true,
+          "historic": false,
+          "draws": 32,
+          "triangles": 207965,
+          "geometryBytes": 11579269,
+          "heapBytes": 32863648,
+          "maxTask": 286
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "browser": "158.0.8127.0",
+    "source": "npm run offline",
+    "offline": true,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "bytes": 16792878,
+    "sha256": "24979732f16d09d1541a600daf3fbc3989cf1b957977d7321d224e26eef4b82e",
+    "samples": [
+      {
+        "id": "tijuana",
+        "stop": "cecut",
+        "mode": "tour",
+        "renderer": "2D"
+      },
+      {
+        "id": "mexicali",
+        "stop": "arco",
+        "mode": "tour",
+        "renderer": "2D"
+      },
+      {
+        "id": "ensenada",
+        "stop": "riviera",
+        "mode": "tour",
+        "renderer": "2D"
+      },
+      {
+        "id": "playas-de-rosarito",
+        "stop": "hotel",
+        "mode": "tour",
+        "renderer": "2D"
+      },
+      {
+        "id": "valle-de-guadalupe",
+        "stop": "museo",
+        "mode": "tour",
+        "renderer": "2D"
+      },
+      {
+        "id": "tijuana",
+        "stop": "cecut",
+        "mode": "tour",
+        "renderer": "2D"
+      },
+      {
+        "id": "tijuana",
+        "stop": "plaza-rio",
+        "mode": "calle",
+        "renderer": "WebGL2",
+        "historic": false
+      },
+      {
+        "id": "tijuana",
+        "stop": "mercado-hidalgo",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "historic": false
+      },
+      {
+        "id": "tijuana",
+        "stop": "toreo",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "historic": false
+      },
+      {
+        "id": "tijuana",
+        "stop": "toreo",
+        "mode": "historia",
+        "renderer": "WebGL2",
+        "historic": true
+      },
+      {
+        "id": "tijuana",
+        "stop": "toreo",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "historic": false
+      },
+      {
+        "id": "tijuana-playas",
+        "stop": "malecon",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "historic": false,
+        "metres": 0
+      },
+      {
+        "id": "tijuana-playas",
+        "stop": "malecon",
+        "mode": "paseo",
+        "renderer": "WebGL2",
+        "historic": false,
+        "metres": 1186
+      },
+      {
+        "id": "tijuana-playas",
+        "stop": "monumental",
+        "mode": "tour",
+        "renderer": "WebGL2",
+        "historic": false,
+        "metres": 1186
+      }
+    ],
+    "errors": []
+  },
+  "gallery": {
+    "desktop-mercado-hidalgo.jpg": {
+      "bytes": 171231,
+      "sha256": "e4c19636a8e3f4424c530b9aee979cd0da314c578d1c656696337e21b9c73299"
+    },
+    "desktop-monumental.jpg": {
+      "bytes": 144473,
+      "sha256": "158c96b440af442b40c91355fd4fd304715413d59b283506f09aa25e4f1bbaec"
+    },
+    "desktop-playas-map.jpg": {
+      "bytes": 184424,
+      "sha256": "30f53a47e3ec89a29eb530b4d9aa93d5bc1658b2a0d91509f536cdb6f7b050d5"
+    },
+    "desktop-plaza-rio.jpg": {
+      "bytes": 198043,
+      "sha256": "9d050d85eda02269d62f2c724df2c9f4e731cff18494580f393b59b328567c8a"
+    },
+    "desktop-toreo.jpg": {
+      "bytes": 196862,
+      "sha256": "457f8db2dca2523139a6dba6c1fe6b99a7b59c6ae5563ec656e97e081a47da6c"
+    },
+    "narrow-walk-resumed.jpg": {
+      "bytes": 42347,
+      "sha256": "015ba5891647cac6787c3995dec64201e25c836f8b5b308de692f5d5b02f6e80"
+    },
+    "phone-mercado-hidalgo-street.jpg": {
+      "bytes": 57411,
+      "sha256": "fe958a2c5aa0f3cb70f5c2f2df43e05824d617b2d7525550e5cce1eb5c48c7e6"
+    },
+    "phone-monumental.jpg": {
+      "bytes": 66913,
+      "sha256": "bf948bdf26d47c9b677981ecc0178e92cb9d0704cb9dcfae148d066dbdde124f"
+    },
+    "phone-plaza-rio-street.jpg": {
+      "bytes": 57261,
+      "sha256": "a770c2356dafd43616265bfe358810e8edbe53ff3dc0f411e859ada2749de3d2"
+    },
+    "phone-toreo-historico.jpg": {
+      "bytes": 60366,
+      "sha256": "e41fdd78f07bd607531241da945cd3e199d215694852fe7756968aacdb8fbf8c"
+    },
+    "phone-toreo.jpg": {
+      "bytes": 74364,
+      "sha256": "2e88fe933161dfb160d2f9289d5a4acdd2ff0caab037d277ed93d66430a39b5f"
+    },
+    "phone-walk-mid-map.jpg": {
+      "bytes": 66998,
+      "sha256": "41e412806655996ed9a1dd969181f34e1c3aae6e844a0892a99d3e86d94e224e"
+    },
+    "phone-walk-mid.jpg": {
+      "bytes": 57583,
+      "sha256": "ae9a6137276c9d1fdaeb1370e6ae8522f871959b685e698cd022dc792e443378"
+    },
+    "phone-walk-start.jpg": {
+      "bytes": 52793,
+      "sha256": "ea0474098975d1c9d4149fdb497ef3fc0aa1a34d658f331f90ffe67eebea7f2c"
+    }
+  }
+}

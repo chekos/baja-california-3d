@@ -1,0 +1,97 @@
+{
+  "mapLayers": {
+    "roads": 3912,
+    "green": 625,
+    "land": 1,
+    "water": 26
+  },
+  "place": "mx/tijuana",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "method": "mountCity, tour, show, setCamera, complete, spotOf. No avatar or badge.",
+  "viewport": [
+    780,
+    540
+  ],
+  "sights": [
+    {
+      "id": "w32455876",
+      "name": "La Bola del CECUT",
+      "targetLatLon": [
+        32.530063,
+        -117.023849
+      ],
+      "engineLatLon": [
+        32.530094879626304,
+        -117.0234460040047
+      ],
+      "centerDifferenceM": 37.99
+    },
+    {
+      "id": "w743075883",
+      "name": "Casa de la Cultura",
+      "targetLatLon": [
+        32.531905,
+        -117.052031
+      ],
+      "engineLatLon": [
+        32.53184523895077,
+        -117.05210721909967
+      ],
+      "centerDifferenceM": 9.77
+    },
+    {
+      "id": "w972113425",
+      "name": "Torre de Agua Caliente",
+      "targetLatLon": [
+        32.522508,
+        -117.032971
+      ],
+      "engineLatLon": [
+        32.52250819259792,
+        -117.03297097728066
+      ],
+      "centerDifferenceM": 0.02
+    },
+    {
+      "id": "w484667407",
+      "name": "Las Torres de Agua Caliente",
+      "targetLatLon": [
+        32.512719,
+        -117.007206
+      ],
+      "engineLatLon": [
+        32.51271570247934,
+        -117.00717828078594
+      ],
+      "centerDifferenceM": 2.63
+    },
+    {
+      "id": "w415386530",
+      "name": "Estadio Caliente",
+      "targetLatLon": [
+        32.506228,
+        -116.993137
+      ],
+      "engineLatLon": [
+        32.506171505569526,
+        -116.9930892467176
+      ],
+      "centerDifferenceM": 7.72
+    }
+  ],
+  "nearResponses": [
+    "casa-de-la-cultura.bin",
+    "cecut.bin",
+    "estadio-caliente.bin",
+    "las-torres.bin",
+    "torre-agua-caliente.bin"
+  ],
+  "patchReceiptSha256": "ac594ec78b5419b08bb9d067182d89d9717a8e1ca6ddaa68a5bc20ac641c1961",
+  "captures": {
+    "opencities-cecut.jpg": "c7209e11cdaec02a21618a759993ec2301f1c13157b07f340b189b72886f45dc",
+    "opencities-casa-de-la-cultura.jpg": "85c0d4e842fb0dddbca805abacffbcbd0d331084f1b067fda20e1747be946d09",
+    "opencities-torre-agua-caliente.jpg": "fd4e7be10955a09c6ba3bd0c558716b4371788deaf0656ff0907d89c5a99f86f",
+    "opencities-las-torres.jpg": "030448c45128beafdb6e3ccf747f0569437ebc303cb03b7141f00ae7c0abaed7",
+    "opencities-estadio-caliente.jpg": "e4432dce8a13d02223239ead9ce8e5accb3634ce2a1265e7622de791ca8d5cf7"
+  }
+}

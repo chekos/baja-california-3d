@@ -1,0 +1,110 @@
+{
+  "verifiedOn": "2026-12-30",
+  "releaseCommit": "2afbfb914ffd30e7d478c44a0c9baebd30a13654",
+  "releaseTree": "a85230e3c04c41685e0f7b0b759de33c10b69bba",
+  "browserHarnessCommit": "5039113ea053252a7bd155dd0ac334ed9cda4fa4",
+  "browserHarnessTree": "0fcb51e67a43e5227654a45b7e144947cceee71e",
+  "harnessFiles": {
+    "social/check-browser.py": "783690d7a27fd0e99225cc998a3ecb9222cbaf366be98e8db40438eba1b9b8a3",
+    "social/loopback.mjs": "82f1c52eb8bd62fc966513d8fbba30813ad25e4d5e417daf73b91e85463202cf"
+  },
+  "release": {
+    "assetManifest": "web.sha256",
+    "cardManifest": "cards.json",
+    "images": "contact.jpg",
+    "generated": "render.json",
+    "paths": 140,
+    "unchanged": 101,
+    "added": 39,
+    "newImageBytes": 5391135,
+    "allStaticBytes": 22148997,
+    "dimensions": [
+      1200,
+      630
+    ],
+    "overrides": [
+      "atlas-regional-diorama-v3.png",
+      "atlas-cecut-diorama-v3.png"
+    ],
+    "configChanged": false,
+    "headersChanged": false,
+    "changedViewerOrDataFiles": 0,
+    "sharedBodyVerified": true,
+    "independentCheck": "Fresh sparse GitHub checkout at releaseCommit, staged from only the 101 previous public assets. Recursive file comparison against staging from the local full build found no differences.",
+    "browserCompositionCheck": "39 JPEGs recomposed from full local frames with exact byte equality to Git. The 41-card contact sheet also matched.",
+    "limits": "The GitHub copies and hashes preserve the exact originals. Fresh Blender frames or renders on other machines can differ."
+  },
+  "tools": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "python": "3.12.16",
+    "blender": "4.3.2",
+    "samples": 36,
+    "cyclesSeed": 81,
+    "threads": 7,
+    "chromium": "158.0.8127.0",
+    "playwright": "1.62.0"
+  },
+  "node": {
+    "command": "npm test",
+    "pass": 152,
+    "fail": 0,
+    "skip": 0,
+    "cancelled": 0,
+    "socialTests": 9,
+    "scope": "Source-derived routing, reordered URLs, aliases, ambiguous input, distinct market stops, metadata, JSON-LD, canonical and image digests, GET and HEAD, pass-through, and existing atlas tests.",
+    "fixtureNote": "The first sparse run lacked review/alignment. The complete checkout supplied the original fixtures without changes."
+  },
+  "browser": {
+    "scope": "Local prebuilt Worker and ASSETS simulation, no live requests",
+    "webSha256": "90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80",
+    "workerSha256": "019447e522804fd277825ba4ddeb8676ba3cc672b7a43de80213c0a569094e46",
+    "playwright": "1.62.0",
+    "crawler": 41,
+    "decoded": 41,
+    "destinations": {
+      "desktop": {
+        "viewport": {
+          "width": 1365,
+          "height": 830
+        },
+        "twoDimensional": 40,
+        "currentSiteFallback": true,
+        "walkMetres": 87,
+        "credits": true,
+        "citySwitchNextAndReload": true,
+        "regionalReload": true
+      },
+      "phone": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "twoDimensional": 40,
+        "currentSiteFallback": true,
+        "walkMetres": 87,
+        "credits": true,
+        "citySwitchNextAndReload": true,
+        "regionalReload": true
+      }
+    },
+    "viewer": {
+      "toreo": "historia",
+      "cecut": "tour",
+      "malecon": "paseo"
+    },
+    "errors": [],
+    "externalRequests": [],
+    "chromium": "158.0.8127.0"
+  },
+  "reproduction": [
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "npm run build",
+    "node social/release.mjs --check",
+    "node social/release.mjs --stage",
+    "(cd work/public-social/site && sha256sum -c ../../../social/review/web.sha256)",
+    "npm test",
+    "python3 social/check-browser.py"
+  ],
+  "scope": "Release preparation only. No deployment, cache purge, DNS, external posting, social network cache, physical phone or live edge verification."
+}

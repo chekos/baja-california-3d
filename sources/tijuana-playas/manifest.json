@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "tijuana-playas",
+  "center": [
+    -117.1215,
+    32.5283
+  ],
+  "reach": 1100,
+  "bbox": [
+    -117.13322,
+    32.5184186,
+    -117.10978,
+    32.5381814
+  ],
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N32W118",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W118.hgt.gz",
+      "sha256": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b"
+    }
+  ],
+  "candidates": 8979,
+  "features": {
+    "roads": 788,
+    "ground": 226,
+    "coast": 3,
+    "border": 3,
+    "sea": 1,
+    "buildings": 8979
+  },
+  "artifacts": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 302168,
+      "sha256": "8d4effb10bf7b18c252eba516fa72d2415a4458a48d6c374900c8c425283afea"
+    },
+    {
+      "file": "terrain.json.gz",
+      "bytes": 4221,
+      "sha256": "60a39d59b7150b9abb1472aa5c8eb817932472026a123b79d66658643c695a99"
+    }
+  ]
+}

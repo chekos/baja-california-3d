@@ -1,0 +1,760 @@
+{
+  "version": 1,
+  "id": "valle-de-guadalupe",
+  "checked": "2026-12-29",
+  "bbox": [
+    -116.74839,
+    31.9360499,
+    -116.43461,
+    32.2019501
+  ],
+  "context": {
+    "version": 1,
+    "osm": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+      "asOf": "2026-12-23T02:18:51Z",
+      "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+      "license": "ODbL-1.0"
+    },
+    "symbols": {
+      "tree": "Locations only. Generic crown and height for visual context.",
+      "palm": "Only when mapped by leaf type, family or genus."
+    },
+    "count": 0,
+    "trees": {
+      "file": "trees.json.gz",
+      "bytes": 22,
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f"
+    },
+    "locator": {
+      "path": "review/valle-de-guadalupe/region.svg",
+      "sha256": "de253eb01b7406ef52fd1417bb534d83785d398dc7db3b958b6d190f730cec2e"
+    }
+  },
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+          "asOf": "2026-12-23T02:18:51Z",
+          "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N31W117",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31W117.hgt.gz",
+            "sha256": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4"
+          },
+          {
+            "tile": "N32W117",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W117.hgt.gz",
+            "sha256": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      },
+      {
+        "name": "Supplementary building outlines",
+        "source": "Microsoft Global ML Building Footprints",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "license": "CDLA-Permissive-2.0",
+        "agreement": "licenses/CDLA-Permissive-2.0.txt",
+        "releaseFiles": [
+          {
+            "quadkey": "023013223",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013223/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f"
+          },
+          {
+            "quadkey": "023013232",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013232/part-00127-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "33327ab67218a64ca55b2db6b1ac5076269a4a80a5c57d9da564a89e0210f629"
+          },
+          {
+            "quadkey": "023031001",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "33b4aa3b63e76b07135faf177f33948b7454158284d4de79be56d5c2d637390b"
+          },
+          {
+            "quadkey": "023031010",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031010/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "329da862e5761bcc79083de65f1582679936cf309da200fc00b90e475203b25a"
+          }
+        ],
+        "count": 5586,
+        "positiveHeights": 0,
+        "localExclusions": {
+          "detectionOverlap": 28,
+          "osmOverlap": 52,
+          "outside": 79,
+          "smallOrInvalid": 21,
+          "street": 67
+        }
+      },
+      {
+        "version": 1,
+        "name": "Inferred heights within footprints",
+        "source": "Google Research Open Buildings 2.5D Temporal V1",
+        "date": "2023-06-30",
+        "license": "ODbL-1.0",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+        "input": "Contains modified Copernicus Sentinel data (2023)",
+        "sources": [
+          {
+            "file": "osm.json.gz",
+            "bytes": 188751,
+            "sha256": "004c600eee79f67c433faa9f999f721e8995d7092e4d466c1d0b54470066c66f"
+          },
+          {
+            "file": "ml.json.gz",
+            "bytes": 189492,
+            "sha256": "3dcf9a0e58b3c4a2ce839f37986561cab324025d60e68a91bd7a7eb30bff7925"
+          }
+        ],
+        "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
+        "minPresenceScore": 0.65,
+        "validMeters": [
+          2,
+          100
+        ],
+        "counts": {
+          "alreadyTagged": 1,
+          "estimated": 3562,
+          "tooSmall": 89,
+          "weakCoverage": 2012
+        },
+        "samples": {
+          "file": "height-ranges.json",
+          "sha256": "70a9c4ce9480f5f5141fac1205a283ecf595933debff62993dc84bb4ad6fe8b1",
+          "bytes": 38219
+        },
+        "data": {
+          "file": "heights.json.gz",
+          "sha256": "1c88cf1805bd76c91c35ff907528115a77417f2cd5dff496d111e6ab7ddb8c67",
+          "bytes": 10942
+        }
+      },
+      {
+        "name": "Landmark context estimates",
+        "source": "Google Research Open Buildings 2.5D Temporal V1",
+        "attribution": "Contains modified Copernicus Sentinel data (2023)",
+        "license": "ODbL-1.0",
+        "note": "Local x and south in metres after rotation around the OSM anchor. Window quantiles of eligible model cells, not a roof survey or landmark height. Cells can include neighbors. Local north approximated by grid north.",
+        "date": "2023-06-30",
+        "receipt": {
+          "file": "mass-check.json",
+          "bytes": 4126,
+          "sha256": "a3c720ab4e85a48fd087063182ad2b91e5ebe9ea75167ae51f41322043b174e7"
+        }
+      },
+      {
+        "name": "Programa Sectorial de Desarrollo Urbano-Turístico de los Valles Vitivinícolas de la Zona Norte del Municipio de Ensenada",
+        "year": 2018,
+        "source": "https://imipens.org/download/3274/#page=8",
+        "conditions": "Published administrative text, LFDA art. 14 VIII. Numbers from §3.3.1, Table 1 only. The original legal text is authoritative. All interpretations and coordinate transformations here are independent estimates.",
+        "notes": "Approximate 2018 program area. No survey, property, appellation or jurisdictional use.",
+        "localities": "© OpenStreetMap contributors, ODbL 1.0",
+        "receipt": {
+          "file": "sector.geojson",
+          "bytes": 9039,
+          "sha256": "897f95e8c1d0a3c3e6f633d7440ce26225c21500ddfab7d0741496ba39deea06"
+        },
+        "provenance": {
+          "file": "scope.json",
+          "bytes": 2000,
+          "sha256": "8304e03499c096da8256222bb047a36f18eb5210b4a21fdb93b3d8f35d97015e"
+        },
+        "publishedHa": 18127,
+        "simplifiedHa": 18104.75
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 3627,
+    "sha256": "2a5a9bb96a624009c0f85c22b121303a5d5dd74af2fac27bd834dae6fde76986"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+    "Programa Sectorial 2018, IMIP Ensenada · tabla 1 del texto administrativo, perímetro aproximado."
+  ],
+  "index": {
+    "file": "valle-de-guadalupe.json",
+    "bytes": 17937,
+    "sha256": "efb386a49d011cf66c328119da0e603fadb2df9615dada4bfc2b947894a0bfc8"
+  },
+  "stats": {
+    "footprints": 5661,
+    "roads": 1655,
+    "mappedTrees": 0,
+    "heights": {
+      "tag": 0,
+      "levels": 1,
+      "municipal": 0,
+      "ml": 3560,
+      "unknown": 2100
+    },
+    "measuredBaseHeights": 0,
+    "models": 5,
+    "relief": {
+      "min": 2.4,
+      "p02": 187.9,
+      "median": 470.3,
+      "p98": 959.6,
+      "max": 1331.8
+    },
+    "landscape": {
+      "vineyards": 505,
+      "orchards": 17,
+      "streams": 6,
+      "localities": 5
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 623929,
+    "sha256": "14a9d42c7fea8db5776ee2d386761004e6820cc987f6671d6ba3ffc70fce57f9"
+  },
+  "baseAndLOD0Bytes": 1245885,
+  "webBaseBytes": 731557,
+  "webFirstStopBytes": 799779,
+  "assets": [
+    {
+      "version": 1,
+      "id": "museo",
+      "name": "Museo de la Vid y el Vino",
+      "city_id": "baja-valle-de-guadalupe",
+      "center": [
+        -116.5867871,
+        32.069961
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Piedra local",
+        "2": "Piedra clara",
+        "3": "Arena",
+        "4": "Ocre",
+        "5": "Vidrio ahumado",
+        "6": "Cubiertas",
+        "7": "Plafón",
+        "8": "Escalones",
+        "9": "Acceso",
+        "10": "Barandal",
+        "11": "Follaje"
+      },
+      "source": "models/valle-de-guadalupe.mjs",
+      "credit": "Geometría propia. Planta aproximada a partir de OpenStreetMap. Diseño de Eduardo Arjona. Referencias del museo, San Diego Red y Food and Travel México, Vendimias 2018, p. 17. Sin imágenes incorporadas.",
+      "checked": "2026-12-29",
+      "notes": "Way 715064988 becomes a roughly symmetric V in a frame turned 55° about Y. Its irregular outline, the parking polygon and access road locate the two fans of shed roofs and the southeast forecourt. A 2018 frontal view documents paired flights, a lower opening, pale split stone, dark glazing, angular eaves and the central support. The museum confirms the balconies toward its vineyards. The upper deck, grading at the lower entrance, rear elevations, roof pitches, stone pattern and exact heights are interpretations. This is an exterior study. No logos, archival imagery or interior objects are reproduced. Research raster estimates vary across the wings and are insufficient to fix the roof datum or the grade change.",
+      "references": [
+        "https://www.openstreetmap.org/way/715064988",
+        "https://museodelavidyelvinobc.com/quienes-somos",
+        "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=museo&table_id=1662",
+        "https://www.sandiegored.com/mexico/baja-california/museo-vid-vino-mas-emblema-bc/",
+        "https://media.foodandtravel.mx/wp-content/uploads/2024/03/Edicion_Especial_Vendimias_2018.pdf#page=17",
+        "https://www.openstreetmap.org/way/980688076",
+        "https://www.openstreetmap.org/way/714943108"
+      ],
+      "osm": [
+        "w715064988"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 139772,
+          "sha256": "12f214d613b83c49f33def1b89bca084da61b897aa3487e42815fe804f70ae39",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 24615,
+            "sha256": "092af0e0751dd2f134f2ee896850c9f2ea023c0ab31594e455f6adc680609397"
+          },
+          "triangles": 2088,
+          "boundsM": [
+            [
+              -29.281,
+              0,
+              -32.716
+            ],
+            [
+              31.617,
+              12.934,
+              32.298
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 354052,
+          "sha256": "e246e54acb7a6a05cac364ed584bc1b2eef23e47aa110a62c844a962ed77d150",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 68222,
+            "sha256": "38e609f867fe96c2f82cac459a5b132576e7fd6d0659bc9631278df3c6fe7522"
+          },
+          "triangles": 5744,
+          "boundsM": [
+            [
+              -29.281,
+              0,
+              -32.716
+            ],
+            [
+              31.617,
+              12.934,
+              32.298
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "liceaga",
+      "name": "Viña de Liceaga",
+      "city_id": "baja-valle-de-guadalupe",
+      "center": [
+        -116.6480851,
+        31.9811017
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Tierra",
+        "2": "Aplanado",
+        "3": "Teja",
+        "4": "Barro",
+        "5": "Piedra",
+        "6": "Herrajes",
+        "7": "Cristal",
+        "8": "Roble",
+        "9": "Encino",
+        "10": "Hoja",
+        "11": "Grava",
+        "12": "Cantera"
+      },
+      "source": "models/valle-de-guadalupe.mjs",
+      "credit": "Geometría propia. Referencias de Viña de Liceaga, Ciudades y Vinos, Vinísfera y la entrevista de Dulce Fabiola Vega en Food and Travel México, con fotos de Charly Ramos, 2018. Sin fotografías incorporadas.",
+      "checked": "2026-12-29",
+      "notes": "The long axis and the bend where the OSM footprint meets the service road are retained. The building and garden references document arches, large windows, live oaks, barrels and a brick walkway. The alignment of the arcade on the angled end, roof, doors, arch count and colours are schematic. Oak crowns indicate setting only and do not enter the tree layer. The small northern annex follows the projection of way 543891110. No measured height is claimed.",
+      "references": [
+        "https://www.openstreetmap.org/way/543891110",
+        "https://www.openstreetmap.org/way/337483709",
+        "https://www.openstreetmap.org/way/955858496",
+        "https://www.vinosliceaga.com/inicio.php",
+        "https://ciudadesyvinos.com/vinicolas/vina-de-liceaga",
+        "https://vinisfera.com/r/archivo/934",
+        "https://media.foodandtravel.mx/wp-content/uploads/2024/03/Edicion_Especial_Vendimias_2018.pdf#page=72",
+        "https://mv.bajabound.com/baja-bulletin/vina-de-liceaga-vendimia"
+      ],
+      "osm": [
+        "w543891110"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 126632,
+          "sha256": "9428dff15991c281eef0bf38da7cdbf0143650a1f3bd6da8a85e235b56224551",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 20813,
+            "sha256": "a961d57e002962473a419af716f9fcf2eb5c0ecc4ee561882ef0c6f3d3448f64"
+          },
+          "triangles": 1870,
+          "boundsM": [
+            [
+              -28.422,
+              0,
+              -29.267
+            ],
+            [
+              22.319,
+              7.8,
+              29.67
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 461536,
+          "sha256": "109d4c12cd92faa3c818179766da5fcbacb68d965bac70d8db7096eb0c77183e",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 88925,
+            "sha256": "90f409e5e1fa08fdab9d63277c6c9916434bfedbc5ff90cf32df8bda527e2cc6"
+          },
+          "triangles": 7882,
+          "boundsM": [
+            [
+              -29.296,
+              0,
+              -29.267
+            ],
+            [
+              22.319,
+              7.8,
+              29.698
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "porvenir",
+      "name": "Parque Ejidal El Porvenir",
+      "city_id": "baja-valle-de-guadalupe",
+      "center": [
+        -116.6232934,
+        32.0776943
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Superficie del parque",
+        "2": "Camino",
+        "3": "Plaza",
+        "4": "Borde",
+        "5": "Cubierta indicativa",
+        "6": "Apoyos",
+        "7": "Madera"
+      },
+      "source": "models/valle-de-guadalupe.mjs",
+      "credit": "Geometría propia. Andadores de OpenStreetMap, perímetro aproximado de una cubierta según Microsoft Global ML Building Footprints. Referencias de SADERBC vía Uniradio y del anuncio municipal vía EnsenadaHoy.",
+      "checked": "2026-12-29",
+      "notes": "The park is approximately 100 by 97 m. In a 24.8° frame the six path segments join the roughly 20 m loop near (−1.5, 3.4). The central detection m02301323200012912, filtered out of the base by the park perimeter, is about 9 by 7 m. Only its footprint informs the simple open canopy symbol. Just three eligible research raster cells fall in the check window. Roof form, height, supports, path widths, paving and ground cover are illustrative. Neither the market announced for 9 September 2023 nor the renovation announcement establishes permanent structures. No vendor arrangement, mature trees, play equipment or sports pitches are inferred. The two mapped basketball courts belong to the separate block.",
+      "references": [
+        "https://www.openstreetmap.org/way/626968006",
+        "https://www.openstreetmap.org/way/626968906",
+        "https://www.uniradiobaja.com/gobierno/invita-sader-bc-tianguis-rural-poblado-porvenir-n693638",
+        "https://ensenadahoy.com/noticias/ver/614B",
+        "https://github.com/microsoft/GlobalMLBuildingFootprints"
+      ],
+      "osm": [
+        "w626968006"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 53344,
+          "sha256": "0e8c2f43c31c6896136da7d107963aa7da4fee7d751ce005ee9feb24f6111d60",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 9455,
+            "sha256": "d5ebcafc614e95c1f39a7a11d483d18b3a5a83f67764f5cc7f4e79a2a2d06e19"
+          },
+          "triangles": 854,
+          "boundsM": [
+            [
+              -66.494,
+              0,
+              -65.426
+            ],
+            [
+              66.347,
+              4.41,
+              65.509
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 188080,
+          "sha256": "4305173ce874c9733defa87c3b64c91165078b1ed9931c891fe5f2ba0284b977",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 34754,
+            "sha256": "fcd7f8a94bc450f846f269fa24cc0cfb48d143f3aabebcf486b5377a2671761a"
+          },
+          "triangles": 3142,
+          "boundsM": [
+            [
+              -66.494,
+              0,
+              -65.426
+            ],
+            [
+              66.347,
+              4.516,
+              65.509
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "ruso",
+      "name": "Museo Comunitario Ruso",
+      "city_id": "baja-valle-de-guadalupe",
+      "center": [
+        -116.5832534,
+        32.0911709
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cal sobre adobe",
+        "2": "Adobe",
+        "3": "Umbral",
+        "4": "Madera",
+        "5": "Carpintería",
+        "6": "Alero",
+        "7": "Cubierta",
+        "8": "Cristal",
+        "9": "Escalón"
+      },
+      "source": "models/valle-de-guadalupe.mjs",
+      "credit": "Geometría propia. Sistema de Información Cultural, Vamo’ a Viajar, Alan x el Mundo y referencia constructiva de la UNAM. Punto de OSM y contorno de Microsoft Global ML Building Footprints.",
+      "checked": "2026-12-29",
+      "notes": "The OSM museum node lies just inside Microsoft detection m02301323200003047 at the street edge. This detection spans a 12.8 m front with a narrower return. Its replacement avoids rendering a second building over the study. The roof association is a hypothesis. It may include attached uses. SIC entry 592 supplies the house date and museum opening. A 2017 visitor account identifies whitewashed adobe. UNAM figure 105 and its text describe a converted adobe house with a wooden roof in this community. They are typological context only. Orientation of the openings, roof pitch, colours of the woodwork and use of the rear wing are uncertain. No interior or private objects are modeled. Eight eligible cells in the small check window cannot differentiate the house from adjacent uses.",
+      "references": [
+        "https://www.openstreetmap.org/node/4931599778",
+        "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=museo&table_id=592",
+        "https://vamoaviajarblog.wordpress.com/2017/11/22/un-pedacito-de-rusia-en-mexico/",
+        "https://alanxelmundo.com/ruta-del-vino",
+        "https://tesiunamdocumentos.dgb.unam.mx/pd2000/285497/285497.pdf#page=102",
+        "https://github.com/microsoft/GlobalMLBuildingFootprints"
+      ],
+      "osm": [
+        "n4931599778"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 50784,
+          "sha256": "f6f9f1265c75fe08be4cebdb2c5a2bd3067b7eb91f933d45cf045c913c750d66",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 8684,
+            "sha256": "7e99bc688bb63fca2a674bf23e1307d6edb02446b0a25a978d5c1ad4a50daef9"
+          },
+          "triangles": 676,
+          "boundsM": [
+            [
+              -9.78,
+              0,
+              -5.349
+            ],
+            [
+              10.509,
+              5.946,
+              16.886
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 149764,
+          "sha256": "69546aaf249bcab3a4643410a69d34a49e2d0cdc6830bcb10dedad52be79005b",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 27702,
+            "sha256": "9a25fac0d815c9b6b9476cdb598ceaf3d790ef1e1328e83f2103ae7a19eebc47"
+          },
+          "triangles": 2272,
+          "boundsM": [
+            [
+              -9.78,
+              0,
+              -5.349
+            ],
+            [
+              10.509,
+              5.954,
+              16.886
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "replacedDetections": [
+        "m02301323200003047"
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "cetto",
+      "name": "Bodega L.A. Cetto",
+      "city_id": "baja-valle-de-guadalupe",
+      "center": [
+        -116.5179834,
+        32.117778
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Patio",
+        "2": "Muro",
+        "3": "Nave",
+        "4": "Lámina",
+        "5": "Zócalo",
+        "6": "Portones",
+        "7": "Ventana",
+        "8": "Acero pintado",
+        "9": "Acero inoxidable",
+        "10": "Juntas",
+        "11": "Aluminio"
+      },
+      "source": "models/valle-de-guadalupe.mjs",
+      "credit": "Geometría propia. Referencias visuales de Adam Jones, serie L.A. Cetto 01–03, CC BY-SA 2.0, y Hernán García Crespo, LA Cetto, CC BY 2.0, vía Wikimedia Commons. No se incorpora ninguna foto.",
+      "checked": "2026-12-29",
+      "notes": "Way 313453484 spans about 155 by 144 m, nested in the much larger agricultural land-use way 314277697. A single extrusion would close the yard. Filtered Microsoft detections m02301323200011171, 00018548, 00019635, 00000858 and 00019050 and the 2023 massing check support separate groups. The west and east test windows have medians near 15 and 6 m. The southern detection projects beyond the older outline. L.A. Cetto imagery documents a row of large steel tanks beside vines, with visible horizontal courses. Tank count, assignment to the west frontage, individual roof forms, cladding and openings are interpretive. The view does not document a current plant layout. The vineyard tag describes broad agricultural use and cannot identify every planted strip.",
+      "references": [
+        "https://www.openstreetmap.org/way/313453484",
+        "https://www.openstreetmap.org/way/314277697",
+        "https://www.lacetto.mx/pages/conoce-los-vinedos-cetto",
+        "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "https://commons.wikimedia.org/wiki/File:L.A._Cetto_Winery_and_Vineyards_-_Valle_de_Guadalupe_-_Outside_Ensenada,_BC_-_Mexico_-_01_(6778851318).jpg",
+        "https://commons.wikimedia.org/wiki/File:L.A._Cetto_Winery_and_Vineyards_-_Valle_de_Guadalupe_-_Outside_Ensenada,_BC_-_Mexico_-_02_(6925012683).jpg",
+        "https://commons.wikimedia.org/wiki/File:L.A._Cetto_Winery_and_Vineyards_-_Valle_de_Guadalupe_-_Outside_Ensenada,_BC_-_Mexico_-_03_(6925024881).jpg",
+        "https://commons.wikimedia.org/wiki/File:LA_Cetto,_Valle_de_Guadalupe,_Ensenada_(11863492405).jpg",
+        "https://commons.wikimedia.org/wiki/File:LA_Cetto,_Valle_de_Guadalupe,_Ensenada_(11863931764).jpg",
+        "https://creativecommons.org/licenses/by-sa/2.0/",
+        "https://creativecommons.org/licenses/by/2.0/"
+      ],
+      "osm": [
+        "w313453484"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 251424,
+          "sha256": "2eb07a44f81c74c809911c9b51362fc6c4480293dc6eb15f1855041ca95df19e",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 44061,
+            "sha256": "50804362cfd4f953e1c1349ea9be9411db54293b96dc25c6af1cb3833f8c6299"
+          },
+          "triangles": 4196,
+          "boundsM": [
+            [
+              -101.934,
+              0,
+              -99.628
+            ],
+            [
+              101.934,
+              15.908,
+              116.51
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 780268,
+          "sha256": "e113ebc8b5ac8b23f5089f26137c044c2af631d21a144e9aedef87968761ae15",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 132314,
+            "sha256": "c047513e4742e6f495e5809876290013c67e961caab67b3d5a009c6a244fef99"
+          },
+          "triangles": 13940,
+          "boundsM": [
+            [
+              -101.934,
+              0,
+              -99.628
+            ],
+            [
+              101.934,
+              15.97,
+              116.51
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}

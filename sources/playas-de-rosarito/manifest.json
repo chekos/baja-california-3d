@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "playas-de-rosarito",
+  "center": [
+    -117.053,
+    32.3555
+  ],
+  "reach": 3450,
+  "bbox": [
+    -117.0896877,
+    32.3245083,
+    -117.0163123,
+    32.3864917
+  ],
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N32W118",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W118.hgt.gz",
+      "sha256": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b"
+    }
+  ],
+  "candidates": 1874,
+  "features": {
+    "coast": 8,
+    "roads": 2752,
+    "ground": 344,
+    "sea": 2,
+    "buildings": 1874
+  },
+  "artifacts": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 185349,
+      "sha256": "9b23a60c5a3ba7a35013c399d4f983fd78d4896a489bafdb823b3d39eb35003c"
+    },
+    {
+      "file": "terrain.json.gz",
+      "bytes": 39967,
+      "sha256": "6da07df116b744f6058402684df660e1ac3491d4dfb33609de6c7481dd8fb85c"
+    },
+    {
+      "file": "ml.json.gz",
+      "bytes": 315691,
+      "sha256": "ac375aa9b7a269b171e933875bb3691e459565f3101caf429f624b070065943f"
+    }
+  ],
+  "extraLayers": [
+    {
+      "name": "Supplementary building outlines",
+      "source": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0",
+      "agreement": "licenses/CDLA-Permissive-2.0.txt",
+      "releaseFiles": [
+        {
+          "quadkey": "023013223",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013223/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f"
+        }
+      ],
+      "count": 9608,
+      "positiveHeights": 0,
+      "localExclusions": {
+        "detectionOverlap": 162,
+        "osmOverlap": 1115,
+        "outside": 1118,
+        "smallOrInvalid": 39,
+        "street": 58
+      }
+    }
+  ]
+}

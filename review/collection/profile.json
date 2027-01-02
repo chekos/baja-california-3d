@@ -1,0 +1,112 @@
+{
+  "chromium": "158.0.8127.0",
+  "offlineSHA256": "2687bf417b672a1f03fb8fe0ee9ca9d3b29036fd67a78deb122d8a73393a55da",
+  "mapSHA256": "1df87f543d97d22ae90f19d055044bd43d036ba10725c44ae22a138a623e2089",
+  "desktop": {
+    "samples": [
+      {
+        "row": 108,
+        "latitude": "32.521° N",
+        "count": 719,
+        "low": -5,
+        "high": 1322
+      },
+      {
+        "row": 107,
+        "latitude": "32.523° N",
+        "count": 719,
+        "low": -6,
+        "high": 1339
+      },
+      {
+        "row": 511,
+        "latitude": "31.616° N",
+        "count": 546,
+        "low": 36,
+        "high": 1593
+      },
+      {
+        "row": 36,
+        "latitude": "32.683° N",
+        "count": 10,
+        "low": 21,
+        "high": 24
+      },
+      {
+        "row": 233,
+        "latitude": "32.241° N",
+        "count": 647,
+        "low": -3,
+        "high": 1696
+      }
+    ],
+    "smallLayouts": [],
+    "screenshot": "desktop-region.jpg",
+    "sha256": "0c6667acd66e5b80fa7ceff41a181958272f239415054bbcc16930e6e70f2895",
+    "route": "valle-de-guadalupe",
+    "offline": false,
+    "axe21AA": "passed"
+  },
+  "phone": {
+    "samples": [
+      {
+        "row": 108,
+        "latitude": "32.521° N",
+        "count": 719,
+        "low": -5,
+        "high": 1322
+      },
+      {
+        "row": 107,
+        "latitude": "32.523° N",
+        "count": 719,
+        "low": -6,
+        "high": 1339
+      },
+      {
+        "row": 511,
+        "latitude": "31.616° N",
+        "count": 546,
+        "low": 36,
+        "high": 1593
+      },
+      {
+        "row": 36,
+        "latitude": "32.683° N",
+        "count": 10,
+        "low": 21,
+        "high": 24
+      },
+      {
+        "row": 233,
+        "latitude": "32.241° N",
+        "count": 647,
+        "low": -3,
+        "high": 1696
+      }
+    ],
+    "smallLayouts": [
+      [
+        320,
+        568
+      ],
+      [
+        568,
+        320
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "screenshot": "phone-region.jpg",
+    "sha256": "203cd7867e2b7090663a2f529fb144325c819e8b46ae9ee006524be7e8d14adb",
+    "route": "valle-de-guadalupe",
+    "offline": true,
+    "axe21AA": "passed"
+  }
+}

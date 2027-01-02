@@ -1,0 +1,230 @@
+{
+  "area": "valle-de-guadalupe",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+  "resourceSha256": {
+    "index.html": "0fb4288b7198a7d6faf5a94c765cc77a786b30a3bbbfbdc1a1c9070c6ade664b",
+    "atlas.js": "19428d07339c67e503b3d69a87f1e8562ad34498805d2c4bab780b7e95f8b253",
+    "atlas.css": "db103e4f13f9b563669e07f21f5c4dcf997e20aba7ea1e38beb0ecdd97b69c5b",
+    "catalog.json": "cdc69ef06eeafd033fd0c5bf538499f3435551e16a51642cb4264a4a1a0d4527",
+    "data/valle-de-guadalupe/receipt.json": "83069ea902b07c2bc40620f78b40a79d8ccc4386cbfe9291ef9b562c88005475"
+  },
+  "desktop": {
+    "viewport": [
+      1360,
+      860
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 1275,
+      "sceneReadyMs": 1319,
+      "decodedMapMs": 184,
+      "longestStartupTaskMs": 846,
+      "responseBodyBytes": 1679759
+    },
+    "stops": [
+      {
+        "stop": "museo",
+        "triangles": 382028,
+        "draws": 29,
+        "geometryBytes": 13290253,
+        "modelBytes": 976008,
+        "heapBytes": 23148156,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "liceaga",
+        "triangles": 384054,
+        "draws": 30,
+        "geometryBytes": 13740521,
+        "modelBytes": 1437544,
+        "heapBytes": 24275824,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "porvenir",
+        "triangles": 379764,
+        "draws": 21,
+        "geometryBytes": 13921941,
+        "modelBytes": 1625624,
+        "heapBytes": 24686720,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "ruso",
+        "triangles": 380359,
+        "draws": 42,
+        "geometryBytes": 14063253,
+        "modelBytes": 1775388,
+        "heapBytes": 25191028,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "cetto",
+        "triangles": 387848,
+        "draws": 27,
+        "geometryBytes": 14833173,
+        "modelBytes": 2555656,
+        "heapBytes": 26375833,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      }
+    ],
+    "captures": {
+      "desktop-museo.jpg": "7a9ac6065fbce27ce05c891f51bad210985fe8f9881c00768cffa585b6619f4d",
+      "desktop-museo-ground.jpg": "ffa37cec09a8fce3fb5361429405b00c33cf95739e609640cb3123959dd4f94f",
+      "desktop-liceaga.jpg": "a07429ce79df7568317fd99d35e0f7144bdbaf8c9da528ad439e79f9ad074e25",
+      "desktop-liceaga-ground.jpg": "25b6ee672ed19a45bdd35901b73eaa55ea3fc565e25f7ce1f954fa4d0dabe8e6",
+      "desktop-porvenir.jpg": "19b8af2399745d2885dc394526c98f695bd9c2c5fb776466c8eebd3684ebd201",
+      "desktop-ruso.jpg": "0fefdf8fb4931e668b45bfbf397a04183b13c96dac168f1f0b40ad7c066c534e",
+      "desktop-ruso-ground.jpg": "8a3c20a0e9084e675304fa5a8956936f319aa5792e6c421036aa7e6a9a69c716",
+      "desktop-cetto.jpg": "143532c395ac3fe5e1d550f4e934ea0c23f815baaa04abbcae853f80077e181d",
+      "desktop-cetto-ground.jpg": "33c33ed3de2de82e4b07b74f3f7fcf131f18afcd79872f18f7afc46b597c1395",
+      "desktop-overview.jpg": "9c2a39517e8eea18e177532b6cb5cdb6021d4017ffcd325b04bc7274f4405a61",
+      "desktop-map.jpg": "2fc5c4ace67f3ed80263947e874dc5b077ecf1df1dc35053253097a654630c45",
+      "desktop-parcel.jpg": "58874992a5e07a2aa8097ae276af6190bef57c5013e8237e19b5206ea0c10503",
+      "desktop-heights.jpg": "5d4a1701fe0c15000c476c9fa073c2f2c073c3db553954abf4ac7963f4ab645b"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": [],
+    "inspection": {
+      "layer": "Viñedo",
+      "way": "w714943108",
+      "href": "https://www.openstreetmap.org/way/714943108"
+    }
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 365,
+      "sceneReadyMs": 400,
+      "decodedMapMs": 94,
+      "longestStartupTaskMs": 192,
+      "responseBodyBytes": 1679759
+    },
+    "stops": [
+      {
+        "stop": "museo",
+        "triangles": 377754,
+        "draws": 28,
+        "geometryBytes": 13290253,
+        "modelBytes": 976008,
+        "heapBytes": 23178588,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "liceaga",
+        "triangles": 384054,
+        "draws": 30,
+        "geometryBytes": 13740521,
+        "modelBytes": 1437544,
+        "heapBytes": 24266660,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "porvenir",
+        "triangles": 380492,
+        "draws": 22,
+        "geometryBytes": 13921941,
+        "modelBytes": 1625624,
+        "heapBytes": 24724820,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "ruso",
+        "triangles": 380883,
+        "draws": 47,
+        "geometryBytes": 14063253,
+        "modelBytes": 1775388,
+        "heapBytes": 25231392,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "cetto",
+        "triangles": 387848,
+        "draws": 27,
+        "geometryBytes": 14833173,
+        "modelBytes": 2555656,
+        "heapBytes": 26414209,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      }
+    ],
+    "captures": {
+      "phone-museo.jpg": "30560cbb6ee7d7834531e291a18b8e704b28041fdbf2cdd08f1b64301d428008",
+      "phone-museo-ground.jpg": "345a3abdec3a69e93e3d788a507ae023106472179461704e41d3a92779764168",
+      "phone-liceaga.jpg": "3d7bc68cb9d1b27b47a306f84bbf529c433ae6a08bf17ea2a3cf931e63c82dc2",
+      "phone-liceaga-ground.jpg": "976798db19fb001c0c29973699aa00995ac33fc59cf2ff0174693fdec1386afb",
+      "phone-porvenir.jpg": "52c680a40ba8c5390f24278db5f54567d2d0cc9d1302cae7a26040f60a3eb315",
+      "phone-ruso.jpg": "b63027c80068d38a07d74515106c2c74dc61fb17926f228abd86779c710e4650",
+      "phone-ruso-ground.jpg": "8897383ac2d7534bebec3275a91a701207dc6626d4fd6133ab44893eedb6aa4c",
+      "phone-cetto.jpg": "ee0ee5bc29297e9a22f8fc3f7283959822babe638e2ea6167bcdf139fb3253ce",
+      "phone-cetto-ground.jpg": "ea58cd1a7c3867eb53f8f3d2362f12c7e013b27e34441cc8776a904c4fd68361",
+      "phone-map.jpg": "0fda01d8bdd705588dd637bc61e881c02edfecd72b84708823118537b71c3223",
+      "phone-parcel.jpg": "cafb62bf6bb627cbde7e5e833ffc29b03d75131ec4e2900102ec0ad74878315f"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": [],
+    "inspection": {
+      "layer": "Viñedo",
+      "way": "w714943108",
+      "href": "https://www.openstreetmap.org/way/714943108"
+    }
+  },
+  "noWebGL": "passed forced 2D",
+  "phoneMapTargetsTapped": 5,
+  "offline": {
+    "bytes": 2485995,
+    "sha256": "bcd8296c6522fc267aa8d0347876369e33695f69e1c463febce57bb46cfd5374",
+    "phoneAnimatedStops": 5,
+    "networking": "disabled"
+  }
+}

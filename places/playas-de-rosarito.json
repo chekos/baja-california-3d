@@ -1,0 +1,376 @@
+{
+  "id": "playas-de-rosarito",
+  "name": "Playas de Rosarito",
+  "kind": "city",
+  "order": 4,
+  "branch": "atlas/baja-05-playas-de-rosarito",
+  "checked": "2026-12-29",
+  "center": [
+    -117.053,
+    32.3555
+  ],
+  "reach": 3450,
+  "node": 3602376339,
+  "population": 100660,
+  "wikidata": "Q1020753",
+  "stops": [
+    {
+      "id": "hotel",
+      "name": "Hotel Rosarito",
+      "osm": "w892985276",
+      "at": [
+        -117.0553244,
+        32.3353358
+      ],
+      "model": "hotel",
+      "named": [
+        "w39644535"
+      ],
+      "replace": [
+        "w561630241",
+        "w563942702",
+        "w563942704",
+        "w563942707",
+        "w443094828"
+      ],
+      "district": "Playa Centro",
+      "camera": [
+        227,
+        297,
+        22
+      ],
+      "focus": [
+        -7,
+        18,
+        4
+      ],
+      "ground": [
+        269,
+        123,
+        1.74
+      ],
+      "groundFocus": [
+        -52.6,
+        11.1,
+        -58.8
+      ],
+      "groundLabel": "Desde la playa",
+      "pad": [
+        2,
+        -6,
+        127,
+        111,
+        -68
+      ],
+      "text": "Sobre la arena se distinguen las torres Coronado y Pacífico. Entre ellas asoma el pabellón circular. El plano conserva el trazo histórico del muelle, con su tramo exterior dañado.",
+      "evidence": "El hotel describe 17 pisos en Pacífico, ocho en Coronado y tres en Playas. La huella en L tiene diez en OSM. Se usaron los pisos del hotel y alturas aproximadas. En diciembre de 2026 seguía restringido el extremo del muelle. Su trazo no indica acceso.",
+      "credit": "Rosarito Beach Hotel, Semanario ZETA y Baja Times. Fotos de Los viajes del Cangrejo y tj scenes (CC BY 2.0), Kennybozzle y Roman Eugeniusz (CC BY-SA 3.0).",
+      "notes": "A study of the ocean side, with three named towers, stepped arcades, a seafront pavilion and the older entrance wing. The mapped hotel boundary and L-shaped footprint set the axis. Published room listings give 17 floors for Pacífico, eight for Coronado and three for Playas. The ten-floor OSM tag for the L is preserved separately. The northern volume uses the length and position of Microsoft detection m02301322300175704 in the pinned tile. Estimates cover all heights, gardens and secondary volumes. No logo or mural is reproduced. The map retains the historical pier line. The damaged outer span was closed in December 2026. No current access claim is made.",
+      "sources": [
+        "https://www.rosaritobeachhotel.com/100-years",
+        "https://www.rosaritobeachhotel.com/rooms-suites",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel_and_Pier.jpg",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel.jpg",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,_Baja_California,_Mexico.jpg",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,B.C.Mexico._-_panoramio.jpg",
+        "https://zetatijuana.com/2026/11/hotel-rosarito-demolera-75-de-su-muelle-por-danos-del-oleaje/",
+        "https://www.bajatimes.com.mx/2026/12/04/rosarito-beach-hotel-to-keep-part-of-its-pier-open-to-the-public/"
+      ]
+    },
+    {
+      "id": "mercado",
+      "name": "Mercado de Artesanías",
+      "osm": "w561628755",
+      "at": [
+        -117.0563332,
+        32.3391706
+      ],
+      "model": "mercado",
+      "district": "Zona Centro",
+      "camera": [
+        63,
+        129,
+        32
+      ],
+      "focus": [
+        -3.4,
+        2.8,
+        -7.22
+      ],
+      "pad": [
+        0,
+        0,
+        36,
+        62,
+        25
+      ],
+      "ground": [
+        37.5,
+        31.58,
+        1.68
+      ],
+      "groundFocus": [
+        -6.75,
+        2.06,
+        -14.44
+      ],
+      "groundLabel": "Entre los puestos",
+      "open": true,
+      "text": "Del bulevar Benito Juárez salen los pasillos del mercado. Desde el acceso se ven sarapes, sombreros y piezas de barro a ambos lados del corredor.",
+      "evidence": "La huella y los cruces de los pasillos siguen el mapa. Los módulos interiores, las cubiertas y la mercancía son una interpretación de los relatos locales.",
+      "sources": [
+        "https://ecosderosarito.com/repuntan-ventas-en-mercado-de-artesanias/",
+        "https://www.elimparcial.com/tij/rosarito/2022/09/23/disminuyen-ventas-de-mercado-de-artesanias-de-rosarito/",
+        "https://tijuanaenruta.com/es/que-hacer/mercado-de-artesanias-rosarito"
+      ],
+      "credit": "Ecos de Rosarito, El Imparcial y Tijuana en Ruta. Disposición de las calles interiores según OpenStreetMap.",
+      "notes": "The market outline and pedestrian ways w563960070, w563960072, w563960074, w563960076, w563960080, w563960083 and w563960085 establish a grid of walkable corridors. The eastern opening faces Boulevard Benito Juárez. Stall divisions, low roofs and placement of merchandise are illustrative. Mapped commercial buildings along the south edge stay in the base layer. All colors and textile details are original.",
+      "named": [
+        "w563960070",
+        "w563960072",
+        "w563960074",
+        "w563960076",
+        "w563960080",
+        "w563960083",
+        "w563960085"
+      ]
+    },
+    {
+      "id": "parque",
+      "name": "Parque Abelardo L. Rodríguez",
+      "osm": "w285604273",
+      "at": [
+        -117.0587111,
+        32.3416517
+      ],
+      "model": "parque",
+      "named": [
+        "w561626201",
+        "w561390091"
+      ],
+      "replace": [
+        "w561626201",
+        "w561390089",
+        "w561390091"
+      ],
+      "district": "Zona Centro",
+      "camera": [
+        132,
+        114,
+        37
+      ],
+      "focus": [
+        0,
+        3,
+        0
+      ],
+      "pad": [
+        0,
+        0,
+        45,
+        46,
+        25
+      ],
+      "text": "Rodea el Teatro del Pueblo y mira hacia el antiguo centro de cultura. Esta vista interpreta las huellas de 2018, anteriores a la remodelación.",
+      "evidence": "Vista histórica aproximada. Las tres huellas tienen ediciones de 2018 y el proyecto del nuevo centro cultural es posterior. Falta revisar la remodelación en sitio.",
+      "credit": "Archivo Histórico de Playas de Rosarito, Ayuntamiento y Ecos de Rosarito. Huellas y andadores de OpenStreetMap.",
+      "notes": "A study of the earlier arrangement. The three OSM building ways were edited in February 2018. The old Centro cultural, Teatro del pueblo and the unnamed northern wing appear here as simple massing. Twelve mapped walks (w561346038 through w561346049) define the garden beds. Detections m02301322300087948 and m02301322300196330 reinforce the location of the theater and cultural wing. The positions of benches, trees and open stage furnishings are illustrative. Heights, the theater opening and all elevations are inferred. A recent cultural center project affects this site. Site review is needed before representing the new buildings or their uses.",
+      "sources": [
+        "https://imacrosarito.wixsite.com/archivorosarito/post/cemac-un-antecedente-del-desarrollo-art%C3%ADstico-y-cultural-de-playas-de-rosarito",
+        "https://www.rosarito.gob.mx/archivo_nuevo/2026-04/06-enero-2026%2C-1120058826000004%2C-informacion-del-parque-abelardo-l.-rodriguez..pdf#page=4",
+        "https://ecosderosarito.com/reactivan-biblioteca-del-parque-abelardo-l-rodriguez/",
+        "https://ecosderosarito.com/prepara-ayuntamiento-festival-cultural-de-apertura-del-nuevo-centro-cultural-rosarito/"
+      ]
+    },
+    {
+      "id": "palacio",
+      "name": "Palacio Municipal",
+      "osm": "w558301231",
+      "at": [
+        -117.05439,
+        32.3636999
+      ],
+      "model": "palacio",
+      "district": "Villa Turística",
+      "camera": [
+        323,
+        76,
+        21
+      ],
+      "focus": [
+        -0.9,
+        6.5,
+        -6
+      ],
+      "ground": [
+        351,
+        68,
+        1.73
+      ],
+      "groundFocus": [
+        -3.45,
+        6.75,
+        -24.99
+      ],
+      "groundLabel": "Frente a la Casa Municipal",
+      "pad": [
+        0,
+        0,
+        25,
+        28,
+        -171
+      ],
+      "text": "El frente de la Casa Municipal se reconoce por la serie de arcos rebajados, los marcos color vino y la espadaña que asoma sobre la plaza.",
+      "evidence": "Huella de OpenStreetMap, frente interpretado según una fotografía de 2021 y la descripción de 2026. El medallón es liso. La altura, el acceso, la parte posterior y su orientación son aproximados.",
+      "credit": "Fotografía de José González Peña (2021, CC BY-SA 4.0). Ayuntamiento de Playas de Rosarito y Ecos de Rosarito.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Palacio_municipal_Playas_de_Rosarito.png",
+        "https://www.rosarito.gob.mx/archivo_nuevo/2022-02/22-de-octubre-del-2021%2C-020058821000038%2C-informacion-de-oficialia-mayor.pdf#page=7",
+        "https://ecosderosarito.com/wp/wp-content/uploads/2026/04/ECOS-2038.pdf#page=1"
+      ],
+      "notes": "The six shallow arches on the projecting central front and the offset arched window follow the open 2021 view. The indexed April 2026 cover description identifies blue glass, wine trim, an entrance ramp, palms and the lettering. The institutional emblem is omitted. The modeled entrance faces the larger parking setback next to Calle Páramo. Its orientation, the hidden entrance area, rear, wings, roof and all vertical dimensions need verification. The source estimate for the building is not a surveyed height."
+    },
+    {
+      "id": "acuatico",
+      "name": "Centro Acuático Rosarito",
+      "osm": "w559596428",
+      "at": [
+        -117.0584085,
+        32.382604
+      ],
+      "model": "acuatico",
+      "district": "Deportiva Andrés Luna",
+      "camera": [
+        217,
+        85,
+        24
+      ],
+      "focus": [
+        0,
+        4.2,
+        0
+      ],
+      "pad": [
+        0,
+        0,
+        34,
+        21,
+        -1
+      ],
+      "ground": [
+        94,
+        16.7,
+        2.12
+      ],
+      "groundFocus": [
+        -6,
+        1.89,
+        0.75
+      ],
+      "groundLabel": "Al borde de la alberca",
+      "open": true,
+      "text": "Bajo la estructura de acero, los banderines cruzan los seis carriles de la alberca de 25 metros. A un lado queda el chapoteadero.",
+      "evidence": "El informe de rehabilitación documenta la estructura y las dos albercas. La longitud aparece también en la prensa local y Places2Swim, que registra seis carriles. Esquema interior sin planos ni altura verificada.",
+      "credit": "Ayuntamiento de Playas de Rosarito, RTNoticias y Places2Swim.",
+      "sources": [
+        "https://www.rosarito.gob.mx/archivo_nuevo/2023-08/informe-del-programa-de-obra-al-segundo-trimestre-2023.pptx.pdf#page=6",
+        "https://rosaritoenlanoticia.blogspot.com/2010/09/",
+        "https://www.places2swim.com/locations/centro-acuatico-rosarito-in-rosarito-mexico/ce484976-d2b0-482f-b3f0-e18d2b7f2e4f"
+      ],
+      "notes": "The semi-Olympic pool, wading pool and service areas are listed in the municipal works report. Its indexed photo descriptions identify triangular trusses, translucent strips, flags, blue tile, starting platforms and bleachers. The 2010 report and directory support 25 m. The directory reports six lanes. Lane width, water depth, the axes and spacing of the pools, entrance location, exterior materials, roof pitch, interior details and total height are display estimates. No club insignia, personal or contact information, or reference image is included."
+    }
+  ],
+  "footprintTiles": [
+    "023013223"
+  ],
+  "dataSources": [
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+  ],
+  "extraCredits": [
+    {
+      "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "short": "Microsoft",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023).",
+      "short": "Open Buildings",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+    }
+  ],
+  "temporal": true,
+  "context": {
+    "center": [
+      -117.05,
+      32.349
+    ],
+    "sizeKm": [
+      13.5,
+      12.7
+    ],
+    "ocean": [
+      -117.089,
+      32.328
+    ],
+    "path": "review/playas-de-rosarito/region.svg",
+    "alt": "La zona de estudio cubre la franja entre el Hotel Rosarito y el Centro Acuático de la Unidad Andrés Luna. Al sur, fuera del recorte, queda La Cascada.",
+    "points": [
+      [
+        "Real de Rosarito",
+        -117.0155965,
+        32.3958727
+      ],
+      [
+        "La Cascada · CEART",
+        -117.04082,
+        32.3045504
+      ]
+    ],
+    "labels": [
+      [
+        "PACÍFICO",
+        42,
+        533
+      ],
+      [
+        "ROSARITO",
+        483,
+        311
+      ]
+    ],
+    "scaleKm": 2,
+    "spotLabels": {
+      "1": [
+        -15,
+        13
+      ],
+      "2": [
+        15,
+        1
+      ],
+      "3": [
+        -16,
+        -7
+      ]
+    }
+  },
+  "description": "La playa del hotel histórico da paso a los talleres y puestos del centro. Al norte, el recorrido termina en los carriles del Centro Acuático de la Unidad Andrés Luna.",
+  "scope": "Ventana de 6.9 km de lado entre la playa urbana y la colonia Reforma, con la costa del Pacífico al oeste y las laderas al este. La Cascada, Popotla y Puerto Nuevo quedan fuera.",
+  "lesson": "A coastal map captures a dated shoreline. Distinguish the historical alignment of the Rosarito Beach Hotel pier from the restricted outer section reported in December 2026. Neither a linear symbol nor a footprint indicates public access. The state arts center on Paseo de la Cascada lies south of the map. A culture office near City Hall is a different site.",
+  "view": {
+    "at": [
+      32.3353358,
+      -117.0553244
+    ],
+    "facing": 46,
+    "distance": 327,
+    "rise": 0.46,
+    "lookUp": 21
+  },
+  "coast": true,
+  "inland": [
+    -117.05439,
+    32.3636999
+  ]
+}

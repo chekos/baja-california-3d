@@ -1,0 +1,30 @@
+{
+  "id": "baja-tijuana",
+  "name": "Tijuana",
+  "state": "Baja California",
+  "kind": "atlas",
+  "center": [
+    -117.0229,
+    32.5216
+  ],
+  "summary": "De la explanada del CECUT a las tribunas de Caliente, cinco paradas entre la canalización del río, el Centro y los cerros de Tijuana.",
+  "stats": {
+    "Edificios en la capa base": 29988,
+    "Tramos viales": 8798,
+    "Paradas": 5
+  },
+  "engine": "Three.js · WebGL 2",
+  "live_url": null,
+  "repo_url": "https://github.com/chekos/baja-california-3d",
+  "author": {
+    "name": "chekos",
+    "handle": "@chekos",
+    "github": "https://github.com/chekos"
+  },
+  "data_sources": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA"
+  ],
+  "license": "MIT (código y modelos propios), ODbL 1.0 (datos derivados de OSM). Ver NOTICES.md.",
+  "status": "beta"
+}

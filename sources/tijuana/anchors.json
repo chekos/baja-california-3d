@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "area": "tijuana",
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
+  "stops": {
+    "cecut": [
+      "w32455876",
+      "w511176426",
+      "w685729073",
+      "w685729074",
+      "w546464907",
+      "w546464908"
+    ],
+    "casa-de-la-cultura": [
+      "w743075883"
+    ],
+    "torre-agua-caliente": [
+      "w972113425"
+    ],
+    "las-torres": [
+      "w484667407",
+      "w413771906",
+      "w60788236"
+    ],
+    "estadio-caliente": [
+      "w415386530",
+      "w685700132",
+      "w1067732003",
+      "w1067732004",
+      "w224519515",
+      "w1067728914"
+    ]
+  },
+  "objects": {
+    "w1067728914": {
+      "version": 1,
+      "edited": "2022-06-07T20:56:51Z"
+    },
+    "w1067732003": {
+      "version": 1,
+      "edited": "2022-06-07T21:10:03Z"
+    },
+    "w1067732004": {
+      "version": 1,
+      "edited": "2022-06-07T21:10:03Z"
+    },
+    "w224519515": {
+      "version": 4,
+      "edited": "2022-06-07T20:56:51Z"
+    },
+    "w32455876": {
+      "version": 9,
+      "edited": "2022-01-05T00:40:14Z"
+    },
+    "w413771906": {
+      "version": 5,
+      "edited": "2024-05-30T06:37:44Z"
+    },
+    "w415386530": {
+      "version": 10,
+      "edited": "2022-06-07T20:56:51Z"
+    },
+    "w484667407": {
+      "version": 4,
+      "edited": "2024-05-30T06:37:44Z"
+    },
+    "w511176426": {
+      "version": 8,
+      "edited": "2022-01-05T00:40:14Z"
+    },
+    "w546464907": {
+      "version": 5,
+      "edited": "2021-07-16T22:54:34Z"
+    },
+    "w546464908": {
+      "version": 4,
+      "edited": "2020-12-21T09:58:27Z"
+    },
+    "w60788236": {
+      "version": 4,
+      "edited": "2022-03-30T00:35:51Z"
+    },
+    "w685700132": {
+      "version": 2,
+      "edited": "2022-06-07T20:56:51Z"
+    },
+    "w685729073": {
+      "version": 6,
+      "edited": "2024-05-30T06:37:44Z"
+    },
+    "w685729074": {
+      "version": 4,
+      "edited": "2024-05-30T06:37:44Z"
+    },
+    "w743075883": {
+      "version": 2,
+      "edited": "2022-01-05T01:40:21Z"
+    },
+    "w972113425": {
+      "version": 1,
+      "edited": "2021-08-10T22:51:36Z"
+    }
+  }
+}

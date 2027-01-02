@@ -1,0 +1,224 @@
+{
+  "pin": "1fa64e24ff311b095699b372ec57b5050f212b74",
+  "machine": "AMD EPYC 9V74 80-Core Processor, Linux 6.18.64 x64, chromium 158.0.8127.0, graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "test": "OpenCities SIZES · default phone · 390 × 844 · DPR 2 · 4× CPU slowdown · loopback",
+  "order": [
+    "tijuana",
+    "mexicali",
+    "ensenada",
+    "playas-de-rosarito",
+    "tijuana",
+    "mexicali",
+    "ensenada",
+    "playas-de-rosarito",
+    "tijuana",
+    "mexicali",
+    "ensenada",
+    "playas-de-rosarito"
+  ],
+  "limits": {
+    "opens ms": 2000,
+    "longest freeze ms": 200,
+    "shapes MB": 250,
+    "page MB": 150,
+    "data to open MB": 2.5
+  },
+  "cities": {
+    "tijuana": {
+      "patchSha256": "b59847d10b7f359c636351901c7f968e5b0250239605bd896f7ee4eade73215a",
+      "trials": [
+        {
+          "opens ms": 2074,
+          "all in ms": 7334,
+          "longest freeze ms": 1354,
+          "shapes MB": 60,
+          "page MB": 69,
+          "data to open MB": 0.96,
+          "M triangles": 0.8,
+          "draws": 29
+        },
+        {
+          "opens ms": 1316,
+          "all in ms": 4479,
+          "longest freeze ms": 202,
+          "shapes MB": 60,
+          "page MB": 74,
+          "data to open MB": 0.96,
+          "M triangles": 0.81,
+          "draws": 30
+        },
+        {
+          "opens ms": 1385,
+          "all in ms": 11310,
+          "longest freeze ms": 6695,
+          "shapes MB": 60,
+          "page MB": 62,
+          "data to open MB": 0.96,
+          "M triangles": 0.82,
+          "draws": 29
+        }
+      ],
+      "medians": {
+        "opens ms": 1385,
+        "longest freeze ms": 1354,
+        "shapes MB": 60,
+        "page MB": 69,
+        "data to open MB": 0.96
+      },
+      "exceedances": {
+        "opens ms": 1,
+        "longest freeze ms": 3,
+        "shapes MB": 0,
+        "page MB": 0,
+        "data to open MB": 0
+      }
+    },
+    "mexicali": {
+      "patchSha256": "9db9c8771ac524fb941bc718239d600fa6dc2873a4cf697f9057f488cda212a6",
+      "trials": [
+        {
+          "opens ms": 1288,
+          "all in ms": 4757,
+          "longest freeze ms": 227,
+          "shapes MB": 47,
+          "page MB": 52,
+          "data to open MB": 0.53,
+          "M triangles": 0.31,
+          "draws": 23
+        },
+        {
+          "opens ms": 1116,
+          "all in ms": 3384,
+          "longest freeze ms": 174,
+          "shapes MB": 47,
+          "page MB": 70,
+          "data to open MB": 0.53,
+          "M triangles": 0.29,
+          "draws": 23
+        },
+        {
+          "opens ms": 1403,
+          "all in ms": 4589,
+          "longest freeze ms": 256,
+          "shapes MB": 47,
+          "page MB": 60,
+          "data to open MB": 0.53,
+          "M triangles": 0.29,
+          "draws": 23
+        }
+      ],
+      "medians": {
+        "opens ms": 1288,
+        "longest freeze ms": 227,
+        "shapes MB": 47,
+        "page MB": 60,
+        "data to open MB": 0.53
+      },
+      "exceedances": {
+        "opens ms": 0,
+        "longest freeze ms": 2,
+        "shapes MB": 0,
+        "page MB": 0,
+        "data to open MB": 0
+      }
+    },
+    "ensenada": {
+      "patchSha256": "94f9eb4e0290e8be0e401255e84c7602055f11487f295ee6cf374a88f9e842bd",
+      "trials": [
+        {
+          "opens ms": 1148,
+          "all in ms": 3037,
+          "longest freeze ms": 269,
+          "shapes MB": 39,
+          "page MB": 47,
+          "data to open MB": 1.14,
+          "M triangles": 0.36,
+          "draws": 25
+        },
+        {
+          "opens ms": 1095,
+          "all in ms": 2791,
+          "longest freeze ms": 188,
+          "shapes MB": 39,
+          "page MB": 45,
+          "data to open MB": 1.14,
+          "M triangles": 0.36,
+          "draws": 25
+        },
+        {
+          "opens ms": 927,
+          "all in ms": 2538,
+          "longest freeze ms": 200,
+          "shapes MB": 39,
+          "page MB": 41,
+          "data to open MB": 1.14,
+          "M triangles": 0.36,
+          "draws": 25
+        }
+      ],
+      "medians": {
+        "opens ms": 1095,
+        "longest freeze ms": 200,
+        "shapes MB": 39,
+        "page MB": 45,
+        "data to open MB": 1.14
+      },
+      "exceedances": {
+        "opens ms": 0,
+        "longest freeze ms": 1,
+        "shapes MB": 0,
+        "page MB": 0,
+        "data to open MB": 0
+      }
+    },
+    "playas-de-rosarito": {
+      "patchSha256": "520c6ff1ee67f6acb2dc1c06e8f531a7e9122ff0a3a3a2b5487f3afebd709dd5",
+      "trials": [
+        {
+          "opens ms": 1135,
+          "all in ms": 2044,
+          "longest freeze ms": 173,
+          "shapes MB": 21,
+          "page MB": 49,
+          "data to open MB": 0.69,
+          "M triangles": 0.28,
+          "draws": 22
+        },
+        {
+          "opens ms": 1110,
+          "all in ms": 1876,
+          "longest freeze ms": 162,
+          "shapes MB": 21,
+          "page MB": 45,
+          "data to open MB": 0.69,
+          "M triangles": 0.27,
+          "draws": 21
+        },
+        {
+          "opens ms": 1129,
+          "all in ms": 1787,
+          "longest freeze ms": 300,
+          "shapes MB": 21,
+          "page MB": 16,
+          "data to open MB": 0.69,
+          "M triangles": 0.27,
+          "draws": 21
+        }
+      ],
+      "medians": {
+        "opens ms": 1129,
+        "longest freeze ms": 173,
+        "shapes MB": 21,
+        "page MB": 45,
+        "data to open MB": 0.69
+      },
+      "exceedances": {
+        "opens ms": 0,
+        "longest freeze ms": 1,
+        "shapes MB": 0,
+        "page MB": 0,
+        "data to open MB": 0
+      }
+    }
+  }
+}

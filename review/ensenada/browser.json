@@ -1,0 +1,218 @@
+{
+  "area": "ensenada",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+  "resourceSha256": {
+    "index.html": "0fb4288b7198a7d6faf5a94c765cc77a786b30a3bbbfbdc1a1c9070c6ade664b",
+    "atlas.js": "85d0b8eeb7f30f9fa5fffda74cee41c16d20e5933235948261945a98cfb6b0c7",
+    "atlas.css": "eed315efe1d8342b2f71e11123090cd02b21a7b8d58ca45664d693b1cf592c74",
+    "catalog.json": "2f1908fcc3f6465081122252920e2f6404f6909d4453ec683ad196481567773f",
+    "data/ensenada/receipt.json": "40ca539126759472ea7ce00270372eb4d4bd0e3fec42a973df208fc170bac7e5"
+  },
+  "desktop": {
+    "viewport": [
+      1360,
+      860
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 1092,
+      "sceneReadyMs": 2284,
+      "decodedMapMs": 178,
+      "longestStartupTaskMs": 512,
+      "responseBodyBytes": 2242988
+    },
+    "stops": [
+      {
+        "stop": "riviera",
+        "triangles": 148540,
+        "draws": 59,
+        "geometryBytes": 14155339,
+        "modelBytes": 1395920,
+        "heapBytes": 27128623,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "caracol",
+        "triangles": 142438,
+        "draws": 63,
+        "geometryBytes": 14795091,
+        "modelBytes": 2046036,
+        "heapBytes": 28239523,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "asta",
+        "triangles": 125850,
+        "draws": 36,
+        "geometryBytes": 14999395,
+        "modelBytes": 2257876,
+        "heapBytes": 28904433,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "mercado",
+        "triangles": 143113,
+        "draws": 51,
+        "geometryBytes": 15489019,
+        "modelBytes": 2760576,
+        "heapBytes": 29846272,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "aduana",
+        "triangles": 130764,
+        "draws": 39,
+        "geometryBytes": 15871243,
+        "modelBytes": 3153136,
+        "heapBytes": 30666747,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      }
+    ],
+    "captures": {
+      "desktop-riviera.jpg": "51d40c4245bdd128d01b55ad32be0c59b11263d8ad68a1e3d9dfd14592bff939",
+      "desktop-riviera-ground.jpg": "f5dcf435dc400a8fa9ba829e9b4dc0df195337698312c870677ad8e3b29218c8",
+      "desktop-caracol.jpg": "daa92d164c1c835abac1b85804a80a08e7b8b92ff5affd5599e28c2595cc10d7",
+      "desktop-caracol-ground.jpg": "a76c96efaaeb709ef6f5fa1a3db00549ea1a20b6803829eaf1ec34dc5e85dd44",
+      "desktop-asta.jpg": "5a9dc252344014d3a2979f51393661978d507b142bab03e8a678ae723f867683",
+      "desktop-mercado.jpg": "8bccca35bc39257219238c761460f289f644a4919d11bff30334e7313c6ecd1e",
+      "desktop-mercado-ground.jpg": "f8f832b372ca9793dad1798c26a93c4e9416d1abc91f9171edf5a0e0133a8f33",
+      "desktop-aduana.jpg": "b45132f3270fe1253b84dcad3f8b1b0e36f2d167cb3226fdf5931745ab772ba1",
+      "desktop-aduana-ground.jpg": "84e7700c1e49a4ac405ba3cb6a7e1f8dd5b679b015a6361e76831c6f26692249",
+      "desktop-overview.jpg": "a2f0ca900930ee41d33ddd1bba6dcb8b1e18cd18dfb31f5d2e0a608a6fba983b",
+      "desktop-map.jpg": "afe3888ecc6971d6d117bc4996a2fb4219e375cd14dd8ada7f5d019a4ce06bf7",
+      "desktop-heights.jpg": "5ab7765e722c1ea5d28048fbf4c69c4982c60d720e21631036a42773f844bf8e"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": []
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 396,
+      "sceneReadyMs": 517,
+      "decodedMapMs": 105,
+      "longestStartupTaskMs": 175,
+      "responseBodyBytes": 2242988
+    },
+    "stops": [
+      {
+        "stop": "riviera",
+        "triangles": 142629,
+        "draws": 54,
+        "geometryBytes": 14155339,
+        "modelBytes": 1395920,
+        "heapBytes": 27143511,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "caracol",
+        "triangles": 140450,
+        "draws": 61,
+        "geometryBytes": 14795091,
+        "modelBytes": 2046036,
+        "heapBytes": 28265783,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "asta",
+        "triangles": 126123,
+        "draws": 36,
+        "geometryBytes": 14999395,
+        "modelBytes": 2257876,
+        "heapBytes": 28922485,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "mercado",
+        "triangles": 141228,
+        "draws": 49,
+        "geometryBytes": 15489019,
+        "modelBytes": 2760576,
+        "heapBytes": 29873416,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "aduana",
+        "triangles": 129869,
+        "draws": 38,
+        "geometryBytes": 15871243,
+        "modelBytes": 3153136,
+        "heapBytes": 30695027,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      }
+    ],
+    "captures": {
+      "phone-riviera.jpg": "af066fc23c2502a2b66ce4bc850806aebb1c0dfcf7428c98da251891b872e1dc",
+      "phone-riviera-ground.jpg": "318944410beb65b2ce64f3de771d5013acd7b06bdc3c1a2d5437ff5a69c00422",
+      "phone-caracol.jpg": "7b75e875a9889f46d8d6ee1a54ef9eefd0285367dc5730427cd81b1e3adc7356",
+      "phone-caracol-ground.jpg": "6e8787fd647b035590a66e1d5ab34a43c386a3316730aee788b49cbbeee626ac",
+      "phone-asta.jpg": "3fd697f9fabb046056984e102023aa189ab3317e0615ee9b002b3f25b41a10d9",
+      "phone-mercado.jpg": "4006defa54b07ce0fd2d5ebb09fb79e3a296a27c640d757abe43920531d93db8",
+      "phone-mercado-ground.jpg": "fbc39a2c66c9ef2d7866b172ecb99c54b807cd9ccf2ec598d5b5459ba1151d3d",
+      "phone-aduana.jpg": "42881b186028aa5a7732ad56236530bdf6c19339948ca3bc0f2720defee29528",
+      "phone-aduana-ground.jpg": "8c2785676e1b18d427b4b436f3fe7c5ab51c44c84c1ce3faa3b97bd5b2bc28a8",
+      "phone-map.jpg": "8f16869e2753864740764332f8eb9beed978b83e27312ff8baf010ca515c2179"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": []
+  },
+  "noWebGL": "passed forced 2D",
+  "phoneMapTargetsTapped": 5,
+  "offline": {
+    "bytes": 3220396,
+    "sha256": "42bf40372d66d0723041bf18c1b60fdb4afc280c7d6ac9817ec3b472ff449343",
+    "phoneAnimatedStops": 5,
+    "networking": "disabled"
+  }
+}

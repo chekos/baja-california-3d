@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "symbols": {
+    "tree": "Locations only. Generic crown and height for visual context.",
+    "palm": "Only when mapped by leaf type, family or genus."
+  },
+  "count": 0,
+  "trees": {
+    "file": "trees.json.gz",
+    "bytes": 22,
+    "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f"
+  },
+  "locator": {
+    "path": "review/valle-de-guadalupe/region.svg",
+    "sha256": "de253eb01b7406ef52fd1417bb534d83785d398dc7db3b958b6d190f730cec2e"
+  }
+}

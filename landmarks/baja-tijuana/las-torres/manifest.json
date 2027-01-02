@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "las-torres",
+  "name": "Las Torres de Agua Caliente",
+  "city_id": "baja-tijuana",
+  "center": [
+    -117.0071777,
+    32.5127157
+  ],
+  "author": "chekos",
+  "license": "MIT",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "1": "Cristal azul",
+    "2": "Cristal plata",
+    "3": "Montante",
+    "4": "Esquinas",
+    "5": "Juntas",
+    "6": "Concreto",
+    "7": "Podio",
+    "8": "Vestíbulo",
+    "9": "Corona"
+  },
+  "height_m": 89.9,
+  "height_source": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076"
+}

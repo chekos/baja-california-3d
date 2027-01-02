@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "area": "valle-de-guadalupe",
+  "asOf": "2026-12-29",
+  "name": "Programa Sectorial de Desarrollo Urbano-Turístico de los Valles Vitivinícolas de la Zona Norte del Municipio de Ensenada",
+  "year": 2018,
+  "imip": "https://imipens.org/caja-1/psduvvzne/",
+  "index": "https://imipens.org/planes-y-programas/",
+  "situ": "https://imipens.org/situ/",
+  "regulation": "https://imipens.org/wp-content/uploads/2024/04/20191213_Reglamento_PSDUTVVZNME.pdf#page=4",
+  "law": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf#page=5",
+  "sourceText": "Published administrative text, LFDA art. 14 VIII. Numbers from §3.3.1, Table 1 only. The original legal text is authoritative. All interpretations and coordinate transformations here are independent estimates.",
+  "publishedHa": 18127,
+  "originalCount": 14324,
+  "reference": "EPSG:32611",
+  "inputs": {
+    "table": {
+      "file": "sectorial.pdf",
+      "url": "https://imipens.org/download/3274/",
+      "sha256": "479f3722ec9d98105969ee6b08a61211e0a48178c8461a972c7b680837b45339"
+    },
+    "bulletin": {
+      "file": "publication.pdf",
+      "url": "https://imipens.org/download/3277/",
+      "sha256": "60554bb20412c0c9dbe75d0b9bc5ddd30c57c4abd7e7a471dafab9270e8cb6d0"
+    },
+    "referenceOnly": {
+      "file": "zonificacion.kmz",
+      "url": "https://imipens.org/download/8027/?tmstv=1712872247",
+      "sha256": "2ef423d42d8461c12ed2faf306bf0322fd7a96491ea431e62c7edf45786892cc"
+    }
+  },
+  "settlements": [
+    {
+      "name": "Francisco Zarco",
+      "node": 5256785531
+    },
+    {
+      "name": "El Porvenir",
+      "node": 5256785532
+    },
+    {
+      "name": "Artículo 115",
+      "node": 5256785530
+    },
+    {
+      "name": "San Antonio de las Minas",
+      "node": 5256785533
+    },
+    {
+      "name": "San Antonio Necua",
+      "node": 5256785529
+    },
+    {
+      "name": "San José de la Zorra",
+      "node": 9749736638
+    },
+    {
+      "name": "La Misión",
+      "node": 7042642248
+    }
+  ]
+}

@@ -1,0 +1,1300 @@
+{
+  "browser": "158.0.8127.0",
+  "fontSha256": "8f0d4877beac82c6ff9ebc3ea7192e5e711aec7dd6dce36fb82f1461544c4a46",
+  "cards": {
+    "tijuana": {
+      "frame": {
+        "key": "tijuana",
+        "bounds": [
+          41.0,
+          164.02,
+          889.5144,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "8244ef6fc4c5ce3c6d5ed7aae14b8eb336e803251b24cc03726101546d9c4b07"
+      },
+      "caption": [
+        "Tijuana",
+        "Baja California 3D"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--cecut",
+        "tijuana--las-torres",
+        "tijuana--estadio-caliente"
+      ]
+    },
+    "tijuana--casa-de-la-cultura": {
+      "frame": {
+        "key": "tijuana--casa-de-la-cultura",
+        "bounds": [
+          41.0,
+          149.7622,
+          993.85,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "afdff47c338d5c92bb7c3afd5f806c6ebce3178cf81afa6d267d426e076d7bec"
+      },
+      "caption": [
+        "Casa de la Cultura",
+        "Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--casa-de-la-cultura"
+      ]
+    },
+    "tijuana--torre-agua-caliente": {
+      "frame": {
+        "key": "tijuana--torre-agua-caliente",
+        "bounds": [
+          41.0,
+          45.0,
+          807.9532,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "b4e18305070174a59100c86202ae92e1f4c49b2540e17ddc7d3c8c0c5f7d5161"
+      },
+      "caption": [
+        "Torre de Agua Caliente",
+        "Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--torre-agua-caliente"
+      ]
+    },
+    "tijuana--las-torres": {
+      "frame": {
+        "key": "tijuana--las-torres",
+        "bounds": [
+          41.0,
+          126.15,
+          982.05,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "d0d9a8fdb0a907c5762b5bcd7445ba64e95968f01ff34caf9fa7a3a4d9000b38"
+      },
+      "caption": [
+        "Las Torres",
+        "Agua Caliente · Tijuana"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--las-torres"
+      ]
+    },
+    "tijuana--estadio-caliente": {
+      "frame": {
+        "key": "tijuana--estadio-caliente",
+        "bounds": [
+          41.0,
+          45.0,
+          814.1263,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "191d96d6592d767ba3880859ae3daa02ecd792d69c4c6496477ffb5fbec7fb3f"
+      },
+      "caption": [
+        "Estadio Caliente",
+        "Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--estadio-caliente"
+      ]
+    },
+    "tijuana--plaza-rio": {
+      "frame": {
+        "key": "tijuana--plaza-rio",
+        "bounds": [
+          41.0,
+          66.64,
+          931.099,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "88c6be117c7861c4d33dcc60fcdd5c484e3a21ac71fab9a3c528dcecc331f870"
+      },
+      "caption": [
+        "Plaza Río",
+        "Tijuana"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--plaza-rio"
+      ]
+    },
+    "tijuana--mercado-hidalgo": {
+      "frame": {
+        "key": "tijuana--mercado-hidalgo",
+        "bounds": [
+          41.0,
+          45.0,
+          886.0585,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "af3fb23723f8c5ff9e9853d17098604f0a2a90ba9a6ae8d9f0b3450e7b62da15"
+      },
+      "caption": [
+        "Mercado Hidalgo",
+        "Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--mercado-hidalgo"
+      ]
+    },
+    "tijuana--toreo": {
+      "frame": {
+        "key": "tijuana--toreo",
+        "bounds": [
+          47.7081,
+          45.0,
+          800.2919,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "f895556a03ad5e2bcf023032ac6f80dd93eea08795568c50bfac88942bb1859f"
+      },
+      "caption": [
+        "El Toreo",
+        "Tijuana · Sitio actual"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--toreo"
+      ]
+    },
+    "tijuana--toreo-historico": {
+      "frame": {
+        "key": "tijuana--toreo-historico",
+        "bounds": [
+          41.0,
+          45.0,
+          852.6216,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "cb6810b9078748043b9aa532817cb0f11a4e5e5e05d29e04941f59d8f8060015"
+      },
+      "caption": [
+        "El Toreo · 1957–2007",
+        "Tijuana · Reconstrucción"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--toreo-historico"
+      ]
+    },
+    "tijuana-playas": {
+      "frame": {
+        "key": "tijuana-playas",
+        "bounds": [
+          62.7671,
+          185.66,
+          785.2329,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "5f51c453049e1ff4b326aa4dfa8f4bb5e566a872a1c9104c3b9608af2ce572f5"
+      },
+      "caption": [
+        "Playas de Tijuana",
+        "Baja California 3D"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana-playas--malecon",
+        "tijuana-playas--monumental",
+        "tijuana-playas--parque-mexico"
+      ]
+    },
+    "tijuana-playas--monumental": {
+      "frame": {
+        "key": "tijuana-playas--monumental",
+        "bounds": [
+          41.0,
+          45.0,
+          807.8962,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "844d235fa83ad4370c54c226630baf2cc076a61c1a7be5890f17e90c0a3b467f"
+      },
+      "caption": [
+        "Plaza Monumental",
+        "Playas de Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana-playas--monumental"
+      ]
+    },
+    "tijuana-playas--malecon": {
+      "frame": {
+        "key": "tijuana-playas--malecon",
+        "bounds": [
+          41.0,
+          45.0,
+          860.9412,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "30ed0ecfc458dcba8aa3b58aa7d56c3b4fed8d5d30bc3a8d9dd1085898c8b031"
+      },
+      "caption": [
+        "Malecón de Playas",
+        "Playas de Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana-playas--malecon"
+      ]
+    },
+    "tijuana-playas--mondragon": {
+      "frame": {
+        "key": "tijuana-playas--mondragon",
+        "bounds": [
+          57.6901,
+          45.0,
+          790.3099,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "f883b85fdf257af5540191002b643896a31d9dd28a0cb4324a5f268ce46a7b4e"
+      },
+      "caption": [
+        "Pasaje Mondragón",
+        "Playas de Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana-playas--mondragon"
+      ]
+    },
+    "tijuana-playas--parque-mexico": {
+      "frame": {
+        "key": "tijuana-playas--parque-mexico",
+        "bounds": [
+          41.0,
+          115.33,
+          859.4096,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "8f27126816136af8681b022316d1dfb92f39ab8e5919489ef42a6ef2cda76bb7"
+      },
+      "caption": [
+        "Parque México",
+        "Playas de Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana-playas--parque-mexico"
+      ]
+    },
+    "tijuana-playas--acantilado": {
+      "frame": {
+        "key": "tijuana-playas--acantilado",
+        "bounds": [
+          41.0,
+          165.4813,
+          915.38,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "d482525416b26305350a05a50458afbe208f8d2d6f3dca25131e9330cb4329bb"
+      },
+      "caption": [
+        "Malecón sur",
+        "Playas de Tijuana"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana-playas--acantilado"
+      ]
+    },
+    "mexicali": {
+      "frame": {
+        "key": "mexicali",
+        "bounds": [
+          41.0,
+          131.56,
+          897.6725,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "36e58a3c355acf47eaa3ce0c3ad3096a76d809dffdd04f80f862abfd8b407126"
+      },
+      "caption": [
+        "Mexicali",
+        "Baja California 3D"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "mexicali--rectoria",
+        "mexicali--arco",
+        "mexicali--calafia"
+      ]
+    },
+    "mexicali--arco": {
+      "frame": {
+        "key": "mexicali--arco",
+        "bounds": [
+          44.6058,
+          93.69,
+          791.911,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "788df211f401bc3316560f46f11a6865afe420f8805c566ff8a4d408e82c0674"
+      },
+      "caption": [
+        "Umbral de La Chinesca",
+        "Mexicali"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "mexicali--arco"
+      ]
+    },
+    "mexicali--catedral": {
+      "frame": {
+        "key": "mexicali--catedral",
+        "bounds": [
+          41.0,
+          187.4625,
+          915.38,
+          581.1375
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "408d6e5f029e5fc13b69bb5789629ec27d54aae4d534f8a54ce67d507c873dd8"
+      },
+      "caption": [
+        "Catedral de Guadalupe",
+        "Mexicali"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "mexicali--catedral"
+      ]
+    },
+    "mexicali--cuauhtemoc": {
+      "frame": {
+        "key": "mexicali--cuauhtemoc",
+        "bounds": [
+          41.0,
+          142.38,
+          918.7388,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "155e7765e5443e4b938ce8b8ab515faeb83e829171065b7932c16fad987e3f9d"
+      },
+      "caption": [
+        "Escuela Cuauhtémoc",
+        "Mexicali"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "mexicali--cuauhtemoc"
+      ]
+    },
+    "mexicali--rectoria": {
+      "frame": {
+        "key": "mexicali--rectoria",
+        "bounds": [
+          51.7598,
+          169.43,
+          796.2402,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "7a898fb82935f2794088288d76262d563fbdc2ad95d15f9197688f2be5d97481"
+      },
+      "caption": [
+        "Rectoría de la UABC",
+        "Mexicali"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "mexicali--rectoria"
+      ]
+    },
+    "mexicali--calafia": {
+      "frame": {
+        "key": "mexicali--calafia",
+        "bounds": [
+          41.0,
+          45.0,
+          922.5211,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "d21cc7794b3c6c5114b74a96b1981a40f71c99bd602618a78603abe7cf3fd8f5"
+      },
+      "caption": [
+        "Plaza Calafia",
+        "Mexicali"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "mexicali--calafia"
+      ]
+    },
+    "ensenada": {
+      "frame": {
+        "key": "ensenada",
+        "bounds": [
+          41.0,
+          158.61,
+          863.6009,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "2eded56e964dff048e1367e2946d6a3b636ffa6488caf8a355319c578c502ab6"
+      },
+      "caption": [
+        "Ensenada",
+        "Baja California 3D"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "ensenada--caracol",
+        "ensenada--riviera",
+        "ensenada--aduana"
+      ]
+    },
+    "ensenada--riviera": {
+      "frame": {
+        "key": "ensenada--riviera",
+        "bounds": [
+          41.0,
+          45.0,
+          1118.5651,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "290118523cef9961efd3f4a2f808b88398cf3b6f7b47883909bc84dc5fd1cb4e"
+      },
+      "caption": [
+        "Riviera de Ensenada",
+        "Ensenada"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "ensenada--riviera"
+      ]
+    },
+    "ensenada--caracol": {
+      "frame": {
+        "key": "ensenada--caracol",
+        "bounds": [
+          41.0,
+          76.1883,
+          1162.0,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "5d7051cfe0c828c7300b8bb3061c802fbb7f7dda450b80c7f5fccb9500d299b5"
+      },
+      "caption": [
+        "Caracol Museo de Ciencias",
+        "Ensenada"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "ensenada--caracol"
+      ]
+    },
+    "ensenada--asta": {
+      "frame": {
+        "key": "ensenada--asta",
+        "bounds": [
+          41.0,
+          82.87,
+          874.5546,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "07f0d36d1019e2abce414b86868c5225b7ef36676962208ead5abb36c627b522"
+      },
+      "caption": [
+        "Asta de Ventana al Mar",
+        "Ensenada"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "ensenada--asta"
+      ]
+    },
+    "ensenada--mercado": {
+      "frame": {
+        "key": "ensenada--mercado",
+        "bounds": [
+          41.0,
+          45.0,
+          976.6752,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "d5f3fd5691f56bcedaa3bbfe48d2a72f052e1471f59acd5a909788b3084d07e5"
+      },
+      "caption": [
+        "Mercado Negro",
+        "Ensenada"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "ensenada--mercado"
+      ]
+    },
+    "ensenada--aduana": {
+      "frame": {
+        "key": "ensenada--aduana",
+        "bounds": [
+          41.0,
+          109.92,
+          948.1087,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "0fd8c48ae1221272c14e10e325d3ce39dc6e0a088d27ce5fb11e94044aa1b1a7"
+      },
+      "caption": [
+        "Antigua Aduana Marítima",
+        "Ensenada"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "ensenada--aduana"
+      ]
+    },
+    "playas-de-rosarito": {
+      "frame": {
+        "key": "playas-de-rosarito",
+        "bounds": [
+          50.8323,
+          191.07,
+          797.1677,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "23e597d49bd93e4c3db3e8f1d102bacb8d6072fe86644dc94fbb5b2753ffcd72"
+      },
+      "caption": [
+        "Playas de Rosarito",
+        "Baja California 3D"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "playas-de-rosarito--mercado",
+        "playas-de-rosarito--hotel",
+        "playas-de-rosarito--palacio"
+      ]
+    },
+    "playas-de-rosarito--hotel": {
+      "frame": {
+        "key": "playas-de-rosarito--hotel",
+        "bounds": [
+          41.0,
+          120.74,
+          949.2565,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "b1b1981de590a1ec6932c999fdd487e3be9b93b52a1bf2e90977c2ec9cca2666"
+      },
+      "caption": [
+        "Hotel Rosarito",
+        "Playas de Rosarito"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "playas-de-rosarito--hotel"
+      ]
+    },
+    "playas-de-rosarito--mercado": {
+      "frame": {
+        "key": "playas-de-rosarito--mercado",
+        "bounds": [
+          76.0959,
+          207.3,
+          771.9041,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "349abcd6291fc8ef0109a353efad3a5ca3a6e2595bd8bc838c982ca40a503062"
+      },
+      "caption": [
+        "Mercado de Artesanías",
+        "Playas de Rosarito"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "playas-de-rosarito--mercado"
+      ]
+    },
+    "playas-de-rosarito--parque": {
+      "frame": {
+        "key": "playas-de-rosarito--parque",
+        "bounds": [
+          67.5087,
+          99.1,
+          780.4913,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "25fd76aac6bfbe72487876089f0df7d3b968888b088022c5a9145c12da141c9f"
+      },
+      "caption": [
+        "Parque Abelardo L. Rodríguez",
+        "Playas de Rosarito · 2018"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "playas-de-rosarito--parque"
+      ]
+    },
+    "playas-de-rosarito--palacio": {
+      "frame": {
+        "key": "playas-de-rosarito--palacio",
+        "bounds": [
+          41.0,
+          169.43,
+          843.6333,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "c289f9cf4223d19654a0a16203febd204e37bf98dc371b06695e8882571d0e49"
+      },
+      "caption": [
+        "Palacio Municipal",
+        "Playas de Rosarito"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "playas-de-rosarito--palacio"
+      ]
+    },
+    "playas-de-rosarito--acuatico": {
+      "frame": {
+        "key": "playas-de-rosarito--acuatico",
+        "bounds": [
+          41.0,
+          142.38,
+          943.8897,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "aea01e805c5dae1bd769078796334a941bc1c82d4908d87780cf5249bf7b66d3"
+      },
+      "caption": [
+        "Centro Acuático Rosarito",
+        "Playas de Rosarito"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "playas-de-rosarito--acuatico"
+      ]
+    },
+    "valle-de-guadalupe": {
+      "frame": {
+        "key": "valle-de-guadalupe",
+        "bounds": [
+          41.0,
+          169.43,
+          851.3086,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "edc427d89449d0118f570618876e2965c705626a0e3330594e185779a8e9bbfd"
+      },
+      "caption": [
+        "Valle de Guadalupe",
+        "Baja California 3D"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "valle-de-guadalupe--liceaga",
+        "valle-de-guadalupe--museo",
+        "valle-de-guadalupe--cetto"
+      ]
+    },
+    "valle-de-guadalupe--museo": {
+      "frame": {
+        "key": "valle-de-guadalupe--museo",
+        "bounds": [
+          41.0,
+          153.2,
+          866.7136,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "1c6856a288e5119e49a6265d147abd0f6c0bc731901780a4197bf7cfe9e85339"
+      },
+      "caption": [
+        "Museo de la Vid y el Vino",
+        "Valle de Guadalupe"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "valle-de-guadalupe--museo"
+      ]
+    },
+    "valle-de-guadalupe--liceaga": {
+      "frame": {
+        "key": "valle-de-guadalupe--liceaga",
+        "bounds": [
+          41.0,
+          93.69,
+          989.6933,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "53bf3b80f7355fd490cbdfe34393374b0cd5cfb3aa5b33b472d77db2d3c27e75"
+      },
+      "caption": [
+        "Viña de Liceaga",
+        "Valle de Guadalupe"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "valle-de-guadalupe--liceaga"
+      ]
+    },
+    "valle-de-guadalupe--porvenir": {
+      "frame": {
+        "key": "valle-de-guadalupe--porvenir",
+        "bounds": [
+          41.979,
+          88.28,
+          700.0,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "340502545c9abfa7af4ea208b3eb8a8ff9a2be57bd0d01bf3604df00af85d1eb"
+      },
+      "caption": [
+        "Parque Ejidal El Porvenir",
+        "Valle de Guadalupe"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "valle-de-guadalupe--porvenir"
+      ]
+    },
+    "valle-de-guadalupe--ruso": {
+      "frame": {
+        "key": "valle-de-guadalupe--ruso",
+        "bounds": [
+          41.0,
+          153.2,
+          912.9961,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "b2a90a7904ee4a25351c95e7d9e85833a53882de765df0aa84fa048e6b895bd4"
+      },
+      "caption": [
+        "Museo Comunitario Ruso",
+        "Valle de Guadalupe"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "valle-de-guadalupe--ruso"
+      ]
+    },
+    "valle-de-guadalupe--cetto": {
+      "frame": {
+        "key": "valle-de-guadalupe--cetto",
+        "bounds": [
+          41.0,
+          88.28,
+          849.2704,
+          586.0
+        ],
+        "samples": 36,
+        "renderer": "4.3.2",
+        "sha256": "caa4dee4b157dc2468685a7bb150390826d3bc69794ed7083a1c12e911c86f90"
+      },
+      "caption": [
+        "Bodega L.A. Cetto",
+        "Valle de Guadalupe"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "valle-de-guadalupe--cetto"
+      ]
+    },
+    "tijuana--avenida-revolucion": {
+      "frame": {
+        "key": "tijuana--avenida-revolucion",
+        "bounds": [
+          54.7425,
+          45.0,
+          793.2575,
+          586.0
+        ],
+        "samples": 96,
+        "renderer": "4.3.2",
+        "glbSha256": "bfa4878c45cb6b0973ffa67187b75d5c46ac5a139329b4df1c0c109d3e579172",
+        "mapSha256": "9bed1ba65d44454083a03a622a1d9db73e1ac5c91fcc5e14b8b6f9d3ccb00889",
+        "sha256": "0430d7c293d9113e916beed004b54b0f37a04e9be2395df9f71156226fb9fda5"
+      },
+      "caption": [
+        "Avenida Revolución",
+        "Tijuana"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "tijuana--avenida-revolucion"
+      ]
+    }
+  }
+}

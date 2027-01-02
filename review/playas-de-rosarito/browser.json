@@ -1,0 +1,218 @@
+{
+  "area": "playas-de-rosarito",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+  "resourceSha256": {
+    "index.html": "0fb4288b7198a7d6faf5a94c765cc77a786b30a3bbbfbdc1a1c9070c6ade664b",
+    "atlas.js": "7351a29172ca796fe54a609fda0c3504c476bb9e18920d714167822b62fe1e50",
+    "atlas.css": "db103e4f13f9b563669e07f21f5c4dcf997e20aba7ea1e38beb0ecdd97b69c5b",
+    "catalog.json": "5eaabeb8e9fc5dbed06f832ecbaefa0053d773c1ec74101eddf131d0d64970d6",
+    "data/playas-de-rosarito/receipt.json": "8951b66993436a522dcefbf86b2a5f6c8662f0e8998c933623449e2151aa23a2"
+  },
+  "desktop": {
+    "viewport": [
+      1360,
+      860
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 1449,
+      "sceneReadyMs": 1558,
+      "decodedMapMs": 239,
+      "longestStartupTaskMs": 620,
+      "responseBodyBytes": 1769970
+    },
+    "stops": [
+      {
+        "stop": "hotel",
+        "triangles": 149995,
+        "draws": 46,
+        "geometryBytes": 7730252,
+        "modelBytes": 2028528,
+        "heapBytes": 17345689,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "mercado",
+        "triangles": 154138,
+        "draws": 35,
+        "geometryBytes": 9096148,
+        "modelBytes": 3407576,
+        "heapBytes": 19334200,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "parque",
+        "triangles": 122448,
+        "draws": 37,
+        "geometryBytes": 9554668,
+        "modelBytes": 3880112,
+        "heapBytes": 20312351,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "palacio",
+        "triangles": 140335,
+        "draws": 44,
+        "geometryBytes": 10324868,
+        "modelBytes": 4662520,
+        "heapBytes": 21589516,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "acuatico",
+        "triangles": 134604,
+        "draws": 36,
+        "geometryBytes": 11193324,
+        "modelBytes": 5544068,
+        "heapBytes": 22970205,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      }
+    ],
+    "captures": {
+      "desktop-hotel.jpg": "7c7328cd0759998f87571c5b0bae4b17330c54db7094164a4d7fc1d1bae58bce",
+      "desktop-hotel-ground.jpg": "9038aa98474b5c8194c030225c262d13c796557ad65b7af092a03021429485d1",
+      "desktop-mercado.jpg": "e893956b4da7693e8d847d5821e1090601a937f1bf96fcacfb39357e12a656b2",
+      "desktop-mercado-ground.jpg": "ba002005a32b7bcda0a9b4f6790cb9b3fc18420b2c1e346e06a48c26858c8a91",
+      "desktop-parque.jpg": "a79e369954ee05cc3b50d92093d74b14829084be62dabf42ea29f8703a8437b9",
+      "desktop-palacio.jpg": "898d1dc8d6c5ae74cade689ddd7773b148be645f9428d3b1cc6a53a180ccc5ec",
+      "desktop-palacio-ground.jpg": "f31a7cef4220f8dae15774d0f92ee322d853e2d011186857cd66711ff4c669e4",
+      "desktop-acuatico.jpg": "75a9e1f3dcbc526f97c23408a63433c9bfc61406e4d8fb673cc1c9267c3b14bd",
+      "desktop-acuatico-ground.jpg": "74308632a551fe625d3993b7cbaffc4eb0c1fbfe7552108a34c6b802bd8bde39",
+      "desktop-overview.jpg": "a400c909ebfd151022ec1bca8e78a481388621cfa431cda5f2b24a74015a79b7",
+      "desktop-map.jpg": "093cc9f20078bf3f4b58ba077184a4ddcdc08a13eabcc2cec3aac4aa12f239b2",
+      "desktop-heights.jpg": "e2ad272d29dcaf77c1fd1ea23af774b768dd8b4417ade304a97aefe2ad990607"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": []
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 503,
+      "sceneReadyMs": 588,
+      "decodedMapMs": 192,
+      "longestStartupTaskMs": 160,
+      "responseBodyBytes": 1769970
+    },
+    "stops": [
+      {
+        "stop": "hotel",
+        "triangles": 149995,
+        "draws": 46,
+        "geometryBytes": 7730252,
+        "modelBytes": 2028528,
+        "heapBytes": 17331549,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          535
+        ]
+      },
+      {
+        "stop": "mercado",
+        "triangles": 154138,
+        "draws": 35,
+        "geometryBytes": 9096148,
+        "modelBytes": 3407576,
+        "heapBytes": 19346228,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "parque",
+        "triangles": 124500,
+        "draws": 39,
+        "geometryBytes": 9554668,
+        "modelBytes": 3880112,
+        "heapBytes": 20338259,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          527
+        ]
+      },
+      {
+        "stop": "palacio",
+        "triangles": 138290,
+        "draws": 42,
+        "geometryBytes": 10324868,
+        "modelBytes": 4662520,
+        "heapBytes": 21623012,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "acuatico",
+        "triangles": 134604,
+        "draws": 36,
+        "geometryBytes": 11193324,
+        "modelBytes": 5544068,
+        "heapBytes": 22976565,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      }
+    ],
+    "captures": {
+      "phone-hotel.jpg": "ab0d1474db5f3f94b1f8bb679baae661c0d4120719f177f2f3135614272c4992",
+      "phone-hotel-ground.jpg": "f46b2ced5dc4b04522fab556f8a082f4be986932c423c041463f6968d2078a54",
+      "phone-mercado.jpg": "85f46ede6f1ad88a87304fe84b763a87052c7bb73938e45665377a2ca363c20a",
+      "phone-mercado-ground.jpg": "b66e9d8bce8112529dae150f05a9c0cb51ae7345a88dfd5065d09888d956f94e",
+      "phone-parque.jpg": "593f70b485e6e224f5d9fb44ce7704ded3967eb6cf7985904c19b611f7c6d187",
+      "phone-palacio.jpg": "198f319e353ce29c8923714e3a85bb77dbb4ce8b63caeaacaabbc25695194991",
+      "phone-palacio-ground.jpg": "c03823bb4287effc50e726a7217121ae42532522a3224f7fa28c278c1b519756",
+      "phone-acuatico.jpg": "4152baf50b5cf212b35b7ba1614c542502b5875051c23f4ab1116b5410dc7a4a",
+      "phone-acuatico-ground.jpg": "316c26ed06fdc898467ddb592ede0cfe59f42d085e8fcc025ec71ab35286d9fd",
+      "phone-map.jpg": "939896230f5a4f51bdc915b9b77c24c8641d128e0a31338e2d15233b35562be1"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": []
+  },
+  "noWebGL": "passed forced 2D",
+  "phoneMapTargetsTapped": 5,
+  "offline": {
+    "bytes": 3033496,
+    "sha256": "b6fe1daaf9b7bd8805289021a6d095f3a55c13b972ac52ac0ac671727bbe452f",
+    "phoneAnimatedStops": 5,
+    "networking": "disabled"
+  }
+}
