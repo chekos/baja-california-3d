@@ -60,7 +60,10 @@ with sync_playwright() as p:
             if installing:assert report['samples']>=24
             if 'mapDigest' in job:
                 assert report['glbSha256']==job['digest'] and report['mapSha256']==job['mapDigest']
+            if 'neighbor' in job:
+                assert report['neighborSha256']==job['neighbor']['digest']
             layout=page.evaluate('paint',{'frame':frame.as_uri(),'caption':job['caption'],
+                'artist':job.get('style',{}).get('artist'),
                 'coast':any(lookup[k].get('style',{}).get('coast') for k in job.get('members',[key]))})
             image=OUT/(key+'.jpg')
             page.screenshot(path=str(image),type='jpeg',quality=93,animations='disabled')

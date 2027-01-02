@@ -1,24 +1,25 @@
 {
   "base": "3a3b5fefaec5d1a84111ee36f262c023cfc80afc",
   "inputManifestSha256": "1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d",
-  "catalogSha256": "d66d6f1304eabbe49bb1d412ce290c9b505cfc5d42c3102bc98a2e2b45cf507f",
-  "workerSha256": "70473d309118dd1eb97d73b19312b8dc250d74e4382c0ae5f5568c9e17c6257c",
+  "catalogSha256": "fdae9334e7e5dc370dc0edbad17b0a276addd6168ec5fbba595e7b54cffbedd9",
+  "workerSha256": "aaf9a8b5810b990e92ada43071c217331bc251a34f852684cac5398f052b59ab",
   "configSha256": "6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff",
   "headersSha256": "e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c",
-  "webSha256": "bb89c612dc9555668d6a5b3d72109040ef46892c39b6304764016071839db2c2",
+  "webSha256": "4ef83175c684f88c6eee3e35f0b3cfd839d6a7379f87f597b94ed5fa8b15a2b3",
   "changed": [
     "NOTICES.md",
     "atlas.css",
     "atlas.js",
     "catalog.json",
+    "data/mexicali/receipt.json",
     "index.html",
     "manifest.webmanifest",
     "sitemap.xml"
   ],
-  "assets": 194,
-  "unchanged": 142,
-  "added": 45,
-  "assetBytes": 27774474,
+  "assets": 197,
+  "unchanged": 141,
+  "added": 48,
+  "assetBytes": 28055365,
   "cards": [
     {
       "key": "regional",
@@ -562,6 +563,33 @@
             {
               "file": "data/mexicali/calafia/lod1.glb.bin",
               "glbSha256": "d7844beec495a75d76337aa91267d6578599ecefb4651fa9350d8450dd1b503f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mexicali--cocinero-chino",
+      "kind": "stop",
+      "query": "?lugar=mexicali&parada=cocinero-chino",
+      "image": "social/miniaturas/mexicali--cocinero-chino.a962d5795a512cf9.jpg",
+      "sha256": "a962d5795a512cf90d38c155408ff30eac18f7dd992f17061a355747d19da670",
+      "bytes": 116930,
+      "scene": [
+        {
+          "key": "mexicali--cocinero-chino",
+          "sources": [
+            {
+              "file": "data/mexicali/cocinero-chino/lod1.glb.bin",
+              "glbSha256": "d321ad7858de5c49be7b6c52e4e948cc290d6e8af906881f80b99c3fc195779d"
+            },
+            {
+              "file": "data/mexicali/arco/lod1.glb.bin",
+              "glbSha256": "71a7562e57aef7b2be70a1ca49bf08ae6a29ae5180ac2b88826ea5ac77ce623f"
+            },
+            {
+              "file": "data/mexicali/map.bin",
+              "sha256": "c4c8e3e85624a565859ce4771f2c377f839c085c14cdb8f7508cffeb04cb34b1"
             }
           ]
         }

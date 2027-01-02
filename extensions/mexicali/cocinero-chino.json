@@ -1,0 +1,39 @@
+{
+  "id": "cocinero-chino",
+  "model": "cocinero-chino",
+  "osm": "n13648432432",
+  "at": [-115.4897029, 32.661753],
+  "name": "El Cocinero Chino",
+  "district": "Centro Histórico",
+  "camera": [93, 37, 15],
+  "focus": [0, 6.9, 8.35],
+  "ground": [91, 31, 1.68],
+  "groundFocus": [0, 6.6, 7.1],
+  "streetFov": 46,
+  "fixedEye": true,
+  "frameWidth": 45,
+  "groundLabel": "A ras de calle",
+  "pad": [0, 0, 2, 2, 0],
+  "text": "Junto al Umbral de La Chinesca, la escultura de Óscar Ortega Corral celebra la cocina china de Mexicali. El tazón marca su ubicación.",
+  "status": "Símbolo del atlas · sin escala",
+  "representation": "map-symbol",
+  "reportedHeightM": 23,
+  "heightSource": "https://www.jornada.com.mx/noticia/2026/01/01/estados/develan-escultura-el-cocinero-chino-en-el-centro-historico-de-mexicali",
+  "checked": "2027-01-02",
+  "credit": "Escultura de Óscar Ortega Corral. Símbolo original del atlas. Ubicación de © colaboradores de OpenStreetMap, ODbL 1.0.",
+  "notes": "An original map symbol for a culinary landmark. Neither its graphic scale nor its orientation describes the sculpture. The crossed streets and the gate use the existing map.",
+  "evidence": "El monumento está junto a Juárez y López Mateos, a unos 18 m al norte del centro del Umbral. El gorro y el tazón son un símbolo del atlas. La vista virtual no reproduce la figura. La propuesta señalaba 20 m. Al quedar a la vista el 31 de diciembre de 2025, la prensa informó unos 23 m. No hay una medición verificada.",
+  "sources": [
+    "https://www.openstreetmap.org/node/13648432432",
+    "https://www.jornada.com.mx/noticia/2026/01/01/estados/develan-escultura-el-cocinero-chino-en-el-centro-historico-de-mexicali",
+    "https://www.mexicali.gob.mx/transparencia/administracion/licitaciones/2024/pdf/Acta84245401120101.pdf#page=7",
+    "https://www.mexicali.gob.mx/transparencia/administracion/licitaciones/2024/pdf/Presentacion1ERINFORME27032024.pdf#page=17"
+  ],
+  "detailAlongside": "arco",
+  "sourceLabels": [
+    "OpenStreetMap · nodo del monumento",
+    "La Jornada · 1 de enero de 2026",
+    "Ayuntamiento de Mexicali · proyecto, pág. 7",
+    "Ayuntamiento de Mexicali · autor y obra, pág. 17"
+  ]
+}

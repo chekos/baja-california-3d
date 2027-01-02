@@ -16,7 +16,7 @@ const config = read('deploy/public-social/cloudflare.config.ts')
 assert.equal(sha(manifest),'1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d')
 assert.equal(sha(headers),'e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c')
 assert.equal(sha(config),'6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff')
-const changed = ['NOTICES.md','atlas.css','atlas.js','catalog.json','index.html','manifest.webmanifest','sitemap.xml']
+const changed = ['NOTICES.md','atlas.css','atlas.js','catalog.json','data/mexicali/receipt.json','index.html','manifest.webmanifest','sitemap.xml']
 const assets = new Map(), previous = new Map()
 for (const line of manifest.toString().trimEnd().split('\n')) {
   const [,digest,name] = /^([0-9a-f]{64})  ([a-zA-Z0-9._/-]+)$/.exec(line)
@@ -55,6 +55,25 @@ for(const id of destinations) {
       assert.equal(sha(gunzipSync(bytes)),level.sha256,name)
     }
   }
+}
+// Two public, original map-symbol LODs. Keep the five prior models and map exact.
+const receiptPath='data/mexicali/receipt.json'
+const mx=JSON.parse(assets.get(receiptPath))
+const oldMx=json('review/mexicali/assets.json')
+assert.equal(sha(assets.get(receiptPath)),sha(read('review/mexicali/cocinero.json')))
+assert.deepEqual(mx.map,oldMx.map)
+assert.deepEqual(mx.assets.slice(0,5),oldMx.assets)
+assert.equal(mx.assets.length,6)
+const symbol=mx.assets[5]
+assert.equal(symbol.id,'cocinero-chino')
+assert.equal(symbol.source,'models/chinesca-symbol.mjs')
+assert.equal(symbol.representation,'map-symbol')
+assert.equal(symbol.heightStatus,'not to scale')
+assert.equal(symbol.license,'MIT')
+assert.equal(symbol.levels.length,2)
+for(const [n,level] of symbol.levels.entries()) {
+  const file='data/mexicali/'+symbol.id+'/lod'+n+'.glb.bin'
+  assert.equal(sha(gunzipSync(add(file,level.web.sha256))),level.sha256)
 }
 const catalog=JSON.parse(assets.get('catalog.json'))
 assert.deepEqual(catalog.filter(c=>c.collection==='occidente').map(c=>c.id),destinations)
@@ -98,7 +117,7 @@ function inputs(key) {
   const dir = 'data/'+item.area+'/'
   const receipt = JSON.parse(assets.get(dir+'receipt.json'))
   const lod = receipt.assets.find(a=>a.id===item.id)?.levels[1]
-  const {coast,window} = style[item.area]?.[item.id]??{}
+  const {coast,window,crossing} = style[item.area]?.[item.id]??{}
   assert.ok(lod || coast)
   const sources = []
   if (lod) {
@@ -107,7 +126,13 @@ function inputs(key) {
     assert.equal(digest,lod.sha256,file)
     sources.push({file,glbSha256:digest})
   }
-  if (coast || window) {
+  if (crossing) {
+    const file=dir+crossing+'/lod1.glb.bin'
+    const digest=sha(gunzipSync(assets.get(file)))
+    assert.equal(digest,receipt.assets.find(v=>v.id===crossing).levels[1].sha256)
+    sources.push({file,glbSha256:digest})
+  }
+  if (coast || window || crossing) {
     const file = dir+'map.bin'
     assert.equal(sha(assets.get(file)),receipt.map.sha256,file)
     sources.push({file,sha256:receipt.map.sha256,window:coast??window,
@@ -132,6 +157,12 @@ for (const e of entries) {
     const members=e.stop?[e.key]:style[e.area].collection.map(id=>e.area+'--'+id)
     assert.deepEqual(proof.members,members)
     scene=members.map(inputs)
+    if(style[e.area]?.[e.id]?.crossing) {
+      const [icon,gate,map]=scene[0].sources
+      assert.equal(icon.glbSha256,proof.frame.glbSha256)
+      assert.equal(gate.glbSha256,proof.frame.neighborSha256)
+      assert.equal(map.sha256,proof.frame.mapSha256)
+    }
     if(style[e.area]?.[e.id]?.window) {
       const [model,map]=scene[0].sources
       assert.equal(model.glbSha256,proof.frame.glbSha256)
@@ -160,7 +191,7 @@ assert.ok(Buffer.byteLength(worker)<100_000)
 const names=[...assets.keys()].sort()
 const digests=names.map(file=>sha(assets.get(file))+'  '+file+'\n').join('')
 assert.deepEqual([...previous].filter(([file,before])=>sha(assets.get(file))!==before).map(([file])=>file).sort(),changed)
-assert.equal(names.length,previous.size+3+destinations.length*(2+12+7))
+assert.equal(names.length,previous.size+3+destinations.length*(2+12+7)+symbol.levels.length+1)
 assert.equal(cards.filter(c=>previous.get(c.image)===c.sha256).length,42)
 const summary={
   base:'3a3b5fefaec5d1a84111ee36f262c023cfc80afc',

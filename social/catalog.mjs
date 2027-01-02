@@ -68,7 +68,7 @@ export function routes(areas = json('dist/catalog.json')) {
         if (historic) p.set('vista','historia')
         const key = areaID + '--' + slug(state.id)
         const title = state.name + ' · ' + area.name + brand
-        const alt = historic
+        const alt = state.representation==='map-symbol' ? details[key] : historic
           ? 'Reconstrucción ilustrativa de ' + state.name + ', Tijuana. La plaza fue demolida en 2007.'
           : 'Maqueta ilustrativa de ' + state.name + ' en ' + area.name + '. ' + (details[key] ?? '')
         entries.push({

@@ -35,8 +35,16 @@ for(const c of entries) {
   const bearing=opt.bearing??state.camera[0]
   const pitch=opt.pitch??Math.max(22,Math.min(state.camera[2],42))
   const caption=opt.caption??[state.name,area.name]
-  const context=opt.window?{map:folder+'map.bin',mapDigest:receipt.map.sha256}:{}
-  if(opt.window)assert.equal(sha(read(context.map)),context.mapDigest)
+  const context=opt.window||opt.crossing?{map:folder+'map.bin',mapDigest:receipt.map.sha256}:{}
+  if(context.map)assert.equal(sha(read(context.map)),context.mapDigest)
+  if(opt.crossing) {
+    const neighbor=area.stops.find(s=>s.id===opt.crossing)
+    assert.equal(state.detailAlongside,neighbor.id)
+    const source=folder+neighbor.id+'/lod1.glb'
+    const digest=receipt.assets.find(a=>a.id===neighbor.id).levels[1].sha256
+    assert.equal(sha(read(source)),digest)
+    context.neighbor={source,digest,at:neighbor.at}
+  }
   tiles.push({...c,caption,source,digest,lod:!!lod,bearing,pitch,at:state.at,pad:state.pad,style:opt,...context})
 }
 const jobs=[...tiles,...overviews]

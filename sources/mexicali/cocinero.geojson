@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "id": "n13648432432",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -115.4897029,
+      32.661753
+    ]
+  },
+  "properties": {
+    "source": "© OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "url": "https://www.openstreetmap.org/node/13648432432/history/2",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "asOf": "2026-12-23T02:18:51Z",
+    "version": 2,
+    "timestamp": "2026-03-14T21:48:37Z",
+    "tags": {
+      "name": "El cocinero chino",
+      "historic": "monument",
+      "wikidata": "Q138672913"
+    },
+    "hasHeight": false,
+    "hasDirection": false
+  }
+}

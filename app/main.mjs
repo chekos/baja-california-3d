@@ -240,6 +240,14 @@ async function init() {
     $('story').textContent=mode==='paseo'&&streets?area.lesson:s.text
     $('measure').textContent=mode==='paseo'&&streets?'Recorrido virtual · '+pretty(map.walk.metres)+' m':mode==='eje'?'Vuelo virtual · hay tramos con tráfico':published(s)
     $('measure').classList.toggle('published',Boolean(s.measuredHeight))
+    if(area.neighbors?.[s.id]) {
+      const i=stops.findIndex(t=>t.id===area.neighbors[s.id])
+      const jump=row('button','Ver '+stops[i].name,$('measure'),'neighbor')
+      jump.onclick=()=>{
+        go(i,onMap?'mapa':mode==='calle'?'calle':'tour')
+        $('measure').querySelector('.neighbor')?.focus({preventScroll:true})
+      }
+    }
     $('scope-label').textContent='Datos de '+area.name
     $('street').hidden=Boolean(mode==='historia'||following())||!(s.ground&&!onMap&&mode!=='general'&&world)
     $('street').querySelector('span').textContent=mode==='calle'?'Vista oblicua':streets?'A ras de calle':s.groundLabel??'Desde la plaza'
@@ -452,6 +460,7 @@ async function init() {
       if(area.context) {
         const img=row('img','')
         img.alt=area.context.alt
+        if(area.neighbors)row('p','Las paradas 1 y 6 comparten la entrada de La Chinesca. En este plano regional, el número 1 sitúa a ambas.')
         img.src=archive?'data:image/svg+xml;base64,'+archive[area.context.path]:'./'+area.context.path
       }
       const list=row('dl','')
@@ -511,7 +520,8 @@ async function init() {
       for(const credit of area.extraCredits??[]) url(credit.name,credit.url)
       url('Código, modelos y avisos de licencia',linkBase+'NOTICES.md')
       url('Ficha de fuentes y descargas',linkBase+(area.assetReceipt??'review/'+area.id+'/assets.json'))
-      if(area.extension)url('Controles de Tijuana y capas históricas',linkBase+'sources/tijuana/extension.md')
+      if(area.neighbors)url('El Cocinero Chino · ubicación y autoría',linkBase+'sources/mexicali/cocinero.md')
+      if(area.extension&&area.id==='tijuana')url('Controles de Tijuana y capas históricas',linkBase+'sources/tijuana/extension.md')
       url('Datos abiertos y versiones',sourceHome+'/tree/'+area.branch+'/sources/'+area.id)
     })
   }
@@ -530,12 +540,17 @@ async function init() {
       row('p',s.evidence??'La posición proviene de la cartografía abierta. El modelo recrea volúmenes y acabados a partir de referencias públicas. Las fotos se enlazan para comparar.')
       row('p',s.credit)
       url((mode==='historia'?'Manzana actual · ':'Geometría de referencia · ')+s.osm,'https://www.openstreetmap.org/'+(s.osm.startsWith('n')?'node':'way')+'/'+s.osm.slice(1))
-      for(const a of s.sources) {
+      for(const [n,a] of s.sources.entries()) {
+        if(s.sourceLabels?.[n]) {
+          if(a!=='https://www.openstreetmap.org/node/'+s.osm.slice(1))url(s.sourceLabels[n],a)
+          continue
+        }
         const u=new URL(a)
         const name=decodeURIComponent(u.pathname.split('/').at(-1)).replaceAll('_',' ').replace(/^File:/,'')
         url(u.hostname.replace('www.','')+(name?' · '+name:'')+(u.hash?' · '+u.hash.replace('#page=','pág. '):''),a)
       }
-      url('Modelo original y atribuciones',linkBase+(area.assetReceipt??'review/'+area.id+'/assets.json'))
+      if(s.representation==='map-symbol')url('Símbolo, ubicación y autoría',linkBase+'sources/mexicali/cocinero.md')
+      else url('Modelo original y atribuciones',linkBase+(area.assetReceipt??'review/'+area.id+'/assets.json'))
       row('button','Ver datos de '+area.name,content,'textbutton').onclick=scope
     })
   }

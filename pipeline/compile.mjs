@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import { validateBytes } from 'gltf-validator'
 import { root, save, record, height, validate, source, relief, sortedAreas, zip } from './data.mjs'
 import { extraModels, extend, extensionMetadata, playas } from './tijuana-extension.mjs'
+import { markerModel, extendMexicali, markerInputs } from './mexicali-extension.mjs'
 import { assemble } from './geometry.mjs'
 
 export const repo = 'https://github.com/chekos/baja-california-3d'
@@ -86,7 +87,7 @@ async function models(area, out) {
   const maker = area.kind==='district' ? null : await import(pathToFileURL(join(root, 'models', area.id + '.mjs')))
   const entries = []
   for (const s of selected) {
-    const [build, sourceFile] = extraModels[s.id] ?? [maker?.default[s.id], 'models/' + area.id + '.mjs']
+    const [build, sourceFile] = s.representation==='map-symbol' ? markerModel : extraModels[s.id] ?? [maker?.default[s.id], 'models/' + area.id + '.mjs']
     const panels = {}, levels = []
     for (const lod of [0, 1]) {
       const path = join(out, s.id, 'lod' + lod + '.glb')
@@ -110,10 +111,11 @@ async function models(area, out) {
       ...meta, height_m: s.measuredHeight, height_source: s.heightSource
     })
     entries.push({ ...meta, source:sourceFile, ...(s.historical && {historical:true}), ...(s.companionOf&&{companionOf:s.companionOf}),
-      credit: s.credit, checked: s.companionOf||s.stations ? area.checked : (area.baseChecked??area.checked),
+      credit: s.credit, checked: s.checked ?? (s.companionOf||s.stations ? area.checked : (area.baseChecked??area.checked)),
       notes: s.notes, references: s.sources, osm: [s.osm, ...(s.replace ?? [])], levels,
       ...(s.replaceML && { replacedDetections:s.replaceML }),
-      heightStatus: s.measuredHeight ? 'published' : 'study only · no verified height',
+      ...(s.representation && {representation:s.representation}),
+      heightStatus: s.representation==='map-symbol' ? 'not to scale' : s.measuredHeight ? 'published' : 'study only · no verified height',
       ...(s.measuredHeight && { height_m: s.measuredHeight, height_source: s.heightSource }) })
   }
   return entries
@@ -122,7 +124,7 @@ async function models(area, out) {
 export async function compile(area) {
   const { features, hills, manifest } = source(area)
   if(area.kind!=='district') validate(area,features)
-  area = extend(area, features)
+  area = area.id==='mexicali' ? extendMexicali(area, features) : extend(area, features)
   if(area.extension) validate(area,features)
   const out = join(root, 'dist/data', area.id)
   const { map, stats } = makeMap(area, features, hills)
@@ -151,7 +153,7 @@ export async function compile(area) {
       ]
     },
     sources: record(join(root, 'sources', area.id, 'manifest.json')), credits: [...geoCredit, ...(area.dataSources ?? [])],
-    ...(area.extension && {extension:extensionMetadata(area)}),
+    ...(area.extension && {extension:area.id==='mexicali'?markerInputs():extensionMetadata(area)}),
     index: record(join(root, area.kind==='district' ? 'extensions/tijuana/playas.json' : 'places/'+area.id+'.json')), stats, map: bytes, baseAndLOD0Bytes: initial, webBaseBytes: transfer, webFirstStopBytes: firstStop, assets }
   save(join(out, 'receipt.json'), receipt)
   if (area.extension) {

@@ -1747,6 +1747,41 @@
       "members": [
         "nochistlan--los-arcos"
       ]
+    },
+    "mexicali--cocinero-chino": {
+      "frame": {
+        "key": "mexicali--cocinero-chino",
+        "bounds": [
+          41.0,
+          185.66,
+          845.7717,
+          586.0
+        ],
+        "samples": 64,
+        "renderer": "4.3.2",
+        "glbSha256": "d321ad7858de5c49be7b6c52e4e948cc290d6e8af906881f80b99c3fc195779d",
+        "mapSha256": "c4c8e3e85624a565859ce4771f2c377f839c085c14cdb8f7508cffeb04cb34b1",
+        "neighborSha256": "71a7562e57aef7b2be70a1ca49bf08ae6a29ae5180ac2b88826ea5ac77ce623f",
+        "sha256": "73ec736206f6129a80d1024e64352bde5b1323a8dc39c3b490af10d48017ce97"
+      },
+      "caption": [
+        "El Cocinero Chino",
+        "Mexicali"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "mexicali--cocinero-chino"
+      ]
     }
   }
 }

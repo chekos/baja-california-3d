@@ -11,7 +11,21 @@ const manifest = new Map(read('social/review/previous-42.sha256').toString().tri
    .map(line=>line.split('  ').reverse()))
 const places = ['tijuana','mexicali','ensenada','playas-de-rosarito','valle-de-guadalupe']
 assert.deepEqual(rows.map(x=>x.id),[...places,'teocaltiche','nochistlan'])
-const restored = JSON.stringify(rows.slice(0,places.length),null,2)+'\n'
+// Verify the historic catalog independently from the newer map symbol.
+const historical=rows.slice(0,places.length)
+const mx=historical[1]
+const original=JSON.parse(read('places/mexicali.json'))
+const asset=JSON.parse(read('review/mexicali/assets.json'))
+assert.deepEqual(mx.stops.slice(0,5),original.stops)
+assert.equal(mx.stops.length,6)
+assert.equal(mx.stops[5].id,'cocinero-chino')
+assert.equal(mx.stops[5].representation,'map-symbol')
+assert.equal(mx.baseChecked,original.checked)
+assert.deepEqual(mx.stats,{...asset.stats,models:6})
+assert.equal(mx.dataBytes,asset.webBaseBytes+JSON.parse(read('review/mexicali/cocinero.json')).assets[5].levels[0].web.bytes)
+const {extension,assetReceipt,baseChecked,neighbors,...before}=mx
+historical[1]={...before,stops:original.stops,branch:original.branch,checked:baseChecked,stats:asset.stats,dataBytes:asset.webBaseBytes}
+const restored = JSON.stringify(historical,null,2)+'\n'
 assert.equal(hash(restored),manifest.get('catalog.json'),'Change in the five historical city records')
 const root='https://atlas.bns.studio/'
 const cards=JSON.parse(read('social/review/cards.json')).cards

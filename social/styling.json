@@ -110,6 +110,12 @@
     }
   },
   "mexicali": {
+    "cocinero-chino": {
+      "pitch": 16,
+      "bearing": 106,
+      "crossing": "arco",
+      "artist": "Óscar Ortega Corral"
+    },
     "collection": [
       "rectoria",
       "arco",
