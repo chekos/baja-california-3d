@@ -18,12 +18,15 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--install',action='store_true',help='Write the versioned public assets to the checkout only')
 parser.add_argument('--only',nargs='+')
 parser.add_argument('--add',action='store_true',help='Install new cards without replacing existing artwork')
+parser.add_argument('--refresh',metavar='SHA256',help='Retype one existing model card after checking its previous digest')
 opt=parser.parse_args()
+if opt.refresh and (opt.install or opt.add or len(opt.only or [])!=1):
+    parser.error('--refresh requires one key and the exact original JPEG digest')
 if opt.install and opt.only:
     parser.error('A complete collection is required')
 if opt.add and (opt.install or not opt.only or len(set(opt.only))!=len(opt.only)):
     parser.error('--add requires unique new keys with --only')
-installing=opt.install or opt.add
+installing=opt.install or opt.add or bool(opt.refresh)
 jobs=json.loads((WORK/'plan.json').read_text())
 routes=json.loads(subprocess.check_output(['node','--input-type=module','-e',
     "import {routes} from './social/catalog.mjs';console.log(JSON.stringify(routes()))"],cwd=ROOT))
@@ -76,12 +79,15 @@ with sync_playwright() as p:
     proof=WORK/'contact.jpg'
     page.screenshot(path=str(proof),full_page=True,type='jpeg',quality=91)
     assert not net
-    if opt.add:
+    if opt.add or opt.refresh:
         review=SOCIAL/'review'/'render.json'
         saved=json.loads(review.read_text())
         assert set(receipt)==set(opt.only)
         additions=[SOCIAL/'art'/(key+'.jpg') for key in opt.only]
-        assert not set(receipt).intersection(saved['cards']) and not any(f.exists() for f in additions)
+        if opt.refresh:
+            assert opt.only[0] in saved['cards'] and digest(additions[0])==opt.refresh
+        else:
+            assert not set(receipt).intersection(saved['cards']) and not any(f.exists() for f in additions)
         assert saved['browser']==browser.version and saved['fontSha256']==digest(ROOT/'dist/manrope.woff2')
         saved['cards'].update(receipt)
         assert set(saved['cards'])=={r['key'] for r in routes if not r.get('image')}

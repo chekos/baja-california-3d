@@ -88,6 +88,8 @@ def project(area, stop, ids, asset, features):
 def areas(features):
     places = [json.loads(file.read_bytes()) for file in (ROOT / 'places').glob('*.json')]
     for area in sorted(places, key=lambda v: v['order']):
+        if area.get('extract'):
+            continue  # Independent state snapshots use town_alignment.py.
         key = area['id']
         ids = json.loads((ROOT / 'sources' / key / 'anchors.json').read_bytes())['stops']
         assets = json.loads((ROOT / 'review' / key / 'assets.json').read_bytes())['assets']

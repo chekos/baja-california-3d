@@ -9,6 +9,8 @@ export function addTour(area, features, manifest, folder, {json,record,project})
   assert.equal(tour.area,area.id)
   assert.equal(tour.source,manifest.osm.sha256)
   assert.equal(tour.map,manifest.artifacts.find(f=>f.file==='osm.json.gz').sha256)
+  assert.equal(tour.outlines,manifest.artifacts.find(f=>f.file==='ml.json.gz').sha256)
+  assert.equal(tour.heights,record(join(folder,'heights.json.gz')).sha256)
   assert.equal(tour.license,'ODbL-1.0')
   assert.deepEqual(tour.stops.map(v=>v.id),area.stops.map(s=>s.id))
   const {to}=project(area.center)
@@ -49,5 +51,5 @@ export function addTour(area, features, manifest, folder, {json,record,project})
   features.shapes=[...features.buildings,...features.ground].filter(([id])=>modeled.has(id))
   manifest.extraLayers.push({name:'Virtual street tour from shared OSM nodes',license:tour.license,
     source:'© OpenStreetMap contributors',record:record(file),metres:tour.metres,stops:tour.stops.length,
-    note:'Street axes only. No inference of walkability, directions, accessibility or present-day access.'})
+    note:'OSM street axes, omitting crossings of the displayed building layer. No inference of walkability, directions, accessibility or present-day access.'})
 }

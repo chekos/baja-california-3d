@@ -166,12 +166,12 @@
         "source": "© OpenStreetMap contributors",
         "record": {
           "file": "streets.json",
-          "bytes": 4875,
-          "sha256": "9119b563d899d6f3a4989d6ddd20c83d494aea133bca4d0a71570cf9302624cd"
+          "bytes": 5038,
+          "sha256": "1845b7849651b8e45722c4ddff9c467b202247906f2b19ffe2fd22e8c1a58c4d"
         },
         "metres": 1973,
         "stops": 6,
-        "note": "Street axes only. No inference of walkability, directions, accessibility or present-day access."
+        "note": "OSM street axes, omitting crossings of the displayed building layer. No inference of walkability, directions, accessibility or present-day access."
       }
     ]
   },
@@ -221,12 +221,12 @@
   },
   "map": {
     "file": "map.bin",
-    "bytes": 261737,
-    "sha256": "15c19ceccfc4bf32d76bb3604520c5bed81009d92ceb5ade8b9a929a3e448a3c"
+    "bytes": 261848,
+    "sha256": "fed25802e0cee612628745bb1c54a7e2f8a64a522037d3b8eee90c8714c2da31"
   },
-  "baseAndLOD0Bytes": 1134085,
-  "webBaseBytes": 419849,
-  "webFirstStopBytes": 645856,
+  "baseAndLOD0Bytes": 1134196,
+  "webBaseBytes": 419960,
+  "webFirstStopBytes": 645967,
   "assets": [
     {
       "version": 1,

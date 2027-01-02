@@ -1,11 +1,11 @@
 {
   "base": "3a3b5fefaec5d1a84111ee36f262c023cfc80afc",
   "inputManifestSha256": "1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d",
-  "catalogSha256": "a6be628296a72d67f5819f706d60b4cd4aa3a42c05376128aad15540e18992bf",
-  "workerSha256": "11bcb817cd779dabd0a8e2b012f81ca16a9333841d7011a3e19fd5d40865f9a4",
+  "catalogSha256": "d66d6f1304eabbe49bb1d412ce290c9b505cfc5d42c3102bc98a2e2b45cf507f",
+  "workerSha256": "70473d309118dd1eb97d73b19312b8dc250d74e4382c0ae5f5568c9e17c6257c",
   "configSha256": "6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff",
   "headersSha256": "e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c",
-  "webSha256": "6c195db62cf542adedbe8382fddf0e3d5bc074cf6ca330296c5248e09ef8e47f",
+  "webSha256": "bb89c612dc9555668d6a5b3d72109040ef46892c39b6304764016071839db2c2",
   "changed": [
     "NOTICES.md",
     "atlas.css",
@@ -18,7 +18,7 @@
   "assets": 194,
   "unchanged": 142,
   "added": 45,
-  "assetBytes": 27781868,
+  "assetBytes": 27774474,
   "cards": [
     {
       "key": "regional",
@@ -1129,16 +1129,16 @@
       "key": "teocaltiche--mercado",
       "kind": "stop",
       "query": "?lugar=teocaltiche&parada=mercado",
-      "image": "social/miniaturas/teocaltiche--mercado.e2ee61fc7d0e8e8c.jpg",
-      "sha256": "e2ee61fc7d0e8e8c3c2c631fea28d8fc20e8b4ca86b07c1f3aa13cc008fa259f",
-      "bytes": 132482,
+      "image": "social/miniaturas/teocaltiche--mercado.815658fdeda7339b.jpg",
+      "sha256": "815658fdeda7339b5ee69a531fdadc96d7ef3e6c6b3cb64079f7507320313e88",
+      "bytes": 124559,
       "scene": [
         {
           "key": "teocaltiche--mercado",
           "sources": [
             {
               "file": "data/teocaltiche/mercado/lod1.glb.bin",
-              "glbSha256": "a40dba1efb5f1abfcb552a6df7740f5972190d91c1305495e2b57b9102a8fed5"
+              "glbSha256": "ecdfa1d80a2f3f8db4aaafc4e14a6ee9feb77a2c9d0ea5bf40417787c142f80f"
             }
           ]
         }

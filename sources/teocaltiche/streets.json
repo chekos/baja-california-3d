@@ -4,9 +4,11 @@
   "area": "teocaltiche",
   "source": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
   "map": "944193078b14855c0a6c80a05b3a173d83f26d7d053f30782e0a10db7eefdcc4",
+  "outlines": "de678ea80aa5bee8c24022b68b01d69054d5d7b622b139ed84345ead24a61401",
+  "heights": "faa272f77cb7dfc7c422f2ad4c50af69697de64eb3606dd285aa20560732e2a2",
   "license": "ODbL-1.0",
   "loop": true,
-  "metres": 1150,
+  "metres": 1145,
   "stops": [
     {
       "id": "kiosco",
@@ -36,7 +38,7 @@
     {
       "id": "mercado",
       "vertex": 55,
-      "metres": 1020
+      "metres": 1015
     }
   ],
   "sections": [
@@ -143,58 +145,46 @@
       "metres": 701
     },
     {
-      "start": 45,
-      "way": "w317596037",
-      "name": "",
-      "metres": 714
-    },
-    {
-      "start": 48,
-      "way": "w1055799210",
-      "name": "",
-      "metres": 885
-    },
-    {
-      "start": 49,
+      "start": 46,
       "way": "w317833101",
       "name": "Mazuca",
-      "metres": 921
+      "metres": 748
     },
     {
       "start": 50,
       "way": "w1055793916",
       "name": "",
-      "metres": 928
+      "metres": 923
     },
     {
       "start": 51,
       "way": "w621617713",
       "name": "Calle Hidalgo",
-      "metres": 968
+      "metres": 964
     },
     {
       "start": 54,
       "way": "w592884772",
       "name": "Andador 5 de Mayo",
-      "metres": 1012
+      "metres": 1008
     },
     {
       "start": 56,
       "way": "w592884997",
       "name": "",
-      "metres": 1086
+      "metres": 1081
     },
     {
       "start": 58,
       "way": "w592887629",
       "name": "",
-      "metres": 1121
+      "metres": 1116
     },
     {
       "start": 64,
       "way": "w592884993",
       "name": "",
-      "metres": 1134
+      "metres": 1129
     }
   ],
   "path": [
@@ -383,16 +373,16 @@
       -192.0
     ],
     [
-      178.0,
-      -176.5
+      145.0,
+      -187.0
     ],
     [
-      176.0,
-      -103.5
+      141.5,
+      -122.0
     ],
     [
-      179.0,
-      -21.0
+      139.0,
+      -75.5
     ],
     [
       143.0,

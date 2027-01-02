@@ -237,9 +237,10 @@ function renacimiento(k) {
 }
 
 function mercado(k) {
-  // The four points are the mapped hall projected into its own axes.
+  // The mapped path follows the south wall. Recess the masonry by 16 cm
+  // inside its approximate plan so the pilasters stay clear of the route.
   const f=frame(k,rad(-94))
-  f.prism(cream,[[-20.5,16.8],[-18.4,-16.3],[20.3,-16.5],[18.8,15.8]],0,6.51)
+  f.prism(cream,[[-20.5,16.8],[-18.4,-16.3],[20.14,-16.5],[18.64,15.8]],0,6.51)
   f.prism(ash,[[-20.7,16.96],[-18.6,-16.51],[20.48,-16.73],[19,15.98]],6.51,.41)
   for(let i=-1;i<2;i++){
     const t=frame(f,pi/2,12.36*i,0)
@@ -248,13 +249,13 @@ function mercado(k) {
   }
   for(let j=0;j<4;j++) {
     const along=j%2===0
-    const t=frame(f,[.025,pi/2+.046,pi-.005,-pi/2-.061][j],[0,19.56,0,-19.45][j],[16.3,0,-16.4,0][j])
+    const t=frame(f,[.025,pi/2-.046,pi+.005,-pi/2-.061][j],[0,19.4,0,-19.45][j],[16.3,0,-16.4,0][j])
     const n=along?9:7
     for(let i=-(n-1)/2;i<=(n-1)/2;i++){
-      const x=i*4.26
-      t.box(ash,x,0,.17,4.22,1.21,.23)
+      const x=i*(along?4.2:4.26)
+      t.box(ash,x,0,.17,4.18,1.21,.23)
       t.box(dusk,x,.19,.22,3.34,3.52,.22)
-      t.box(i===0?red:sand,x,3.72,.32,4.25,.56,.55)
+      t.box(i===0?red:sand,x,3.72,.32,4.19,.56,.55)
       t.box(rose,x+1.99,.06,.26,.54,5.87,.37)
       t.box(dusk,x,4.63,.12,3.31,.97,.23)
       if(k.fine){

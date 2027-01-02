@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 
 import osmium
+from shapely import STRtree, LineString, Polygon
 
 from capture import projection
 from setup import ROOT, extract_for, sha
@@ -57,7 +58,15 @@ def trace(area):
     folder = ROOT / "sources" / area["id"]
     osm = folder / "osm.json.gz"
     source, pbf = extract_for(area)
-    ways = {k: t for k, t, _ in json.loads(gzip.decompress(osm.read_bytes()))["roads"]}
+    data = json.loads(gzip.decompress(osm.read_bytes()))
+    ways = {k: t for k, t, _ in data["roads"]}
+    outlines = json.loads(gzip.decompress((folder/"ml.json.gz").read_bytes()))
+    heights = json.loads(gzip.decompress((folder/"heights.json.gz").read_bytes()))
+    # Some footpaths can legitimately cross a roof. A ground-level viewer
+    # cannot pass through the solid base layer, so avoid those segments.
+    polygons = [Polygon(list(zip(p[::2], p[1::2]))) for key,tags,p in data["buildings"]+outlines
+                if not tags.get("needsRaster") or key in heights]
+    obstacles = STRtree(polygons)
     to, _ = projection(area["center"])
     proc = osmium.FileProcessor(pbf).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
     segments = defaultdict(list)
@@ -90,6 +99,10 @@ def trace(area):
             chain = [p, *middle, q]
             for (u, a), (v, b) in zip(chain, chain[1:]):
                 coords[u], coords[v] = a, b
+                segment = LineString([(x*2,y*2) for x,y in (a,b)])
+                if any(segment.intersection(polygons[k]).length > 0.002
+                       for k in obstacles.query(segment,predicate="intersects")):
+                    continue
                 cost = math.dist(a, b)
                 if ways[key]["highway"] in {"primary", "secondary", "tertiary"}:
                     cost *= 1.15
@@ -111,7 +124,8 @@ def trace(area):
     markers = [{"id": s["id"], "vertex": i, "metres": round(metres[i])}
                for s, i in zip(area["stops"], stops)]
     return {"version": 1, "kind": "streets", "area": area["id"], "source": source["sha256"],
-            "map": sha(osm), "license": "ODbL-1.0", "loop": bool(area.get("loop")),
+            "map": sha(osm), "outlines": sha(folder/"ml.json.gz"),
+            "heights": sha(folder/"heights.json.gz"), "license": "ODbL-1.0", "loop": bool(area.get("loop")),
             "metres": round(metres[-1]), "stops": markers, "sections": sections, "path": path}
 
 

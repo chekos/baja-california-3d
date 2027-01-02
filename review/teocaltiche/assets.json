@@ -167,12 +167,12 @@
         "source": "© OpenStreetMap contributors",
         "record": {
           "file": "streets.json",
-          "bytes": 5882,
-          "sha256": "81fbc319cc475007f89834f7fe5ead19a7d4029965a5b0868341d7c5f45faffd"
+          "bytes": 5850,
+          "sha256": "3df9d3295b6f4dc2b686ec78d7734b5806c31dd1a06cf2f1b36ce0a162e29796"
         },
-        "metres": 1150,
+        "metres": 1145,
         "stops": 6,
-        "note": "Street axes only. No inference of walkability, directions, accessibility or present-day access."
+        "note": "OSM street axes, omitting crossings of the displayed building layer. No inference of walkability, directions, accessibility or present-day access."
       }
     ]
   },
@@ -213,7 +213,7 @@
       "p98": 1797.5,
       "max": 1807.3
     },
-    "tourMetres": 1150,
+    "tourMetres": 1145,
     "outlines": {
       "w": 70,
       "m": 6218,
@@ -222,12 +222,12 @@
   },
   "map": {
     "file": "map.bin",
-    "bytes": 264933,
-    "sha256": "98f133b824fa8c6ec548474e3c01e11ebbf1582633903450aaaee1f27d529d6f"
+    "bytes": 265025,
+    "sha256": "c373f43673a9a23e375ffe082ccadbb59c12b12b6761af7517aebc947326a422"
   },
-  "baseAndLOD0Bytes": 1155317,
-  "webBaseBytes": 418382,
-  "webFirstStopBytes": 502703,
+  "baseAndLOD0Bytes": 1155409,
+  "webBaseBytes": 418513,
+  "webFirstStopBytes": 502834,
   "assets": [
     {
       "version": 1,
@@ -775,23 +775,23 @@
         {
           "file": "lod0.glb",
           "bytes": 133908,
-          "sha256": "0882e032502dd981aa9fca724cfa286963f93e05a5131fcbe948ccdabd29c208",
+          "sha256": "39023008991ef03df71b2ec3ef23da4fef073e9e599a5cd46366e9de7e29156b",
           "web": {
             "file": "lod0.glb.bin",
-            "bytes": 21753,
-            "sha256": "44200a895c16de33a2802040ce1d5b07b690b5ae81edbd8b9e8d494305ac1acf"
+            "bytes": 21792,
+            "sha256": "92d80ceb8f286eeeda23ecd7ded17bf4c751cd5e5f0767f0a196f78004b57dcb"
           },
           "triangles": 2034,
           "boundsM": [
             [
-              -17.713,
+              -17.701,
               0,
-              -21.937
+              -21.933
             ],
             [
-              18.386,
+              18.178,
               8.06,
-              21.597
+              21.663
             ]
           ],
           "errors": 0,
@@ -799,24 +799,24 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 368084,
-          "sha256": "a40dba1efb5f1abfcb552a6df7740f5972190d91c1305495e2b57b9102a8fed5",
+          "bytes": 368088,
+          "sha256": "ecdfa1d80a2f3f8db4aaafc4e14a6ee9feb77a2c9d0ea5bf40417787c142f80f",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 61726,
-            "sha256": "693d1add81eec38ab2c495f05395556c6d0f754f375a4b9c8c80f72259b85a6b"
+            "bytes": 61774,
+            "sha256": "6affb9d21df7188f65d7d3c0eef509f5e95d6dbd4387979506b716b4878cdcac"
           },
           "triangles": 5766,
           "boundsM": [
             [
-              -18.438,
+              -18.427,
               0,
               -22.637
             ],
             [
-              19.102,
+              18.899,
               8.06,
-              21.597
+              22.371
             ]
           ],
           "errors": 0,

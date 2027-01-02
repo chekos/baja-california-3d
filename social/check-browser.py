@@ -56,6 +56,7 @@ def page_for(browser, **options):
     context.route('**/*',guard)
     page=context.new_page()
     page.set_default_timeout(9000)
+    page.on('crash',lambda p:stats['errors'].append('Renderer crash'))
     page.on('pageerror',lambda err:stats['errors'].append(str(err)))
     page.on('response',lambda res:stats['errors'].append(str(res.status)+' '+urlsplit(res.url).path)
             if res.status>=400 else None)
@@ -118,8 +119,7 @@ def viewer(page,query,area,stop,engine='2D',mode='tour'):
 def screens(browser,mobile):
     profile='phone' if mobile else 'desktop'
     size={'width':390,'height':844} if mobile else {'width':1365,'height':830}
-    page=page_for(browser,viewport=size,has_touch=mobile,is_mobile=mobile,device_scale_factor=1,
-                  reduced_motion='reduce')
+    page,previous=None,None
     count=0
     for card in cards:
         if card['kind']=='history':continue
@@ -128,6 +128,13 @@ def screens(browser,mobile):
         area=params.get('lugar',['tijuana'])[0]
         if 'zona' in params:area+='-'+params['zona'][0]
         stop=params.get('parada',[areas[area]['stops'][0]['id']])[0]
+        if area!=previous:
+            if page:
+                page.context.close()
+            page=page_for(browser,viewport=size,has_touch=mobile,is_mobile=mobile,
+                          device_scale_factor=1,reduced_motion='reduce')
+            previous=area
+        print(profile,area,stop,flush=True)
         viewer(page,q,area,stop)
         assert page.locator('meta[property="og:image"]').get_attribute('content')==PUBLIC+card['image']
         count+=1
@@ -186,6 +193,9 @@ if __name__=='__main__':
             screens(browser,False)
             screens(browser,True)
             webgl(browser)
+        except Exception:
+            print('Page and request errors', stats['errors'],stats['externalRequests'],flush=True)
+            raise
         finally:
             browser.close()
         assert not stats['errors'] and not stats['externalRequests'],stats

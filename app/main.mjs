@@ -104,7 +104,7 @@ async function init() {
   if(multiple) row('option','Mapa regional',$('places')).value='region'
   else {
     $('atlas-link').title='Datos del recorrido'
-    $('atlas-link').setAttribute('aria-label','Atlas en relieve 3D · Datos del recorrido')
+    $('brand-action').textContent='· Datos del recorrido'
   }
   $('atlas-link').onclick=showRegion
   $('show-region').hidden=!multiple

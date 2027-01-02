@@ -1495,13 +1495,13 @@
         "key": "teocaltiche--mercado",
         "bounds": [
           41.0,
-          158.8338,
-          993.85,
-          579.6662
+          163.4271,
+          982.64,
+          579.3729
         ],
-        "samples": 48,
+        "samples": 64,
         "renderer": "4.3.2",
-        "sha256": "7b0c81babbb18e74a40d4b9ad18fd82810ba88f625ff02a3b6c9e53f19d2d3bc"
+        "sha256": "aaf8196c1f571657b3958f40f1501a1be1eb14d937163ba76fbf62c1dff642f8"
       },
       "caption": [
         "Mercado Municipal",
