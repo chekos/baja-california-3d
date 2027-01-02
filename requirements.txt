@@ -2,3 +2,5 @@ numpy==2.6.0
 osmium==4.4.0
 shapely==2.2.0
 jsonschema==4.26.0
+# Only needed for optional recapture of GeoParquet row groups.
+pyarrow==25.0.1

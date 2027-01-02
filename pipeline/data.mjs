@@ -57,8 +57,19 @@ export function source(area, folder = join(root, 'sources', area.id)) {
     assert.equal(layer.url,versions.microsoft.source)
     assert.deepEqual(layer.releaseFiles,area.footprintTiles.map(quadkey=>({quadkey,...versions.microsoft.mexico[quadkey]})))
     const ml = read('ml')
-    assert.equal(ml.length,layer.count)
-    assert.ok(ml.every(([id,t])=>t.ml && area.footprintTiles.includes(id.slice(1,10))))
+    const research = ml.filter(([key])=>key.startsWith('g'))
+    const primary = ml.filter(([key])=>!key.startsWith('g'))
+    if(area.researchTiles) {
+      const extra = manifest.extraLayers[1]
+      assert.ok(area.temporal && research.length)
+      assert.deepEqual(extra.dataset,versions.openPolygons)
+      assert.deepEqual(area.researchTiles,[extra.dataset.cell])
+      assert.equal(research.length,extra.count)
+      assert.equal(research.filter(([,t])=>t.needsRaster).length,extra.needsRaster)
+      assert.ok(research.every(([id,t])=>id.startsWith('g'+extra.dataset.cell) && t.ml && !t.height))
+    } else assert.equal(research.length,0)
+    assert.equal(primary.length,layer.count)
+    assert.ok(primary.every(([id,t])=>id.startsWith("m") && t.ml && area.footprintTiles.includes(id.slice(1,10))))
     assert.equal(ml.filter(([,t])=>t.height).length,layer.positiveHeights)
     features.buildings = features.buildings.concat(ml)
   }
@@ -76,6 +87,10 @@ export function source(area, folder = join(root, 'sources', area.id)) {
     for(const [id,h] of Object.entries(heights)) {
       assert.ok(ids.has(id) && Number.isInteger(h) && h>=2 && h<=100)
     }
+    // A lower-confidence outline needs a separate 2023 raster observation.
+    // This is a consistency filter, not a claim of human verification.
+    if (area.researchTiles) features.buildings=features.buildings.filter(
+      ([id,t])=>!t.needsRaster || Object.hasOwn(heights,id))
     features.heightEstimates=heights
     manifest.extraLayers=[...(manifest.extraLayers??[]),layer]
   }
@@ -172,7 +187,7 @@ export function validate(area, features) {
     if (stop.model) {
       assert.ok(stop.notes && stop.credit && stop.model === stop.id)
       for (const id of stop.replaceML ?? []) {
-        assert.ok(id.startsWith('m')&&features.buildings.some(([key,t])=>id===key&&t.ml),'Unknown detection '+id)
+        assert.ok(/^[mg]/.test(id)&&features.buildings.some(([key,t])=>id===key&&t.ml),'Unknown detection '+id)
       }
       for (const id of stop.replace ?? []) assert.ok(known.has(id), 'Unknown replaced feature ' + id)
     }

@@ -40,6 +40,23 @@ distributed. The atlas omits overlaps with existing buildings and street
 centerlines. Footprints are machine detections and may have errors.
 The combined database is provided under ODbL 1.0. Keep both notices.
 
+The Teocaltiche and Nochistlán layers also use
+[Google Research Open Buildings v3](https://sites.research.google/gr/open-buildings/),
+distributed as GeoParquet by [HDX on Source Cooperative](https://source.coop/hdx/google-open-buildings).
+The source offers an [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+option, selected here. The combined vector data and the filtered extracts
+remain under ODbL 1.0. Preserve Microsoft’s CDLA agreement as well.
+Source prefixes are w (OpenStreetMap way), m (Microsoft tile and record)
+and g (Google Research S2 cell, row group, row and polygon part).
+The HDX file date describes the repack, not the capture of a building.
+The map retains OSM first, then non-intersecting Microsoft detections.
+For gaps the atlas tests Google polygons with score ≥0.70. Below 0.843,
+the [cell 843 threshold for an estimated 80% precision](https://storage.googleapis.com/open-buildings-data/v3/score_thresholds_s2_level_4.csv),
+a footprint also needs a qualifying 2023 raster estimate. This cross-check
+does not establish the accuracy of any one town, outline or height.
+Intermediate detections in ml.json.gz include candidates the map omits.
+The pipeline records the selected byte ranges and scores in versions.json.
+
 ## Modeled building heights
 
 Where listed in an area receipt, [Google Research, Open Buildings 2.5D

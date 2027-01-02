@@ -54,7 +54,8 @@ def select(stream, area, paths, to):
     for wid, tags, p in paths["ground"]:
         if len(p) < 8 or p[:2] != p[-2:]:
             continue
-        if (wid in site or tags.get("leisure") in {"pitch", "swimming_pool"}
+        if (wid in site or (area.get("researchTiles") and (tags.get("leisure") == "park" or tags.get("place") == "square"))
+                or tags.get("leisure") in {"pitch", "swimming_pool"}
                 or tags.get("natural") == "water" or tags.get("amenity") == "fountain"):
             footprints.append(Polygon(pairs(p)))
     occupied = STRtree([g for g in footprints if not g.is_empty])
@@ -91,6 +92,8 @@ def select(stream, area, paths, to):
             continue
         seen.add(canonical)
         tags = {"building": "yes", "ml": True}
+        if info.get("support"):
+            tags["needsRaster"] = True
         h = info.get("height")
         if isinstance(h, (int, float)) and 0 < h < 500:
             tags["height"] = round(h, 1)
@@ -123,4 +126,15 @@ def collect(area, paths, to, bounds):
              "releaseFiles": [{"quadkey": k, **src["mexico"][k]} for k in keys],
              "count": len(items), "positiveHeights": sum("height" in t for _, t, _ in items),
              "localExclusions": skipped}
-    return items, layer
+    layers = [layer]
+    if area.get("researchTiles"):
+        from research_outlines import rows as research_rows
+        primary = {**paths, "buildings": [*paths["buildings"], *items]}
+        extras, rejected = select(research_rows(area, bounds), area, primary, to)
+        if not extras:
+            raise ValueError("Missing supplemental research footprints")
+        layers.append({"name": "Additional outline candidates", "dataset": PINS["openPolygons"],
+                       "count": len(extras), "needsRaster": sum(bool(t.get("needsRaster")) for _, t, _ in extras),
+                       "localExclusions": rejected})
+        items.extend(extras)
+    return items, layers

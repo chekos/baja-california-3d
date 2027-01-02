@@ -270,8 +270,8 @@ def capture(place, dest):
         if candidates > len(features["buildings"]):
             raise ValueError("Use all mapped buildings before adding supplementary detections")
         to, _ = projection(place["center"])
-        extra, layer = collect(place, features, to, (*sw, *ne))
-        receipt["extraLayers"] = [layer]
+        extra, layers = collect(place, features, to, (*sw, *ne))
+        receipt["extraLayers"] = layers
         receipt["artifacts"].append(pack(dest / "ml.json.gz", extra))
     (dest / "manifest.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))

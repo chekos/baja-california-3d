@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "dataset": {
+    "name": "Google Research Open Buildings 2.5D Temporal V1",
+    "license": "ODbL-1.0",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+    "input": "Contains modified Copernicus Sentinel data (2023)",
+    "date": "2023-06-30",
+    "index": {
+      "file": "85_EPSG_32613_2023_06_30.json",
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/85_EPSG_32613_2023_06_30.json",
+      "sha256": "0d38acf02ecde5df6c16427110037d4330040c2ac38b548d84f255a334f8bf76"
+    },
+    "grid": "EPSG:32613"
+  },
+  "grid": "EPSG:32613",
+  "cellMeters": 4,
+  "bounds": [
+    749032,
+    2370280,
+    753404,
+    2374628
+  ],
+  "bands": [
+    "building_height",
+    "building_presence"
+  ],
+  "pieces": [
+    {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/84294_2023_06_30/tile_uvP7XDr-8D0.tif",
+      "origin": [
+        737492,
+        2379424
+      ],
+      "window": [
+        2885,
+        1199,
+        240,
+        1087
+      ],
+      "ranges": [
+        [
+          0,
+          262144,
+          "2987ac6b2dae72a5a142173a018905f89d12bf9b2fbfb2350649275f19fc98aa"
+        ],
+        [
+          10725933,
+          7252,
+          "ef8acd10f9aa867cf2f9493575f9e0e0d3370343d03cc63df8767d92745decb7"
+        ],
+        [
+          10753873,
+          7252,
+          "ef8acd10f9aa867cf2f9493575f9e0e0d3370343d03cc63df8767d92745decb7"
+        ],
+        [
+          10781813,
+          7252,
+          "ef8acd10f9aa867cf2f9493575f9e0e0d3370343d03cc63df8767d92745decb7"
+        ],
+        [
+          10917139,
+          7252,
+          "ef8acd10f9aa867cf2f9493575f9e0e0d3370343d03cc63df8767d92745decb7"
+        ],
+        [
+          10945079,
+          7252,
+          "ef8acd10f9aa867cf2f9493575f9e0e0d3370343d03cc63df8767d92745decb7"
+        ],
+        [
+          10973019,
+          7252,
+          "ef8acd10f9aa867cf2f9493575f9e0e0d3370343d03cc63df8767d92745decb7"
+        ]
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/84294_2023_06_30/tile_AqcS9cNWELQ.tif",
+      "origin": [
+        749992,
+        2379424
+      ],
+      "window": [
+        0,
+        1199,
+        853,
+        1087
+      ],
+      "ranges": [
+        [
+          0,
+          262144,
+          "f21f333a9a5b76cce85c6538984734c8f20a26ece63488afbb93d363fb49886c"
+        ],
+        [
+          10601790,
+          8264,
+          "0a4785f40a3955ea5ff079ded911735a26b6474159ed2b7293a236e844d2136c"
+        ],
+        [
+          10629730,
+          8264,
+          "0a4785f40a3955ea5ff079ded911735a26b6474159ed2b7293a236e844d2136c"
+        ],
+        [
+          10657670,
+          8264,
+          "0a4785f40a3955ea5ff079ded911735a26b6474159ed2b7293a236e844d2136c"
+        ],
+        [
+          10788323,
+          8264,
+          "0a4785f40a3955ea5ff079ded911735a26b6474159ed2b7293a236e844d2136c"
+        ],
+        [
+          10816263,
+          8264,
+          "0a4785f40a3955ea5ff079ded911735a26b6474159ed2b7293a236e844d2136c"
+        ],
+        [
+          10844203,
+          8264,
+          "0a4785f40a3955ea5ff079ded911735a26b6474159ed2b7293a236e844d2136c"
+        ]
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/8429c_2023_06_30/tile_GDjx3e76iIM.tif",
+      "origin": [
+        737492,
+        2374868
+      ],
+      "window": [
+        2885,
+        60,
+        240,
+        1087
+      ],
+      "ranges": [
+        [
+          0,
+          262144,
+          "d8b452b7b6eb21771c3e282eb21b5084396ecda1d7afe510b643ca4b29f97582"
+        ],
+        [
+          19964151,
+          19891,
+          "de726cf40801864646c5d0e0d6584ac4a418d2fbdb4beb63f2973272cd0a1a72"
+        ],
+        [
+          20037017,
+          13406,
+          "0fca27bde76d67b080810da80069811bfa9c26dbdd35cc03234d78cb2bc0e9e6"
+        ],
+        [
+          20079903,
+          10356,
+          "da6247de1b3139687b7e5fcf771c1f3e59139fc35cb9b15844f72e7c4d5c1bb4"
+        ],
+        [
+          20393581,
+          64824,
+          "fe56c8a446691a8d36483274d1755ebf175eb3d07445a77014da8f0eb6df3ca0"
+        ],
+        [
+          20626519,
+          51847,
+          "25ab96ecaaaf4691e223329e6435f3a67d4ddbc7366dfb4006f9c3aab524f33b"
+        ],
+        [
+          20785424,
+          43656,
+          "41b89f38e3f4d17c6670e9942947f73b5af23d38a8317608bd5e37ce2713070b"
+        ]
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/8429c_2023_06_30/tile_A1EuaO3e83U.tif",
+      "origin": [
+        749992,
+        2374868
+      ],
+      "window": [
+        0,
+        60,
+        853,
+        1087
+      ],
+      "ranges": [
+        [
+          0,
+          262144,
+          "512cc470d1864289d3d4fb80031056c095abb469f6b11171e3b5022c85ff12f4"
+        ],
+        [
+          44302422,
+          149800,
+          "61877454da9aa51b01775ecfce4211b5a9e477d5eb41765ea2b3861aedd36ac0"
+        ],
+        [
+          44482695,
+          274607,
+          "cf59fd4735e9dbb1873c87b9ba624fd142778dc03b268420e3a315189053943e"
+        ],
+        [
+          44790393,
+          83728,
+          "786a1bb355baae6765ced61ebaea00d9568c2a0c5127b6ed27cac8ccb5a12b25"
+        ],
+        [
+          45001864,
+          373747,
+          "e1706f5978f59a284c64281dbef78bbc1ef7ed922365253835e48f96d9d2936a"
+        ],
+        [
+          45486713,
+          598626,
+          "c3c2c0afed362afacfd7248c0731a5d147a6709dcafa910ba4a6854816ec80c3"
+        ],
+        [
+          46198222,
+          247671,
+          "05af36db3148c25d9e3890d11be6c8f0e61a5e8abc15bf793c6e61ac65b3cd40"
+        ]
+      ]
+    }
+  ],
+  "sourceBytes": 3073831
+}
