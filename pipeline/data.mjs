@@ -169,7 +169,7 @@ export function validate(area, features) {
   const { to } = project(area.center)
   const known = new Set([...features.buildings, ...features.ground, ...(features.points??[])].map(row => row[0]))
   if(area.kind==='district') for(const [id] of features.roads) known.add(id)
-  const expected = area.extract ? 6 : area.extension && area.id==='tijuana' ? 9 : 5
+  const expected = area.extract || (area.extension && area.id==='mexicali') ? 6 : area.extension && area.id==='tijuana' ? 9 : 5
   assert.equal(area.stops.length, expected)
   assert.equal(new Set(area.stops.map(s => s.id)).size, expected)
   for (const stop of area.stops) {

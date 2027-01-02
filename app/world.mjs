@@ -223,7 +223,9 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     }
     sun.target.position.copy(mode==='paseo'||mode==='eje'?controls.target:a.node.position)
     // Keep light direction constant along La Revu so both sides read as one street.
-    sun.position.copy(sun.target.position).add(new T.Vector3(-.7,1.07,1.17).multiplyScalar(span*1.8))
+    // Use the same illustrative morning light for the two entry views.
+    const light=area.neighbors?.[a.stop.id]&&mode!=='general'?[1.12,1.23,.79]:[-.7,1.07,1.17]
+    sun.position.copy(sun.target.position).add(new T.Vector3(...light).multiplyScalar(span*1.8))
     Object.assign(sun.shadow.camera,{near:1,far:span*5,left:-span,right:span,top:span,bottom:-span})
     sun.shadow.camera.updateProjectionMatrix()
     sun.castShadow=mode!=='general'
@@ -265,7 +267,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       const past=site.node.getObjectByName('lod2'), selected=mode==='eje'?site.index===focus:here(focus)===site&&mode!=='general'
       if(past)past.visible=selected&&mode==='historia'
       const historic=selected&&mode==='historia'
-      if(detailed) detailed.visible=selected&&!historic
+      const alongside=mode!=='general'&&here(focus).stop.detailAlongside===site.stop.id
+      if(detailed) detailed.visible=(selected||alongside)&&!historic
       if(low) low.visible=!historic&&!detailed?.visible
     }
     renderer.shadowMap.needsUpdate=true
@@ -280,7 +283,11 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     // A narrow pedestrian corridor cannot safely move the eye sideways on small screens.
     const fit=street?(stop.fixedEye?1:clamp(.96/camera.aspect,1,1.145)):clamp(.99/camera.aspect,.98,1.67)
     const overlaid=canvas.clientHeight<425&&stop.stations
-    const d=distance*fit*(overlaid?1.26:1)
+    // Frame both sides of the crossing, including the eaves and the touch controls.
+    const halfWidth=(stop.frameWidth??0)/2
+    const d=!street&&stop.frameWidth
+      ? Math.max(distance,halfWidth/(camera.aspect*Math.tan(rad(camera.fov)/2)))
+      : distance*fit*(overlaid?1.26:1)
     const delta=rad(bearing)
     const eye=street?node.position.clone().add(new T.Vector3(Math.sin(delta)*d,pitch,-Math.cos(delta)*d)):
       target.clone().add(new T.Vector3(Math.sin(delta)*Math.cos(rad(pitch)),Math.sin(rad(pitch)),-Math.cos(delta)*Math.cos(rad(pitch))).multiplyScalar(d))
@@ -290,7 +297,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       eye.copy(target).add(new T.Vector3(.22,2.92,2.25).multiplyScalar(map.reach*extent))
       target.z+=.105*map.reach
     }
-    if(streets&&street)eye.y=land.height(eye.x,eye.z)+pitch
+    if(street&&(streets||stop.fixedEye))eye.y=land.height(eye.x,eye.z)+pitch
     return {target,eye}
   }
   function stopFlight() {
@@ -303,11 +310,16 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     focus=index;mode=view;fixed=true
     const close=here(index).stop.id==='revu-caesars'
     camera.fov=view==='calle'?(close?clamp(53/Math.min(1,camera.aspect),50,75):camera.aspect<1?54:46):(camera.aspect<1?50:43)
-    if(streets) {
+    if(streets||here(index).stop.streetFov) {
       const extra=camera.aspect<1.3?6:0
       const compact=canvas.clientHeight<425
       if(view==='calle')camera.fov=Math.min(96,(here(index).stop.streetFov??54)+extra+(compact?9:0))
       else if(view==='tour'&&compact)camera.fov=57
+    }
+    const stop=here(index).stop
+    if(view==='calle'&&stop.frameWidth) {
+      const required=2*Math.atan(stop.frameWidth/(2*camera.aspect*stop.ground[1]))
+      camera.fov=clamp(T.MathUtils.radToDeg(required),stop.streetFov,112)
     }
     stopFlight()
     setLevels()
@@ -318,7 +330,9 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     const began=performance.now()
     if(view!=='general') {
       report('detail',false,index)
-      detail(site,1,view==='historia').then(()=>{if(index===focus&&site===here(focus)&&mode===view)report('detail',true,index)})
+      const loads=[detail(site,1,view==='historia')]
+      if(site.stop.detailAlongside)loads.push(detail(allSites.find(s=>s.stop.id===site.stop.detailAlongside),1))
+      Promise.all(loads).then(()=>{if(index===focus&&site===here(focus)&&mode===view)report('detail',true,index)})
         .catch(e=>report('warning',e.message,index))
     }
     function step(time) {

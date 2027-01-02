@@ -29,7 +29,7 @@ figcaption{font-size:14px;font-weight:690;line-height:1.2;margin:4px 0 6px;white
 </main>
 <script>
 const $ = sel => document.querySelector(sel)
-async function paint({frame, caption:[label, locationName], coast}) {
+async function paint({frame, caption:[label, locationName], coast, artist}) {
   const img=$('#frame')
   img.src=frame
   await img.decode()
@@ -39,6 +39,7 @@ async function paint({frame, caption:[label, locationName], coast}) {
   $('#title').textContent=label
   $('#area').textContent=locationName
   $('#credit').textContent='© OpenStreetMap contributors · ODbL'+(coast?'    /    Mapzen · Fuente: INEGI, Relieve continental, 2016':'')
+  if(artist)$('#credit').textContent+='    /    Monumento de '+artist
   await document.fonts.ready
   if(!document.fonts.check('800 42px Manrope')) throw Error('No Manrope')
   const fit=(item, start, end, lines)=>{

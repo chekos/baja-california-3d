@@ -1,0 +1,813 @@
+{
+  "version": 1,
+  "id": "mexicali",
+  "checked": "2027-01-02",
+  "bbox": [
+    -115.5043718,
+    32.6164524,
+    -115.4382282,
+    32.6721476
+  ],
+  "context": {
+    "version": 1,
+    "osm": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+      "asOf": "2026-12-23T02:18:51Z",
+      "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+      "license": "ODbL-1.0"
+    },
+    "symbols": {
+      "tree": "Locations only. Generic crown and height for visual context.",
+      "palm": "Only when mapped by leaf type, family or genus."
+    },
+    "count": 29,
+    "trees": {
+      "file": "trees.json.gz",
+      "bytes": 279,
+      "sha256": "d3ad39f2b6a434e13459b865ab28db445139e9974babed3c73048fbd15cf00bc"
+    },
+    "locator": {
+      "path": "review/mexicali/region.svg",
+      "sha256": "7ca7b5f8c012bd7caeaa18db7010ed16c823ddadbc07334a4404c8717b132cff"
+    }
+  },
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+          "asOf": "2026-12-23T02:18:51Z",
+          "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N32W116",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W116.hgt.gz",
+            "sha256": "36225a561457be53bf4f69ed6d9c087f9a66583801c93e71c0906a3fc9461895"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      },
+      {
+        "name": "Supplementary building outlines",
+        "source": "Microsoft Global ML Building Footprints",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "license": "CDLA-Permissive-2.0",
+        "agreement": "licenses/CDLA-Permissive-2.0.txt",
+        "releaseFiles": [
+          {
+            "quadkey": "023013231",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013231/part-00145-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "69b90fb21e7155620c9e571342362fcdf4430f09a566b3da74ce7f60933b7511"
+          }
+        ],
+        "count": 25574,
+        "positiveHeights": 0,
+        "localExclusions": {
+          "detectionOverlap": 924,
+          "osmOverlap": 661,
+          "outside": 8437,
+          "smallOrInvalid": 256,
+          "street": 310
+        }
+      },
+      {
+        "version": 1,
+        "name": "Inferred heights within footprints",
+        "source": "Google Research Open Buildings 2.5D Temporal V1",
+        "date": "2023-06-30",
+        "license": "ODbL-1.0",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+        "input": "Contains modified Copernicus Sentinel data (2023)",
+        "sources": [
+          {
+            "file": "osm.json.gz",
+            "bytes": 215167,
+            "sha256": "87cd0792fa8ff50157d60865a2bfa06ae4a6ba5e8a2ff0eeaddcf821c092a6e0"
+          },
+          {
+            "file": "ml.json.gz",
+            "bytes": 965325,
+            "sha256": "1201a6a90ca16356151aa16878a7138daa1562179851d2a6863e0f457d1e96aa"
+          }
+        ],
+        "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
+        "minPresenceScore": 0.65,
+        "validMeters": [
+          2,
+          100
+        ],
+        "counts": {
+          "alreadyTagged": 27,
+          "estimated": 14723,
+          "tooSmall": 661,
+          "weakCoverage": 10984
+        },
+        "samples": {
+          "file": "height-ranges.json",
+          "sha256": "a3ace76785f74047e342f2479f5a9278d41999219483de066c45af231d68b323",
+          "bytes": 2365
+        },
+        "data": {
+          "file": "heights.json.gz",
+          "sha256": "9507d378947b5524ab563dcc5b0e653d6f709dc25d89e38b430ea8c80a888b3e",
+          "bytes": 42627
+        }
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 2230,
+    "sha256": "5088e42fabf109b03d7c3d4b02a1847f06a7f40634e51d83fd5524216f382ca3"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+  ],
+  "extension": {
+    "inputs": [
+      {
+        "file": "cocinero.geojson",
+        "bytes": 665,
+        "sha256": "72f947b593cc5ebedc1a86f31879f26e5b662cabbea74108c250c1e911dfdec0",
+        "source": "sources/mexicali/cocinero.geojson"
+      },
+      {
+        "file": "cocinero-chino.json",
+        "bytes": 2213,
+        "sha256": "28f1f14827e3d7b46492f0a50d993eb055ed178de65e38f7966ba3cf4f221e9f",
+        "source": "extensions/mexicali/cocinero-chino.json"
+      },
+      {
+        "file": "chinesca-symbol.mjs",
+        "bytes": 3011,
+        "sha256": "668615d91099ddc51f70950fc9baa093bb591fa57639f975d7bc00fe78bd70b2",
+        "source": "models/chinesca-symbol.mjs"
+      },
+      {
+        "file": "mexicali-extension.mjs",
+        "bytes": 2101,
+        "sha256": "d4f786d46dd2b8eaed5976658d54e6434cc3342522b24b5edca6021bc9e624c1",
+        "source": "pipeline/mexicali-extension.mjs"
+      },
+      {
+        "file": "cocinero.py",
+        "bytes": 2174,
+        "sha256": "a729a2e4ee4b556c9a4e2952d2dcabbd197282a6e2f21ebcad3b60bcaa431be9",
+        "source": "pipeline/cocinero.py"
+      },
+      {
+        "file": "cocinero.md",
+        "bytes": 3193,
+        "sha256": "2848cf33816bd1fc22ff57945e8fb76b5eec117f8ab92e087eeddf4dde6adf77",
+        "source": "sources/mexicali/cocinero.md"
+      }
+    ],
+    "controlsDate": "2026-12-23T02:18:51Z",
+    "representation": "map-symbol"
+  },
+  "index": {
+    "file": "mexicali.json",
+    "bytes": 11684,
+    "sha256": "a4e4a1a8f6dce56cca10a02981dced87dfc605f2a39057cd71f491be1f88f8b8"
+  },
+  "stats": {
+    "footprints": 26391,
+    "roads": 4378,
+    "mappedTrees": 29,
+    "heights": {
+      "tag": 0,
+      "levels": 26,
+      "municipal": 0,
+      "ml": 14721,
+      "unknown": 11644
+    },
+    "measuredBaseHeights": 0,
+    "models": 6,
+    "relief": {
+      "min": -6.7,
+      "p02": 0,
+      "median": 3,
+      "p98": 5.7,
+      "max": 12.9
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 1184256,
+    "sha256": "c4c8e3e85624a565859ce4771f2c377f839c085c14cdb8f7508cffeb04cb34b1"
+  },
+  "baseAndLOD0Bytes": 2172384,
+  "webBaseBytes": 1374822,
+  "webFirstStopBytes": 1653283,
+  "assets": [
+    {
+      "version": 1,
+      "id": "arco",
+      "name": "Umbral de La Chinesca",
+      "city_id": "baja-mexicali",
+      "center": [
+        -115.4897137,
+        32.6615956
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Pilares",
+        "2": "Celosía",
+        "3": "Tejas",
+        "4": "Ménsulas",
+        "5": "Latón",
+        "6": "Placas",
+        "7": "Alero",
+        "8": "Explanada",
+        "9": "Guarnición"
+      },
+      "source": "models/mexicali.mjs",
+      "credit": "Gobierno de Baja California, Ruta Centro Histórico. Fotografía de ProtoplasmaKid (CC BY 4.0), marzo de 2026.",
+      "checked": "2026-12-29",
+      "notes": "Two columns leave the road open. The mapped footprint spans 17 m north to south and 4 m across. Three upturned eaves, two sign panels and a simplified screen follow the March 2026 frontal view. The gate faces east along Juárez. The lettering is redrawn in straight strokes. Height, roof structure, ridge ornaments and the reverse face are approximate. Low curb islands under the two piers indicate the edge of the crossing. The upstream walk layer treats the canopy as open.",
+      "references": [
+        "https://www.bajacalifornia.gob.mx/rutacentrohistoricomexicali",
+        "https://commons.wikimedia.org/wiki/File:Arco_chino_en_La_Chinesca,_Mexicali.jpg"
+      ],
+      "osm": [
+        "w1230836990"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 137528,
+          "sha256": "c748e41fadb266ba0b860de7391f4186787d38709c53da9ad7ac060a6f7fc1bc",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 24511,
+            "sha256": "a1d3081ee2323bdb10210055eb18a6f97638421999ede32094caf6def54f4382"
+          },
+          "triangles": 2260,
+          "boundsM": [
+            [
+              -1.995,
+              0,
+              -8.403
+            ],
+            [
+              1.995,
+              10.66,
+              8.403
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1183168,
+          "sha256": "71a7562e57aef7b2be70a1ca49bf08ae6a29ae5180ac2b88826ea5ac77ce623f",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 278461,
+            "sha256": "7d3058c6a94e2e0825802b0a1c1e3cfaa571ce0c4539b278dbd7752e9cafc31d"
+          },
+          "triangles": 22108,
+          "boundsM": [
+            [
+              -1.995,
+              0,
+              -8.405
+            ],
+            [
+              1.995,
+              10.66,
+              8.405
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "catedral",
+      "name": "Catedral de Guadalupe",
+      "city_id": "baja-mexicali",
+      "center": [
+        -115.489506,
+        32.6632272
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Enlucido",
+        "2": "Anexos",
+        "3": "Cornisas",
+        "4": "Cantera clara",
+        "5": "Portada",
+        "6": "Campanas",
+        "7": "Cúpula",
+        "8": "Carpintería",
+        "9": "Cubiertas",
+        "10": "Reloj",
+        "11": "Nicho",
+        "12": "Explanada"
+      },
+      "source": "models/mexicali.mjs",
+      "credit": "Sistema de Información Cultural y Diócesis de Mexicali. Vistas de ProtoplasmaKid (CC BY 4.0) y Thelmadatter.",
+      "checked": "2026-12-29",
+      "notes": "The east facade on Morelos uses the ochre finish and clock seen in March 2026. The 2008 view has a lighter finish. The north bell tower, its two arched stages and the dome are estimated from proportions. The lower annexes share the mapped outline. The devotional panel is indicated by its setting only. The roof behind the parapet and the side elevations are simplified.",
+      "references": [
+        "https://sic.cultura.gob.mx/ficha.php?table=catedral&table_id=2",
+        "https://diocesisdemexicali.org/locations/catedral-de-nuestra-senora-de-guadalupe/",
+        "https://commons.wikimedia.org/wiki/File:Catedral_de_Mexicali_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:CdrlSraGdpeMexicali.JPG"
+      ],
+      "osm": [
+        "w558315991"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 184344,
+          "sha256": "7aed54cfde795a40fb1851214400d62eb211bd31cc12594a75687cc55a09782f",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 30154,
+            "sha256": "3026139e99269a002c6c08ad40b8f8da1961d118c0c4de7776cf348fa5cd5160"
+          },
+          "triangles": 2652,
+          "boundsM": [
+            [
+              -21.5,
+              0,
+              -29.15
+            ],
+            [
+              22.5,
+              27.47,
+              29
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 425048,
+          "sha256": "9856f35d3b1a7ccf02bf118e8a0d1a53bbba484b803ee230bbbcc474ba148007",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 76745,
+            "sha256": "73e60625cd926d03be205d91eb3eeeaf496ca87cca1f57c02dfa441cbe23a993"
+          },
+          "triangles": 6496,
+          "boundsM": [
+            [
+              -21.5,
+              0,
+              -29.15
+            ],
+            [
+              22.5,
+              27.47,
+              29
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "cuauhtemoc",
+      "name": "Escuela Cuauhtémoc",
+      "city_id": "baja-mexicali",
+      "center": [
+        -115.4909058,
+        32.6649415
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Aplanado",
+        "2": "Moldura",
+        "3": "Zócalo",
+        "4": "Vidrio",
+        "5": "Puertas",
+        "6": "Azotea",
+        "7": "Muro rojo",
+        "8": "Jardín",
+        "9": "Explanada",
+        "10": "Herrería"
+      },
+      "source": "models/mexicali.mjs",
+      "credit": "Sistema de Información Cultural y Secretaría de Cultura de Baja California. Thelmadatter (dominio público) e Instituto Municipal de Arte y Cultura (CC BY-SA 3.0).",
+      "checked": "2026-12-29",
+      "notes": "The historic view and the Madero photograph show two stories, paired veranda columns and the projecting classroom wings. The outline retains the western recess. OSM records 7 m and two levels. That height lacks an independent survey. The study allows about 9 m to the parapet and a slender mast above it. The low red sign and railings are approximate.",
+      "references": [
+        "https://sic.gob.mx/ficha.php?table=centro_cultural&table_id=2603",
+        "https://bajacalifornia.gob.mx/Cultura/Secciones/PatrimonioCultural",
+        "https://commons.wikimedia.org/wiki/File:CasaCulturalMexicali.JPG",
+        "https://commons.wikimedia.org/wiki/File:EscuelaCuauhtemocMexicali.JPG"
+      ],
+      "osm": [
+        "w373200189"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 141220,
+          "sha256": "ec339bdc3d1c113d60105ae40824fa985af487a4888c5b476a07a8385f9dd0a1",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 26336,
+            "sha256": "5bcf7edc93248540e19fc4cd5e1f07699b74e28998d8cc731e2c762e9148fbc7"
+          },
+          "triangles": 2188,
+          "boundsM": [
+            [
+              -37.598,
+              0,
+              -23.755
+            ],
+            [
+              26.063,
+              11.21,
+              25.784
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1195488,
+          "sha256": "201ce5611a90438c01aa56e3d0f2ce99ee421bb71e6a1f4093b432f6098529bc",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 205082,
+            "sha256": "39fa125252e592c7649546f79930821bf69109ec2b8de7225b31420c7fdd8f78"
+          },
+          "triangles": 19300,
+          "boundsM": [
+            [
+              -37.598,
+              0,
+              -23.755
+            ],
+            [
+              26.063,
+              11.21,
+              25.784
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "rectoria",
+      "name": "Rectoría de la UABC",
+      "city_id": "baja-mexicali",
+      "center": [
+        -115.4689155,
+        32.6634079
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Yeso",
+        "2": "Relieves",
+        "3": "Cornisa",
+        "4": "Herrería",
+        "5": "Accesos",
+        "6": "Muro bajo",
+        "7": "Escalera",
+        "8": "Acero",
+        "9": "Azotea"
+      },
+      "source": "models/mexicali.mjs",
+      "credit": "Universidad Autónoma de Baja California y Secretaría de Cultura de Baja California. Referencia de Armenta isai (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The path toward the Álvaro Obregón monument establishes a western entrance. The mapped block is rotated by roughly four degrees. A central pediment, three rounded balconies and recessed arch doors follow the public photograph. Window spacing, courtyard, shadows and flagpole height are schematic. The crest and flag artwork are omitted.",
+      "references": [
+        "https://bajacalifornia.gob.mx/Cultura/Secciones/PatrimonioCultural",
+        "https://www.uabc.mx/acerca-de-rectoria/",
+        "https://commons.wikimedia.org/wiki/File:Rectoria-uabc.JPG"
+      ],
+      "osm": [
+        "w194026755"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 133408,
+          "sha256": "d4490b623d9c365adad79c06d3c575e390de5fa3386d043c1380a3d3ccdfb822",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 23350,
+            "sha256": "6017b00b7c56845c6799cbc05075226693cf3f1c4ea38fa3ebeb51f452919a9f"
+          },
+          "triangles": 1752,
+          "boundsM": [
+            [
+              -24.454,
+              0,
+              -23.95
+            ],
+            [
+              23.092,
+              20.31,
+              23.9
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 900640,
+          "sha256": "965984316d17e4a771ca31bfd07f00145f1141a5ad748a49fdec5743664b02c5",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 171709,
+            "sha256": "9517fad7ccaed0062a1e8611e691442fa8f3820e7b7692b7f24ab23a08bc88db"
+          },
+          "triangles": 13656,
+          "boundsM": [
+            [
+              -24.454,
+              0,
+              -24.111
+            ],
+            [
+              23.177,
+              20.31,
+              24.078
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "calafia",
+      "name": "Plaza Calafia",
+      "city_id": "baja-mexicali",
+      "center": [
+        -115.4722417,
+        32.6406915
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Estructura de concreto",
+        "2": "Coronamiento",
+        "3": "Explanada",
+        "4": "Tendido",
+        "5": "Arena",
+        "6": "Barrera",
+        "7": "Grada baja",
+        "8": "Bocas de acceso",
+        "9": "Pasajes",
+        "10": "Reflectores"
+      },
+      "source": "models/mexicali.mjs",
+      "credit": "Guía urbana municipal. Vistas exterior e interior de Sirbrajam y Mexicovisitor (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The stadium and pitch are separate OSM leisure ways. The mapped outer width is about 83 m and the inner ring is about 39 m across. The study retains the open concrete arcade, sloping stands, green lower seats and red barrier visible in the photographs. Arch spacing, seating rows, entrances, lights and heights are illustrative. The model does not represent current operating condition.",
+      "references": [
+        "https://www.mexicali.gob.mx/24/pdf/CotucoGUM.pdf#page=46",
+        "https://commons.wikimedia.org/wiki/File:Plaza_de_Toros_Calafia.jpg",
+        "https://commons.wikimedia.org/wiki/File:Plazacalafia.jpg",
+        "https://www.elimparcial.com/mxl/mexicali/2025/11/16/el-almacen-del-fex-plaza-calafia-en-deterioro/"
+      ],
+      "osm": [
+        "w194043382",
+        "w610293952"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 278024,
+          "sha256": "64b113be5fbd85a7f8ff620fcb290a42c3cfc076854a1de0f08d482c6f4c3a01",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 61641,
+            "sha256": "92030bfd38b412d3142b30bae3d14c649c94fc41f456cee9eccd229b907556fd"
+          },
+          "triangles": 6624,
+          "boundsM": [
+            [
+              -45,
+              0,
+              -45
+            ],
+            [
+              45,
+              21.27,
+              45
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1368096,
+          "sha256": "d7844beec495a75d76337aa91267d6578599ecefb4651fa9350d8450dd1b503f",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 303100,
+            "sha256": "4cfb8dea54347e1aa5211c88dc9e97b7bcf36cb6cbda1a39ef9c9d2a0f21d813"
+          },
+          "triangles": 35920,
+          "boundsM": [
+            [
+              -45,
+              0,
+              -45
+            ],
+            [
+              45,
+              21.27,
+              45
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "cocinero-chino",
+      "name": "El Cocinero Chino",
+      "city_id": "baja-mexicali",
+      "center": [
+        -115.4897029,
+        32.661753
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Tinta",
+        "2": "Lacre",
+        "3": "Latón",
+        "4": "Porcelana",
+        "5": "Esmalte",
+        "6": "Terracota"
+      },
+      "source": "models/chinesca-symbol.mjs",
+      "credit": "Escultura de Óscar Ortega Corral. Símbolo original del atlas. Ubicación de © colaboradores de OpenStreetMap, ODbL 1.0.",
+      "checked": "2027-01-02",
+      "notes": "An original map symbol for a culinary landmark. Neither its graphic scale nor its orientation describes the sculpture. The crossed streets and the gate use the existing map.",
+      "references": [
+        "https://www.openstreetmap.org/node/13648432432",
+        "https://www.jornada.com.mx/noticia/2026/01/01/estados/develan-escultura-el-cocinero-chino-en-el-centro-historico-de-mexicali",
+        "https://www.mexicali.gob.mx/transparencia/administracion/licitaciones/2024/pdf/Acta84245401120101.pdf#page=7",
+        "https://www.mexicali.gob.mx/transparencia/administracion/licitaciones/2024/pdf/Presentacion1ERINFORME27032024.pdf#page=17"
+      ],
+      "osm": [
+        "n13648432432"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 113604,
+          "sha256": "570688cb347d5a8c47f9a9205949a803519f64ce98792b03e857687c10ef6b57",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 24574,
+            "sha256": "7c7612e2275ae5a68e3da9c6102ce7668f9f38cb497c358a3a0834722f8f790a"
+          },
+          "triangles": 2752,
+          "boundsM": [
+            [
+              -1.58,
+              0,
+              -5.55
+            ],
+            [
+              1.58,
+              14.2,
+              5.55
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 449028,
+          "sha256": "d321ad7858de5c49be7b6c52e4e948cc290d6e8af906881f80b99c3fc195779d",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 129927,
+            "sha256": "283fd45a4d90ac77d04cc3903825d780e25be8edf682fd73452b074b21eb75c2"
+          },
+          "triangles": 14880,
+          "boundsM": [
+            [
+              -2.008,
+              0,
+              -5.55
+            ],
+            [
+              2.008,
+              14.2,
+              5.55
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "representation": "map-symbol",
+      "heightStatus": "not to scale"
+    }
+  ]
+}

@@ -111,7 +111,8 @@ export function terrain(map, area) {
     })
     return anchor
   })
-  const groups=area.streetTour?streetFoundations(anchors,h,n,step):[]
+  const shared=area.streetTour?anchors:anchors.filter(a=>area.neighbors?.[a.stop.id])
+  const groups=streetFoundations(shared,h,n,step)
   // Keep landmark foundations continuous at their sampled altitude. Fade into
   // the original grid over two cells. Preserve the source array for inspection.
   for(const {x,y,z,stop} of anchors.flatMap(a=>[a,...(a.views??[])])) {

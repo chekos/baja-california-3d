@@ -99,3 +99,7 @@ Manrope, Fraunces and IBM Plex Mono are bundled locally from Fontsource under
 the SIL Open Font License 1.1. The web build copies their copyright and
 license notices into `dist/THIRD_PARTY.txt` along with the Three.js notice.
 The downloadable HTML includes the same texts.
+
+### Mexicali · El Cocinero Chino
+
+Óscar Ortega Corral created the sculpture in La Chinesca. The Atlas marks the site with an original culinary map symbol (MIT) and credits the artist. The sculpture is not reproduced or relicensed. The [mapped point and references](sources/mexicali/cocinero.md) include [OpenStreetMap node 13648432432](https://www.openstreetmap.org/node/13648432432), © OpenStreetMap contributors under ODbL 1.0. The share image combines that symbol, the Atlas gate and attributed street data.

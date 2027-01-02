@@ -1,12 +1,14 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {sortedAreas, source} from '../pipeline/data.mjs'
+import {extendMexicali} from '../pipeline/mexicali-extension.mjs'
 import {playas, extend} from '../pipeline/tijuana-extension.mjs'
 import {routes, json, read, root, sha} from '../social/catalog.mjs'
 import worker, {htmlFor, pickCard} from '../deploy/public-social/worker.mjs'
 
 // Rebuild the full route set from the sources, even in a checkout without dist.
 const areas=sortedAreas().map(a=>{
+  if (a.id==='mexicali') return extendMexicali(a,source(a).features)
   if (a.id!=='tijuana') return a
   return {...extend(a,source(a).features),districts:[playas()]}
 })
@@ -21,7 +23,7 @@ const key=k=>lookup(index.get(k).query)
 
 test('the release catalog and the versioned originals cover every place, zone, stop and era exactly once',()=>{
   assert.deepEqual(Object.fromEntries(['region','place','district','stop','history'].map(
-    kind=>[kind,all.filter(e=>e.kind===kind).length])),{region:1,place:7,district:1,stop:46,history:1})
+    kind=>[kind,all.filter(e=>e.kind===kind).length])),{region:1,place:7,district:1,stop:47,history:1})
   assert.deepEqual(manifest.cards.map(c=>c.key),all.map(e=>e.key))
   assert.equal(manifest.workerSha256,sha(read('deploy/public-social/worker.mjs')))
   assert.equal(manifest.configSha256,sha(read('deploy/public-social/cloudflare.config.ts')))
@@ -32,10 +34,10 @@ test('the release catalog and the versioned originals cover every place, zone, s
   assert.equal(sha(locked),'1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d')
   assert.equal(manifest.inputManifestSha256,sha(locked))
   const web=new Set(digestFile.toString().trimEnd().split('\n'))
-  assert.equal(web.size,194)
+  assert.equal(web.size,197)
   const changes=locked.toString().trimEnd().split('\n').filter(line=>!web.has(line))
-  assert.deepEqual(changes.map(line=>line.split('  ')[1]).sort(),['NOTICES.md','atlas.css','atlas.js','catalog.json','index.html','manifest.webmanifest','sitemap.xml'])
-  assert.deepEqual([manifest.unchanged,manifest.added,manifest.cards.length],[142,45,56])
+  assert.deepEqual(changes.map(line=>line.split('  ')[1]).sort(),['NOTICES.md','atlas.css','atlas.js','catalog.json','data/mexicali/receipt.json','index.html','manifest.webmanifest','sitemap.xml'])
+  assert.deepEqual([manifest.unchanged,manifest.added,manifest.cards.length],[141,48,57])
   const originals=locked.toString().trimEnd().split('\n').filter(line=>/  social\/(?:miniaturas\/|[^/]*-v3\.png$)/.test(line))
   assert.equal(originals.length,42)
   for(const line of originals)assert.ok(web.has(line),line)
