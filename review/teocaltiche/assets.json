@@ -1,0 +1,828 @@
+{
+  "version": 1,
+  "id": "teocaltiche",
+  "checked": "2027-01-02",
+  "bbox": [
+    -102.5969391,
+    21.4176663,
+    -102.5554409,
+    21.4562937
+  ],
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/jalisco-latest.osm.pbf",
+          "asOf": "2027-01-01T01:05:59Z",
+          "sha256": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N21W103",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N21/N21W103.hgt.gz",
+            "sha256": "a96662b6212f26c2eb30d54d6abab14e07b4b1228b0c7f5c78361316af5aea02"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      },
+      {
+        "name": "Supplementary building outlines",
+        "source": "Microsoft Global ML Building Footprints",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "license": "CDLA-Permissive-2.0",
+        "agreement": "licenses/CDLA-Permissive-2.0.txt",
+        "releaseFiles": [
+          {
+            "quadkey": "023301110",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301110/part-00151-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "2dd6c9af7b2f436af329fcc2c87d504328f40f59ab1aa91e957713b2ba8a5377"
+          }
+        ],
+        "count": 6220,
+        "positiveHeights": 0,
+        "localExclusions": {
+          "detectionOverlap": 537,
+          "osmOverlap": 143,
+          "outside": 450,
+          "smallOrInvalid": 17,
+          "street": 91
+        }
+      },
+      {
+        "name": "Additional outline candidates",
+        "dataset": {
+          "name": "Google Research Open Buildings v3",
+          "license": "ODbL-1.0",
+          "source": "https://sites.research.google/gr/open-buildings/",
+          "repack": "https://source.coop/hdx/google-open-buildings",
+          "url": "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/hdx/google-open-buildings/geoparquet/843_buildings.parquet",
+          "bytes": 1174894402,
+          "asOf": "2026-06-10",
+          "cell": "843",
+          "ranges": {
+            "486024966": {
+              "bytes": 2005179,
+              "sha256": "01682ff38d67a83e6bab31adb603b7d95825e56ffd77615894c7475814098aa4",
+              "groups": [
+                707,
+                708,
+                709
+              ]
+            },
+            "561174784": {
+              "bytes": 3408628,
+              "sha256": "2b297d4830f8506c8abc332e847c8fe38881cd29eed2d01b5e7e442db7b72e04",
+              "groups": [
+                815,
+                816,
+                817,
+                818,
+                819
+              ]
+            },
+            "1174393321": {
+              "bytes": 501081,
+              "sha256": "3e1aaca4c78beac5faf58a296eda7f69d33c8c66e43200f7fdbaa54c4f14bc2f",
+              "groups": []
+            }
+          },
+          "scores": {
+            "url": "https://storage.googleapis.com/open-buildings-data/v3/score_thresholds_s2_level_4.csv",
+            "sha256": "136b0d491ccac4ca15a95656dbf996106b5222c1a6dc71d77dfeeae56c2c8d80"
+          },
+          "floor": 0.7,
+          "strong": 0.843
+        },
+        "count": 1729,
+        "needsRaster": 1633,
+        "localExclusions": {
+          "detectionOverlap": 224,
+          "osmOverlap": 13293,
+          "smallOrInvalid": 453,
+          "street": 95
+        }
+      },
+      {
+        "version": 1,
+        "name": "Inferred heights within footprints",
+        "source": "Google Research Open Buildings 2.5D Temporal V1",
+        "date": "2023-06-30",
+        "license": "ODbL-1.0",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+        "input": "Contains modified Copernicus Sentinel data (2023)",
+        "sources": [
+          {
+            "file": "osm.json.gz",
+            "bytes": 37168,
+            "sha256": "944193078b14855c0a6c80a05b3a173d83f26d7d053f30782e0a10db7eefdcc4"
+          },
+          {
+            "file": "ml.json.gz",
+            "bytes": 242548,
+            "sha256": "de678ea80aa5bee8c24022b68b01d69054d5d7b622b139ed84345ead24a61401"
+          }
+        ],
+        "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
+        "minPresenceScore": 0.65,
+        "validMeters": [
+          2,
+          100
+        ],
+        "counts": {
+          "alreadyTagged": 2,
+          "estimated": 2619,
+          "tooSmall": 968,
+          "weakCoverage": 4434
+        },
+        "samples": {
+          "file": "height-ranges.json",
+          "sha256": "f735e58d3a9117cde7342b6e9f49981fd3e718a9bdd908401dc40928f8683554",
+          "bytes": 5809
+        },
+        "data": {
+          "file": "heights.json.gz",
+          "sha256": "faa272f77cb7dfc7c422f2ad4c50af69697de64eb3606dd285aa20560732e2a2",
+          "bytes": 8446
+        }
+      },
+      {
+        "name": "Virtual street tour from shared OSM nodes",
+        "license": "ODbL-1.0",
+        "source": "© OpenStreetMap contributors",
+        "record": {
+          "file": "streets.json",
+          "bytes": 5882,
+          "sha256": "81fbc319cc475007f89834f7fe5ead19a7d4029965a5b0868341d7c5f45faffd"
+        },
+        "metres": 1150,
+        "stops": 6,
+        "note": "Street axes only. No inference of walkability, directions, accessibility or present-day access."
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 4003,
+    "sha256": "87ed3c553e21d70588929eec5b687691af6bfb9f5565aed098ee5336f69df541"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research Open Buildings v3 · HDX / Source Cooperative · ODbL 1.0",
+    "Google Research Open Buildings 2.5D Temporal V1 · ODbL 1.0 · Contains modified Copernicus Sentinel data (2023)"
+  ],
+  "index": {
+    "file": "teocaltiche.json",
+    "bytes": 12659,
+    "sha256": "3c5196214e67de0e044718c53157200d032f2f1543aa5bd3218a28cbf135fb71"
+  },
+  "stats": {
+    "footprints": 6560,
+    "roads": 781,
+    "mappedTrees": 0,
+    "heights": {
+      "tag": 0,
+      "levels": 1,
+      "municipal": 0,
+      "ml": 2616,
+      "unknown": 3943
+    },
+    "measuredBaseHeights": 0,
+    "models": 6,
+    "relief": {
+      "min": 1706.5,
+      "p02": 1717.5,
+      "median": 1758.9,
+      "p98": 1797.5,
+      "max": 1807.3
+    },
+    "tourMetres": 1150,
+    "outlines": {
+      "w": 70,
+      "m": 6218,
+      "g": 272
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 264933,
+    "sha256": "98f133b824fa8c6ec548474e3c01e11ebbf1582633903450aaaee1f27d529d6f"
+  },
+  "baseAndLOD0Bytes": 1155313,
+  "webBaseBytes": 418310,
+  "webFirstStopBytes": 502631,
+  "assets": [
+    {
+      "version": 1,
+      "id": "kiosco",
+      "name": "Kiosco de la Plaza Principal",
+      "city_id": "teocaltiche",
+      "center": [
+        -102.57619444,
+        21.43697731
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "5": "Almagre",
+        "6": "Ladrillo",
+        "10": "Hierro",
+        "11": "Madera",
+        "16": "Estuco"
+      },
+      "source": "models/teocaltiche.mjs",
+      "credit": "Luisalvaz, Wikimedia Commons, CC BY-SA 4.0. Referencia visual sin reproducción.",
+      "checked": "2027-01-02",
+      "notes": "The octagonal footprint is mapped. Stair width, columns, dome relief and railing spacing are illustrative.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Plaza_principal_de_Teocaltiche,_Jalisco_1.JPG",
+        "https://www.teocaltiche.gob.mx/about/"
+      ],
+      "osm": [
+        "w625104959"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 124308,
+          "sha256": "7b438751a37792d05979d05159befbace564bd739183f8b9fcd8e539de0a8262",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 22996,
+            "sha256": "a8a5efcc4eb3bb15a01100262c04b97a1e21f7989ed1c568202368db7d5f5038"
+          },
+          "triangles": 1868,
+          "boundsM": [
+            [
+              -4.823,
+              0,
+              -6.762
+            ],
+            [
+              4.823,
+              8.74,
+              6.762
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 447932,
+          "sha256": "83cc0cdd97359ad7d4311ad130ef7afd7196ebb3cc87cda8d0a0bb4d7ef16b84",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 84321,
+            "sha256": "b1572f4c773a22c2df83eef3527933b49fb6597dd14de31a9d5857003682a9b6"
+          },
+          "triangles": 7568,
+          "boundsM": [
+            [
+              -8.155,
+              0,
+              -6.762
+            ],
+            [
+              8.155,
+              8.74,
+              6.762
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "hospitalito",
+      "name": "Capilla del Hospitalito",
+      "city_id": "teocaltiche",
+      "center": [
+        -102.57678053,
+        21.43683259
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "5": "Almagre",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera",
+        "12": "Bronce",
+        "13": "Ciprés",
+        "15": "Tronco",
+        "16": "Estuco",
+        "17": "Recinto"
+      },
+      "source": "models/teocaltiche.mjs",
+      "credit": "INAH y Sistema de Información Cultural. Vista de Luisalvaz, Wikimedia Commons, CC BY-SA 4.0.",
+      "checked": "2027-01-02",
+      "notes": "OSM maps the compound as one public building. The belfry, red lower trim and stone surround reflect visual references. No surveyed wing or volume heights.",
+      "references": [
+        "https://lugares.inah.gob.mx/es/node/6415",
+        "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=centro_cultural&table_id=2773",
+        "https://commons.wikimedia.org/wiki/File:Antiguo_hospital_de_Indios,_Teocaltiche,_Jalisco_04.JPG"
+      ],
+      "osm": [
+        "w595242309"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 70256,
+          "sha256": "3e73cd0d408aec2681fc32c3a6e5a508095b333cb12277848afa886f4b682fdc",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 11328,
+            "sha256": "1cf75492928bd365c8e76e39903a65d35a4a6a580f7242741ad419da354075e7"
+          },
+          "triangles": 904,
+          "boundsM": [
+            [
+              -22.215,
+              0,
+              -21.289
+            ],
+            [
+              20.75,
+              15.762,
+              18.529
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 401556,
+          "sha256": "a1a840bbc68ab0a247284df517b7b0e30d465bb7e1f7ca89d32c5c9527423e65",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 73154,
+            "sha256": "753c407be42ed4149d1dd9f0d0daf561edc5adce3e448b752b75b6524e799497"
+          },
+          "triangles": 5120,
+          "boundsM": [
+            [
+              -22.215,
+              0,
+              -21.289
+            ],
+            [
+              20.75,
+              15.762,
+              18.529
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "dolores",
+      "name": "Parroquia de los Dolores",
+      "city_id": "teocaltiche",
+      "center": [
+        -102.57661251,
+        21.43587256
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "6": "Ladrillo",
+        "7": "Albero",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera",
+        "12": "Bronce",
+        "16": "Estuco",
+        "17": "Recinto"
+      },
+      "source": "models/teocaltiche.mjs",
+      "credit": "Ayuntamiento de Teocaltiche y Gobierno de Jalisco. Vistas de Luisalvaz, Wikimedia Commons, CC BY-SA 4.0.",
+      "checked": "2027-01-02",
+      "notes": "Paired belfries, clock, eight-sided drum, red dome and lantern are visual studies. The footprint is an envelope, not a measured floor plan.",
+      "references": [
+        "https://www.teocaltiche.gob.mx/wp-content/uploads/2022/06/PDM2022.pdf#page=21",
+        "https://sepaf.jalisco.gob.mx/sites/sepaf.jalisco.gob.mx/files/plan_municipal_de_desarrollo_de_teocaltiche_2015-2018.pdf#page=48",
+        "https://commons.wikimedia.org/wiki/File:Parroquia_de_Nuestra_Se%C3%B1ora_de_los_Dolores,_Teocaltiche,_Jalisco_01.JPG",
+        "https://commons.wikimedia.org/wiki/File:Vista_lateral_de_la_Parroquia_de_Nuestra_Se%C3%B1ora_de_los_Dolores,_Teocaltiche,_Jalisco_02.jpg"
+      ],
+      "osm": [
+        "w317596014"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 195968,
+          "sha256": "6123cf3e70f2920c7480fe03c49f3e85e04a7ff421595d38956afadd17153202",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 37111,
+            "sha256": "c5f79df3868764453ca8ff7f8814a575efc4dcedc109d9b196058db169acccbb"
+          },
+          "triangles": 3012,
+          "boundsM": [
+            [
+              -26.49,
+              0,
+              -47.812
+            ],
+            [
+              26.679,
+              44.74,
+              48.001
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1426508,
+          "sha256": "320dd932232a34724d353158b99169745b4cf6792c99aa4654de836fe6e8209c",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 267917,
+            "sha256": "e945f2b487afb1a563e3d7d164a05cbcac9dc8905095a2b351113ac2b7e3f16a"
+          },
+          "triangles": 19756,
+          "boundsM": [
+            [
+              -26.49,
+              0,
+              -47.812
+            ],
+            [
+              26.679,
+              44.74,
+              48.001
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "santuario",
+      "name": "Santuario de Jesús Nazareno",
+      "city_id": "teocaltiche",
+      "center": [
+        -102.57488049,
+        21.43442062
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera",
+        "12": "Bronce",
+        "13": "Ciprés",
+        "15": "Tronco",
+        "17": "Recinto"
+      },
+      "source": "models/teocaltiche.mjs",
+      "credit": "Inventario de inmuebles federales de la Secretaría de Cultura. Vista de Luisalvaz, Wikimedia Commons, CC BY-SA 4.0.",
+      "checked": "2027-01-02",
+      "notes": "Point anchor only. The separate street-facing tower, bell gable, retaining wall and raised platform are schematic. No surveyed plot or stair count.",
+      "references": [
+        "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/2499033-2/",
+        "https://commons.wikimedia.org/wiki/File:Santuario_de_Nuestro_Padre_Jes%C3%BAs_Nazareno,_Teocaltiche,_Jalisco_01.jpg"
+      ],
+      "osm": [
+        "n5849935734"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 104724,
+          "sha256": "e9e348ae9e4852cdafc95ce8776c2e6d2ff0438d39465cebe682a662a2ab6192",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 20600,
+            "sha256": "a690b9090cc1466e99e36fc067675b56501c997730de3c69c229471a10aa8a85"
+          },
+          "triangles": 1604,
+          "boundsM": [
+            [
+              -8.887,
+              0,
+              -20.446
+            ],
+            [
+              9.674,
+              26.27,
+              12.142
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 618180,
+          "sha256": "bcce5f075d375d29e0c31fcd775223cd49059e2cfa8c260d460e7f4cf547643d",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 125452,
+            "sha256": "1978c61b680243429e23ea705aba15c71f4d9955a7a612d1db9f967897822035"
+          },
+          "triangles": 8936,
+          "boundsM": [
+            [
+              -8.887,
+              0,
+              -20.446
+            ],
+            [
+              9.674,
+              26.27,
+              12.142
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "replacedDetections": [
+        "m02330111000083017",
+        "m02330111000131238"
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "renacimiento",
+      "name": "Plaza de Toros El Renacimiento",
+      "city_id": "teocaltiche",
+      "center": [
+        -102.5740485,
+        21.43560424
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "5": "Almagre",
+        "6": "Ladrillo",
+        "7": "Albero",
+        "8": "Ocre",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera",
+        "16": "Estuco"
+      },
+      "source": "models/teocaltiche.mjs",
+      "credit": "Inventario de patrimonio de Teocaltiche y crónica local de La Neta. Consulta visual y documental.",
+      "checked": "2027-01-02",
+      "notes": "The circumscribed pitch is not a verified exterior diameter. Partial shade, red barrier and white seating are interpreted. No event is depicted.",
+      "references": [
+        "https://www.teocaltiche.gob.mx/wp-content/uploads/2016/03/pch-teocaltiche.pdf#page=18",
+        "https://www.lanetaen.com.mx/historia-de-la-plaza-de-toros-el-renacimiento-de-teocaltiche/"
+      ],
+      "osm": [
+        "w317714607"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 261216,
+          "sha256": "f24369283e24cb89d550b6c2e518003b75bf83f7f90132e35e36781bac22de9f",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 39589,
+            "sha256": "8cf119ed1b409ba41beeab91014795d484f970ee288e2f4be51d64e1f4ad62f1"
+          },
+          "triangles": 3016,
+          "boundsM": [
+            [
+              -28.435,
+              0,
+              -28.435
+            ],
+            [
+              28.435,
+              10.93,
+              28.435
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1049748,
+          "sha256": "e031cd32ed46c12cb58e273d9b46f5a16e31df1a50b1501e8d99b8d64c0348d0",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 168418,
+            "sha256": "c9713fa8eb4bfb4ce337035a682c65afd1c1a575faf1e2855d31db8229ae213f"
+          },
+          "triangles": 12940,
+          "boundsM": [
+            [
+              -28.515,
+              0,
+              -28.515
+            ],
+            [
+              28.515,
+              10.93,
+              28.515
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "mercado",
+      "name": "Mercado Municipal",
+      "city_id": "teocaltiche",
+      "center": [
+        -102.57498443,
+        21.43707585
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "5": "Almagre",
+        "6": "Ladrillo",
+        "7": "Albero",
+        "9": "Vano",
+        "11": "Madera",
+        "13": "Ciprés"
+      },
+      "source": "models/teocaltiche.mjs",
+      "credit": "OpenStreetMap y Google Research Open Buildings 2.5D Temporal V1. ODbL 1.0.",
+      "checked": "2027-01-02",
+      "notes": "The hall uses the mapped quadrilateral and an approximate raster-derived height. No stalls, tenant names or surveyed facade details.",
+      "references": [
+        "https://www.openstreetmap.org/way/597932806",
+        "https://www.openstreetmap.org/way/592884772",
+        "https://www.openstreetmap.org/way/1055788688"
+      ],
+      "osm": [
+        "w597932806"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 133908,
+          "sha256": "0882e032502dd981aa9fca724cfa286963f93e05a5131fcbe948ccdabd29c208",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 21753,
+            "sha256": "44200a895c16de33a2802040ce1d5b07b690b5ae81edbd8b9e8d494305ac1acf"
+          },
+          "triangles": 2034,
+          "boundsM": [
+            [
+              -17.713,
+              0,
+              -21.937
+            ],
+            [
+              18.386,
+              8.06,
+              21.597
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 368084,
+          "sha256": "a40dba1efb5f1abfcb552a6df7740f5972190d91c1305495e2b57b9102a8fed5",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 61726,
+            "sha256": "693d1add81eec38ab2c495f05395556c6d0f754f375a4b9c8c80f72259b85a6b"
+          },
+          "triangles": 5766,
+          "boundsM": [
+            [
+              -18.438,
+              0,
+              -22.637
+            ],
+            [
+              19.102,
+              8.06,
+              21.597
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}
