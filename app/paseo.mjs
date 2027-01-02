@@ -30,15 +30,6 @@ export function paseo(walk, height) {
     const here=sample(d),dir=reverse?-1:1
     const [ax,az]=point(d-dir*2),[bx,bz]=point(d+dir*14)
     const k=15/(Math.hypot(bx-ax,bz-az)||1)
-    if(walk.kind==='streets') {
-      // Maintain an eye height above the local terrain rather than an
-      // invented deck. At a cul-de-sac the terminal tangent points back.
-      const ahead=point(d+dir*13), behind=point(d-dir*7)
-      const forward=Math.hypot(ahead[0]-here.x,ahead[1]-here.z)>.25
-      const x=forward?ahead[0]:here.x*2-behind[0], z=forward?ahead[1]:here.z*2-behind[1]
-      return {eye:[here.x,height(here.x,here.z)+1.7,here.z],
-        look:[x,height(x,z)+2.21,z],progress:d/length}
-    }
     const eye=here.at(0,1.68)
     return { eye, look:[here.x+(bx-ax)*k,here.y+1.4,here.z+(bz-az)*k], progress:d/length }
   }

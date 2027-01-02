@@ -10,14 +10,13 @@ const [action='--check', source, ...rest] = process.argv.slice(2)
 assert.ok(['--write','--check','--stage'].includes(action) && !rest.length,
   'node social/release.mjs [--check | --write | --stage] [existing public site directory]')
 const base = source ? resolve(source) : path('dist')
-const manifest = read('social/review/previous-41.sha256')
+const manifest = read('social/review/previous-42.sha256')
 const headers = read('review/public-portfolio-20261230/public-headers.txt')
 const config = read('deploy/public-social/cloudflare.config.ts')
-assert.equal(sha(manifest),'90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80')
+assert.equal(sha(manifest),'1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d')
 assert.equal(sha(headers),'e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c')
 assert.equal(sha(config),'6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff')
-const changed = ['atlas.css','atlas.js','catalog.json','data/tijuana-playas/receipt.json',
-  'data/tijuana/map.bin','data/tijuana/receipt.json','index.html']
+const changed = ['NOTICES.md','atlas.css','atlas.js','catalog.json','index.html','manifest.webmanifest','sitemap.xml']
 const assets = new Map(), previous = new Map()
 for (const line of manifest.toString().trimEnd().split('\n')) {
   const [,digest,name] = /^([0-9a-f]{64})  ([a-zA-Z0-9._/-]+)$/.exec(line)
@@ -30,22 +29,39 @@ for (const line of manifest.toString().trimEnd().split('\n')) {
   if (!changed.includes(name)) assert.equal(sha(bytes),digest,name)
   assets.set(name,bytes)
 }
-assert.equal(previous.size,140)
-const newModels=['avenida-revolucion','revu-pasaje','revu-caesars','revu-jai-alai']
-const city=JSON.parse(assets.get('data/tijuana/receipt.json'))
-assert.equal(sha(assets.get('data/tijuana/map.bin')),city.map.sha256)
-for(const id of newModels) {
-  const levels=city.assets.find(a=>a.id===id)?.levels
-  assert.equal(levels?.length,2,id)
-  for(const [n,level] of levels.entries()) {
-    const name='data/tijuana/'+id+'/lod'+n+'.glb.bin'
-    assert.ok(!previous.has(name))
-    const bytes=readFileSync(join(base,name))
-    assert.equal(sha(gunzipSync(bytes)),level.sha256,name)
-    assets.set(name,bytes)
+assert.equal(previous.size,149)
+const destinations=['teocaltiche','nochistlan']
+function add(name,digest) {
+  assert.ok(/^[a-z0-9./-]+$/.test(name)&&!name.startsWith('/')&&!name.includes('..'),name)
+  assert.ok(!previous.has(name)&&!assets.has(name),name)
+  const bytes=readFileSync(join(base,name))
+  assert.equal(sha(bytes),digest,name)
+  assets.set(name,bytes)
+  return bytes
+}
+const relief=JSON.parse(add('occidente/manifest.json',sha(read('sources/occidente/manifest.json'))))
+for(const name of ['occidente.svg','occidente.bin'])add('occidente/'+name,relief.assets[name].sha256)
+for(const id of destinations) {
+  const folder='data/'+id+'/'
+  const city=JSON.parse(add(folder+'receipt.json',sha(read('review/'+id+'/assets.json'))))
+  assert.equal(city.id,id)
+  add(folder+'map.bin',city.map.sha256)
+  assert.equal(city.assets.length,6)
+  for(const {id,levels} of city.assets) {
+    assert.equal(levels.length,2,id)
+    for(const [n,level] of levels.entries()) {
+      const name=folder+id+'/lod'+n+'.glb.bin'
+      const bytes=add(name,level.web.sha256)
+      assert.equal(sha(gunzipSync(bytes)),level.sha256,name)
+    }
   }
 }
-const entries = routes(JSON.parse(assets.get('catalog.json')))
+const catalog=JSON.parse(assets.get('catalog.json'))
+assert.deepEqual(catalog.filter(c=>c.collection==='occidente').map(c=>c.id),destinations)
+const entries=routes(catalog)
+const sitemap=assets.get('sitemap.xml').toString()
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),
+  entries.map(c=>'https://atlas.bns.studio/'+c.query.replaceAll('&','&amp;')))
 const render = json('social/review/render.json')
 const style = json('social/styling.json')
 assert.equal(sha(assets.get('manrope.woff2')),render.fontSha256)
@@ -144,10 +160,10 @@ assert.ok(Buffer.byteLength(worker)<100_000)
 const names=[...assets.keys()].sort()
 const digests=names.map(file=>sha(assets.get(file))+'  '+file+'\n').join('')
 assert.deepEqual([...previous].filter(([file,before])=>sha(assets.get(file))!==before).map(([file])=>file).sort(),changed)
-assert.equal(names.length,previous.size+2*newModels.length+1)
-assert.equal(cards.filter(c=>previous.get(c.image)===c.sha256).length,41)
+assert.equal(names.length,previous.size+3+destinations.length*(2+12+7))
+assert.equal(cards.filter(c=>previous.get(c.image)===c.sha256).length,42)
 const summary={
-  base:'6ccd030a8f479fc7601d032aa003a6d679a80fa4',
+  base:'3a3b5fefaec5d1a84111ee36f262c023cfc80afc',
   inputManifestSha256:sha(manifest),catalogSha256:sha(assets.get('catalog.json')),
   workerSha256:sha(worker),configSha256:sha(config),headersSha256:sha(headers),
   webSha256:sha(digests),changed,

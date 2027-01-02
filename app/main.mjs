@@ -133,8 +133,8 @@ async function init() {
   if(streets) {
     stage.classList.add('streets')
     $('coastbar').setAttribute('aria-label','Recorrido virtual por calles')
-    $('rewind').setAttribute('aria-label','Retroceder 25 metros')
-    $('advance').setAttribute('aria-label','Avanzar 25 metros')
+    $('rewind').setAttribute('aria-label','−25 m · Retroceder 25 metros')
+    $('advance').setAttribute('aria-label','+25 m · Avanzar 25 metros')
   }
   if(mode==='paseo'&&!streets)active=stops.findIndex(s=>s.id==='malecon')
   const avenue=stops.findIndex(s=>s.stations)
@@ -372,7 +372,7 @@ async function init() {
       $('coastbar').querySelector('label').textContent=name
       $('metres').setAttribute('aria-valuetext',metres+' metros desde '+stops[0].name+', '+name)
       $('flip').textContent=backwards?'Regreso':'Ida'
-      $('flip').setAttribute('aria-label',backwards?'Mirar hacia adelante':'Mirar hacia atrás')
+      $('flip').setAttribute('aria-label',backwards?'Regreso · Mirar hacia adelante':'Ida · Mirar hacia atrás')
     } else {
     $('metres').setAttribute('aria-valuetext',metres+' metros desde el norte')
     $('flip').textContent=backwards?'Norte ↕':'Sur ↕'
@@ -433,8 +433,8 @@ async function init() {
   $('map-mode').onclick=()=>usePlan(true)
   $('data-mode').onclick=()=>{
     colored=!colored
-    engine().dataView(colored)
     display()
+    engine().dataView(colored)
   }
   $('plus').onclick=()=>engine().zoom(.72)
   $('minus').onclick=()=>engine().zoom(1/.72)

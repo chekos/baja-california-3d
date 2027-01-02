@@ -1295,6 +1295,458 @@
       "members": [
         "tijuana--avenida-revolucion"
       ]
+    },
+    "teocaltiche": {
+      "frame": {
+        "key": "teocaltiche",
+        "bounds": [
+          41.0,
+          54.1491,
+          1162.0,
+          586.0
+        ],
+        "samples": 72,
+        "renderer": "4.3.2",
+        "sha256": "a5d2d91f86bc1bd58d6ff039408ffc9bc6592f437bb0cb9a744e666dde068a9e"
+      },
+      "caption": [
+        "Teocaltiche",
+        "Jalisco"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "teocaltiche--dolores",
+        "teocaltiche--kiosco",
+        "teocaltiche--renacimiento"
+      ]
+    },
+    "teocaltiche--kiosco": {
+      "frame": {
+        "key": "teocaltiche--kiosco",
+        "bounds": [
+          41.0,
+          45.0,
+          846.4358,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "c5e5b2492b16bbfc3f8df1c5e2eeeae5af7545f15d6b32f76ff1f8d8761d56d1"
+      },
+      "caption": [
+        "Kiosco de la plaza",
+        "Teocaltiche"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "teocaltiche--kiosco"
+      ]
+    },
+    "teocaltiche--hospitalito": {
+      "frame": {
+        "key": "teocaltiche--hospitalito",
+        "bounds": [
+          41.0,
+          45.0,
+          1006.163,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "37b91b44c6c95cc64b9ffd87e68941a6bb64ac3b8f07a554c4278356b8d0c72b"
+      },
+      "caption": [
+        "El Hospitalito",
+        "Teocaltiche"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "teocaltiche--hospitalito"
+      ]
+    },
+    "teocaltiche--dolores": {
+      "frame": {
+        "key": "teocaltiche--dolores",
+        "bounds": [
+          41.0,
+          88.28,
+          839.591,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "578aaa9b9cb4b75e7153b4f704f308a97995dde0e935cd813354bf6409d9b813"
+      },
+      "caption": [
+        "Parroquia de los Dolores",
+        "Teocaltiche"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          215.34375
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "teocaltiche--dolores"
+      ]
+    },
+    "teocaltiche--santuario": {
+      "frame": {
+        "key": "teocaltiche--santuario",
+        "bounds": [
+          104.8097,
+          45.0,
+          743.1903,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "163fb2cd412ade1e957edf79344ac6579397f00c59e7564d1b7dc1f0f82f3dc8"
+      },
+      "caption": [
+        "Jesús Nazareno",
+        "Teocaltiche"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "teocaltiche--santuario"
+      ]
+    },
+    "teocaltiche--renacimiento": {
+      "frame": {
+        "key": "teocaltiche--renacimiento",
+        "bounds": [
+          41.0,
+          45.0,
+          852.6985,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "4aaa94911ca6855aa35854de2b12e2201f0d5849ce466291ab9a0beb90d7609a"
+      },
+      "caption": [
+        "El Renacimiento",
+        "Teocaltiche"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "teocaltiche--renacimiento"
+      ]
+    },
+    "teocaltiche--mercado": {
+      "frame": {
+        "key": "teocaltiche--mercado",
+        "bounds": [
+          41.0,
+          158.8338,
+          993.85,
+          579.6662
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "7b0c81babbb18e74a40d4b9ad18fd82810ba88f625ff02a3b6c9e53f19d2d3bc"
+      },
+      "caption": [
+        "Mercado Municipal",
+        "Teocaltiche"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "teocaltiche--mercado"
+      ]
+    },
+    "nochistlan": {
+      "frame": {
+        "key": "nochistlan",
+        "bounds": [
+          41.0,
+          74.3697,
+          1162.0,
+          586.0
+        ],
+        "samples": 72,
+        "renderer": "4.3.2",
+        "sha256": "1099ca9bdff6961fb1ec747dad1af23b71f4db42fd54c9e798f70a43bde97ab5"
+      },
+      "caption": [
+        "Nochistlán de Mejía",
+        "Zacatecas"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "nochistlan--san-francisco",
+        "nochistlan--jardin",
+        "nochistlan--los-arcos"
+      ]
+    },
+    "nochistlan--san-francisco": {
+      "frame": {
+        "key": "nochistlan--san-francisco",
+        "bounds": [
+          41.0,
+          45.0,
+          832.3297,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "e4be91795f4ad9e1f37899a0887bcbbd58bcc6e27869458a8e2e9e11f00bbab5"
+      },
+      "caption": [
+        "San Francisco de Asís",
+        "Nochistlán"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "nochistlan--san-francisco"
+      ]
+    },
+    "nochistlan--jardin": {
+      "frame": {
+        "key": "nochistlan--jardin",
+        "bounds": [
+          41.0,
+          158.61,
+          826.8271,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "b3dbf38cb71c7c254e7a4926d826836a7b488e1373c2a2cd2df482ee92419857"
+      },
+      "caption": [
+        "Jardín Morelos",
+        "Nochistlán"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "nochistlan--jardin"
+      ]
+    },
+    "nochistlan--parian": {
+      "frame": {
+        "key": "nochistlan--parian",
+        "bounds": [
+          41.0,
+          112.628,
+          1162.0,
+          561.372
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "59f507b18deeb8f1ce6e93661a9edc3ed2c81d6cd5ba9b25f241752306ef91e5"
+      },
+      "caption": [
+        "El Parián",
+        "Nochistlán"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "nochistlan--parian"
+      ]
+    },
+    "nochistlan--san-jose": {
+      "frame": {
+        "key": "nochistlan--san-jose",
+        "bounds": [
+          60.0197,
+          45.0,
+          787.9803,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "cfe24274d58629e0cd90743552e5979d3ce729755de419aed3f71b9c2bfbcb4b"
+      },
+      "caption": [
+        "Templo de San José",
+        "Nochistlán"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          710,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "nochistlan--san-jose"
+      ]
+    },
+    "nochistlan--san-sebastian": {
+      "frame": {
+        "key": "nochistlan--san-sebastian",
+        "bounds": [
+          170.2112,
+          45.0,
+          677.7888,
+          586.0
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "77872d24cb08d43feef894d4b4e255af71cf3f058bf025633d17705594edab46"
+      },
+      "caption": [
+        "San Sebastián",
+        "Nochistlán"
+      ],
+      "layout": {
+        "titleSize": 46,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          165.90625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "nochistlan--san-sebastian"
+      ]
+    },
+    "nochistlan--los-arcos": {
+      "frame": {
+        "key": "nochistlan--los-arcos",
+        "bounds": [
+          41.0,
+          173.7434,
+          1027.48,
+          551.8566
+        ],
+        "samples": 48,
+        "renderer": "4.3.2",
+        "sha256": "072c33979f1aa87411cbd1be2059261a206ffcb37743256b47592822901bc3c9"
+      },
+      "caption": [
+        "Los Arcos",
+        "Nochistlán"
+      ],
+      "layout": {
+        "titleSize": 49,
+        "locationSize": 29,
+        "box": [
+          769,
+          24,
+          1165,
+          169.140625
+        ],
+        "addressSize": 42
+      },
+      "members": [
+        "nochistlan--los-arcos"
+      ]
     }
   }
 }

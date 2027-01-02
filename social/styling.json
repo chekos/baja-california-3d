@@ -195,5 +195,117 @@
       "bearing": 149,
       "pitch": 29
     }
+  },
+  "teocaltiche": {
+    "layout": [[-6.8, 4.25, 10.5], [0, -4.25, 9.75], [7.35, 1.45, 9.2]],
+    "collection": [
+      "dolores",
+      "kiosco",
+      "renacimiento"
+    ],
+    "kiosco": {
+      "caption": [
+        "Kiosco de la plaza",
+        "Teocaltiche"
+      ],
+      "bearing": 133,
+      "pitch": 22
+    },
+    "hospitalito": {
+      "caption": [
+        "El Hospitalito",
+        "Teocaltiche"
+      ],
+      "bearing": 114,
+      "pitch": 26
+    },
+    "dolores": {
+      "caption": [
+        "Parroquia de los Dolores",
+        "Teocaltiche"
+      ],
+      "bearing": 332,
+      "pitch": 22
+    },
+    "santuario": {
+      "caption": [
+        "Jesús Nazareno",
+        "Teocaltiche"
+      ],
+      "bearing": 155,
+      "pitch": 20
+    },
+    "renacimiento": {
+      "caption": [
+        "El Renacimiento",
+        "Teocaltiche"
+      ],
+      "bearing": 216,
+      "pitch": 36
+    },
+    "mercado": {
+      "caption": [
+        "Mercado Municipal",
+        "Teocaltiche"
+      ],
+      "bearing": 308,
+      "pitch": 20
+    }
+  },
+  "nochistlan": {
+    "layout": [[-7.6, 4.75, 11.25], [-0.8, -4.25, 9.75], [7.5, -0.45, 11.6]],
+    "collection": [
+      "san-francisco",
+      "jardin",
+      "los-arcos"
+    ],
+    "san-francisco": {
+      "caption": [
+        "San Francisco de Asís",
+        "Nochistlán"
+      ],
+      "bearing": 282,
+      "pitch": 21
+    },
+    "jardin": {
+      "caption": [
+        "Jardín Morelos",
+        "Nochistlán"
+      ],
+      "bearing": 39,
+      "pitch": 29
+    },
+    "parian": {
+      "caption": [
+        "El Parián",
+        "Nochistlán"
+      ],
+      "bearing": 273,
+      "pitch": 19
+    },
+    "san-jose": {
+      "caption": [
+        "Templo de San José",
+        "Nochistlán"
+      ],
+      "bearing": 176,
+      "pitch": 21
+    },
+    "san-sebastian": {
+      "caption": [
+        "San Sebastián",
+        "Nochistlán"
+      ],
+      "bearing": 176,
+      "pitch": 21
+    },
+    "los-arcos": {
+      "caption": [
+        "Los Arcos",
+        "Nochistlán"
+      ],
+      "bearing": 94,
+      "pitch": 15
+    }
   }
 }

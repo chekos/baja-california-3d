@@ -270,7 +270,9 @@ def compose(job):
         for key in job['members']:
             group=orient_tile(JOBS[key])
             groups.append(group)
-        for obs,(cx,cy,width) in zip(groups,[(-4.25,2.5,8.65),(-.35,-3.94,9.85),(4.5,2.65,8.58)]):
+        layout=job.get('layout',[(-4.25,2.5,8.65),(-.35,-3.94,9.85),(4.5,2.65,8.58)])
+        assert len(layout)==len(groups)==3
+        for obs,(cx,cy,width) in zip(groups,layout):
             p=np.vstack([points(o) for o in obs])
             scale=width/np.ptp(p[:,0])
             m=Matrix.Translation((cx,cy,0)) @ Matrix.Scale(scale,4)

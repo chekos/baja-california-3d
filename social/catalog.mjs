@@ -53,10 +53,11 @@ export function routes(areas = json('dist/catalog.json')) {
     const names = (settings[areaID]?.collection ?? area.stops.slice(0,3).map(s=>s.id))
       .map(id=>area.stops.find(s=>s.id===id).name)
     const group = new Intl.ListFormat('es-MX').format(names)
+    const brand = area.collection==='occidente' ? ' | Atlas en relieve 3D' : ' | Baja California 3D'
     const common = { area:areaID, place:base.id, name:area.name }
     entries.push({
       ...common, key:areaID, kind:district ? 'district' : 'place', query:'?' + q,
-      title:area.name + ' | Baja California 3D', desc:short(area.description),
+      title:area.name + (area.state ? ' · ' + area.state : '') + brand, desc:short(area.description),
       alt:'Maquetas de ' + area.name + ' a distintas escalas. Se muestran ' + group + '.'
     })
     for (const stop of area.stops) {
@@ -66,7 +67,7 @@ export function routes(areas = json('dist/catalog.json')) {
         p.set('parada', slug(stop.id))
         if (historic) p.set('vista','historia')
         const key = areaID + '--' + slug(state.id)
-        const title = state.name + ' · ' + area.name + ' | Baja California 3D'
+        const title = state.name + ' · ' + area.name + brand
         const alt = historic
           ? 'Reconstrucción ilustrativa de ' + state.name + ', Tijuana. La plaza fue demolida en 2007.'
           : 'Maqueta ilustrativa de ' + state.name + ' en ' + area.name + '. ' + (details[key] ?? '')

@@ -19,7 +19,7 @@ for(const c of entries) {
       assert.ok(s,area.id+' '+id)
       return area.id+'--'+s.id
     })
-    overviews.push({...c,members,caption:[area.name,'Baja California 3D']})
+    overviews.push({...c,members,layout:settings.layout,caption:[area.name,area.state??'Baja California 3D']})
     continue
   }
   const s=area.stops.find(s=>s.id===c.stop)

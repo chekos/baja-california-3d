@@ -240,8 +240,8 @@
       ],
       "street": [
         "w906634155",
-        49,
-        81
+        54.5,
+        78
       ],
       "district": "Esperanza Quezada",
       "camera": [
@@ -255,14 +255,14 @@
         2.487
       ],
       "ground": [
-        196.97322,
-        44.88828,
+        189.70924,
+        47.11073,
         1.7
       ],
       "fixedEye": true,
       "groundFocus": [
         -7.27,
-        10,
+        11.7,
         10.777
       ],
       "groundLabel": "Desde Esperanza Quezada",
@@ -281,7 +281,7 @@
         "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/san-jose-110/",
         "https://commons.wikimedia.org/wiki/File:Nochistlan,_Zacatecas.JPG"
       ],
-      "streetFov": 57
+      "streetFov": 59
     },
     {
       "id": "san-sebastian",

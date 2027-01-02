@@ -1,3 +1,4 @@
+import {walkingPath} from './walk.mjs'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -174,7 +175,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   scene.add(greenery)
   scene.add(floor)
   const axis=map.revu?paseo(map.revu,land.height):null
-  const route=map.walk?paseo(map.walk,land.height):null
+  const route=map.walk?walkingPath(map.walk,land.height):null
   const streets=map.walk?.kind==='streets'
   if(route&&!streets)scene.add(promenade(route))
   let focus=0, mode='tour', colored=false, ready=false, dirty=false, playing=0, fixed=true

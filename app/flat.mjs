@@ -1,3 +1,4 @@
+import {walkingPath} from './walk.mjs'
 import { clamp,mapArtwork,contains } from './map.mjs'
 import { intersects, placePins, placeNames, streetLines, streetNames } from './labels.mjs'
 
@@ -7,7 +8,12 @@ import { avenuePlan } from './revu.mjs'
 // North-up overview and a usable tour on computers without WebGL 2.
 export function makeFlat({canvas,map,land,select,location,inspect,station,chooseSite}) {
   let dots=[],lines,marker,sites=[],fit=false
-  const walk=map.walk?paseo(map.walk,land.height):null
+  const walk=map.walk?walkingPath(map.walk,land.height):null
+  const streets=map.walk?.kind==='streets'
+  // In a town the entire route can occupy a small fraction of the terrain.
+  // Frame the route and its actual landmarks, reserving space for touch controls.
+  const trail=streets?[...map.walk.path.map(([x,n])=>[x,-n]),...land.anchors.map(a=>[a.x,a.z])]:[]
+  const xs=trail.map(p=>p[0]),zs=trail.map(p=>p[1])
   const axis=map.revu?paseo(map.revu,land.height):null
   const layers=[],ctx=canvas.getContext('2d',{willReadFrequently:true})
   let origin=[0,0],zoomLevel=1,focus=0,shade=false,extent=map.reach,span=0,w=0,h=0
@@ -27,6 +33,15 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
     }
     const avenue=land.anchors[focus].stop.stations
     const margin=h<480||w<761?[76,94]:[98,100]
+    if(fit&&streets) {
+      const left=shade?Math.min(135,w*.29):34,right=76
+      const top=h<480?59:94,bottom=h<480?79:100
+      const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs)
+      const scale=Math.min(Math.max(95,w-left-right)/(x1-x0+45),Math.max(87,h-top-bottom)/(z1-z0+45))
+      zoomLevel=clamp(scale*extent*2/(Math.min(w,h)*.93),1,18)
+      const unit=Math.min(w,h)*.93*zoomLevel/(extent*2)
+      origin=[(x0+x1)/2+(right-left)/(2*unit),(z0+z1)/2+(bottom-top)/(2*unit)]
+    }
     if(fit&&avenue) {
       const a=map.revu.path[0],b=map.revu.path.at(-1)
       const ratio=Math.max(95,h-margin[0]-margin[1])/(a[1]-b[1])
@@ -220,15 +235,16 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
       render()
     },
     stroll(m,reverse,index) {
-      focus=map.walk.kind==='streets'?index:1
+      fit=false
+      focus=streets?index:1
       const {eye}=walk.position(m)
       marker=[eye[0],eye[2]]
       origin=marker.slice()
-      zoomLevel=map.walk.kind==='streets'?9:3.2
+      zoomLevel=streets?11:3.2
       render()
     },
     navigate(i,view) {
-      fit=Boolean(land.anchors[i].stop.stations)
+      fit=Boolean(land.anchors[i].stop.stations)||(streets&&view==='mapa')
       marker=null
       focus=i
       if(view==='mapa'||view==='general'){origin=[0,0];zoomLevel=1}

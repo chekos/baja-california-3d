@@ -19,24 +19,26 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<
 const lookup=q=>pickCard(root+q)
 const key=k=>lookup(index.get(k).query)
 
-test('the production catalog and the versioned originals cover every place, zone, stop and era exactly once',()=>{
+test('the release catalog and the versioned originals cover every place, zone, stop and era exactly once',()=>{
   assert.deepEqual(Object.fromEntries(['region','place','district','stop','history'].map(
-    kind=>[kind,all.filter(e=>e.kind===kind).length])),{region:1,place:5,district:1,stop:34,history:1})
+    kind=>[kind,all.filter(e=>e.kind===kind).length])),{region:1,place:7,district:1,stop:46,history:1})
   assert.deepEqual(manifest.cards.map(c=>c.key),all.map(e=>e.key))
   assert.equal(manifest.workerSha256,sha(read('deploy/public-social/worker.mjs')))
   assert.equal(manifest.configSha256,sha(read('deploy/public-social/cloudflare.config.ts')))
   assert.equal(manifest.headersSha256,sha(read('review/public-portfolio-20261230/public-headers.txt')))
   const digestFile=read('social/review/web.sha256')
   assert.equal(manifest.webSha256,sha(digestFile))
-  const locked=read('social/review/previous-41.sha256')
-  assert.equal(sha(locked),'90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80')
+  const locked=read('social/review/previous-42.sha256')
+  assert.equal(sha(locked),'1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d')
   assert.equal(manifest.inputManifestSha256,sha(locked))
   const web=new Set(digestFile.toString().trimEnd().split('\n'))
-  assert.equal(web.size,149)
+  assert.equal(web.size,194)
   const changes=locked.toString().trimEnd().split('\n').filter(line=>!web.has(line))
-  assert.deepEqual(changes.map(line=>line.split('  ')[1]).sort(),['atlas.css','atlas.js','catalog.json',
-    'data/tijuana-playas/receipt.json','data/tijuana/map.bin','data/tijuana/receipt.json','index.html'])
-  assert.deepEqual([manifest.unchanged,manifest.added,manifest.cards.length],[133,9,42])
+  assert.deepEqual(changes.map(line=>line.split('  ')[1]).sort(),['NOTICES.md','atlas.css','atlas.js','catalog.json','index.html','manifest.webmanifest','sitemap.xml'])
+  assert.deepEqual([manifest.unchanged,manifest.added,manifest.cards.length],[142,45,56])
+  const originals=locked.toString().trimEnd().split('\n').filter(line=>/  social\/(?:miniaturas\/|[^/]*-v3\.png$)/.test(line))
+  assert.equal(originals.length,42)
+  for(const line of originals)assert.ok(web.has(line),line)
   const newCard=index.get('tijuana--avenida-revolucion')
   assert.deepEqual(newCard.scene[0].sources.map(x=>x.file),[
     'data/tijuana/avenida-revolucion/lod1.glb.bin','data/tijuana/map.bin'])
@@ -181,4 +183,20 @@ test('static requests, other methods and failed binding responses pass through u
   }
   const missing=new Response('missing',{status:404})
   assert.equal(await worker.fetch(new Request(root),{ASSETS:{fetch:()=>missing}}),missing)
+})
+
+test('town cards keep regional context, state names and stable walking deep links',()=>{
+  for(const area of areas.filter(a=>a.streetTour)) {
+    const main=key(area.id)
+    assert.ok(main.title.includes(area.state))
+    for(const stop of area.stops) {
+      const q='?lugar='+area.id+'&parada='+stop.id
+      const selected=key(area.id+'--'+stop.id)
+      assert.ok(selected.title.startsWith(stop.name+' · '+area.name))
+      assert.deepEqual(lookup(q+'&m=105&vista=paseo&rumbo=inverso'),selected)
+      assert.deepEqual(lookup(q+'&vista=region'),main)
+      assert.deepEqual(lookup(q+'&zona=playas'),key('regional'))
+      assert.deepEqual(lookup(q+'&vista=region&parada='+stop.id),key('regional'))
+    }
+  }
 })

@@ -17,12 +17,12 @@ OUT.mkdir(exist_ok=True)
 parser=argparse.ArgumentParser()
 parser.add_argument('--install',action='store_true',help='Write the versioned public assets to the checkout only')
 parser.add_argument('--only',nargs='+')
-parser.add_argument('--add',action='store_true',help='Install just one new card without replacing existing artwork')
+parser.add_argument('--add',action='store_true',help='Install new cards without replacing existing artwork')
 opt=parser.parse_args()
 if opt.install and opt.only:
     parser.error('A complete collection is required')
-if opt.add and (opt.install or len(opt.only or [])!=1):
-    parser.error('--add requires exactly one new key with --only')
+if opt.add and (opt.install or not opt.only or len(set(opt.only))!=len(opt.only)):
+    parser.error('--add requires unique new keys with --only')
 installing=opt.install or opt.add
 jobs=json.loads((WORK/'plan.json').read_text())
 routes=json.loads(subprocess.check_output(['node','--input-type=module','-e',
@@ -79,13 +79,14 @@ with sync_playwright() as p:
     if opt.add:
         review=SOCIAL/'review'/'render.json'
         saved=json.loads(review.read_text())
-        key=opt.only[0]
-        dest=SOCIAL/'art'/(key+'.jpg')
-        assert not dest.exists() and key not in saved['cards'] and list(receipt)==[key]
+        assert set(receipt)==set(opt.only)
+        additions=[SOCIAL/'art'/(key+'.jpg') for key in opt.only]
+        assert not set(receipt).intersection(saved['cards']) and not any(f.exists() for f in additions)
         assert saved['browser']==browser.version and saved['fontSha256']==digest(ROOT/'dist/manrope.woff2')
         saved['cards'].update(receipt)
         assert set(saved['cards'])=={r['key'] for r in routes if not r.get('image')}
-        shutil.copyfile(OUT/dest.name,dest)
+        for dest in additions:
+            shutil.copyfile(OUT/dest.name,dest)
         review.write_text(json.dumps(saved,indent=2,ensure_ascii=False)+'\n')
     if opt.install:
         assert len(rows)==len(routes)

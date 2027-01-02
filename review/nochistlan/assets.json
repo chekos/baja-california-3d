@@ -166,10 +166,10 @@
         "source": "© OpenStreetMap contributors",
         "record": {
           "file": "streets.json",
-          "bytes": 4874,
-          "sha256": "37bb31295afcdcce2a2e3785885e940dd5edc744ffd393dacaf7853ee95de2b4"
+          "bytes": 4875,
+          "sha256": "9119b563d899d6f3a4989d6ddd20c83d494aea133bca4d0a71570cf9302624cd"
         },
-        "metres": 1960,
+        "metres": 1973,
         "stops": 6,
         "note": "Street axes only. No inference of walkability, directions, accessibility or present-day access."
       }
@@ -189,8 +189,8 @@
   ],
   "index": {
     "file": "nochistlan.json",
-    "bytes": 13182,
-    "sha256": "d16bec630c5b6673eee5c9abd099eb264053468bdc67d0cc4754451ca5463a75"
+    "bytes": 13186,
+    "sha256": "571e34342a8eea0c5184d67ce0fda896e383b26b34fba24692551d54b8fc406c"
   },
   "stats": {
     "footprints": 6214,
@@ -212,7 +212,7 @@
       "p98": 1970.2,
       "max": 1999.7
     },
-    "tourMetres": 1960,
+    "tourMetres": 1973,
     "outlines": {
       "w": 18,
       "m": 4055,
@@ -221,12 +221,12 @@
   },
   "map": {
     "file": "map.bin",
-    "bytes": 261736,
-    "sha256": "65738d301850f73d6caa7f5ddca37b07f3f26b560addd5a437486b92ba31601d"
+    "bytes": 261737,
+    "sha256": "15c19ceccfc4bf32d76bb3604520c5bed81009d92ceb5ade8b9a929a3e448a3c"
   },
-  "baseAndLOD0Bytes": 1134084,
-  "webBaseBytes": 419848,
-  "webFirstStopBytes": 645855,
+  "baseAndLOD0Bytes": 1134085,
+  "webBaseBytes": 419849,
+  "webFirstStopBytes": 645856,
   "assets": [
     {
       "version": 1,

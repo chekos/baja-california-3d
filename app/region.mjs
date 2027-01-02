@@ -4,7 +4,7 @@ export function section(meta, grid, row) {
   if(!Number.isInteger(row) || row<0 || row>=rows || grid.length!==cols*rows) throw new Error('Invalid terrain row')
   const [low,high]=meta.profile??[0,2000]
   const bottom=meta.bbox[1], top=meta.bbox[3]
-  const lat = (top - (row+.5) * (top-bottom)/rows).toFixed(3)
+  const lat = (top - (row+.5) * (top-bottom)/rows).toFixed(meta.stepMeters<100?4:3)
   let min=Infinity, max=-Infinity, count=0, start=null, fill='', line=''
   for(let i=0;i<cols;i++) {
     const h=grid[row*cols+i], x=i+.5

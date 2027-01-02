@@ -1,24 +1,24 @@
 {
-  "base": "6ccd030a8f479fc7601d032aa003a6d679a80fa4",
-  "inputManifestSha256": "90dfcb582b2ab08d031d8f720e4be7b574f088e8e1b83c72a287233b3df93d80",
-  "catalogSha256": "9c20ada720c90f58c29094817f8b10d886df15001bc2c463cf4485eeaad43640",
-  "workerSha256": "092cc4f3e369eda635a18125fd28bb3d4d87ed382aa6c042cca9ab73810c126b",
+  "base": "3a3b5fefaec5d1a84111ee36f262c023cfc80afc",
+  "inputManifestSha256": "1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d",
+  "catalogSha256": "a6be628296a72d67f5819f706d60b4cd4aa3a42c05376128aad15540e18992bf",
+  "workerSha256": "11bcb817cd779dabd0a8e2b012f81ca16a9333841d7011a3e19fd5d40865f9a4",
   "configSha256": "6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff",
   "headersSha256": "e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c",
-  "webSha256": "1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d",
+  "webSha256": "6c195db62cf542adedbe8382fddf0e3d5bc074cf6ca330296c5248e09ef8e47f",
   "changed": [
+    "NOTICES.md",
     "atlas.css",
     "atlas.js",
     "catalog.json",
-    "data/tijuana-playas/receipt.json",
-    "data/tijuana/map.bin",
-    "data/tijuana/receipt.json",
-    "index.html"
+    "index.html",
+    "manifest.webmanifest",
+    "sitemap.xml"
   ],
-  "assets": 149,
-  "unchanged": 133,
-  "added": 9,
-  "assetBytes": 22600017,
+  "assets": 194,
+  "unchanged": 142,
+  "added": 45,
+  "assetBytes": 27781868,
   "cards": [
     {
       "key": "regional",
@@ -988,6 +988,308 @@
             {
               "file": "data/valle-de-guadalupe/cetto/lod1.glb.bin",
               "glbSha256": "e113ebc8b5ac8b23f5089f26137c044c2af631d21a144e9aedef87968761ae15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teocaltiche",
+      "kind": "place",
+      "query": "?lugar=teocaltiche",
+      "image": "social/miniaturas/teocaltiche.07a4421a656fcd18.jpg",
+      "sha256": "07a4421a656fcd186e2e1d8dbe7baba68998aaa69771842cdde0ff981621879d",
+      "bytes": 144639,
+      "scene": [
+        {
+          "key": "teocaltiche--dolores",
+          "sources": [
+            {
+              "file": "data/teocaltiche/dolores/lod1.glb.bin",
+              "glbSha256": "320dd932232a34724d353158b99169745b4cf6792c99aa4654de836fe6e8209c"
+            }
+          ]
+        },
+        {
+          "key": "teocaltiche--kiosco",
+          "sources": [
+            {
+              "file": "data/teocaltiche/kiosco/lod1.glb.bin",
+              "glbSha256": "83cc0cdd97359ad7d4311ad130ef7afd7196ebb3cc87cda8d0a0bb4d7ef16b84"
+            }
+          ]
+        },
+        {
+          "key": "teocaltiche--renacimiento",
+          "sources": [
+            {
+              "file": "data/teocaltiche/renacimiento/lod1.glb.bin",
+              "glbSha256": "e031cd32ed46c12cb58e273d9b46f5a16e31df1a50b1501e8d99b8d64c0348d0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teocaltiche--kiosco",
+      "kind": "stop",
+      "query": "?lugar=teocaltiche&parada=kiosco",
+      "image": "social/miniaturas/teocaltiche--kiosco.cbe33181355ff007.jpg",
+      "sha256": "cbe33181355ff007658e4e8dad65c756d4dec5228124f7ff1fe354bfb19dd49d",
+      "bytes": 159275,
+      "scene": [
+        {
+          "key": "teocaltiche--kiosco",
+          "sources": [
+            {
+              "file": "data/teocaltiche/kiosco/lod1.glb.bin",
+              "glbSha256": "83cc0cdd97359ad7d4311ad130ef7afd7196ebb3cc87cda8d0a0bb4d7ef16b84"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teocaltiche--hospitalito",
+      "kind": "stop",
+      "query": "?lugar=teocaltiche&parada=hospitalito",
+      "image": "social/miniaturas/teocaltiche--hospitalito.5e74e743dde6231e.jpg",
+      "sha256": "5e74e743dde6231ec6b7f121d620f0c2f123fd8ce0c248e87d03d672f633a70f",
+      "bytes": 133878,
+      "scene": [
+        {
+          "key": "teocaltiche--hospitalito",
+          "sources": [
+            {
+              "file": "data/teocaltiche/hospitalito/lod1.glb.bin",
+              "glbSha256": "a1a840bbc68ab0a247284df517b7b0e30d465bb7e1f7ca89d32c5c9527423e65"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teocaltiche--dolores",
+      "kind": "stop",
+      "query": "?lugar=teocaltiche&parada=dolores",
+      "image": "social/miniaturas/teocaltiche--dolores.b435e14757ef47cb.jpg",
+      "sha256": "b435e14757ef47cb456b956503a881db326bb0a52fa37a93d8414dd44b966124",
+      "bytes": 135753,
+      "scene": [
+        {
+          "key": "teocaltiche--dolores",
+          "sources": [
+            {
+              "file": "data/teocaltiche/dolores/lod1.glb.bin",
+              "glbSha256": "320dd932232a34724d353158b99169745b4cf6792c99aa4654de836fe6e8209c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teocaltiche--santuario",
+      "kind": "stop",
+      "query": "?lugar=teocaltiche&parada=santuario",
+      "image": "social/miniaturas/teocaltiche--santuario.25f2c2c8fcf7231a.jpg",
+      "sha256": "25f2c2c8fcf7231aa244425c9f347a9398ba2511b64b02ed1deee910bfd07e2c",
+      "bytes": 116899,
+      "scene": [
+        {
+          "key": "teocaltiche--santuario",
+          "sources": [
+            {
+              "file": "data/teocaltiche/santuario/lod1.glb.bin",
+              "glbSha256": "0138922cb5f18543fa2dd82927c3a63e405fa082044af00fd930d9587d1bec93"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teocaltiche--renacimiento",
+      "kind": "stop",
+      "query": "?lugar=teocaltiche&parada=renacimiento",
+      "image": "social/miniaturas/teocaltiche--renacimiento.ad51c3dc3ddb380a.jpg",
+      "sha256": "ad51c3dc3ddb380a9cfba3b9b23a66aa2c61ce995aa1422a8c3db2f721bcbe69",
+      "bytes": 123800,
+      "scene": [
+        {
+          "key": "teocaltiche--renacimiento",
+          "sources": [
+            {
+              "file": "data/teocaltiche/renacimiento/lod1.glb.bin",
+              "glbSha256": "e031cd32ed46c12cb58e273d9b46f5a16e31df1a50b1501e8d99b8d64c0348d0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "teocaltiche--mercado",
+      "kind": "stop",
+      "query": "?lugar=teocaltiche&parada=mercado",
+      "image": "social/miniaturas/teocaltiche--mercado.e2ee61fc7d0e8e8c.jpg",
+      "sha256": "e2ee61fc7d0e8e8c3c2c631fea28d8fc20e8b4ca86b07c1f3aa13cc008fa259f",
+      "bytes": 132482,
+      "scene": [
+        {
+          "key": "teocaltiche--mercado",
+          "sources": [
+            {
+              "file": "data/teocaltiche/mercado/lod1.glb.bin",
+              "glbSha256": "a40dba1efb5f1abfcb552a6df7740f5972190d91c1305495e2b57b9102a8fed5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nochistlan",
+      "kind": "place",
+      "query": "?lugar=nochistlan",
+      "image": "social/miniaturas/nochistlan.9ee82e38e6116a9b.jpg",
+      "sha256": "9ee82e38e6116a9bc949d001b519e5ab4c1226e8623e5958cb3130cc56bac572",
+      "bytes": 120302,
+      "scene": [
+        {
+          "key": "nochistlan--san-francisco",
+          "sources": [
+            {
+              "file": "data/nochistlan/san-francisco/lod1.glb.bin",
+              "glbSha256": "96fafd4beb4a006b0fb6ac402b436b06d1fe826f18ced9c868b39554336f231d"
+            }
+          ]
+        },
+        {
+          "key": "nochistlan--jardin",
+          "sources": [
+            {
+              "file": "data/nochistlan/jardin/lod1.glb.bin",
+              "glbSha256": "d0bab378ba673792d0f0c8eaf1fff6768afea195f4b46b8d3ebd7d2a7e9959a1"
+            }
+          ]
+        },
+        {
+          "key": "nochistlan--los-arcos",
+          "sources": [
+            {
+              "file": "data/nochistlan/los-arcos/lod1.glb.bin",
+              "glbSha256": "0cca84bfd7e98968f57a69fd7fb385d388e69edaa2c1136e65e1c68975cc8b0d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nochistlan--san-francisco",
+      "kind": "stop",
+      "query": "?lugar=nochistlan&parada=san-francisco",
+      "image": "social/miniaturas/nochistlan--san-francisco.9a801139103bd0b6.jpg",
+      "sha256": "9a801139103bd0b6566f86a62763cae161fb35cadc4fb6a4ebd92a7692edec94",
+      "bytes": 137718,
+      "scene": [
+        {
+          "key": "nochistlan--san-francisco",
+          "sources": [
+            {
+              "file": "data/nochistlan/san-francisco/lod1.glb.bin",
+              "glbSha256": "96fafd4beb4a006b0fb6ac402b436b06d1fe826f18ced9c868b39554336f231d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nochistlan--jardin",
+      "kind": "stop",
+      "query": "?lugar=nochistlan&parada=jardin",
+      "image": "social/miniaturas/nochistlan--jardin.942438d97eed972f.jpg",
+      "sha256": "942438d97eed972f8eba38b4309425db249a3036f80431fccaf28b14aa2ca4f4",
+      "bytes": 117871,
+      "scene": [
+        {
+          "key": "nochistlan--jardin",
+          "sources": [
+            {
+              "file": "data/nochistlan/jardin/lod1.glb.bin",
+              "glbSha256": "d0bab378ba673792d0f0c8eaf1fff6768afea195f4b46b8d3ebd7d2a7e9959a1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nochistlan--parian",
+      "kind": "stop",
+      "query": "?lugar=nochistlan&parada=parian",
+      "image": "social/miniaturas/nochistlan--parian.6fcdbbdc462d9e85.jpg",
+      "sha256": "6fcdbbdc462d9e85118530a3d2ba2ae5c5ccb4a7dd21148a07e6c5d8c63d25d4",
+      "bytes": 138038,
+      "scene": [
+        {
+          "key": "nochistlan--parian",
+          "sources": [
+            {
+              "file": "data/nochistlan/parian/lod1.glb.bin",
+              "glbSha256": "c159c2097de26155e090cbfd8458c76efa06e0407588166af0b38af0b5334ca9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nochistlan--san-jose",
+      "kind": "stop",
+      "query": "?lugar=nochistlan&parada=san-jose",
+      "image": "social/miniaturas/nochistlan--san-jose.fbef00d586889a5c.jpg",
+      "sha256": "fbef00d586889a5cdd45b6bc66658a37f6aaf25ab3879e1319d83cc019e26c24",
+      "bytes": 135213,
+      "scene": [
+        {
+          "key": "nochistlan--san-jose",
+          "sources": [
+            {
+              "file": "data/nochistlan/san-jose/lod1.glb.bin",
+              "glbSha256": "94856af5b6d365d913137cd2860fee3b0d6109f5443d1ded92638e26dcc83a5d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nochistlan--san-sebastian",
+      "kind": "stop",
+      "query": "?lugar=nochistlan&parada=san-sebastian",
+      "image": "social/miniaturas/nochistlan--san-sebastian.f72d415817f63da0.jpg",
+      "sha256": "f72d415817f63da0cc0d7c7d78db01399db6875bbd4f665ec577afef96bcc33d",
+      "bytes": 115752,
+      "scene": [
+        {
+          "key": "nochistlan--san-sebastian",
+          "sources": [
+            {
+              "file": "data/nochistlan/san-sebastian/lod1.glb.bin",
+              "glbSha256": "149e93ef7b90baa6796fabc38a43af9395db6f22b4c99185aafcd9a25e9f8f59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nochistlan--los-arcos",
+      "kind": "stop",
+      "query": "?lugar=nochistlan&parada=los-arcos",
+      "image": "social/miniaturas/nochistlan--los-arcos.fb2dd48a12b94cd5.jpg",
+      "sha256": "fb2dd48a12b94cd586661a56cfcc0ac67c76d86e81540f0bf64fe3cae043082e",
+      "bytes": 116747,
+      "scene": [
+        {
+          "key": "nochistlan--los-arcos",
+          "sources": [
+            {
+              "file": "data/nochistlan/los-arcos/lod1.glb.bin",
+              "glbSha256": "0cca84bfd7e98968f57a69fd7fb385d388e69edaa2c1136e65e1c68975cc8b0d"
             }
           ]
         }
