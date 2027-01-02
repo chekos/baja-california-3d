@@ -1,0 +1,33 @@
+{
+  "id": "teocaltiche",
+  "name": "Teocaltiche · Atlas en relieve 3D",
+  "state": "Jalisco",
+  "kind": "atlas",
+  "center": [
+    -102.57619,
+    21.43698
+  ],
+  "summary": "Un circuito entre el kiosco, la capilla del Hospitalito y las torres de los Dolores. Vuelve a la plaza por el Mercado Municipal y el andador 5 de Mayo. Recorrido a nivel de calle en WebGL 2 y mapa 2D alternativo.",
+  "stats": {
+    "Huellas de edificios en la capa base": 6560,
+    "Recorrido virtual (m)": 1145,
+    "Paradas": 6
+  },
+  "engine": "Three.js · WebGL 2",
+  "live_url": "https://atlas.bns.studio/?lugar=teocaltiche",
+  "repo_url": "https://github.com/chekos/baja-california-3d/tree/f56ba076ec3048fcef114be0bc7c26afe74f7652",
+  "author": {
+    "name": "chekos",
+    "handle": "@chekos",
+    "github": "https://github.com/chekos"
+  },
+  "data_sources": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research Open Buildings v3 · HDX / Source Cooperative · ODbL 1.0",
+    "Google Research Open Buildings 2.5D Temporal V1 · ODbL 1.0 · Contains modified Copernicus Sentinel data (2023)"
+  ],
+  "license": "MIT (código y modelos propios), ODbL 1.0, CDLA Permissive 2.0. Ver NOTICES.md.",
+  "status": "beta"
+}

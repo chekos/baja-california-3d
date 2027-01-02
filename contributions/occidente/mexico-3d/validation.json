@@ -1,0 +1,96 @@
+{
+  "repository": "CoyStan/mexico-3d",
+  "base": "e4108938534f51cee0783648890a84cae385a1ec",
+  "checked": "2027-01-02",
+  "source": "f56ba076ec3048fcef114be0bc7c26afe74f7652",
+  "testCommands": [
+    "python3 scripts/validate_registry.py",
+    "npm --prefix web run build"
+  ],
+  "results": [
+    "base 30 proyectos válidos portal OK",
+    "teocaltiche 31 proyectos válidos portal OK",
+    "nochistlan 31 proyectos válidos portal OK",
+    "teocaltiche+nochistlan 32 proyectos válidos portal OK"
+  ],
+  "existingAtlasLinksRetained": 5,
+  "phone": "scripts/check_city.mjs --json --unsafe-gpu · public URLs · software rendering, Chromium 158.0.8127.0",
+  "caveats": [
+    "No physical device test",
+    "The checker suggested transfer compression for atlas.js and catalog.json."
+  ],
+  "entries": {
+    "teocaltiche": {
+      "bytes": 1389,
+      "sha256": "0a04fd3ce6138beafbe27828051461ca119976acf548d910bdf829439fba04f1",
+      "url": "https://atlas.bns.studio/?lugar=teocaltiche",
+      "checks": {
+        "downloadMB": {
+          "value": 1.49,
+          "limit": 5,
+          "pass": true
+        },
+        "canvasPixelsPerPoint": {
+          "value": 1.7,
+          "limit": 2,
+          "pass": true
+        },
+        "drawCallsPerFrame": {
+          "value": 29,
+          "limit": 300,
+          "pass": true
+        },
+        "idleFramesPerSecond": {
+          "value": 0,
+          "limit": 30,
+          "pass": true
+        }
+      },
+      "counted": {
+        "requests": 15,
+        "bytes": 1490506,
+        "serviceWorkerBytes": 0,
+        "seconds": 5.6,
+        "networkQuiet": true,
+        "frames": 25,
+        "view": "dragged"
+      }
+    },
+    "nochistlan": {
+      "bytes": 1375,
+      "sha256": "e4d878383302b684389e73d75d9d9474a390127a7eaf2c3f6563ad0f2ab0a383",
+      "url": "https://atlas.bns.studio/?lugar=nochistlan",
+      "checks": {
+        "downloadMB": {
+          "value": 1.63,
+          "limit": 5,
+          "pass": true
+        },
+        "canvasPixelsPerPoint": {
+          "value": 1.7,
+          "limit": 2,
+          "pass": true
+        },
+        "drawCallsPerFrame": {
+          "value": 33,
+          "limit": 300,
+          "pass": true
+        },
+        "idleFramesPerSecond": {
+          "value": 0,
+          "limit": 30,
+          "pass": true
+        }
+      },
+      "counted": {
+        "requests": 15,
+        "bytes": 1633731,
+        "serviceWorkerBytes": 0,
+        "seconds": 4.9,
+        "networkQuiet": true,
+        "frames": 23,
+        "view": "dragged"
+      }
+    }
+  }
+}
