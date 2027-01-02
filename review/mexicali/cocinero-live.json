@@ -1,0 +1,183 @@
+{
+  "source": "df7fd71834dece9ca65a302995d82ce97f99c0b2",
+  "tree": "c235d46de838f0e17f21cbb235c2edc93b960306",
+  "previous": "f56ba076ec3048fcef114be0bc7c26afe74f7652",
+  "url": "https://atlas.bns.studio/?lugar=mexicali&parada=cocinero-chino",
+  "representation": "Original culinary map symbol, not a representation of the sculpture. No surveyed height.",
+  "attribution": "sources/mexicali/cocinero.md",
+  "anchor": "https://www.openstreetmap.org/node/13648432432/history/2",
+  "share": {
+    "image": "https://atlas.bns.studio/social/miniaturas/mexicali--cocinero-chino.a962d5795a512cf9.jpg",
+    "sha256": "a962d5795a512cf90d38c155408ff30eac18f7dd992f17061a355747d19da670",
+    "dimensions": [
+      1200,
+      630
+    ]
+  },
+  "tests": {
+    "node": 192,
+    "cleanBuildMatched": true,
+    "publicPaths": 197,
+    "publicBytes": 28055365,
+    "previousAssetsExact": 188,
+    "previousCardsExact": 56,
+    "changedAssets": 6,
+    "newAssets": 3,
+    "workerChange": "One new catalog entry",
+    "browserDecodes": 57,
+    "twoDimensionalLinksPerProfile": 56,
+    "previousLinks": {
+      "legacy3D": {
+        "toreo": "historia",
+        "cecut": "tour",
+        "malecon": "paseo"
+      },
+      "fallback2D": [
+        [
+          "tijuana",
+          "avenida-revolucion"
+        ],
+        [
+          "mexicali",
+          "arco"
+        ],
+        [
+          "ensenada",
+          "riviera"
+        ],
+        [
+          "playas-de-rosarito",
+          "hotel"
+        ],
+        [
+          "valle-de-guadalupe",
+          "museo"
+        ],
+        [
+          "teocaltiche",
+          "dolores"
+        ],
+        [
+          "nochistlan",
+          "los-arcos"
+        ]
+      ],
+      "errors": [],
+      "external": []
+    }
+  },
+  "crawler": {
+    "utc": "2027-01-02T06:58:47.083955+00:00",
+    "webSha256": "4ef83175c684f88c6eee3e35f0b3cfd839d6a7379f87f597b94ed5fa8b15a2b3",
+    "plainAndVersionedHTML": 114,
+    "exactImages": 57,
+    "exactStatic": 195,
+    "specialResponses": {
+      "index.html": "root HTML via Worker",
+      "robots.txt": "managed directives and original rules"
+    }
+  },
+  "browser": {
+    "engine": "Chromium 158.0.8127.0 · SwiftShader",
+    "public": [
+      {
+        "profile": [
+          320,
+          568
+        ],
+        "emulatedTouch": true,
+        "maxDraws": 49,
+        "maxTriangles": 174874,
+        "peakModelBytes": 2620324,
+        "peakGeometryBytes": 19205323
+      },
+      {
+        "profile": [
+          1280,
+          800
+        ],
+        "emulatedTouch": false,
+        "maxDraws": 49,
+        "maxTriangles": 174874,
+        "peakModelBytes": 2620324,
+        "peakGeometryBytes": 19205323
+      },
+      {
+        "profile": [
+          390,
+          844
+        ],
+        "emulatedTouch": true,
+        "maxDraws": 49,
+        "maxTriangles": 174874,
+        "peakModelBytes": 2620324,
+        "peakGeometryBytes": 19205323
+      }
+    ],
+    "checks": [
+      "oblique and street views",
+      "source and artist credit",
+      "keyboard and reciprocal Umbral navigation",
+      "reload",
+      "distinct map targets and fallback",
+      "three axe scans per profile"
+    ],
+    "selectedAxeViolations": 0,
+    "errors": 0,
+    "additionalTownTours": [
+      {
+        "city": "teocaltiche",
+        "origin": "https://atlas.bns.studio/",
+        "browser": "158.0.8127.0",
+        "touch": [
+          390,
+          844
+        ],
+        "checks": [
+          "stop-list-and-credits",
+          "street-stations-endpoints-keyboard",
+          "reload-on-route",
+          "map-selection",
+          "regional-navigation",
+          "2d-deep-links"
+        ],
+        "frames": 12,
+        "errors": 0
+      },
+      {
+        "city": "nochistlan",
+        "origin": "https://atlas.bns.studio/",
+        "browser": "158.0.8127.0",
+        "touch": [
+          390,
+          844
+        ],
+        "checks": [
+          "stop-list-and-credits",
+          "street-stations-endpoints-keyboard",
+          "reload-on-route",
+          "map-selection",
+          "regional-navigation",
+          "2d-deep-links"
+        ],
+        "frames": 12,
+        "errors": 0
+      }
+    ]
+  },
+  "caveats": [
+    "Synthetic touch and desktop tests, no physical phone or hardware speed result.",
+    "Model and geometry byte counters concern the viewer, not total browser memory."
+  ],
+  "repeat": [
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "npm run build",
+    "npm test",
+    "node pipeline/occidente_continuity.mjs",
+    "node social/release.mjs --stage",
+    "python3 -B social/check-browser.py",
+    "python3 -B pipeline/cocinero_qa.py",
+    "python3 -B social/verify-public.py",
+    "python3 -B pipeline/cocinero_qa.py --public"
+  ]
+}
