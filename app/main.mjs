@@ -3,6 +3,7 @@ import { regional, regions } from './region.mjs'
 import { makeLocator } from './locator.mjs'
 import { makeFlat } from './flat.mjs'
 import { createWorld } from './world.mjs'
+import { closeWithBack, leave } from './visit.mjs'
 
 const $=id=>document.getElementById(id)
 const args=new URLSearchParams(location.search)
@@ -26,8 +27,11 @@ function modalPage(heading,fill) {
   content.replaceChildren()
   fill()
   if(!modal.open)modal.showModal()
+  modalBack(true)
   modal.scrollTop=0
 }
+const modalBack=closeWithBack(()=>modal.close())
+modal.onclose=()=>modalBack(false)
 $('done').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal&&e.offsetX<0)modal.close()}
 function notice(text) {
@@ -85,7 +89,7 @@ async function init() {
     const q=new URLSearchParams({lugar:a.parent??a.id})
     if(a.parent){q.set('zona','playas');q.set('parada','malecon')}
     if(args.get('motor')==='2d')q.set('motor','2d')
-    location.search=q
+    leave(()=>{location.search=q})
   }
   const link=child?base:area.districts?.[0]
   const linkTitle=child?'Volver a Tijuana · Zona Río':'Ir al malecón de Playas'
@@ -96,11 +100,17 @@ async function init() {
   }
   const multiple=catalog.length>1
   const openRegion=multiple?regional({catalog,area,file,read,visit}):()=>scope()
+  const regionBack=closeWithBack(()=>$('region').close())
   function showRegion() {
     openRegion()
-    if(multiple) syncUrl()
+    if(!multiple)return
+    regionBack(true)
+    syncUrl()
   }
-  $('region').onclose=()=>syncUrl()
+  $('region').onclose=()=>{
+    syncUrl()
+    regionBack(false)
+  }
   if(multiple) row('option','Mapa regional',$('places')).value='region'
   else {
     $('atlas-link').title='Datos del recorrido'
@@ -254,7 +264,7 @@ async function init() {
     if(streets)$('street').title=mode==='calle'?'Vista oblicua':s.groundLabel
     $('map-mode').setAttribute('aria-pressed',String(onMap))
     $('tour-mode').setAttribute('aria-pressed',String(!onMap))
-    $('tour-mode').disabled=!world
+    $('tour-mode').disabled=!world&&!lost
     $('data-mode').setAttribute('aria-pressed',String(colored))
     $('legend').hidden=!colored
     $('overview').hidden=onMap
@@ -300,8 +310,15 @@ async function init() {
       if(u.href!==location.href)history.replaceState(null,'',u)
     }
   }
+  // The previous step keeps the address of the stop it was opened from.
+  addEventListener('popstate',()=>syncUrl())
+  const inspectionBack=closeWithBack(()=>showInspection(false))
+  function showInspection(open) {
+    $('inspection').hidden=!open
+    inspectionBack(open)
+  }
   function inspect(item,x,z) {
-    $('inspection').hidden=false
+    showInspection(true)
     const where=land.from(x,z)
     let desc='',kind=coord(where)
     const parcel=!item&&parcelAt(map,x,z)
@@ -358,7 +375,7 @@ async function init() {
     slot=next===avenue?(j??(active===avenue?slot:0)):0
     active=next
     mode=view
-    $('inspection').hidden=true
+    showInspection(false)
     const was=onMap
     setView()
     if(was!==onMap) {
@@ -435,7 +452,10 @@ async function init() {
       go(active,mode)
     } else go(active,plan?'mapa':'tour')
   }
-  $('tour-mode').onclick=()=>usePlan(false)
+  $('tour-mode').onclick=()=>{
+    usePlan(false)
+    if(lost)location.reload()
+  }
   $('street').onclick=()=>go(active,mode==='calle'?'tour':'calle')
   $('overview').onclick=()=>go(active,mode==='general'?'tour':'general')
   $('map-mode').onclick=()=>usePlan(true)
@@ -448,7 +468,7 @@ async function init() {
   $('minus').onclick=()=>engine().zoom(1/.72)
   $('north').onclick=()=>world?.north()
   $('center').onclick=()=>go(active,mode)
-  $('unpick').onclick=()=>{$('inspection').hidden=true}
+  $('unpick').onclick=()=>showInspection(false)
   function scope() {
     modalPage('Datos de '+area.name,()=>{
       row('p',area.date+' · '+area.revision,content,'eyebrow')
@@ -619,7 +639,30 @@ async function init() {
     notice('Vista 2D · WebGL 2 no disponible')
     setTimeout(()=>notice(''),3500)
   }
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();downgrade()})
+  // A phone short on memory takes WebGL away, usually while another app is open, and returns it soon after.
+  // The 2D map takes over when it doesn't. Nobody is waiting while the page is hidden.
+  let kept,lost=false,patience
+  function waitForWebGL() {
+    clearTimeout(patience)
+    if(lost&&world&&!document.hidden)patience=setTimeout(downgrade,4000)
+  }
+  document.addEventListener('visibilitychange',waitForWebGL)
+  canvas.addEventListener('webglcontextlost',e=>{
+    e.preventDefault()
+    lost=true
+    notice('Trazando calles y edificios…')
+    waitForWebGL()
+  })
+  canvas.addEventListener('webglcontextrestored',()=>{
+    lost=false
+    notice('')
+    waitForWebGL()
+    if(world)return
+    world=kept
+    ticks.renderer='WebGL2'
+    $('tour-mode').title=''
+    go(active,mode)
+  })
   window.atlasMetrics=()=>({...ticks,id:area.id,stop:stops[active].id,mode,...(map.walk&&{metres,backwards}),
     ...(active===avenue&&{station:views[slot].id,stationM:views[slot].metres}),
     ...(mode==='eje'&&{metres:along,backwards}),
@@ -627,7 +670,7 @@ async function init() {
   if(multiple&&args.get('vista')==='region') showRegion()
   if(fallback||!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'}))return downgrade()
   notice('Trazando calles y edificios…')
-  world=createWorld({...shared,canvas})
+  world=kept=createWorld({...shared,canvas})
   ticks.renderer='WebGL2'
   setView()
   if(onMap){plan.dataView(colored);plan.navigate(active,mode)}

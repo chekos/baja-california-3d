@@ -476,6 +476,11 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     }
     change()
   })
+  // After a context loss Three.js uploads the scene again on its own, but shadows are only drawn when asked.
+  canvas.addEventListener('webglcontextrestored',()=>{
+    renderer.shadowMap.needsUpdate=true
+    change()
+  })
   const observe=new ResizeObserver(resize)
   const pi=Math.PI
   async function start(index,view,shade) {
