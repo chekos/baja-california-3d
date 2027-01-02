@@ -50,7 +50,7 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
           else ctx.lineTo(...p)
         }
         ctx.closePath()
-        ctx.fillStyle=tags.amenity==='fountain'?'#44869b':shade?tags.height?'#207277':tags['building:levels']?'#d39950':'#7e8487':'#a66748'
+        ctx.fillStyle=tags.leisure==='park'?'#91ad83':tags.amenity==='fountain'?'#44869b':shade?tags.height?'#207277':tags['building:levels']?'#d39950':'#7e8487':'#a66748'
         ctx.fill()
         ctx.lineWidth=Math.max(.4,span*1.25)
         ctx.strokeStyle='#f5e6cf'
@@ -219,12 +219,12 @@ export function makeFlat({canvas,map,land,select,location,inspect,station,choose
       fit=true
       render()
     },
-    stroll(m) {
-      focus=1
+    stroll(m,reverse,index) {
+      focus=map.walk.kind==='streets'?index:1
       const {eye}=walk.position(m)
       marker=[eye[0],eye[2]]
       origin=marker.slice()
-      zoomLevel=3.2
+      zoomLevel=map.walk.kind==='streets'?9:3.2
       render()
     },
     navigate(i,view) {

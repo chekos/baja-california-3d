@@ -110,15 +110,15 @@ def grid(land):
     return heights, tiles
 
 
-def png(heights):
+def png(heights, spacing=250, ramp_heights=None):
     """Draw hillshade in a 16 × 16 palette. Keep the raw grid separate."""
     z = heights.astype(float)
     z[heights == NODATA] = 0
     # A soft northwest light emphasizes the ridges. Colors reflect height.
-    v, u = np.gradient(z, 250)
+    v, u = np.gradient(z, spacing)
     variation = np.clip((v + u) * 1.8, -.45, .4)
     glare = np.rint(np.interp(variation, [-.45, 0, .4], [0, 8, 15])).astype('uint8')
-    stops = np.array([-45, 0, 25, 70, 130, 220, 330, 455, 575, 725, 910, 1100, 1300, 1500, 1720, 1900])
+    stops = ramp_heights if ramp_heights is not None else np.array([-45, 0, 25, 70, 130, 220, 330, 455, 575, 725, 910, 1100, 1300, 1500, 1720, 1900])
     levels = np.rint(np.interp(z, stops, np.arange(len(stops)))).astype('uint8')
     indexed = levels * 16 + glare
     colors = [[188, 195, 158], [207, 211, 175], [228, 218, 181],

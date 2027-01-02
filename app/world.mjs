@@ -175,7 +175,8 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
   scene.add(floor)
   const axis=map.revu?paseo(map.revu,land.height):null
   const route=map.walk?paseo(map.walk,land.height):null
-  if(route)scene.add(promenade(route))
+  const streets=map.walk?.kind==='streets'
+  if(route&&!streets)scene.add(promenade(route))
   let focus=0, mode='tour', colored=false, ready=false, dirty=false, playing=0, fixed=true
   let modelBytes=0
   const ray=new T.Raycaster(),pointer=new T.Vector2()
@@ -288,6 +289,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       eye.copy(target).add(new T.Vector3(.22,2.92,2.25).multiplyScalar(map.reach*extent))
       target.z+=.105*map.reach
     }
+    if(streets&&street)eye.y=land.height(eye.x,eye.z)+pitch
     return {target,eye}
   }
   function stopFlight() {
@@ -300,6 +302,12 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     focus=index;mode=view;fixed=true
     const close=here(index).stop.id==='revu-caesars'
     camera.fov=view==='calle'?(close?clamp(53/Math.min(1,camera.aspect),50,75):camera.aspect<1?54:46):(camera.aspect<1?50:43)
+    if(streets) {
+      const extra=camera.aspect<1.3?6:0
+      const compact=canvas.clientHeight<425
+      if(view==='calle')camera.fov=Math.min(96,(here(index).stop.streetFov??54)+extra+(compact?9:0))
+      else if(view==='tour'&&compact)camera.fov=57
+    }
     stopFlight()
     setLevels()
     const site=here(index), {target,eye}=sample(index,view)
@@ -325,12 +333,12 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
     }
     step(began)
   }
-  function stroll(m,reverse) {
+  function stroll(m,reverse,index) {
     if(!route)return
     stopFlight()
     const entering=mode!=='paseo'
-    if(entering) {
-      focus=sites.findIndex(([s])=>s.stop.id==='malecon')
+    if(entering||streets&&focus!==index) {
+      focus=streets?index:sites.findIndex(([s])=>s.stop.id==='malecon')
       mode='paseo'
       setLevels()
     }
@@ -346,6 +354,7 @@ export function createWorld({canvas,area,map,land,load,report,select,inspect,loc
       setSun()
     }
     change()
+    return {x:eye[0],z:eye[2]}
   }
   let flightTile=null,flightShadow=null
   function fly(m,reverse) {

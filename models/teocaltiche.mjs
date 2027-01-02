@@ -194,7 +194,8 @@ function santuario(k) {
   dome(t,rose,0,20.41,0,1.99,2.02)
   cross(t,iron,0,22.44,0,.94,1.79,.12)
   espadaña(n,-4.71,8.1,-4.7,rose,pale,.71)
-  for(const s of sides)cypress(f,s*6.54,5.73,8.44)
+  cypress(f,6.51,5.73,7.4)
+  cypress(f,-6.74,.14,5.74)
 }
 
 function renacimiento(k) {

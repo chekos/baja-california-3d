@@ -190,8 +190,8 @@
   ],
   "index": {
     "file": "teocaltiche.json",
-    "bytes": 12659,
-    "sha256": "3c5196214e67de0e044718c53157200d032f2f1543aa5bd3218a28cbf135fb71"
+    "bytes": 13073,
+    "sha256": "380d53268184e6eee8942d3690e31bcf78222cb6b2b94233a98a2f0f126369bc"
   },
   "stats": {
     "footprints": 6560,
@@ -225,9 +225,9 @@
     "bytes": 264933,
     "sha256": "98f133b824fa8c6ec548474e3c01e11ebbf1582633903450aaaee1f27d529d6f"
   },
-  "baseAndLOD0Bytes": 1155313,
-  "webBaseBytes": 418310,
-  "webFirstStopBytes": 502631,
+  "baseAndLOD0Bytes": 1155317,
+  "webBaseBytes": 418382,
+  "webFirstStopBytes": 502703,
   "assets": [
     {
       "version": 1,
@@ -366,7 +366,8 @@
       "references": [
         "https://lugares.inah.gob.mx/es/node/6415",
         "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=centro_cultural&table_id=2773",
-        "https://commons.wikimedia.org/wiki/File:Antiguo_hospital_de_Indios,_Teocaltiche,_Jalisco_04.JPG"
+        "https://commons.wikimedia.org/wiki/File:Antiguo_hospital_de_Indios,_Teocaltiche,_Jalisco_04.JPG",
+        "https://lugares.inah.gob.mx/en/taxonomy/term/56452"
       ],
       "osm": [
         "w595242309"
@@ -573,12 +574,12 @@
       "levels": [
         {
           "file": "lod0.glb",
-          "bytes": 104724,
-          "sha256": "e9e348ae9e4852cdafc95ce8776c2e6d2ff0438d39465cebe682a662a2ab6192",
+          "bytes": 104728,
+          "sha256": "dd9192ab0b82b3512aed9f520d07fba63a4a27d947a9dd6a2b386a6929cb0620",
           "web": {
             "file": "lod0.glb.bin",
-            "bytes": 20600,
-            "sha256": "a690b9090cc1466e99e36fc067675b56501c997730de3c69c229471a10aa8a85"
+            "bytes": 20672,
+            "sha256": "f0f011971b39654c7b236a2571484828fd86acd7ded11c291e300d6925ca49d4"
           },
           "triangles": 1604,
           "boundsM": [
@@ -598,12 +599,12 @@
         },
         {
           "file": "lod1.glb",
-          "bytes": 618180,
-          "sha256": "bcce5f075d375d29e0c31fcd775223cd49059e2cfa8c260d460e7f4cf547643d",
+          "bytes": 618192,
+          "sha256": "0138922cb5f18543fa2dd82927c3a63e405fa082044af00fd930d9587d1bec93",
           "web": {
             "file": "lod1.glb.bin",
-            "bytes": 125452,
-            "sha256": "1978c61b680243429e23ea705aba15c71f4d9955a7a612d1db9f967897822035"
+            "bytes": 125550,
+            "sha256": "2ea341235a69102d62c5b323a0c3bf0eb74baeba1615848e5d094bc1335258d7"
           },
           "triangles": 8936,
           "boundsM": [

@@ -49,9 +49,9 @@
   <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12M3 7l9 5 9-5"/></symbol>
 </svg>
 <header>
-  <button class="wordmark" id="atlas-link" aria-haspopup="dialog" aria-label="Baja California 3D · Mapa regional" title="Ver el mapa regional">
+  <button class="wordmark" id="atlas-link" aria-haspopup="dialog" aria-label="Atlas en relieve 3D · Mapas regionales" title="Ver el mapa regional">
     <svg viewBox="0 0 42 33" aria-hidden="true" class="seal"><circle cx="27.5" cy="9" r="7" fill="#bc4a2e"/><path d="M1 24 13 9l11 14 7-7 10 10M2 29h38M5 24h14" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>
-    <span>Baja California <em>3D</em></span>
+    <span>Atlas en relieve <em>3D</em></span>
   </button>
   <button id="show-region" aria-haspopup="dialog" aria-controls="region" hidden><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Mapa regional</button>
   <label id="switcher"><span class="eyebrow" id="switch-title">Explorar</span>
@@ -66,7 +66,7 @@
         <span id="district" class="eyebrow"></span>
         <button class="textbutton" id="sources">Fuentes <svg class="icon"><use href="#i-external"/></svg></button>
       </div>
-      <h1 id="title" aria-live="polite">Baja California</h1>
+      <h1 id="title" aria-live="polite">Atlas en relieve</h1>
       <div id="avenue" role="group" aria-label="Explora La Revu" hidden>
         <div class="station-nav">
           <button id="prev-site" type="button" aria-label="Punto anterior de La Revu"><svg class="icon reverse"><use href="#i-next"/></svg></button>
@@ -157,6 +157,7 @@
     <div><p id="region-kicker" class="eyebrow"></p><h2 id="region-title">Norte de Baja California</h2></div>
     <button class="iconbutton" id="close-region" aria-label="Cerrar mapa regional" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
   </div>
+  <div role="group" aria-label="Regiones del atlas" id="region-choices"></div>
   <div class="region-body">
     <section aria-label="Relieve regional" id="profile">
       <p id="region-progress" role="status">Leyendo la malla de elevación…</p>
@@ -184,7 +185,7 @@
     <section id="region-tour" aria-labelledby="region-nav">
       <h3 id="region-nav">Elige un recorrido</h3>
       <div id="region-links"></div>
-      <p>Los puntos rojos marcan el centro de cada recorte. El trazo oscuro sigue la zona de estudio.</p>
+      <p id="region-note">Los puntos rojos marcan el centro de cada recorte. El trazo oscuro sigue la zona de estudio.</p>
       <p class="credits">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · ODbL<br>Mapzen · INEGI · USGS · NOAA</p>
       <a id="region-source" href="https://github.com/chekos/baja-california-3d/tree/atlas/collection-preview/sources/norte" target="_blank" rel="noopener noreferrer">Datos del relieve</a>
     </section>
@@ -195,7 +196,7 @@
   <div id="content"></div>
 </dialog>
 <div hidden id="instructions">Usa los botones de recorrido para cambiar de parada. Pulsa la interrogación para leer las instrucciones de navegación.</div>
-<noscript>Activa JavaScript para recorrer el atlas. El repositorio contiene las imágenes de cada parada.</noscript>
+<noscript>Activa JavaScript para recorrer el atlas. En el repositorio puedes consultar los modelos y sus fuentes.</noscript>
 <script defer src="./atlas.js"></script>
 </body>
 </html>

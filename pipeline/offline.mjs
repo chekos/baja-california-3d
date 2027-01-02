@@ -10,9 +10,8 @@ const wanted = process.argv.slice(2)
 const catalog = JSON.parse(read('catalog.json')).filter(a => !wanted.length || wanted.includes(a.id))
 assert.ok(catalog.length && (!wanted.length || catalog.length === wanted.length), 'Unknown or duplicate place')
 const archive = { 'catalog.json': encode(Buffer.from(JSON.stringify(catalog))) }
-if (catalog.length > 1) for (const file of ['norte.bin','norte.svg','manifest.json']) {
-  archive['norte/'+file] = encode(read('norte/'+file))
-}
+if (catalog.length > 1) for(const group of new Set(catalog.map(a=>a.collection??'norte')))
+  for(const file of [group+'.bin',group+'.svg','manifest.json'])archive[group+'/'+file]=encode(read(group+'/'+file))
 for (const area of catalog.flatMap(a=>[a,...(a.districts??[])])) {
   if (area.context) archive[area.context.path] = encode(read(area.context.path))
   const directory = 'data/' + area.id + '/'
@@ -34,6 +33,6 @@ const html = read('index.html').toString()
   .replace('<link rel="stylesheet" href="./atlas.css">', () => '<style>' + css + '</style>')
   .replace('<script defer src="./atlas.js"></script>', () =>
     '<script type="text/plain" id="licenses">' + inline(license) + '</script>\n<script>' + inline(script) + '</script>')
-const path = join(root, 'work', 'offline', 'Baja California 3D' + (catalog.length === 1 ? ' - ' + catalog[0].name : '') + '.html')
+const path = join(root, 'work', 'offline', (catalog.some(a=>a.collection)?'Atlas en relieve 3D':'Baja California 3D') + (catalog.length === 1 ? ' - ' + catalog[0].name : '') + '.html')
 save(path, html)
 console.log(path, Buffer.byteLength(html), 'bytes', digest(Buffer.from(html)))

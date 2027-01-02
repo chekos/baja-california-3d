@@ -401,3 +401,46 @@ h1{font-size:24px}
   #site,.station-nav button{min-height:40px}
   #follow{min-height:29px}
 }
+
+/* Regional collection switcher and the two street itineraries. */
+#region-choices{display:flex;gap:6px;flex-wrap:wrap;padding:14px 24px 0}
+#region-choices button{border:var(--border);border-radius:22px;min-height:42px;padding:0 17px;font-size:14px;font-weight:700}
+#region-choices button[aria-pressed=true]{background:var(--green);color:#fffdf2;border-color:var(--green)}
+.streets:not(.strolling):not(.plan) #along{top:78px}
+.streets #coastbar label{max-width:55%;font-weight:750;line-height:1.25}
+.streets #coastbar output{white-space:nowrap}
+.streets #coastbar{bottom:38px}
+.streets.strolling #overview{display:none}
+@media(max-width:1020px) and (min-width:761px){
+ .streets:not(.plan) #street{top:72px}
+ .streets:not(.strolling):not(.plan) #along{top:126px}
+}
+@media(max-width:760px),(max-height:510px) and (orientation:landscape){
+ #region-choices{padding:12px 14px 0;gap:5px}
+ #region-choices button{font-size:12px;padding:0 11px}
+ .streets:not(.strolling):not(.plan) #along{top:auto;left:144px;right:auto;bottom:36px;min-height:40px;font-size:12px;padding:0 13px}
+ .streets #street{min-width:124px;padding:0 10px}
+ .streets #coastbar{width:min(325px,calc(100% - 75px));padding:8px 10px}
+ .streets #coastbar label{max-width:48%;font-size:11px}
+ .streets #coastbar output{font-size:11px}
+ .streets #coastbar button{min-height:36px;padding:0 7px}
+ .streets.strolling #legend{display:none}
+}
+@media(max-width:350px),(max-height:510px) and (orientation:landscape){
+ .streets #coastbar button{min-width:52px;font-size:12px}
+ .streets #street{min-width:0;padding:0 9px}
+ .streets #street svg{display:none}
+ .streets:not(.strolling):not(.plan) #along{left:123px;bottom:34px}
+ .streets #coastbar label{max-width:44%}
+}
+@media(max-width:355px){
+ #region-choices button{font-size:11px;padding:0 9px}
+}
+
+.streets #mapcredit a{white-space:nowrap}
+@media(max-width:440px){
+  .streets #mapcredit{font-size:10px;width:100%;justify-content:space-between;gap:3px;padding:0 7px}
+  .streets #mapcredit button{line-height:1.12;max-width:42vw;min-height:32px}
+  .streets #mapcredit a{font-size:10px}
+  .streets #street,.streets:not(.strolling):not(.plan) #along{bottom:39px}
+}

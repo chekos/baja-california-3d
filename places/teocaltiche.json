@@ -48,7 +48,7 @@
     {
       "short": "Población",
       "name": "IIEG Jalisco · población de la localidad en 2020",
-      "url": "https://iieg.jalisco.gob.mx/acervo/portal/cuadernillos/2026/91_teocaltiche_cuadernillo_municipal_2026.pdf"
+      "url": "https://iieg.jalisco.gob.mx/acervo/portal/cuadernillos/2026/91_teocaltiche_cuadernillo_municipal_2026.pdf#page=67"
     }
   ],
   "stops": [
@@ -103,7 +103,8 @@
       "sources": [
         "https://commons.wikimedia.org/wiki/File:Plaza_principal_de_Teocaltiche,_Jalisco_1.JPG",
         "https://www.teocaltiche.gob.mx/about/"
-      ]
+      ],
+      "streetFov": 36
     },
     {
       "id": "hospitalito",
@@ -138,7 +139,7 @@
       "fixedEye": true,
       "groundFocus": [
         18.318,
-        5.3,
+        6.5,
         8.629
       ],
       "groundLabel": "Hacia la capilla",
@@ -149,15 +150,17 @@
         21,
         85
       ],
-      "text": "El antiguo hospital de indios abrió un patio detrás de estos muros. Busca la pequeña espadaña de tres vanos sobre la entrada de la capilla.",
+      "text": "La Casa de Cultura ocupa el antiguo Hospital de Indios. Busca la espadaña de tres vanos sobre la capilla y el patio detrás de la fachada.",
       "credit": "INAH y Sistema de Información Cultural. Vista de Luisalvaz, Wikimedia Commons, CC BY-SA 4.0.",
       "evidence": "El polígono comprende el conjunto. La esquina de Madero y Alberto Orozco Romero orienta la vista. La separación de la capilla, el patio y las alas es interpretativa.",
       "notes": "OSM maps the compound as one public building. The belfry, red lower trim and stone surround reflect visual references. No surveyed wing or volume heights.",
       "sources": [
         "https://lugares.inah.gob.mx/es/node/6415",
         "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=centro_cultural&table_id=2773",
-        "https://commons.wikimedia.org/wiki/File:Antiguo_hospital_de_Indios,_Teocaltiche,_Jalisco_04.JPG"
-      ]
+        "https://commons.wikimedia.org/wiki/File:Antiguo_hospital_de_Indios,_Teocaltiche,_Jalisco_04.JPG",
+        "https://lugares.inah.gob.mx/en/taxonomy/term/56452"
+      ],
+      "streetFov": 78
     },
     {
       "id": "dolores",
@@ -195,7 +198,7 @@
       "fixedEye": true,
       "groundFocus": [
         3.661,
-        16,
+        18,
         -41.84
       ],
       "groundLabel": "Hacia las torres",
@@ -215,7 +218,8 @@
         "https://sepaf.jalisco.gob.mx/sites/sepaf.jalisco.gob.mx/files/plan_municipal_de_desarrollo_de_teocaltiche_2015-2018.pdf#page=48",
         "https://commons.wikimedia.org/wiki/File:Parroquia_de_Nuestra_Se%C3%B1ora_de_los_Dolores,_Teocaltiche,_Jalisco_01.JPG",
         "https://commons.wikimedia.org/wiki/File:Vista_lateral_de_la_Parroquia_de_Nuestra_Se%C3%B1ora_de_los_Dolores,_Teocaltiche,_Jalisco_02.jpg"
-      ]
+      ],
+      "streetFov": 72
     },
     {
       "id": "santuario",
@@ -272,7 +276,8 @@
       "replaceML": [
         "m02330111000083017",
         "m02330111000131238"
-      ]
+      ],
+      "streetFov": 77
     },
     {
       "id": "renacimiento",
@@ -325,7 +330,8 @@
       "sources": [
         "https://www.teocaltiche.gob.mx/wp-content/uploads/2016/03/pch-teocaltiche.pdf#page=18",
         "https://www.lanetaen.com.mx/historia-de-la-plaza-de-toros-el-renacimiento-de-teocaltiche/"
-      ]
+      ],
+      "streetFov": 45
     },
     {
       "id": "mercado",
@@ -379,7 +385,8 @@
         "https://www.openstreetmap.org/way/597932806",
         "https://www.openstreetmap.org/way/592884772",
         "https://www.openstreetmap.org/way/1055788688"
-      ]
+      ],
+      "streetFov": 48
     }
   ],
   "researchTiles": [
@@ -391,7 +398,7 @@
   "description": "Un circuito entre el kiosco, la capilla del Hospitalito y las torres de los Dolores. Vuelve a la plaza por el Mercado Municipal y el andador 5 de Mayo.",
   "scope": "Ventana de 4.3 km de lado centrada en la Plaza Principal de Teocaltiche, Jalisco. Incluye el centro y el barrio del Santuario. Los bordes son un recorte de estudio.",
   "lesson": "La plaza une las calles y los andadores. Sigue el circuito virtual sobre los ejes del mapa. Confirma el paso peatonal en sitio.",
-  "populationSource": "https://iieg.jalisco.gob.mx/acervo/portal/cuadernillos/2026/91_teocaltiche_cuadernillo_municipal_2026.pdf",
+  "populationSource": "https://iieg.jalisco.gob.mx/acervo/portal/cuadernillos/2026/91_teocaltiche_cuadernillo_municipal_2026.pdf#page=67",
   "streetTour": true,
   "view": {
     "at": [
@@ -402,5 +409,7 @@
     "distance": 47,
     "rise": 0.42,
     "lookUp": 6
-  }
+  },
+  "history": "El municipio recuerda a las comunidades tecuexes y caxcanas que habitaron esta región antes de la llegada de los españoles.",
+  "historySource": "https://www.teocaltiche.gob.mx/about/"
 }

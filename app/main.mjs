@@ -1,5 +1,5 @@
 import { terrain, heightKey, pretty, contains, atSea, parcelAt } from './map.mjs'
-import { regional } from './region.mjs'
+import { regional, regions } from './region.mjs'
 import { makeLocator } from './locator.mjs'
 import { makeFlat } from './flat.mjs'
 import { createWorld } from './world.mjs'
@@ -68,7 +68,17 @@ async function init() {
   const child=base.districts?.find(d=>args.get('zona')==='playas'||d.stops.some(s=>s.id===args.get('parada')))
   const area=child??base
   const chapters=catalog.flatMap(a=>[a,...(a.districts??[])])
-  for(const a of chapters) row('option',a.name,$('places')).value=a.id
+  const groups=new Map()
+  for(const a of chapters) {
+    const key=a.collection??'norte'
+    if(!groups.has(key)) {
+      const group=document.createElement('optgroup')
+      group.label=regions[key].label
+      $('places').append(group)
+      groups.set(key,group)
+    }
+    row('option',a.name,groups.get(key)).value=a.id
+  }
   $('places').value=area.id
   const visit=id=>{
     const a=chapters.find(item=>item.id===id)
@@ -94,7 +104,7 @@ async function init() {
   if(multiple) row('option','Mapa regional',$('places')).value='region'
   else {
     $('atlas-link').title='Datos del recorrido'
-    $('atlas-link').setAttribute('aria-label','Baja California 3D · Datos del recorrido')
+    $('atlas-link').setAttribute('aria-label','Atlas en relieve 3D · Datos del recorrido')
   }
   $('atlas-link').onclick=showRegion
   $('show-region').hidden=!multiple
@@ -119,7 +129,14 @@ async function init() {
   let mode=args.get('vista')??'tour'
   if(!['tour','calle','general','mapa','historia','paseo','eje'].includes(mode)||mode==='calle'&&!stops[active].ground||
     mode==='historia'&&!stops[active].past||mode==='paseo'&&!map.walk||mode==='eje'&&!stops[active].stations)mode='tour'
-  if(mode==='paseo')active=stops.findIndex(s=>s.id==='malecon')
+  const streets=map.walk?.kind==='streets'
+  if(streets) {
+    stage.classList.add('streets')
+    $('coastbar').setAttribute('aria-label','Recorrido virtual por calles')
+    $('rewind').setAttribute('aria-label','Retroceder 25 metros')
+    $('advance').setAttribute('aria-label','Avanzar 25 metros')
+  }
+  if(mode==='paseo'&&!streets)active=stops.findIndex(s=>s.id==='malecon')
   const avenue=stops.findIndex(s=>s.stations)
   const views=stops[avenue]?.stations??[]
   let slot=active===avenue?Math.max(0,views.findIndex(v=>v.id===args.get('tramo'))):0
@@ -179,8 +196,8 @@ async function init() {
   $('reverse').onclick=()=>{backwards=!backwards;follow()}
   $('axis-minus').onclick=()=>follow(along-25)
   $('axis-plus').onclick=()=>follow(along+25)
-  let walkOnMap=args.get('plano')==='1', backwards=args.get('rumbo')==='norte'
-  let metres=Math.max(0,Math.min(map.walk?.metres??0,Math.round(Number(args.get('m'))||0)))
+  let walkOnMap=args.get('plano')==='1', backwards=args.get('rumbo')===(streets?'inverso':'norte')
+  let metres=Math.max(0,Math.min(map.walk?.metres??0,Math.round(Number(args.get('m')??(streets?map.walk.stops[active].metres:0))||0)))
   let colored=args.get('alturas')==='1',world=null,onMap=false
   const flat=$('flat'),canvas=$('world')
   const fallback=args.get('motor')==='2d'
@@ -207,12 +224,12 @@ async function init() {
     $('era').hidden=!history
     $('era').textContent=mode==='historia'?'Volver al conjunto actual':'Ver El Toreo de 1957–2007'
     $('era').setAttribute('aria-pressed',String(mode==='historia'))
-    $('along').hidden=!map.walk||Boolean(s.ground&&world&&!onMap)
-    $('along').textContent=mode==='paseo'?'Salir del paseo':onMap?'Recorrer línea':'Caminar'
+    $('along').hidden=!map.walk||Boolean(!streets&&s.ground&&world&&!onMap)
+    $('along').textContent=mode==='paseo'?(streets?'Ver parada':'Salir del paseo'):streets?'Recorrer':onMap?'Recorrer línea':'Caminar'
     $('coastbar').hidden=mode!=='paseo'
     stage.classList.toggle('strolling',mode==='paseo')
     if(mode==='paseo') updateMetres()
-    document.title=s.name+' · '+area.name+' · Baja California 3D'
+    document.title=s.name+' · '+area.name+' · Atlas en relieve 3D'
     $('counter').textContent=two(active+1)+' / '+two(stops.length)
     $('title').textContent=s.name
     $('district').textContent=two(active+1)+' / '+two(stops.length)+'  ·  '+s.district
@@ -220,12 +237,13 @@ async function init() {
     stage.classList.toggle('flying',mode==='eje')
     showAvenue()
     $('story').hidden=mode==='eje'
-    $('story').textContent=s.text
-    $('measure').textContent=mode==='eje'?'Vuelo virtual · hay tramos con tráfico':published(s)
+    $('story').textContent=mode==='paseo'&&streets?area.lesson:s.text
+    $('measure').textContent=mode==='paseo'&&streets?'Recorrido virtual · '+pretty(map.walk.metres)+' m':mode==='eje'?'Vuelo virtual · hay tramos con tráfico':published(s)
     $('measure').classList.toggle('published',Boolean(s.measuredHeight))
     $('scope-label').textContent='Datos de '+area.name
-    $('street').hidden=Boolean(mode==='historia'||mode==='eje')||!(s.ground&&!onMap&&mode!=='general'&&world)
-    $('street').querySelector('span').textContent=mode==='calle'?'Vista oblicua':s.groundLabel??'Desde la plaza'
+    $('street').hidden=Boolean(mode==='historia'||following())||!(s.ground&&!onMap&&mode!=='general'&&world)
+    $('street').querySelector('span').textContent=mode==='calle'?'Vista oblicua':streets?'A ras de calle':s.groundLabel??'Desde la plaza'
+    if(streets)$('street').title=mode==='calle'?'Vista oblicua':s.groundLabel
     $('map-mode').setAttribute('aria-pressed',String(onMap))
     $('tour-mode').setAttribute('aria-pressed',String(!onMap))
     $('tour-mode').disabled=!world
@@ -261,7 +279,7 @@ async function init() {
       else u.searchParams.delete('plano')
       if(following())u.searchParams.set('m',String(mode==='eje'?along:metres))
       else u.searchParams.delete('m')
-      if(following()&&backwards)u.searchParams.set('rumbo','norte')
+      if(following()&&backwards)u.searchParams.set('rumbo',streets?'inverso':'norte')
       else u.searchParams.delete('rumbo')
       u.searchParams.set('parada',s.id)
       if(s.stations&&slot&&mode!=='eje')u.searchParams.set('tramo',views[slot].id)
@@ -283,6 +301,7 @@ async function init() {
       const [id,dm,method]=item
       kind=(dm?dm/10+' m · ':'')+heightKey[method][0]
       desc=coord(where)
+      if(streets)desc+=' · '+({m:'Microsoft',g:'Google Research',w:'OSM'}[id[0]]??'')
       $('way').hidden=!id.startsWith('w')
       if(!$('way').hidden)$('way').href='https://www.openstreetmap.org/way/'+id.slice(1)
     } else if(parcel) {
@@ -347,23 +366,47 @@ async function init() {
     $('metres').max=String(map.walk.metres)
     $('metres').value=String(metres)
     $('readout').textContent=metres.toLocaleString('es-MX')+' / '+map.walk.metres.toLocaleString('es-MX')+' m'
+    if(streets) {
+      const section=map.walk.sections.findLast(q=>q.metres<=metres)
+      const name=section?.name?.replace(/^(Calle |Avenida Licenciado )/,'')||'Tramo sin nombre'
+      $('coastbar').querySelector('label').textContent=name
+      $('metres').setAttribute('aria-valuetext',metres+' metros desde '+stops[0].name+', '+name)
+      $('flip').textContent=backwards?'Regreso':'Ida'
+      $('flip').setAttribute('aria-label',backwards?'Mirar hacia adelante':'Mirar hacia atrás')
+    } else {
     $('metres').setAttribute('aria-valuetext',metres+' metros desde el norte')
     $('flip').textContent=backwards?'Norte ↕':'Sur ↕'
     $('flip').setAttribute('aria-label',backwards?'Norte ↕ · Mirar al sur':'Sur ↕ · Mirar al norte')
+    }
     $('flip').hidden=onMap
     $('rewind').disabled=metres<=0
     $('advance').disabled=metres>=map.walk.metres
   }
   function moveAlong(target=metres) {
     metres=Math.max(0,Math.min(map.walk.metres,target))
+    if(streets) {
+      const delta=v=>Math.min(Math.abs(v.metres-metres),map.walk.loop?map.walk.metres-metres+v.metres:Infinity)
+      const index=map.walk.stops.reduce((k,v,i)=>delta(v)<delta(map.walk.stops[k])?i:k,0)
+      if(index!==active) {
+        active=index
+        display()
+      }
+    }
     updateMetres()
-    engine().stroll(metres,backwards)
+    const marker=engine().stroll(metres,backwards,active)
+    if(streets&&!onMap&&marker)locator(marker)
     syncUrl()
   }
   $('era').onclick=()=>go(active,mode==='historia'?'tour':'historia')
   $('along').onclick=()=>{
     walkOnMap=onMap
-    go(stops.findIndex(s=>s.id==='malecon'),mode==='paseo'?(onMap?'mapa':'tour'):'paseo')
+    if(streets) {
+      if(mode!=='paseo') {
+        metres=map.walk.stops[active].metres
+        backwards=metres===map.walk.metres
+      }
+      go(active,mode==='paseo'?(onMap?'mapa':'calle'):'paseo')
+    } else go(stops.findIndex(s=>s.id==='malecon'),mode==='paseo'?(onMap?'mapa':'tour'):'paseo')
   }
   $('metres').oninput=e=>moveAlong(Number(e.target.value))
   $('advance').onclick=()=>moveAlong(metres+25)
@@ -402,6 +445,10 @@ async function init() {
     modalPage('Datos de '+area.name,()=>{
       row('p',area.date+' · '+area.revision,content,'eyebrow')
       row('p',area.scope)
+      if(area.history) {
+        row('p',area.history)
+        url('Historia municipal',area.historySource)
+      }
       if(area.context) {
         const img=row('img','')
         img.alt=area.context.alt
@@ -411,6 +458,14 @@ async function init() {
       const add=(label,val)=>{row('dt',label,list);row('dd',val,list)}
       add('Huellas en la capa base',pretty(stats.footprints))
       add('Tramos de calle y camino',pretty(stats.roads))
+      if(streets) {
+        add('Clave de localidad',area.locality)
+        add('Localidad en 2020',pretty(area.population)+' hab.')
+        add('Eje del recorrido',pretty(map.walk.metres)+' m')
+        add('Huellas de OSM',pretty(stats.outlines.w))
+        add('Huellas de Microsoft',pretty(stats.outlines.m))
+        add('Huellas de Google Research',pretty(stats.outlines.g))
+      }
       if(stats.landscape) {
         add('Polígonos de viñedo',pretty(stats.landscape.vineyards))
         add('Polígonos de huerta',pretty(stats.landscape.orchards))
@@ -438,7 +493,12 @@ async function init() {
         row('p','El eje mide unos '+map.revu.metres+' m entre Primera e Hidalgo. En el mapa, la línea verde discontinua distingue los '+map.revu.pedestrian+' m que figuran como peatonales, de Díaz Mirón a Galeana. La línea terracota sigue la vialidad. Verifica el paso en sitio.')
         url('Eje, accesos y procedencia de las alturas',linkBase+'sources/tijuana/revolucion.md')
       }
-      if(map.walk)row('p','La espuma dibujada en el mar es ilustrativa. No representa profundidad, oleaje ni mareas. Los faroles y la baranda recrean referencias anteriores a las obras.')
+      if(streets) {
+        row('h3','Calles y edificios')
+        row('p',area.lesson+' La ruta une nodos compartidos en OpenStreetMap. Algunas calles tienen tránsito vehicular.')
+        row('p','La capa de Google Research completa huecos. Las detecciones con puntuación de 0.70 a menos de 0.843 sólo aparecen donde el modelo de 2023 también estima una altura. Hay sitios sin cobertura. Los modelos de las paradas sustituyen sus huellas en la capa base.')
+        url('Trazado y tramos en OpenStreetMap',linkBase+'sources/'+area.id+'/streets.json')
+      } else if(map.walk)row('p','La espuma dibujada en el mar es ilustrativa. No representa profundidad, oleaje ni mareas. Los faroles y la baranda recrean referencias anteriores a las obras.')
       if(map.sea?.length)row('p','La malla original incluye valores bajo el mar. En la vista, la superficie marina se lleva a cero y se conservan los muelles cartografiados. Las celdas costeras mezclan tierra y agua. La maqueta no representa mareas ni profundidades.')
       if(area.temporal) row('p','Open Buildings estima alturas sobre el terreno en 2023. Cada cifra es la mediana redondeada de las celdas de 4 m con señal suficiente dentro de la huella. La cobertura cambia entre fechas y puede omitir edificios o confundir techos vecinos.')
       if(area.footprintTiles) row('p','Las huellas de Microsoft complementan las del mapa colaborativo. Se descartan las detecciones que se cruzan con otras construcciones o con el eje de una calle.')
@@ -456,7 +516,8 @@ async function init() {
     })
   }
   $('credits').onclick=$('scope').onclick=scope
-  if(area.extraCredits)$('credits').textContent+=' · '+area.extraCredits.map(c=>c.short).join(' · ')
+  if(streets)$('credits').textContent='INEGI · Microsoft · Google · Fuentes'
+  else if(area.extraCredits)$('credits').textContent+=' · '+area.extraCredits.map(c=>c.short).join(' · ')
   $('sources').onclick=()=>{
     const s=current()
     modalPage(s.name,()=>{
@@ -481,7 +542,7 @@ async function init() {
   $('help').onclick=()=>modalPage('Cómo explorar',()=>{
     if(multiple) {
       row('h3','Compara los recorridos')
-      row('p','Toca el nombre Baja California 3D o selecciona Mapa regional en la lista de lugares. El perfil muestra el relieve de oeste a este.')
+      row('p','Toca el nombre del atlas o selecciona Mapa regional en la lista de lugares. Elige entre Baja California y Jalisco y Zacatecas. El perfil muestra el relieve de oeste a este.')
       row('button','Abrir mapa regional',content,'textbutton').onclick=()=>{modal.close();showRegion()}
     }
     if(map.revu) {
@@ -494,7 +555,11 @@ async function init() {
     row('h3',map.sector?'Recorre la región':'Recorre la ciudad')
     if(map.sector)row('p','El mapa marca el sector de 2018 con una línea discontinua color vino. Las áreas verdes incluyen los viñedos. Acércate y toca una parcela para consultar el uso de suelo de OSM.')
     row('p','Elige una parada en el recorrido. En el mapa, toca un número para abrir la vista correspondiente. Toca un edificio para consultar su altura o el suelo para conocer su elevación.')
-    if(map.walk) {
+    if(streets) {
+      row('h3','Recorrido virtual')
+      row('p','A ras de calle muestra la parada desde un punto del trazado. Recorrer permite avanzar sobre la línea del mapa. Usa la barra de distancia, los saltos de 25 m o las flechas ↑ y ↓. Ida y Regreso giran la mirada. Ver parada abre la más próxima a lo largo del recorrido.')
+      row('p','El recorrido sigue ejes de calles y andadores. No comprueba la existencia de banquetas, el sentido de circulación ni la seguridad del paso.')
+    } else if(map.walk) {
       row('h3','Paseo virtual')
       row('p','Caminar sigue el trazo del malecón. Arrastra la barra o usa los botones de 25 m. Sur y Norte cambian la dirección de la mirada. Usa Mapa o 3D para conservar tu posición. Con la vista enfocada, ↑ y ↓ recorren un metro en la dirección de la mirada o en sentido contrario. Agrega Mayús para avanzar 25 m. El mapa siempre señala la distancia desde el norte. Los peldaños no indican acceso ni condiciones de obra.')
     }
@@ -554,7 +619,7 @@ async function init() {
   await world.start(active,mode,colored)
   if(mode==='eje')follow()
   else if(mode==='paseo')moveAlong()
-  if(!onMap&&mode!=='eje') inset()
+  if(!onMap&&mode!=='eje'&&!(streets&&mode==='paseo')) inset()
 }
 init().catch(e=>{
   console.error(e)

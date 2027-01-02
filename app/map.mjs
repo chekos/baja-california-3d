@@ -55,6 +55,42 @@ export function waterMask(h,sea,reach) {
   return wet
 }
 
+// In compact historic centres two foundations may share vertices on a
+// coarse DEM. Join their support sets and use the median anchor height.
+// Apply the hard supports last so another pad's feather cannot bury a door.
+// The unmodified DEM and original sampler remain available for inspection.
+function streetFoundations(anchors,h,n,step) {
+  const groups=[]
+  for(const a of anchors) {
+    const [dx,dz,w,d,angle]=a.stop.pad,c=Math.cos(rad(angle)),s=Math.sin(rad(angle))
+    const group={nodes:new Set(),sites:[a]}
+    const extent=Math.hypot(w,d)
+    const left=(a.x+dx+h.half)/step, top=(a.z+dz+h.half)/step
+    for(let j=Math.floor(top-extent/step);j<=Math.ceil(top+extent/step);j++)
+      for(let i=Math.floor(left-extent/step);i<=Math.ceil(left+extent/step);i++){
+        const x=(i+.5-left)*step,z=(j+.5-top)*step,r=(Math.abs(c)+Math.abs(s))*step/2
+        if(Math.abs(c*x-s*z)>w+r||Math.abs(s*x+c*z)>d+r)continue
+        if(Math.abs(x)>w*Math.abs(c)+d*Math.abs(s)+step/2||
+           Math.abs(z)>w*Math.abs(s)+d*Math.abs(c)+step/2)continue
+        for(const node of [i+j*n,i+1+j*n,i+(j+1)*n,i+1+(j+1)*n])group.nodes.add(node)
+      }
+    for(let i=groups.length-1;i>=0;i--) {
+      const g=groups[i]
+      if(![...g.nodes].some(v=>group.nodes.has(v)))continue
+      for(const v of g.nodes)group.nodes.add(v)
+      group.sites.push(...g.sites)
+      groups.splice(i,1)
+    }
+    groups.push(group)
+  }
+  for(const g of groups) {
+    const y=g.sites.map(q=>q.y).sort((a,b)=>a-b),mid=Math.floor(y.length/2)
+    const level=(y[mid]+y[Math.floor((y.length-1)/2)])/2
+    for(const q of g.sites)q.y=level
+  }
+  return groups
+}
+
 export function terrain(map, area) {
   const h=map.hills, n=h.across, step=2*h.half/(n-1)
   let level=Math.round(10*h.low)
@@ -75,6 +111,7 @@ export function terrain(map, area) {
     })
     return anchor
   })
+  const groups=area.streetTour?streetFoundations(anchors,h,n,step):[]
   // Keep landmark foundations continuous at their sampled altitude. Fade into
   // the original grid over two cells. Preserve the source array for inspection.
   for(const {x,y,z,stop} of anchors.flatMap(a=>[a,...(a.views??[])])) {
@@ -89,6 +126,7 @@ export function terrain(map, area) {
       field[k]=y+(field[k]-y)*t*t*(3-2*t)
     }
   }
+  for(const g of groups)for(const i of g.nodes)field[i]=g.sites[0].y
   const height=sampler(h,field)
   return {n,original,field,height,sample,anchors,to,from,step}
 }

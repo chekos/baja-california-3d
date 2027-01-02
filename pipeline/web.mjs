@@ -18,8 +18,9 @@ for(const [font,dir,name] of [['manrope','@fontsource-variable','manrope'],['fra
 for(const area of sortedAreas()) if(area.context) {
   save(join(out,area.context.path),readFileSync(join(root,area.context.path)))
 }
-for(const file of ['norte.bin','norte.svg','manifest.json'])
-  save(join(out,'norte',file),readFileSync(join(root,'sources/norte',file)))
+for(const group of new Set(sortedAreas().map(a=>a.collection??'norte')))
+  for(const file of [group+'.bin',group+'.svg','manifest.json'])
+    save(join(out,group,file),readFileSync(join(root,'sources',group,file)))
 licenses.push(readFileSync(join(root,'node_modules/three/LICENSE'),'utf8'),readFileSync(join(root,'LICENSE'),'utf8'))
 save(join(out,'THIRD_PARTY.txt'),licenses.join('\n\n'))
 await build({entryPoints:[join(root,'app/main.mjs')],format:'iife',bundle:true,minify:true,

@@ -49,6 +49,11 @@
       "short": "Población",
       "name": "INEGI · población de la localidad en 2020",
       "url": "https://www.inegi.org.mx/contenido/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/702825198053.pdf#page=43"
+    },
+    {
+      "short": "INEGI",
+      "name": "INEGI · localidad 320340001",
+      "url": "https://en.www.inegi.org.mx/app/areasgeograficas/?ag=320340001"
     }
   ],
   "stops": [
@@ -75,9 +80,9 @@
       ],
       "district": "Portal Abasolo",
       "camera": [
-        316,
-        98,
-        27
+        287,
+        88,
+        23
       ],
       "focus": [
         -3.464,
@@ -92,7 +97,7 @@
       "fixedEye": true,
       "groundFocus": [
         -16.021,
-        10.5,
+        12.9,
         -12.252
       ],
       "groundLabel": "Desde Portal Abasolo",
@@ -110,7 +115,8 @@
       "sources": [
         "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/san-francisco-de-asis-63/",
         "https://labestad.reduaz.mx/web/turismo/patrimonew/ejecutivo/034.pdf#page=25"
-      ]
+      ],
+      "streetFov": 84
     },
     {
       "id": "jardin",
@@ -128,9 +134,9 @@
       ],
       "district": "Jardín Morelos",
       "camera": [
-        37,
-        79,
-        30
+        38,
+        67,
+        33
       ],
       "focus": [
         0.0,
@@ -163,7 +169,8 @@
       "sources": [
         "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Zacatecas/Todos%20los%20Municipios/wo104997.pdf#page=23",
         "https://nochistlan.gob.mx/wp-content/uploads/2023/05/3GACETA-MUNICIPAL-MARZO-2023.pdf#page=1"
-      ]
+      ],
+      "streetFov": 32
     },
     {
       "id": "parian",
@@ -181,9 +188,9 @@
       ],
       "district": "Miguel Hidalgo",
       "camera": [
-        241,
-        122,
-        26
+        275,
+        121,
+        24
       ],
       "focus": [
         0.0,
@@ -216,7 +223,8 @@
       "sources": [
         "https://nochistlan.gob.mx/wp-content/uploads/2019/12/PROGRAMA-DE-DESARROLLO-URBANO-DE-NOCHISTLAN-1.pdf#page=25",
         "https://commons.wikimedia.org/wiki/File:Pari%C3%A1n_Nochistl%C3%A1n.jpg"
-      ]
+      ],
+      "streetFov": 59
     },
     {
       "id": "san-jose",
@@ -237,8 +245,8 @@
       ],
       "district": "Esperanza Quezada",
       "camera": [
-        194,
-        72,
+        172,
+        73,
         26
       ],
       "focus": [
@@ -272,7 +280,8 @@
       "sources": [
         "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/san-jose-110/",
         "https://commons.wikimedia.org/wiki/File:Nochistlan,_Zacatecas.JPG"
-      ]
+      ],
+      "streetFov": 57
     },
     {
       "id": "san-sebastian",
@@ -307,7 +316,7 @@
       "fixedEye": true,
       "groundFocus": [
         -3.301,
-        8.6,
+        11,
         10.614
       ],
       "groundLabel": "Desde Daniel Camarena",
@@ -325,7 +334,8 @@
       "sources": [
         "https://vive.nochistlan.gob.mx/portfolio-view/templo-de-san-sebastian/",
         "https://www.zonaturistica.com/que-hacer-en/zacatecas/nochistlan/templo-de-san-sebastian"
-      ]
+      ],
+      "streetFov": 51
     },
     {
       "id": "los-arcos",
@@ -379,7 +389,8 @@
         "https://nochistlan.gob.mx/wp-content/uploads/2017/02/Plan-Municipal-de-Desarrollo-Nochistlan-de-Mejia-2016-2018.pdf#page=52",
         "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Zacatecas/Todos%20los%20Municipios/wo104997.pdf#page=14",
         "https://www.openstreetmap.org/way/313717155"
-      ]
+      ],
+      "streetFov": 64
     }
   ],
   "researchTiles": [
@@ -401,5 +412,7 @@
     "distance": 98,
     "rise": 0.42,
     "lookUp": 6
-  }
+  },
+  "history": "En Nochistlán ya existían barrios indígenas cuando se estableció aquí la primera villa española de Guadalajara, el 5 de enero de 1532.",
+  "historySource": "https://nochistlan.gob.mx/491-anos-de-ser-la-primera-guadalajara/"
 }
