@@ -38,7 +38,8 @@ test('the atlas adds a dated alternative, keeping the native five unchanged',()=
   assert.equal(toreo.past.measuredHeight,undefined)
   assert.equal(coast.parent,place.id)
   assert.equal(coast.kind,'district')
-  assert.equal(sortedAreas().length,5)
+  assert.deepEqual(sortedAreas().map(a=>a.id),[
+    'tijuana','mexicali','ensenada','playas-de-rosarito','valle-de-guadalupe','teocaltiche','nochistlan'])
   const [x,z]=centre.land.to(coast.stops[0].at)
   assert.ok(Math.abs(x)>place.reach+coast.reach)
   const ring=centre.land.anchors.find(a=>a.stop===toreo)

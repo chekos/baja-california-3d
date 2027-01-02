@@ -6,7 +6,7 @@ Ventana de 6.8 km de lado en la bahía de Todos Santos. Incluye el puerto, la zo
 
 ![El puerto y el malecón quedan en la ribera norte de la bahía. Las cinco paradas acompañan la línea de costa entre la Antigua Aduana y el Caracol.](region.svg)
 
-[Mapa con paradas](desktop-map.jpg) · [Relieve y edificios](desktop-overview.jpg) · [Origen de las alturas](desktop-heights.jpg) · [Mapa en teléfono](phone-map.jpg)
+[Mapa con paradas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-map.jpg) · [Relieve y edificios](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-overview.jpg) · [Origen de las alturas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-heights.jpg) · [Mapa en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-map.jpg)
 
 ## Recorrido
 
@@ -18,13 +18,13 @@ Desde el bulevar Costero se distinguen los techos de teja y la torre del antiguo
 
 El octágono del Salón Casino coincide con una huella interior. La declaratoria de 2011 describe la sucesión de tres arcos del acceso. La torre y la arquería se contrastaron con fotos. No se verificaron alturas.
 
-![Riviera de Ensenada · Vista oblicua](desktop-riviera.jpg)
+![Riviera de Ensenada · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-riviera.jpg)
 
-[Vista oblicua en teléfono](phone-riviera.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-riviera.jpg)
 
-![Riviera de Ensenada · Desde Costero](desktop-riviera-ground.jpg)
+![Riviera de Ensenada · Desde Costero](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-riviera-ground.jpg)
 
-[Desde Costero en teléfono](phone-riviera-ground.jpg)
+[Desde Costero en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-riviera-ground.jpg)
 
 Centro Social, Cívico y Cultural Riviera, INBAL y Sistema de Información Cultural. Vistas de Jorge Dominguez Marenco y Tony the Marine (CC BY-SA 3.0) y Adam Jones (CC BY-SA 2.0).
 
@@ -36,13 +36,13 @@ Frente al puerto, el Caracol dedica sus salas al cielo, la tierra y el mar. Una 
 
 La huella sigue un eje de 187 m. Un estudio de la Universidad de Sonora describe el acceso, el vidrio y la distribución de las salas. El ritmo de la fachada, las rampas y los niveles son esquemáticos.
 
-![Caracol Museo de Ciencias · Vista oblicua](desktop-caracol.jpg)
+![Caracol Museo de Ciencias · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-caracol.jpg)
 
-[Vista oblicua en teléfono](phone-caracol.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-caracol.jpg)
 
-![Caracol Museo de Ciencias · Desde la escalera](desktop-caracol-ground.jpg)
+![Caracol Museo de Ciencias · Desde la escalera](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-caracol-ground.jpg)
 
-[Desde la escalera en teléfono](phone-caracol-ground.jpg)
+[Desde la escalera en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-caracol-ground.jpg)
 
 Sistema de Información Cultural, Universidad de Sonora y Gobierno de Baja California. Referencias de arquitectura y materiales. Sin imágenes incorporadas.
 
@@ -54,9 +54,9 @@ El asta se alza entre la ciudad y el agua. Desde la explanada de Ventana al Mar 
 
 ASIPONA publica 105 m. La etiqueta del mapa indica 100 m. El estudio representa el asta sin bandera, como en la vista desde el puerto de mayo de 2014. El diámetro y la base son aproximaciones.
 
-![Asta de Ventana al Mar · Vista oblicua](desktop-asta.jpg)
+![Asta de Ventana al Mar · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-asta.jpg)
 
-[Vista oblicua en teléfono](phone-asta.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-asta.jpg)
 
 ASIPONA Ensenada. Fotos de Michael Boyd (CC BY 3.0), Isaacmoon (CC BY-SA 3.0) e Isaacvp (CC BY-SA 4.0).
 
@@ -68,13 +68,13 @@ Frente al puerto, el Mercado Negro reúne pescaderías bajo un mismo techo. Entr
 
 El color azul y amarillo procede de una foto del exterior de 2010. Las fotos interiores muestran cajas y mostradores. Se representó un pasillo abierto. El acomodo de los puestos es ilustrativo.
 
-![Mercado Negro · Vista oblicua](desktop-mercado.jpg)
+![Mercado Negro · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-mercado.jpg)
 
-[Vista oblicua en teléfono](phone-mercado.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-mercado.jpg)
 
-![Mercado Negro · En el pasillo](desktop-mercado-ground.jpg)
+![Mercado Negro · En el pasillo](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-mercado-ground.jpg)
 
-[En el pasillo en teléfono](phone-mercado-ground.jpg)
+[En el pasillo en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-mercado-ground.jpg)
 
 Exterior de wisley y mostrador de Hernán García Crespo (CC BY 2.0). Mercado de mariscos de Tomás Castelazo (CC BY-SA 2.5).
 
@@ -86,13 +86,13 @@ Dos escaleras suben al pórtico de la antigua aduana. La casa de madera se armó
 
 El polígono abarca el predio. El edificio ocupa solo parte de él. Las fotos orientan la escalera doble, el pórtico, el ático y los remates ondulados. La altura, los jardines y la planta posterior requieren verificación.
 
-![Antigua Aduana Marítima · Vista oblicua](desktop-aduana.jpg)
+![Antigua Aduana Marítima · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-aduana.jpg)
 
-[Vista oblicua en teléfono](phone-aduana.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-aduana.jpg)
 
-![Antigua Aduana Marítima · Desde Ryerson](desktop-aduana-ground.jpg)
+![Antigua Aduana Marítima · Desde Ryerson](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-aduana-ground.jpg)
 
-[Desde Ryerson en teléfono](phone-aduana-ground.jpg)
+[Desde Ryerson en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/phone-aduana-ground.jpg)
 
 Sistema de Información Cultural y fotografías de Lizet1825 y Javiermkn (CC BY-SA 4.0).
 
@@ -132,15 +132,15 @@ El parche de OpenCities se genera con `npm run opencities -- ensenada` sobre la 
 
 El motor local ubicó las cinco obras y descargó sus cinco modelos de detalle. Esta prueba usa la cámara libre y las chinchetas de recorrido. El modo de avatar requiere recursos externos y queda pendiente. [Ubicaciones, identificadores y capturas](engine.json).
 
-![OpenCities · Riviera de Ensenada](opencities-riviera.jpg)
+![OpenCities · Riviera de Ensenada](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/opencities-riviera.jpg)
 
-![OpenCities · Caracol Museo de Ciencias](opencities-caracol.jpg)
+![OpenCities · Caracol Museo de Ciencias](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/opencities-caracol.jpg)
 
-![OpenCities · Asta de Ventana al Mar](opencities-asta.jpg)
+![OpenCities · Asta de Ventana al Mar](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/opencities-asta.jpg)
 
-![OpenCities · Mercado Negro](opencities-mercado.jpg)
+![OpenCities · Mercado Negro](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/opencities-mercado.jpg)
 
-![OpenCities · Antigua Aduana Marítima](opencities-aduana.jpg)
+![OpenCities · Antigua Aduana Marítima](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/opencities-aduana.jpg)
 
 Mapa de [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL 1.0. Relieve de Mapzen Terrain Tiles e INEGI. Texturas de ambientCG bajo CC0 en el motor de referencia. [Créditos del motor](https://github.com/william-wei-zhu/opencities/blob/1fa64e24ff311b095699b372ec57b5050f212b74/ATTRIBUTION.md).
 

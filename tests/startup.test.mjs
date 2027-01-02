@@ -1,12 +1,13 @@
+import { originalAreas } from './history.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { root, json, sortedAreas } from '../pipeline/data.mjs'
+import { root, json } from '../pipeline/data.mjs'
 
 const read=id=>json(join(root,'review/collection',id+'.json'))
 const result=read('startup'), browser=read('browser'), stress=read('resilience')
-const places=sortedAreas()
+const places=originalAreas()
 const keys=['original','candidate']
 const summary=readFileSync(join(root,'review/collection/startup.md'),'utf8')
 const format=ms=>ms.toLocaleString('en-US').replaceAll(',',' ').replace('.',',')

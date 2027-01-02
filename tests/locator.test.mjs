@@ -15,9 +15,9 @@ function check(point,reach) {
   return {x,y,left,top}
 }
 
-for(const area of sortedAreas()) test(area.id+' locator preserves all five stop coordinates',()=>{
+for(const area of sortedAreas()) test(area.id+' locator preserves all stop coordinates',()=>{
   const {to}=frame(area)
-  assert.equal(area.stops.length,5)
+  assert.equal(area.stops.length,area.streetTour?6:5)
   for(const {at} of area.stops) {
     const [x,z]=to(at)
     const {left,top}=check({x,z},area.reach)

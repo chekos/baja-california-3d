@@ -1,3 +1,4 @@
+import { evidence } from './history.mjs'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { root, digest, json, sortedAreas } from '../pipeline/data.mjs'
@@ -91,7 +92,7 @@ for (const a of sortedAreas()) {
     for (const s of a.stops) {
       assert.ok(engine.nearResponses.some(n=>[s.id+'.bin',s.id+'-small.bin'].includes(n)))
       const file='opencities-'+s.id+'.jpg'
-      assert.equal(digest(readFileSync(join(dir,file))),engine.captures[file])
+      assert.equal(evidence(join(dir,file)).sha256,engine.captures[file])
     }
   })
 }

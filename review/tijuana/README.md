@@ -6,7 +6,7 @@ Recorte urbano de 6.4 km de lado. La frontera limita la escena al norte. Playas,
 
 ![Sector del atlas al sur de la línea internacional. Playas de Tijuana y el Pacífico se sitúan al oeste del recorte detallado.](region.svg)
 
-[Mapa con paradas](desktop-map.jpg) · [Relieve y edificios](desktop-overview.jpg) · [Origen de las alturas](desktop-heights.jpg) · [Mapa en teléfono](phone-map.jpg)
+[Mapa con paradas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-map.jpg) · [Relieve y edificios](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-overview.jpg) · [Origen de las alturas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-heights.jpg) · [Mapa en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-map.jpg)
 
 ## Recorrido
 
@@ -18,13 +18,13 @@ Desde la explanada, dos tramos de fuente enmarcan el acceso al Domo IMAX. A su e
 
 Las huellas ubican el edificio, los dos vasos de la fuente y El Cubo. El plano del CECUT ayuda a situar las salas. El diámetro exterior de 36 m es una aproximación visual dentro de la huella de 44 m. No se ha verificado la altura ni el funcionamiento actual de la fuente.
 
-![La Bola del CECUT · Vista oblicua](desktop-cecut.jpg)
+![La Bola del CECUT · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-cecut.jpg)
 
-[Vista oblicua en teléfono](phone-cecut.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-cecut.jpg)
 
-![La Bola del CECUT · Desde la plaza](desktop-cecut-ground.jpg)
+![La Bola del CECUT · Desde la plaza](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-cecut-ground.jpg)
 
-[Desde la plaza en teléfono](phone-cecut-ground.jpg)
+[Desde la plaza en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-cecut-ground.jpg)
 
 CECUT, plano y memoria de instalaciones. Referencias visuales de El Randy y Omar Bárcena (CC BY 2.0), Chiko elektriko (CC BY-SA 4.0).
 
@@ -36,9 +36,9 @@ En lo alto de Altamira, la antigua escuela Álvaro Obregón abrió en 1930. La e
 
 La altura y los detalles de la maqueta son aproximaciones visuales.
 
-![Casa de la Cultura · Vista oblicua](desktop-casa-de-la-cultura.jpg)
+![Casa de la Cultura · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-casa-de-la-cultura.jpg)
 
-[Vista oblicua en teléfono](phone-casa-de-la-cultura.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-casa-de-la-cultura.jpg)
 
 Sistema de Información Cultural, Secretaría de Cultura. Referencia visual de CesarBojorquez (CC BY-SA 4.0).
 
@@ -50,9 +50,9 @@ Bajo los balcones de la torre se abre un arco entre cuatro apoyos curvos. Esta r
 
 La altura y los detalles de la maqueta son aproximaciones visuales.
 
-![Torre de Agua Caliente · Vista oblicua](desktop-torre-agua-caliente.jpg)
+![Torre de Agua Caliente · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-torre-agua-caliente.jpg)
 
-[Vista oblicua en teléfono](phone-torre-agua-caliente.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-torre-agua-caliente.jpg)
 
 Agencia Fronteriza de Noticias y Semanario ZETA. Referencia visual de Chiko elektriko (CC BY-SA 4.0).
 
@@ -64,9 +64,9 @@ Dos torres con esquinas recortadas comparten una base sobre el bulevar Agua Cali
 
 Las dos fichas de The Skyscraper Center indican 89.9 m de altura arquitectónica, incluida la corona. Los 110 m etiquetados en OSM discrepan de esa cifra. La base y los acabados son aproximaciones.
 
-![Las Torres de Agua Caliente · Vista oblicua](desktop-las-torres.jpg)
+![Las Torres de Agua Caliente · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-las-torres.jpg)
 
-[Vista oblicua en teléfono](phone-las-torres.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-las-torres.jpg)
 
 The Skyscraper Center, fichas 49076 y 49075. Referencia visual de Scalif (CC BY-SA 3.0).
 
@@ -78,9 +78,9 @@ La casa de los Xoloitzcuintles se reconoce desde arriba por el campo orientado c
 
 La altura y los detalles de la maqueta son aproximaciones visuales.
 
-![Estadio Caliente · Vista oblicua](desktop-estadio-caliente.jpg)
+![Estadio Caliente · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-estadio-caliente.jpg)
 
-[Vista oblicua en teléfono](phone-estadio-caliente.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-estadio-caliente.jpg)
 
 Club Tijuana. Referencia visual de AnakTianshi (CC BY-SA 3.0).
 
@@ -120,15 +120,15 @@ El parche de OpenCities se genera con `npm run opencities -- tijuana` sobre la r
 
 El motor local ubicó las cinco obras y descargó sus cinco modelos de detalle. Esta prueba usa la cámara libre y las chinchetas de recorrido. El modo de avatar requiere recursos externos y queda pendiente. [Ubicaciones, identificadores y capturas](engine.json).
 
-![OpenCities · La Bola del CECUT](opencities-cecut.jpg)
+![OpenCities · La Bola del CECUT](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/opencities-cecut.jpg)
 
-![OpenCities · Casa de la Cultura](opencities-casa-de-la-cultura.jpg)
+![OpenCities · Casa de la Cultura](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/opencities-casa-de-la-cultura.jpg)
 
-![OpenCities · Torre de Agua Caliente](opencities-torre-agua-caliente.jpg)
+![OpenCities · Torre de Agua Caliente](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/opencities-torre-agua-caliente.jpg)
 
-![OpenCities · Las Torres de Agua Caliente](opencities-las-torres.jpg)
+![OpenCities · Las Torres de Agua Caliente](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/opencities-las-torres.jpg)
 
-![OpenCities · Estadio Caliente](opencities-estadio-caliente.jpg)
+![OpenCities · Estadio Caliente](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/opencities-estadio-caliente.jpg)
 
 Mapa de [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL 1.0. Relieve de Mapzen Terrain Tiles e INEGI. Texturas de ambientCG bajo CC0 en el motor de referencia. [Créditos del motor](https://github.com/william-wei-zhu/opencities/blob/1fa64e24ff311b095699b372ec57b5050f212b74/ATTRIBUTION.md).
 

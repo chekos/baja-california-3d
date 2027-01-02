@@ -1,12 +1,13 @@
+import { evidence, originalAreas } from './history.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { root, json, digest, sortedAreas, versions } from '../pipeline/data.mjs'
+import { root, json, digest, versions } from '../pipeline/data.mjs'
 
 const dir=join(root,'review','alignment')
 const report=json(join(dir,'report.json'))
-const places=sortedAreas()
+const places=originalAreas()
 const source=join(root,'sources','landmark-controls.geojson')
 const data=json(source)
 const refs=new Map(data.features.map(f=>[f.id,f]))
@@ -26,15 +27,16 @@ test('Landmark controls refer only to the OSM snapshot used to position the mode
   assert.deepEqual(report.axes,['east','south'])
 })
 
-test('All six plates are standalone, attributed, locally labelled and tied to their receipts',()=>{
+test('Verify all six plate hashes and sizes, plus accessibility and XML when materialized',()=>{
   const files=['cecut.svg',...places.map(a=>a.id+'.svg')]
   assert.deepEqual(Object.keys(report.plates),files)
   for(const file of files){
-    const content=readFileSync(join(dir,file))
-    const svg=content.toString()
-    assert.equal(digest(content),report.plates[file].sha256)
-    assert.equal(content.length,report.plates[file].bytes)
-    assert.ok(content.length<150000)
+    const {data,size,sha256}=evidence(join(dir,file))
+    assert.equal(sha256,report.plates[file].sha256)
+    assert.equal(size,report.plates[file].bytes)
+    assert.ok(size<150000)
+    if(!data)continue // Full XML checks run with npm run test:archive.
+    const svg=data.toString()
     assert.ok(svg.includes('© OpenStreetMap contributors · ODbL 1.0'))
     assert.ok(svg.includes('role="img"')&&svg.includes('<desc id="desc">'))
     assert.doesNotMatch(svg,/<(?:script|image|foreignObject|style)\b|\bhref=|\son\w+=|NaN|Infinity/i)
@@ -49,7 +51,7 @@ for(const [index,a] of places.entries())test(a.id+' plan geometry matches five d
   const area=report.areas[index]
   const {assets}=json(join(root,'review',a.id,'assets.json'))
   const {objects,stops}=json(join(root,'sources',a.id,'anchors.json'))
-  const svg=readFileSync(join(dir,a.id+'.svg'),'utf8')
+  const svg=evidence(join(dir,a.id+'.svg')).data?.toString()
   assert.equal(area.latitude,a.center[1])
   assert.deepEqual(area.stops.map(s=>s.id),a.stops.map(s=>s.id))
   for(const [i,r] of area.stops.entries()){
@@ -61,7 +63,7 @@ for(const [index,a] of places.entries())test(a.id+' plan geometry matches five d
     assert.deepEqual(r.lonLat,s.at)
     assert.deepEqual(Object.keys(r.controls),stops[s.id])
     assert.equal(r.primary,s.osm)
-    assert.ok(svg.includes('id="stop-'+s.id+'"')&&svg.includes(s.name)&&svg.includes(s.osm))
+    if(svg)assert.ok(svg.includes('id="stop-'+s.id+'"')&&svg.includes(s.name)&&svg.includes(s.osm))
     for(const [k,v] of Object.entries(r.controls)){
       const f=refs.get(k)
       for(const [key,value] of Object.entries(objects[k]))assert.equal(f.properties[key],value)
@@ -101,9 +103,9 @@ test('Both detail levels use all four support endpoints and all three side roofs
   const {levels,before,svgSha256}=json(join(dir,'ajustes.json'))
   assert.equal(before,'d381232c59105216f6b6f1d0dbf2ab1afb4fcf5d')
   assert.equal(levels.length,2)
-  const bytes=readFileSync(join(dir,'tijuana-ajustes.svg'))
-  assert.equal(digest(bytes),svgSha256)
-  assert.match(bytes.toString(),/© OpenStreetMap contributors · ODbL 1.0/)
+  const {data,sha256}=evidence(join(dir,'tijuana-ajustes.svg'))
+  assert.equal(sha256,svgSha256)
+  if(data)assert.match(data.toString(),/© OpenStreetMap contributors · ODbL 1.0/)
   const {assets}=json(join(root,'review','tijuana','assets.json'))
   for(const [lod,{before:original,after}] of levels.entries()) {
     for(const key of ['torre-agua-caliente','estadio-caliente']) {

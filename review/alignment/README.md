@@ -2,13 +2,13 @@
 
 Compara el volumen que gira en el visor con los contornos usados para situarlo. La cruz marca el punto donde se fija la maqueta al terreno. Abre cada lámina para ver las cinco paradas en el orden del recorrido.
 
-[Tijuana](tijuana.svg) · [Mexicali](mexicali.svg) · [Ensenada](ensenada.svg) · [Playas de Rosarito](playas-de-rosarito.svg) · [Valle de Guadalupe](valle-de-guadalupe.svg)
+[Tijuana](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/tijuana.svg) · [Mexicali](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/mexicali.svg) · [Ensenada](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/ensenada.svg) · [Playas de Rosarito](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/playas-de-rosarito.svg) · [Valle de Guadalupe](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/valle-de-guadalupe.svg)
 
 ## El CECUT desde la plaza y desde arriba
 
-[Vista desde los escalones](../tijuana/phone-cecut-ground.jpg) · [Vista oblicua del conjunto](../tijuana/desktop-cecut.jpg) · [Fuentes y referencias](../tijuana/README.md)
+[Vista desde los escalones](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-cecut-ground.jpg) · [Vista oblicua del conjunto](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-cecut.jpg) · [Fuentes y referencias](../tijuana/README.md)
 
-[![Planta del CECUT con la fuente al oeste del Domo, la sala al norte, el Museo de las Californias al este y El Cubo al sur](cecut.svg)](cecut.svg)
+[![Planta del CECUT con la fuente al oeste del Domo, la sala al norte, el Museo de las Californias al este y El Cubo al sur](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/cecut.svg)](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/cecut.svg)
 
 La posición de los edificios se contrastó con el [plano del CECUT](https://www.cecut.gob.mx/pdf/cartelera/febrero_2025.pdf#page=3) y la [memoria de instalaciones](https://www.cecut.gob.mx/oit/pdf/rendicioncuentas_etapa1.pdf#page=75). La lámina usa las superficies de la maqueta y los datos de OpenStreetMap. Los documentos del CECUT solo se consultaron como referencia.
 
@@ -30,7 +30,7 @@ El área común se divide entre el área cubierta por cualquiera de las dos figu
 
 ## Dos ajustes en Tijuana
 
-[![La posición anterior y la nueva de los cuatro apoyos de la torre y de tres cubiertas del estadio](tijuana-ajustes.svg)](tijuana-ajustes.svg)
+[![La posición anterior y la nueva de los cuatro apoyos de la torre y de tres cubiertas del estadio](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/tijuana-ajustes.svg)](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/tijuana-ajustes.svg)
 
 Antes del ajuste, el centro del extremo de cada apoyo se desviaba entre 0.59 y 3.79 m de su referencia en el mapa. En el estadio, las cubiertas al poniente se desviaban 18.21 y 17.81 m. La cubierta del este se desviaba 2.16 m y sus extremos eran rectos. El error venía de usar el centro de la cancha para colocar edificios medidos desde otro origen.
 

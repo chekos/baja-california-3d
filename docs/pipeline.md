@@ -20,7 +20,7 @@ Fetch optional upstream tools with `.venv/bin/python pipeline/setup.py oc mx`. T
 
 ## Map contract, version 1
 
-- Each place has a stable id, a WGS84 `[longitude, latitude]` center, a half-width `reach` in meters, a kind and five stops. A study window is not an administrative boundary. The capture stores the actual geographic box. The national line, where relevant, is a clipping input. Study windows can expand independently.
+- Each place has a stable id, a WGS84 `[longitude, latitude]` center, a half-width `reach` in meters, a kind and an ordered list of stops. See the [two-town data and walking checks](../review/occidente/README.md) for the Jalisco and Zacatecas sources and localities. A study window is not an administrative boundary. The capture stores the actual geographic box. The national line, where relevant, is a clipping input. Study windows can expand independently.
 - The signed local pairs in the vector arrays are **half meters east and north**, with the same scale factors as the OpenCities builder. Convert with `east = 111320 × cos(latitude) × Δlongitude` and `north = 111320 × Δlatitude` before quantization. This short-range approximation is for visualization. Use a surveyed projection for measurements.
 - `osm.json.gz` has arrays of `[wayId, selectedTags, flatCoordinates]`. It includes whole way outlines, selected public names and street classes. No contributor identities, phone numbers, addresses or user histories are copied. This extract captures ways, so complex multipolygons can be incomplete. Capture filters structures smaller than 10 m² apart from selected sites. A size, height and stop-distance ranking limits dense maps to the configured budget. The candidate count documents the difference.
 - Ground is stored separately in `terrain.json.gz`, using the north-first Mapzen Skadi grid convention. The first sample is `low + steps[0]/10` meters above the EGM96 geoid. Accumulate later differences in decimeters, row major. Sampling is bilinear, followed by rounding. The grid has 5% extra reach for edge interpolation. The atlas makes no claim to a survey of bare ground.
@@ -91,7 +91,7 @@ Use `/usr/bin/python3 pipeline/profile.py places/ensenada.json riviera --turn -4
 
 ## Branches and review
 
-Each numbered area branch starts at the previous verified checkpoint. Its `review/<id>/` folder contains the model sources, map references, numerical results and original viewer captures through relative links. The matching `atlas/oc-<id>` branch, when present, adds a compressed place-only patch in `contributions/opencities/` for review against the recorded upstream pin. Keep these generated patch branches separate from the atlas source. Revalidate a patch against the current upstream branch in a separate checkout before opening any pull request.
+Capture numerical results in `review/<id>/`. Keep test screenshots, archives, traces, videos and temporary exports under ignored `work/`. The [historical review ledger](../review/archived-20261230.json) references earlier media by immutable release and digest. The approved share images are runtime assets under `social/art/`. The matching `atlas/oc-<id>` branch, when present, adds a compressed place-only patch in `contributions/opencities/` for review against the recorded upstream pin. Keep these generated patch branches separate from the atlas source. Revalidate a patch against the current upstream branch in a separate checkout before opening any pull request.
 
 ### Local OpenCities trial
 

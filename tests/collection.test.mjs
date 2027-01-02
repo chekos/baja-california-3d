@@ -1,12 +1,12 @@
+import { evidence, originalAreas } from './history.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
-import { readFileSync } from 'node:fs'
-import { root, json, digest, sortedAreas, versions } from '../pipeline/data.mjs'
+import { root, json, versions } from '../pipeline/data.mjs'
 
-const places = sortedAreas()
+const places = originalAreas()
 const folder = join(root,'review','collection')
-const hash = path=>digest(readFileSync(path))
+const hash = path=>evidence(path).sha256
 const read = key=>json(join(folder,key+'.json'))
 const checkpoints = read('checkpoints').checkpoints
 const applied = read('patches')
@@ -104,7 +104,7 @@ test('Phone guide matches the reviewed app and every stop has a target and an im
   assert.equal(g.networking,'disabled')
   assert.equal(g.catalogSha256,r.reports[places[0].id].resourceSha256['catalog.json'])
   assert.equal(hash(join(folder,'guia-visual.pdf')),g.pdf.sha256)
-  assert.equal(readFileSync(join(folder,'guia-visual.pdf')).length,g.pdf.bytes)
+  assert.equal(evidence(join(folder,'guia-visual.pdf')).size,g.pdf.bytes)
   assert.deepEqual(Object.keys(g.frames['norte.jpg'].targets),places.map(a=>a.id))
   let stops=0, closeViews=0
   for (const a of places) {

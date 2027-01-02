@@ -1,8 +1,9 @@
+import { originalAreas } from './history.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
-import { root, json, sortedAreas } from '../pipeline/data.mjs'
+import { root, json } from '../pipeline/data.mjs'
 
 const read = filename => readFileSync(filename, 'utf8')
 
@@ -36,7 +37,7 @@ test('Collection page quotes each viewport, map transfer and height count from t
   const mb=value=>(value/1e6).toFixed(2)
   const format=value=>value.toLocaleString('en-US').replaceAll(',',' ')
   const row=values=>'| '+values.join(' | ')+' |'
-  for(const area of sortedAreas()) {
+  for(const area of originalAreas()) {
     const {stats,webBaseBytes,webFirstStopBytes}=json(join(root,'review',area.id,'assets.json'))
     const items=[area.name,area.reach/500+' km',format(stats.footprints),
                  format(stats.heights.unknown),mb(webBaseBytes)+' MB',mb(webFirstStopBytes)+' MB']

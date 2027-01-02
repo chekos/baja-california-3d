@@ -6,7 +6,7 @@ Ventana de 6.9 km de lado entre la playa urbana y la colonia Reforma, con la cos
 
 ![La zona de estudio cubre la franja entre el Hotel Rosarito y el Centro Acuático de la Unidad Andrés Luna. Al sur, fuera del recorte, queda La Cascada.](region.svg)
 
-[Mapa con paradas](desktop-map.jpg) · [Relieve y edificios](desktop-overview.jpg) · [Origen de las alturas](desktop-heights.jpg) · [Mapa en teléfono](phone-map.jpg)
+[Mapa con paradas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-map.jpg) · [Relieve y edificios](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-overview.jpg) · [Origen de las alturas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-heights.jpg) · [Mapa en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-map.jpg)
 
 ## Recorrido
 
@@ -18,13 +18,13 @@ Sobre la arena se distinguen las torres Coronado y Pacífico. Entre ellas asoma 
 
 El hotel describe 17 pisos en Pacífico, ocho en Coronado y tres en Playas. La huella en L tiene diez en OSM. Se usaron los pisos del hotel y alturas aproximadas. En diciembre de 2026 seguía restringido el extremo del muelle. Su trazo no indica acceso.
 
-![Hotel Rosarito · Vista oblicua](desktop-hotel.jpg)
+![Hotel Rosarito · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-hotel.jpg)
 
-[Vista oblicua en teléfono](phone-hotel.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-hotel.jpg)
 
-![Hotel Rosarito · Desde la playa](desktop-hotel-ground.jpg)
+![Hotel Rosarito · Desde la playa](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-hotel-ground.jpg)
 
-[Desde la playa en teléfono](phone-hotel-ground.jpg)
+[Desde la playa en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-hotel-ground.jpg)
 
 Rosarito Beach Hotel, Semanario ZETA y Baja Times. Fotos de Los viajes del Cangrejo y tj scenes (CC BY 2.0), Kennybozzle y Roman Eugeniusz (CC BY-SA 3.0).
 
@@ -36,13 +36,13 @@ Del bulevar Benito Juárez salen los pasillos del mercado. Desde el acceso se ve
 
 La huella y los cruces de los pasillos siguen el mapa. Los módulos interiores, las cubiertas y la mercancía son una interpretación de los relatos locales.
 
-![Mercado de Artesanías · Vista oblicua](desktop-mercado.jpg)
+![Mercado de Artesanías · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-mercado.jpg)
 
-[Vista oblicua en teléfono](phone-mercado.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-mercado.jpg)
 
-![Mercado de Artesanías · Entre los puestos](desktop-mercado-ground.jpg)
+![Mercado de Artesanías · Entre los puestos](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-mercado-ground.jpg)
 
-[Entre los puestos en teléfono](phone-mercado-ground.jpg)
+[Entre los puestos en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-mercado-ground.jpg)
 
 Ecos de Rosarito, El Imparcial y Tijuana en Ruta. Disposición de las calles interiores según OpenStreetMap.
 
@@ -54,9 +54,9 @@ Rodea el Teatro del Pueblo y mira hacia el antiguo centro de cultura. Esta vista
 
 Vista histórica aproximada. Las tres huellas tienen ediciones de 2018 y el proyecto del nuevo centro cultural es posterior. Falta revisar la remodelación en sitio.
 
-![Parque Abelardo L. Rodríguez · Vista oblicua](desktop-parque.jpg)
+![Parque Abelardo L. Rodríguez · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-parque.jpg)
 
-[Vista oblicua en teléfono](phone-parque.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-parque.jpg)
 
 Archivo Histórico de Playas de Rosarito, Ayuntamiento y Ecos de Rosarito. Huellas y andadores de OpenStreetMap.
 
@@ -68,13 +68,13 @@ El frente de la Casa Municipal se reconoce por la serie de arcos rebajados, los 
 
 Huella de OpenStreetMap, frente interpretado según una fotografía de 2021 y la descripción de 2026. El medallón es liso. La altura, el acceso, la parte posterior y su orientación son aproximados.
 
-![Palacio Municipal · Vista oblicua](desktop-palacio.jpg)
+![Palacio Municipal · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-palacio.jpg)
 
-[Vista oblicua en teléfono](phone-palacio.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-palacio.jpg)
 
-![Palacio Municipal · Frente a la Casa Municipal](desktop-palacio-ground.jpg)
+![Palacio Municipal · Frente a la Casa Municipal](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-palacio-ground.jpg)
 
-[Frente a la Casa Municipal en teléfono](phone-palacio-ground.jpg)
+[Frente a la Casa Municipal en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-palacio-ground.jpg)
 
 Fotografía de José González Peña (2021, CC BY-SA 4.0). Ayuntamiento de Playas de Rosarito y Ecos de Rosarito.
 
@@ -86,13 +86,13 @@ Bajo la estructura de acero, los banderines cruzan los seis carriles de la alber
 
 El informe de rehabilitación documenta la estructura y las dos albercas. La longitud aparece también en la prensa local y Places2Swim, que registra seis carriles. Esquema interior sin planos ni altura verificada.
 
-![Centro Acuático Rosarito · Vista oblicua](desktop-acuatico.jpg)
+![Centro Acuático Rosarito · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-acuatico.jpg)
 
-[Vista oblicua en teléfono](phone-acuatico.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-acuatico.jpg)
 
-![Centro Acuático Rosarito · Al borde de la alberca](desktop-acuatico-ground.jpg)
+![Centro Acuático Rosarito · Al borde de la alberca](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/desktop-acuatico-ground.jpg)
 
-[Al borde de la alberca en teléfono](phone-acuatico-ground.jpg)
+[Al borde de la alberca en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/phone-acuatico-ground.jpg)
 
 Ayuntamiento de Playas de Rosarito, RTNoticias y Places2Swim.
 
@@ -132,15 +132,15 @@ El parche de OpenCities se genera con `npm run opencities -- playas-de-rosarito`
 
 El motor local ubicó las cinco obras y descargó sus cinco modelos de detalle. Esta prueba usa la cámara libre y las chinchetas de recorrido. El modo de avatar requiere recursos externos y queda pendiente. [Ubicaciones, identificadores y capturas](engine.json).
 
-![OpenCities · Hotel Rosarito](opencities-hotel.jpg)
+![OpenCities · Hotel Rosarito](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/opencities-hotel.jpg)
 
-![OpenCities · Mercado de Artesanías](opencities-mercado.jpg)
+![OpenCities · Mercado de Artesanías](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/opencities-mercado.jpg)
 
-![OpenCities · Parque Abelardo L. Rodríguez](opencities-parque.jpg)
+![OpenCities · Parque Abelardo L. Rodríguez](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/opencities-parque.jpg)
 
-![OpenCities · Palacio Municipal](opencities-palacio.jpg)
+![OpenCities · Palacio Municipal](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/opencities-palacio.jpg)
 
-![OpenCities · Centro Acuático Rosarito](opencities-acuatico.jpg)
+![OpenCities · Centro Acuático Rosarito](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/playas-de-rosarito/opencities-acuatico.jpg)
 
 Mapa de [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL 1.0. Relieve de Mapzen Terrain Tiles e INEGI. Texturas de ambientCG bajo CC0 en el motor de referencia. [Créditos del motor](https://github.com/william-wei-zhu/opencities/blob/1fa64e24ff311b095699b372ec57b5050f212b74/ATTRIBUTION.md).
 

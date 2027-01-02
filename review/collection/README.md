@@ -1,14 +1,14 @@
 # Cinco recorridos por el norte de Baja California
 
-[Guía visual para teléfono · PDF de 4 MB](guia-visual.pdf) · [Paradas en GeoJSON](paradas.geojson) · [Abrir el visor en local](../../README.md#abrir-en-local)
+[Guía visual para teléfono · PDF de 4 MB](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/collection/guia-visual.pdf) · [Paradas en GeoJSON](paradas.geojson) · [Abrir el visor en local](../../README.md#abrir-en-local)
 
-[![Mapa del norte con las cinco zonas y un perfil de elevación](desktop-region.jpg)](phone-region.jpg)
+[![Mapa del norte con las cinco zonas y un perfil de elevación](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/collection/desktop-region.jpg)](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/collection/phone-region.jpg)
 
 ## De la frontera a los valles
 
-1. **[Tijuana](../tijuana/README.md)**. Compara [la vista desde la plaza](../tijuana/phone-cecut-ground.jpg) con [la vista elevada](../tijuana/desktop-cecut.jpg) para ubicar la escalinata, las fuentes, el Domo IMAX y El Cubo.
-2. **[Mexicali](../mexicali/README.md)**. Busca los aleros del [Umbral de La Chinesca](../mexicali/phone-arco-ground.jpg). El mapa de relieve muestra la llanura y el trazo de los canales.
-3. **[Ensenada](../ensenada/README.md)**. Desde [Ventana al Mar](../ensenada/desktop-asta.jpg), ubica el puerto con respecto a la ciudad.
+1. **[Tijuana](../tijuana/README.md)**. Compara [la vista desde la plaza](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/phone-cecut-ground.jpg) con [la vista elevada](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana/desktop-cecut.jpg) para ubicar la escalinata, las fuentes, el Domo IMAX y El Cubo.
+2. **[Mexicali](../mexicali/README.md)**. Busca los aleros del [Umbral de La Chinesca](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-arco-ground.jpg). El mapa de relieve muestra la llanura y el trazo de los canales.
+3. **[Ensenada](../ensenada/README.md)**. Desde [Ventana al Mar](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/ensenada/desktop-asta.jpg), ubica el puerto con respecto a la ciudad.
 4. **[Playas de Rosarito](../playas-de-rosarito/README.md)**. La franja urbana sigue la costa. Las [notas del hotel y el parque](../playas-de-rosarito/README.md#recorrido) explican las fechas de referencia y los cambios pendientes de confirmar.
 5. **[Valle de Guadalupe](../valle-de-guadalupe/README.md)**. Elige un viñedo en el mapa para abrir su ficha de OSM. Compara los [poblados](../valle-de-guadalupe/region.svg) con la interpretación del [sector de 2018](../../sources/valle-de-guadalupe/README.md).
 
@@ -59,7 +59,7 @@ El primer dibujo mide el envío a WebGL. La columna de escena mide la preparaci�
 En la prueba de teléfono, la tarea más larga superó 200 ms en Mexicali. En computadora lo hizo en las cinco zonas. Conviene repetir estas mediciones con aceleración gráfica. Las cifras locales no predicen el rendimiento de un teléfono físico ni el tiempo de descarga por red celular.
 
 - [Pruebas de los cinco recorridos](browser.json) con WebGL, mapa 2D, navegación por teclado y las 25 paradas animadas sin red. Axe comprobó recorrido, alturas y créditos con reglas automáticas WCAG 2.1 A y AA. Falta una evaluación manual con tecnología de asistencia.
-- [Las 25 maquetas en planta](../alignment/README.md) y [dos correcciones en Tijuana](../alignment/tijuana-ajustes.svg).
+- [Las 25 maquetas en planta](../alignment/README.md) y [dos correcciones en Tijuana](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/alignment/tijuana-ajustes.svg).
 - [Apertura del archivo sin conexión](startup.md) con cuatro pares de pruebas por zona, CPU ralentizada, dos densidades de textura y controles de posición del mapa pequeño.
 - [Controles de teclado y pérdida de WebGL](resilience.json) con el mapa 2D activo después de perder el contexto 3D.
 - [Cien toques de prueba](layouts.json) sobre los 25 marcadores en cuatro tamaños, incluidos orientación horizontal y 320 × 568.

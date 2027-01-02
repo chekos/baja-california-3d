@@ -1,8 +1,8 @@
-# Previews for the public Baja California atlas
+# Share cards for Atlas en relieve 3D
 
-[Avenida Revolución](art/tijuana--avenida-revolucion.jpg) · [42 routes and model digests](review/cards.json) · [Live verification](../review/tijuana-extension/revolucion-live.json) · [Previous release](review/live-20261230/README.md)
+[Avenida Revolución](art/tijuana--avenida-revolucion.jpg) · [56 routes and model digests](review/cards.json) · [Baja release verification](../review/tijuana-extension/revolucion-live.json) · [Previous release](review/live-20261230/README.md)
 
-The root represents the whole region. Five area pages, Playas de Tijuana, 34 present-day stops and a separate historic view of El Toreo each have their own title, description, canonical URL, alternative text and 1200 × 630 image. The original regional and CECUT illustrations retain their approved v3 PNG paths and bytes. The other 40 images come from the atlas geometry.
+The original Baja California root remains the entry point. Seven area pages, Playas de Tijuana, 46 current stops and one historical reconstruction of El Toreo have individual Spanish metadata and 1200 × 630 images. All 42 earlier cards retain their original artwork. The two new overviews and twelve individual images use the actual atlas models. [Teocaltiche](art/teocaltiche.jpg) and [Nochistlán](art/nochistlan.jpg) each have six stops and their own walking route. Check the staged site before assuming new links are live.
 
 ## Stage a public release locally
 
@@ -15,11 +15,11 @@ node social/release.mjs --stage
 npm test
 ```
 
-The [previous 140-asset manifest](review/previous-41.sha256) remains pinned. Exactly 133 files are identical, including all prior artwork, icons, notices, fonts and existing models. The HTML, CSS, JavaScript, catalog, Tijuana map and two extension receipts changed. Eight compressed model files and one new image complete the package. The release check verifies the catalog, asset hashes, compressed meshes, public headers and Worker configuration. Start with a fresh stage for another revision.
+Of the [previous 149 assets](review/previous-42.sha256), 142 are identical, including map and model files, all existing artwork, favicons and fonts. New shared files cover the catalog, markup, CSS, JavaScript, web manifest, sitemap and notices. The release check verifies the catalog, hashes, compressed meshes, public headers and Worker configuration. Start with a fresh stage for another revision.
 
 | Local path | Purpose |
 | --- | --- |
-| `work/public-social/site/` | Exactly the 149 assets in [web.sha256](review/web.sha256), plus the existing public `_headers` file |
+| `work/public-social/site/` | Exactly the 194 assets in [web.sha256](review/web.sha256), plus the existing public `_headers` file |
 | `work/public-social/worker.mjs` | Standalone metadata handler and embedded allowlist |
 | `work/public-social/cloudflare.config.ts` | Unchanged configuration for the existing public domain and ASSETS binding |
 
@@ -42,6 +42,8 @@ The [La Revu link](https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolu
 | Link or parameter | Preview |
 | --- | --- |
 | [Atlas](https://atlas.bns.studio/) or `vista=region` | Approved regional illustration |
+| `?lugar=teocaltiche&parada=mercado` | El Mercado Municipal de Teocaltiche |
+| `?lugar=nochistlan&parada=los-arcos` | A modeled central section of Los Arcos |
 | [Tijuana](https://atlas.bns.studio/?lugar=tijuana) | Collection of three Tijuana models |
 | [CECUT](https://atlas.bns.studio/?lugar=tijuana&parada=cecut&v=4) | Approved CECUT illustration with the version parameter stripped from the canonical URL |
 | [Playas de Tijuana](https://atlas.bns.studio/?lugar=tijuana&zona=playas) | District collection |
@@ -59,7 +61,7 @@ With Python Playwright 1.62.0 and an installed Chromium, run the following comma
 
 ```sh
 python3 social/check-browser.py
-npm run offline
+npm run offline -- tijuana mexicali ensenada playas-de-rosarito valle-de-guadalupe
 npm run offline -- tijuana
 python3 pipeline/revolucion_qa.py --extras
 ```
@@ -68,7 +70,7 @@ The checker uses Twitterbot's user agent with application JavaScript disabled. I
 
 ## Recreate or extend the art
 
-The [catalog reader](catalog.mjs) enumerates the same places, districts, stops and alternate historical state as the viewer. Each new stop needs an accurate Spanish [image description](descriptions.es.json). Select the overview members and any camera adjustments in [styling.json](styling.json). Review the generated plan and adjust the locked release baseline deliberately when adding future atlas data. Never derive image paths from free-form request text.
+The [two-town recipe](../review/occidente/README.md#tarjetas) documents the 14 new images, higher sample counts and focused rerenders. The [catalog reader](catalog.mjs) enumerates the same places, districts, stops and alternate historical state as the viewer. Each new stop needs an accurate Spanish [image description](descriptions.es.json). Select the overview members and any camera adjustments in [styling.json](styling.json). Review the generated plan and adjust the locked release baseline deliberately when adding future atlas data. Never derive image paths from free-form request text.
 
 Run the following after a full build. The renderer uses Blender 4.3.2 Cycles on the CPU, 36 samples, seed 81 and deterministic per-scene seeds. Use the browser version in [render.json](review/render.json) and the lockfile's Manrope font for typesetting. `--install` writes the reviewed artwork. The contact sheet stays in ignored scratch. `--write` regenerates the checked-in card table and manifests. Neither command deploys.
 
@@ -93,5 +95,5 @@ Append `--draft --only tijuana-playas--malecon` to the Blender command for a qui
 - Individual landmark studies import the atlas LOD1 geometry. The overview boards display three separate models at different scales. Their tabletop arrangement is illustrative. The Malecón detail is a larger-scale section of the same deck.
 - The avenue scene uses the full-resolution Arco model and its mapped setting. Thirteen neighboring footprints and eight tree positions come from the Tijuana map. Unknown building heights remain flat. The road surface and trees are illustrative. [Provenance and limitations](../sources/tijuana/revolucion.md).
 - Coastal scenes use the atlas relief and water mask, the viewer's deck and stair geometry and mapped footprints where heights are available. The display does not establish access conditions or precise dimensions. Cork, decorative vegetation, surf, pigments, lighting and the vineyard motifs are illustrative treatments.
-- The approved regional and CECUT illustrations are retained verbatim. Their [originals and exports](../review/social-preview-20261230/directions/final-candidates/) are independent of the model rendering pipeline.
+- The approved regional and CECUT illustrations are retained verbatim. Their [originals and exports](https://github.com/chekos/baja-california-3d/tree/841fbffa8df7c719407d4890f55906498baf880f/review/social-preview-20261230/directions/final-candidates/) are independent of the model rendering pipeline.
 - [Attribution and reuse](../NOTICES.md) covers the MIT source and original geometry, © OpenStreetMap contributors under ODbL, terrain from Mapzen and INEGI, and other layers where applicable. The website preserves the full notices and font licenses. The card manifest identifies specific compressed source assets, raw mesh hashes and map windows. Each area's existing `data/<area>/receipt.json` records layer, model and reference details. No third-party photographs, sound or basemap tiles are used in the renderer.

@@ -4,7 +4,7 @@
 
 The [2018 planning reference](../../sources/valle-de-guadalupe/README.md) places five settlement points inside the core, with San José de la Zorra just beyond it and La Misión west of the atlas window. The [locator](region.svg) keeps both in context. The 267-row table includes its closing coordinate. Its simplified exterior covers about 18,105 ha. It overlaps the separately checked primary zoning union with an intersection-over-union ratio of 0.97927. Expect differences near the edges. Use the layer to understand the historical study area only.
 
-The map distinguishes 505 vineyard polygons and 17 orchards. Pick a [parcel](phone-parcel.jpg) to see its OSM source and terrain elevation. Six intermittent stream segments appear as dashed blue lines. Roads, streams and cultivated polygons depend on mapping coverage. The hatching indicates the type of cultivation. It cannot identify actual rows, vintages, ownership, operating status or grape varieties.
+The map distinguishes 505 vineyard polygons and 17 orchards. Pick a [parcel](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-parcel.jpg) to see its OSM source and terrain elevation. Six intermittent stream segments appear as dashed blue lines. Roads, streams and cultivated polygons depend on mapping coverage. The hatching indicates the type of cultivation. It cannot identify actual rows, vintages, ownership, operating status or grape varieties.
 
 ## Models and tests
 

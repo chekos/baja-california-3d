@@ -32,7 +32,7 @@ for (const area of areas) {
     const { min, max } = relief(hills)
     assert.ok(min > -100 && max < 4000 && min < max)
     for (const [id, tags, pts] of [...features.buildings, ...features.roads, ...features.ground]) {
-      assert.ok(/^[wm]\d+$/.test(id), id)
+      assert.ok(/^[wm]\d+$/.test(id) || (area.researchTiles && tags.ml && /^g\d+-\d+$/.test(id)), id)
       assert.ok(pts.length >= 4 && !(pts.length % 2) && pts.every(Number.isInteger), id)
       assert.ok(!Object.keys(tags).some(k => /phone|email|user|addr:|contact|website/i.test(k)))
     }

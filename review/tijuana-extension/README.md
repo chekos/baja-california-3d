@@ -26,8 +26,8 @@ La tarjeta es una maqueta ilustrativa. Muestra el Arco, el eje de la avenida y e
 
 | Conjunto actual | El Toreo, interpretación histórica | Monumental de Playas |
 | --- | --- | --- |
-| ![Torres y basamento actuales en Agua Caliente](phone-toreo.jpg) | ![Gradas y estructura de la plaza metálica recreadas en la misma manzana](phone-toreo-historico.jpg) | ![Plaza Monumental junto a la frontera en Playas](phone-monumental.jpg) |
-| [Ampliar la vista de las torres](desktop-toreo.jpg) | [Mapa de referencia y fuentes históricas](../../sources/tijuana/extension.md#el-toreo-historical-position) | [Ampliar la vista de Playas](desktop-monumental.jpg) |
+| ![Torres y basamento actuales en Agua Caliente](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-toreo.jpg) | ![Gradas y estructura de la plaza metálica recreadas en la misma manzana](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-toreo-historico.jpg) | ![Plaza Monumental junto a la frontera en Playas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-monumental.jpg) |
+| [Ampliar la vista de las torres](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/desktop-toreo.jpg) | [Mapa de referencia y fuentes históricas](../../sources/tijuana/extension.md#el-toreo-historical-position) | [Ampliar la vista de Playas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/desktop-monumental.jpg) |
 
 En **El Toreo** elige **Ver El Toreo 1957–2007**. La plaza metálica reemplazó a una estructura de madera de 1938. El botón cambia únicamente la manzana del recinto demolido. Los alrededores siguen siendo actuales. La hoja histórica de USGS y CETENAL permite ubicarla en esa manzana. El diámetro ilustrativo de 86 m, la sección de gradas y la estructura son aproximaciones. La comparación no establece medidas de obra.
 
@@ -37,20 +37,20 @@ La **Plaza Monumental** sigue en Playas. El diámetro cartográfico es de unos 1
 
 | Inicio norte | A 565 m hacia el sur | El mismo punto en el mapa |
 | --- | --- | --- |
-| ![Tablado desde el norte](phone-walk-start.jpg) | ![Vista con el Pacífico a la derecha](phone-walk-mid.jpg) | ![Posición a 565 m sobre el trazo peatonal](phone-walk-mid-map.jpg) |
+| ![Tablado desde el norte](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-walk-start.jpg) | ![Vista con el Pacífico a la derecha](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-walk-mid.jpg) | ![Posición a 565 m sobre el trazo peatonal](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-walk-mid-map.jpg) |
 
 En **Playas de Tijuana** toca **Caminar**. Mueve la barra para recorrer 1,186 m o avanza en intervalos de 25 m. **Norte** y **Sur** cambian hacia dónde miras. **Mapa** y **3D** mantienen la distancia desde el extremo norte. Con la escena enfocada, ↑ y ↓ avanzan y retroceden un metro. Mayús cambia el paso a 25 m.
 
 El recorrido sigue [Paseo Costero](https://www.openstreetmap.org/way/461310898) y [Malecón](https://www.openstreetmap.org/way/1072083567). Se unen en el vértice compartido, cerca del metro 866. Nueve trazos de escaleras proceden de OSM. El número de peldaños, el entablado y la iluminación se interpretaron con fotos anteriores a las obras. Consulta el acceso en sitio. Las franjas de espuma son gráficas y no indican oleaje ni profundidad.
 
-[Ventana costera completa](desktop-playas-map.jpg) · [Pantalla de 320 px](narrow-walk-resumed.jpg) · [Geometría y fotocréditos](../../sources/tijuana-playas/README.md)
+[Ventana costera completa](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/desktop-playas-map.jpg) · [Pantalla de 320 px](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/narrow-walk-resumed.jpg) · [Geometría y fotocréditos](../../sources/tijuana-playas/README.md)
 
 ## Plaza Río y Mercado Hidalgo
 
 | Pasaje de Plaza Río | Patio del Mercado Hidalgo |
 | --- | --- |
-| ![Fuente entre escaparates y arcos ciegos](phone-plaza-rio-street.jpg) | ![Toldos, patio y capilla con cúpula azul](phone-mercado-hidalgo-street.jpg) |
-| [Doce edificios y estacionamientos](desktop-plaza-rio.jpg) | [Cuatro naves y dos unidades pequeñas](desktop-mercado-hidalgo.jpg) |
+| ![Fuente entre escaparates y arcos ciegos](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-plaza-rio-street.jpg) | ![Toldos, patio y capilla con cúpula azul](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/phone-mercado-hidalgo-street.jpg) |
+| [Doce edificios y estacionamientos](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/desktop-plaza-rio.jpg) | [Cuatro naves y dos unidades pequeñas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/desktop-mercado-hidalgo.jpg) |
 
 En Plaza Río se conserva el paso abierto entre las construcciones. El vaso de la fuente tiene [su propia huella](https://www.openstreetmap.org/way/546456744). Una cámara fija en el pasaje evita que una columna tape el centro al cambiar de tamaño la pantalla. La modulación de los arcos y los acabados se inspiran en los comercios fotografiados. El modelo no atribuye dimensiones certificadas ni operación actual a la fuente.
 
@@ -60,9 +60,9 @@ El mercado mantiene el espacio entre las cuatro naves de dos plantas. La [cróni
 
 | La Bola desde la plaza | Giro desde el mismo punto | Las Torres |
 | --- | --- | --- |
-| ![Domo, escalones y fuente](webkit-cecut-plaza.jpg) | ![Domo visible con un giro a la derecha](webkit-cecut-orbit.jpg) | ![Torres dobles del Grand Hotel](webkit-las-torres.jpg) |
+| ![Domo, escalones y fuente](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/webkit-cecut-plaza.jpg) | ![Domo visible con un giro a la derecha](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/webkit-cecut-orbit.jpg) | ![Torres dobles del Grand Hotel](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/webkit-las-torres.jpg) |
 
-[Vista oblicua del CECUT](webkit-cecut.jpg) · [Primeros 25 m en WebKit](webkit-malecon.jpg)
+[Vista oblicua del CECUT](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/webkit-cecut.jpg) · [Primeros 25 m en WebKit](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/tijuana-extension/webkit-malecon.jpg)
 
 En WebKit, un giro a la derecha dejaba un símbolo de árbol delante de La Bola. El visor ahora atenúa los símbolos cercanos que cubren el centro de una vista de calle. Sus coordenadas y la capa en planta se conservan. Las fuentes de **Las Torres de Agua Caliente** explican los 89.9 m arquitectónicos publicados para ambas torres y la discrepancia con los 110 m etiquetados en OSM. La **Torre de Agua Caliente** es una parada diferente.
 

@@ -6,7 +6,7 @@ Ventana urbana de 6.2 km de lado, recortada en la frontera con Calexico. Abarca 
 
 ![La frontera corta la ventana al norte. Las tres primeras paradas se agrupan en el Centro Histórico. Al este, Rectoría, y al sur, la Plaza Calafia en el Centro Cívico.](region.svg)
 
-[Mapa con paradas](desktop-map.jpg) · [Relieve y edificios](desktop-overview.jpg) · [Origen de las alturas](desktop-heights.jpg) · [Mapa en teléfono](phone-map.jpg)
+[Mapa con paradas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-map.jpg) · [Relieve y edificios](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-overview.jpg) · [Origen de las alturas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-heights.jpg) · [Mapa en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-map.jpg)
 
 ## Recorrido
 
@@ -18,13 +18,13 @@ Tres aleros rematan la entrada a La Chinesca. Bajo la celosía roja, la avenida 
 
 La ruta estatal distingue el Umbral de la Pagoda. La huella de unos 17 × 4 m cruza la avenida. La foto de 2026 permite contrastar aleros y celosía. Las placas son interpretaciones y falta una altura publicada.
 
-![Umbral de La Chinesca · Vista oblicua](desktop-arco.jpg)
+![Umbral de La Chinesca · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-arco.jpg)
 
-[Vista oblicua en teléfono](phone-arco.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-arco.jpg)
 
-![Umbral de La Chinesca · Desde Juárez](desktop-arco-ground.jpg)
+![Umbral de La Chinesca · Desde Juárez](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-arco-ground.jpg)
 
-[Desde Juárez en teléfono](phone-arco-ground.jpg)
+[Desde Juárez en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-arco-ground.jpg)
 
 Gobierno de Baja California, Ruta Centro Histórico. Fotografía de ProtoplasmaKid (CC BY 4.0), marzo de 2026.
 
@@ -36,9 +36,9 @@ La portada de cantera enmarca el reloj. A su derecha, los arcos abiertos del cam
 
 La dirección en Morelos y la fotografía frontal sitúan la torre al norte de la entrada. Se tomó el acabado ocre de 2026. El conjunto ocupa una sola huella y no hay una medición publicada del campanario.
 
-![Catedral de Guadalupe · Vista oblicua](desktop-catedral.jpg)
+![Catedral de Guadalupe · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-catedral.jpg)
 
-[Vista oblicua en teléfono](phone-catedral.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-catedral.jpg)
 
 Sistema de Información Cultural y Diócesis de Mexicali. Vistas de ProtoplasmaKid (CC BY 4.0) y Thelmadatter.
 
@@ -50,9 +50,9 @@ La antigua escuela es hoy la Casa de Cultura. Los dos pisos de aulas se abren al
 
 Las fotos se comparan con la antigua escuela. La etiqueta de 7 m en OSM no identifica un levantamiento. El estudio representa dos plantas y una cornisa de unos 9 m. El mástil no forma parte de esa altura.
 
-![Escuela Cuauhtémoc · Vista oblicua](desktop-cuauhtemoc.jpg)
+![Escuela Cuauhtémoc · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-cuauhtemoc.jpg)
 
-[Vista oblicua en teléfono](phone-cuauhtemoc.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-cuauhtemoc.jpg)
 
 Sistema de Información Cultural y Secretaría de Cultura de Baja California. Thelmadatter (dominio público) e Instituto Municipal de Arte y Cultura (CC BY-SA 3.0).
 
@@ -64,9 +64,9 @@ Antes de ser sede de Rectoría, este edificio alojó al gobierno del estado. Tre
 
 Se usó la huella del edificio y el eje del andador al oeste. El pórtico y los balcones siguen la vista de fachada. La planta interior y la altura son aproximaciones.
 
-![Rectoría de la UABC · Vista oblicua](desktop-rectoria.jpg)
+![Rectoría de la UABC · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-rectoria.jpg)
 
-[Vista oblicua en teléfono](phone-rectoria.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-rectoria.jpg)
 
 Universidad Autónoma de Baja California y Secretaría de Cultura de Baja California. Referencia de Armenta isai (CC BY-SA 4.0).
 
@@ -78,13 +78,13 @@ En el Centro Cívico, los arcos dejan a la vista la parte inferior de las gradas
 
 La geometría parte de dos círculos del mapa. Los arcos y la barrera roja siguen las fotografías, con una distribución aproximada de las gradas. La maqueta no documenta el estado de conservación actual.
 
-![Plaza Calafia · Vista oblicua](desktop-calafia.jpg)
+![Plaza Calafia · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-calafia.jpg)
 
-[Vista oblicua en teléfono](phone-calafia.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-calafia.jpg)
 
-![Plaza Calafia · Desde la explanada](desktop-calafia-ground.jpg)
+![Plaza Calafia · Desde la explanada](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/desktop-calafia-ground.jpg)
 
-[Desde la explanada en teléfono](phone-calafia-ground.jpg)
+[Desde la explanada en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/phone-calafia-ground.jpg)
 
 Guía urbana municipal. Vistas exterior e interior de Sirbrajam y Mexicovisitor (CC BY-SA 4.0).
 
@@ -123,15 +123,15 @@ El parche de OpenCities se genera con `npm run opencities -- mexicali` sobre la 
 
 El motor local ubicó las cinco obras y descargó sus cinco modelos de detalle. Esta prueba usa la cámara libre y las chinchetas de recorrido. El modo de avatar requiere recursos externos y queda pendiente. [Ubicaciones, identificadores y capturas](engine.json).
 
-![OpenCities · Umbral de La Chinesca](opencities-arco.jpg)
+![OpenCities · Umbral de La Chinesca](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/opencities-arco.jpg)
 
-![OpenCities · Catedral de Guadalupe](opencities-catedral.jpg)
+![OpenCities · Catedral de Guadalupe](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/opencities-catedral.jpg)
 
-![OpenCities · Escuela Cuauhtémoc](opencities-cuauhtemoc.jpg)
+![OpenCities · Escuela Cuauhtémoc](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/opencities-cuauhtemoc.jpg)
 
-![OpenCities · Rectoría de la UABC](opencities-rectoria.jpg)
+![OpenCities · Rectoría de la UABC](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/opencities-rectoria.jpg)
 
-![OpenCities · Plaza Calafia](opencities-calafia.jpg)
+![OpenCities · Plaza Calafia](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/mexicali/opencities-calafia.jpg)
 
 Mapa de [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) bajo ODbL 1.0. Relieve de Mapzen Terrain Tiles e INEGI. Texturas de ambientCG bajo CC0 en el motor de referencia. [Créditos del motor](https://github.com/william-wei-zhu/opencities/blob/1fa64e24ff311b095699b372ec57b5050f212b74/ATTRIBUTION.md).
 

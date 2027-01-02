@@ -1,10 +1,11 @@
+import { evidence, originalAreas } from './history.mjs'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { digest, json, root, sortedAreas } from '../pipeline/data.mjs'
+import { digest, json, root } from '../pipeline/data.mjs'
 
-for (const a of sortedAreas()) {
+for (const a of originalAreas()) {
   const dir = join(root,'review',a.id)
   const file = join(dir,'browser.json')
   test(a.id+' browser evidence and capture checksums', { skip: !existsSync(file) && 'Review pending' }, () => {
@@ -22,7 +23,7 @@ for (const a of sortedAreas()) {
       assert.equal(run.axe21AA.length,3)
       for(const [path,expected] of Object.entries(run.captures)) {
         assert.match(path,/^(desktop|phone)-[a-z0-9-]+\.jpg$/)
-        assert.equal(digest(readFileSync(join(dir,path))),expected)
+        assert.equal(evidence(join(dir,path)).sha256,expected)
       }
       for(const stop of a.stops) {
         const prefix=key+'-'+stop.id

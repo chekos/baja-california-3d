@@ -6,7 +6,7 @@ Sector de 29.6 km de lado. El trazo discontinuo sigue la tabla simplificada de l
 
 ![Los caminos de San Antonio de las Minas, El Porvenir, Artículo 115, Francisco Zarco y San Antonio Necua cruzan el sector de 2018. La Misión queda hacia el Pacífico y Ensenada al sur.](region.svg)
 
-[Mapa con paradas](desktop-map.jpg) · [Relieve y edificios](desktop-overview.jpg) · [Origen de las alturas](desktop-heights.jpg) · [Mapa en teléfono](phone-map.jpg)
+[Mapa con paradas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-map.jpg) · [Relieve y edificios](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-overview.jpg) · [Origen de las alturas](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-heights.jpg) · [Mapa en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-map.jpg)
 
 ## Paisaje y alcance
 
@@ -14,7 +14,7 @@ Sector de 29.6 km de lado. El trazo discontinuo sigue la tabla simplificada de l
 
 505 polígonos de viñedo, 17 de huerta y 6 tramos de arroyo intermitente. Los polígonos indican el uso de suelo que registró OSM. El rayado es simbólico. Las coordenadas de las localidades no indican sus límites o derechos territoriales.
 
-[Consulta de un viñedo en teléfono](phone-parcel.jpg) · [En escritorio](desktop-parcel.jpg) · [Comprobación de las alturas modeladas](../../sources/valle-de-guadalupe/mass-check.json)
+[Consulta de un viñedo en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-parcel.jpg) · [En escritorio](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-parcel.jpg) · [Comprobación de las alturas modeladas](../../sources/valle-de-guadalupe/mass-check.json)
 
 ## Recorrido
 
@@ -26,13 +26,13 @@ Dos alas de piedra se abren en V hacia la explanada. Las escaleras enmarcan el a
 
 Planta y acceso según OSM, el museo y una vista frontal de 2018. Se reconocen las cubiertas inclinadas y los muros de piedra local. Alturas y salientes aproximados.
 
-![Museo de la Vid y el Vino · Vista oblicua](desktop-museo.jpg)
+![Museo de la Vid y el Vino · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-museo.jpg)
 
-[Vista oblicua en teléfono](phone-museo.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-museo.jpg)
 
-![Museo de la Vid y el Vino · Desde el acceso](desktop-museo-ground.jpg)
+![Museo de la Vid y el Vino · Desde el acceso](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-museo-ground.jpg)
 
-[Desde el acceso en teléfono](phone-museo-ground.jpg)
+[Desde el acceso en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-museo-ground.jpg)
 
 Geometría propia. Planta aproximada a partir de OpenStreetMap. Diseño de Eduardo Arjona. Referencias del museo, San Diego Red y Food and Travel México, Vendimias 2018, p. 17. Sin imágenes incorporadas.
 
@@ -44,13 +44,13 @@ La nave larga cambia de dirección junto al jardín. Los arcos y los grandes ven
 
 Giro de la planta según OSM. Arcos, ventanales, jardín y encinos documentados. El número de arcos, las cubiertas y la ubicación de los árboles son aproximados.
 
-![Viña de Liceaga · Vista oblicua](desktop-liceaga.jpg)
+![Viña de Liceaga · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-liceaga.jpg)
 
-[Vista oblicua en teléfono](phone-liceaga.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-liceaga.jpg)
 
-![Viña de Liceaga · Desde el jardín](desktop-liceaga-ground.jpg)
+![Viña de Liceaga · Desde el jardín](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-liceaga-ground.jpg)
 
-[Desde el jardín en teléfono](phone-liceaga-ground.jpg)
+[Desde el jardín en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-liceaga-ground.jpg)
 
 Geometría propia. Referencias de Viña de Liceaga, Ciudades y Vinos, Vinísfera y la entrevista de Dulce Fabiola Vega en Food and Travel México, con fotos de Charly Ramos, 2018. Sin fotografías incorporadas.
 
@@ -62,9 +62,9 @@ Seis andadores convergen en un circuito de unos 20 metros de diámetro. Aquí se
 
 Estudio en planta de los andadores de OSM. Una detección sugiere una cubierta central. Su altura, forma y apoyos son orientativos. Se desconoce el resultado de las obras anunciadas.
 
-![Parque Ejidal El Porvenir · Vista oblicua](desktop-porvenir.jpg)
+![Parque Ejidal El Porvenir · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-porvenir.jpg)
 
-[Vista oblicua en teléfono](phone-porvenir.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-porvenir.jpg)
 
 Geometría propia. Andadores de OpenStreetMap, perímetro aproximado de una cubierta según Microsoft Global ML Building Footprints. Referencias de SADERBC vía Uniradio y del anuncio municipal vía EnsenadaHoy.
 
@@ -76,13 +76,13 @@ Una vivienda de adobe encalado guarda la memoria de la comunidad rusa. El regist
 
 OSM sitúa el museo con un punto. La planta que lo rodea procede de una detección automática. Se desconoce qué parte ocupa la exposición. La cubierta y los vanos son aproximados.
 
-![Museo Comunitario Ruso · Vista oblicua](desktop-ruso.jpg)
+![Museo Comunitario Ruso · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-ruso.jpg)
 
-[Vista oblicua en teléfono](phone-ruso.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-ruso.jpg)
 
-![Museo Comunitario Ruso · Desde la calle](desktop-ruso-ground.jpg)
+![Museo Comunitario Ruso · Desde la calle](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-ruso-ground.jpg)
 
-[Desde la calle en teléfono](phone-ruso-ground.jpg)
+[Desde la calle en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-ruso-ground.jpg)
 
 Geometría propia. Sistema de Información Cultural, Vamo’ a Viajar, Alan x el Mundo y referencia constructiva de la UNAM. Punto de OSM y contorno de Microsoft Global ML Building Footprints.
 
@@ -94,13 +94,13 @@ El viñedo se extiende al pie de los cerros. Junto a los depósitos de acero se 
 
 Una huella amplia de OSM reúne varias naves. Las detecciones y las estimaciones de 2023 sugieren distintos volúmenes. La fila de depósitos es una referencia visual de época. Su posición exacta es incierta.
 
-![Bodega L.A. Cetto · Vista oblicua](desktop-cetto.jpg)
+![Bodega L.A. Cetto · Vista oblicua](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-cetto.jpg)
 
-[Vista oblicua en teléfono](phone-cetto.jpg)
+[Vista oblicua en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-cetto.jpg)
 
-![Bodega L.A. Cetto · Desde el viñedo](desktop-cetto-ground.jpg)
+![Bodega L.A. Cetto · Desde el viñedo](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/desktop-cetto-ground.jpg)
 
-[Desde el viñedo en teléfono](phone-cetto-ground.jpg)
+[Desde el viñedo en teléfono](https://github.com/chekos/baja-california-3d/blob/3a3b5fefaec5d1a84111ee36f262c023cfc80afc/review/valle-de-guadalupe/phone-cetto-ground.jpg)
 
 Geometría propia. Referencias visuales de Adam Jones, serie L.A. Cetto 01–03, CC BY-SA 2.0, y Hernán García Crespo, LA Cetto, CC BY 2.0, vía Wikimedia Commons. No se incorpora ninguna foto.
 
