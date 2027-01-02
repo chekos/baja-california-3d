@@ -1,0 +1,167 @@
+{
+  "area": "nochistlan",
+  "sourceSha256": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+  "geometrySha256": "0c3786336012b6e760c3807586a0cccde28ea1cef496161c57d56a8a75e9d40b",
+  "caution": "Top-down LOD1 outline including steps and roofs. No surveyed heights, imagery or building inference from point, site or line.",
+  "stops": [
+    {
+      "id": "san-francisco",
+      "glbSha256": "96fafd4beb4a006b0fb6ac402b436b06d1fe826f18ced9c868b39554336f231d",
+      "primary": "w623589419",
+      "role": "building",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w623589419": {
+          "role": "building",
+          "distanceFromAnchorM": 0.0
+        },
+        "w623589420": {
+          "role": "building",
+          "distanceFromAnchorM": 15.04
+        },
+        "w623589421": {
+          "role": "building",
+          "distanceFromAnchorM": 14.049
+        },
+        "n1223346399": {
+          "role": "point",
+          "distanceFromAnchorM": 4.897
+        }
+      },
+      "boundsM": [
+        -25.043,
+        -20.534,
+        29.055,
+        29.307
+      ],
+      "comparison": {
+        "mappedM2": 933.95,
+        "projectedM2": 954.04,
+        "intersectionM2": 915.71,
+        "centroidSeparationM": 0.98
+      }
+    },
+    {
+      "id": "jardin",
+      "glbSha256": "d0bab378ba673792d0f0c8eaf1fff6768afea195f4b46b8d3ebd7d2a7e9959a1",
+      "primary": "w106291727",
+      "role": "site",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w106291727": {
+          "role": "site",
+          "distanceFromAnchorM": 0.0
+        }
+      },
+      "boundsM": [
+        -55.925,
+        -51.398,
+        54.176,
+        53.179
+      ],
+      "comparison": {
+        "siteM2": 5947.08,
+        "modelInsideSiteM2": 5944.9
+      }
+    },
+    {
+      "id": "parian",
+      "glbSha256": "c159c2097de26155e090cbfd8458c76efa06e0407588166af0b38af0b5334ca9",
+      "primary": "w623591411",
+      "role": "building",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w623591411": {
+          "role": "building",
+          "distanceFromAnchorM": 0.0
+        }
+      },
+      "boundsM": [
+        -31.909,
+        -38.222,
+        31.909,
+        38.222
+      ],
+      "comparison": {
+        "mappedM2": 1849.36,
+        "projectedM2": 1917.4,
+        "intersectionM2": 1849.36,
+        "centroidSeparationM": 0.01
+      }
+    },
+    {
+      "id": "san-jose",
+      "glbSha256": "94856af5b6d365d913137cd2860fee3b0d6109f5443d1ded92638e26dcc83a5d",
+      "primary": "w623591412",
+      "role": "building",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w623591412": {
+          "role": "building",
+          "distanceFromAnchorM": 0.0
+        },
+        "n1223346283": {
+          "role": "point",
+          "distanceFromAnchorM": 5.822
+        }
+      },
+      "boundsM": [
+        -17.932,
+        -15.555,
+        13.133,
+        21.48
+      ],
+      "comparison": {
+        "mappedM2": 342.75,
+        "projectedM2": 365.9,
+        "intersectionM2": 332.69,
+        "centroidSeparationM": 0.1
+      }
+    },
+    {
+      "id": "san-sebastian",
+      "glbSha256": "149e93ef7b90baa6796fabc38a43af9395db6f22b4c99185aafcd9a25e9f8f59",
+      "primary": "n3105788956",
+      "role": "point",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "n3105788956": {
+          "role": "point",
+          "distanceFromAnchorM": 0.004
+        }
+      },
+      "boundsM": [
+        -9.944,
+        -14.729,
+        7.427,
+        13.509
+      ],
+      "comparison": {
+        "pointInsideProjection": true
+      }
+    },
+    {
+      "id": "los-arcos",
+      "glbSha256": "0cca84bfd7e98968f57a69fd7fb385d388e69edaa2c1136e65e1c68975cc8b0d",
+      "primary": "w313717155",
+      "role": "site",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w313717155": {
+          "role": "site",
+          "distanceFromAnchorM": 0.0
+        }
+      },
+      "boundsM": [
+        -30.367,
+        -42.528,
+        30.367,
+        42.528
+      ],
+      "comparison": {
+        "siteM2": 3045.79,
+        "modelInsideSiteM2": 279.27
+      }
+    }
+  ]
+}

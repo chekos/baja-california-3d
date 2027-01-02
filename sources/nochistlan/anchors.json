@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "area": "nochistlan",
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/zacatecas-latest.osm.pbf",
+    "asOf": "2027-01-01T01:01:51Z",
+    "sha256": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+    "license": "ODbL-1.0"
+  },
+  "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
+  "stops": {
+    "san-francisco": [
+      "w623589419",
+      "w623589420",
+      "w623589421",
+      "n1223346399"
+    ],
+    "jardin": [
+      "w106291727"
+    ],
+    "parian": [
+      "w623591411"
+    ],
+    "san-jose": [
+      "w623591412",
+      "n1223346283"
+    ],
+    "san-sebastian": [
+      "n3105788956"
+    ],
+    "los-arcos": [
+      "w313717155"
+    ]
+  },
+  "objects": {
+    "n1223346283": {
+      "version": 2,
+      "edited": "2018-09-06T23:47:05Z"
+    },
+    "n1223346399": {
+      "version": 2,
+      "edited": "2018-09-06T23:47:05Z"
+    },
+    "n3105788956": {
+      "version": 2,
+      "edited": "2014-10-02T15:26:38Z"
+    },
+    "w106291727": {
+      "version": 1,
+      "edited": "2011-03-28T17:36:30Z"
+    },
+    "w313717155": {
+      "version": 2,
+      "edited": "2018-09-09T10:38:12Z"
+    },
+    "w623589419": {
+      "version": 2,
+      "edited": "2018-09-06T23:47:05Z"
+    },
+    "w623589420": {
+      "version": 1,
+      "edited": "2018-09-06T23:15:17Z"
+    },
+    "w623589421": {
+      "version": 1,
+      "edited": "2018-09-06T23:15:17Z"
+    },
+    "w623591411": {
+      "version": 1,
+      "edited": "2018-09-06T23:47:05Z"
+    },
+    "w623591412": {
+      "version": 1,
+      "edited": "2018-09-06T23:47:05Z"
+    }
+  }
+}

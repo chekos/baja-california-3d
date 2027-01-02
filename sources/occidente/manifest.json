@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "center": [
+    -102.711,
+    21.4
+  ],
+  "stepMeters": 60,
+  "profile": [
+    1600,
+    2600
+  ],
+  "size": [
+    816,
+    512
+  ],
+  "bbox": [
+    -102.9471905,
+    21.2620194,
+    -102.4748095,
+    21.5379806
+  ],
+  "noData": -32768,
+  "samples": 417792,
+  "min": 1626,
+  "max": 2510,
+  "format": "gzip · little endian int16 m EGM96 · centers of pixels · row major, north first",
+  "terrain": [
+    {
+      "tile": "N21W103",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N21/N21W103.hgt.gz",
+      "sha256": "a96662b6212f26c2eb30d54d6abab14e07b4b1228b0c7f5c78361316af5aea02"
+    }
+  ],
+  "labels": [
+    {
+      "id": "teocaltiche",
+      "name": "Teocaltiche",
+      "center": [
+        -102.57619,
+        21.43698
+      ],
+      "point": [
+        640.88,
+        187.39
+      ],
+      "reach": 2150
+    },
+    {
+      "id": "nochistlan",
+      "name": "Nochistlán de Mejía",
+      "center": [
+        -102.846996,
+        21.36356
+      ],
+      "point": [
+        173.07,
+        323.61
+      ],
+      "reach": 2350
+    }
+  ],
+  "osm": {
+    "jalisco": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/jalisco-latest.osm.pbf",
+      "asOf": "2027-01-01T01:05:59Z",
+      "sha256": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
+      "license": "ODbL-1.0"
+    },
+    "zacatecas": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/zacatecas-latest.osm.pbf",
+      "asOf": "2027-01-01T01:01:51Z",
+      "sha256": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+      "license": "ODbL-1.0"
+    }
+  },
+  "credit": "© OpenStreetMap contributors · ODbL 1.0 · Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+  "assets": {
+    "occidente.svg": {
+      "bytes": 339968,
+      "sha256": "aba9735385b44f838a14f6543dd3a1c402ef3735b62668e5976d082b8c5af005"
+    },
+    "occidente.bin": {
+      "bytes": 448220,
+      "sha256": "ad29aec1e23fa442e4c9b1f76ec4dc04efef24852e11c4cadad7fa521a1bcc04"
+    }
+  }
+}

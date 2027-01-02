@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "id": "nochistlan",
+  "checked": "2027-01-02",
+  "bbox": [
+    -102.8696639,
+    21.3424497,
+    -102.8243281,
+    21.3846703
+  ],
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/zacatecas-latest.osm.pbf",
+          "asOf": "2027-01-01T01:01:51Z",
+          "sha256": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N21W103",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N21/N21W103.hgt.gz",
+            "sha256": "a96662b6212f26c2eb30d54d6abab14e07b4b1228b0c7f5c78361316af5aea02"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      },
+      {
+        "name": "Supplementary building outlines",
+        "source": "Microsoft Global ML Building Footprints",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "license": "CDLA-Permissive-2.0",
+        "agreement": "licenses/CDLA-Permissive-2.0.txt",
+        "releaseFiles": [
+          {
+            "quadkey": "023301101",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301101/part-00106-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "18c1767556d3ba6db3414e1bf5873cdefc69e589bf58f1a0b3a14d15365701af"
+          }
+        ],
+        "count": 4055,
+        "positiveHeights": 0,
+        "localExclusions": {
+          "detectionOverlap": 277,
+          "osmOverlap": 3,
+          "outside": 317,
+          "smallOrInvalid": 2,
+          "street": 95
+        }
+      },
+      {
+        "name": "Additional outline candidates",
+        "dataset": {
+          "name": "Google Research Open Buildings v3",
+          "license": "ODbL-1.0",
+          "source": "https://sites.research.google/gr/open-buildings/",
+          "repack": "https://source.coop/hdx/google-open-buildings",
+          "url": "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/hdx/google-open-buildings/geoparquet/843_buildings.parquet",
+          "bytes": 1174894402,
+          "asOf": "2026-06-10",
+          "cell": "843",
+          "ranges": {
+            "486024966": {
+              "bytes": 2005179,
+              "sha256": "01682ff38d67a83e6bab31adb603b7d95825e56ffd77615894c7475814098aa4",
+              "groups": [
+                707,
+                708,
+                709
+              ]
+            },
+            "561174784": {
+              "bytes": 3408628,
+              "sha256": "2b297d4830f8506c8abc332e847c8fe38881cd29eed2d01b5e7e442db7b72e04",
+              "groups": [
+                815,
+                816,
+                817,
+                818,
+                819
+              ]
+            },
+            "1174393321": {
+              "bytes": 501081,
+              "sha256": "3e1aaca4c78beac5faf58a296eda7f69d33c8c66e43200f7fdbaa54c4f14bc2f",
+              "groups": []
+            }
+          },
+          "scores": {
+            "url": "https://storage.googleapis.com/open-buildings-data/v3/score_thresholds_s2_level_4.csv",
+            "sha256": "136b0d491ccac4ca15a95656dbf996106b5222c1a6dc71d77dfeeae56c2c8d80"
+          },
+          "floor": 0.7,
+          "strong": 0.843
+        },
+        "count": 6269,
+        "needsRaster": 5302,
+        "localExclusions": {
+          "detectionOverlap": 1774,
+          "osmOverlap": 6406,
+          "smallOrInvalid": 379,
+          "street": 657
+        }
+      },
+      {
+        "version": 1,
+        "name": "Inferred heights within footprints",
+        "source": "Google Research Open Buildings 2.5D Temporal V1",
+        "date": "2023-06-30",
+        "license": "ODbL-1.0",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+        "input": "Contains modified Copernicus Sentinel data (2023)",
+        "sources": [
+          {
+            "file": "osm.json.gz",
+            "bytes": 59741,
+            "sha256": "a6d6c0d89907cf6915c5ca9ba649b7b36f09392706b566c6615a704437ecb125"
+          },
+          {
+            "file": "ml.json.gz",
+            "bytes": 276788,
+            "sha256": "835bb2d75af0905129477bdefae5a660e004ff444de24e56b3acc45675c4eb47"
+          }
+        ],
+        "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
+        "minPresenceScore": 0.65,
+        "validMeters": [
+          2,
+          100
+        ],
+        "counts": {
+          "estimated": 3694,
+          "tooSmall": 1316,
+          "weakCoverage": 5337
+        },
+        "samples": {
+          "file": "height-ranges.json",
+          "sha256": "69873077afbfe7eb7da7db027a1faf1a1026459efa3def797c34298be52b00d1",
+          "bytes": 8307
+        },
+        "data": {
+          "file": "heights.json.gz",
+          "sha256": "8a195737fc5545260ea9945c1a7a9181c6f3532c4bd29e7d781a73ddb4dd334c",
+          "bytes": 11548
+        }
+      },
+      {
+        "name": "Virtual street tour from shared OSM nodes",
+        "license": "ODbL-1.0",
+        "source": "© OpenStreetMap contributors",
+        "record": {
+          "file": "streets.json",
+          "bytes": 5038,
+          "sha256": "1845b7849651b8e45722c4ddff9c467b202247906f2b19ffe2fd22e8c1a58c4d"
+        },
+        "metres": 1973,
+        "stops": 6,
+        "note": "OSM street axes, omitting crossings of the displayed building layer. No inference of walkability, directions, accessibility or present-day access."
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 4004,
+    "sha256": "fdcad87e0b004d2540622c21d85c1bf80160abf7a06b12c45b652a6b5bb3f642"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research Open Buildings v3 · HDX / Source Cooperative · ODbL 1.0",
+    "Google Research Open Buildings 2.5D Temporal V1 · ODbL 1.0 · Contains modified Copernicus Sentinel data (2023)"
+  ],
+  "index": {
+    "file": "nochistlan.json",
+    "bytes": 13186,
+    "sha256": "571e34342a8eea0c5184d67ce0fda896e383b26b34fba24692551d54b8fc406c"
+  },
+  "stats": {
+    "footprints": 6214,
+    "roads": 918,
+    "mappedTrees": 0,
+    "heights": {
+      "tag": 0,
+      "levels": 0,
+      "municipal": 0,
+      "ml": 3690,
+      "unknown": 2524
+    },
+    "measuredBaseHeights": 0,
+    "models": 6,
+    "relief": {
+      "min": 1816.7,
+      "p02": 1829,
+      "median": 1873.7,
+      "p98": 1970.2,
+      "max": 1999.7
+    },
+    "tourMetres": 1973,
+    "outlines": {
+      "w": 18,
+      "m": 4055,
+      "g": 2141
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 261848,
+    "sha256": "fed25802e0cee612628745bb1c54a7e2f8a64a522037d3b8eee90c8714c2da31"
+  },
+  "baseAndLOD0Bytes": 1134196,
+  "webBaseBytes": 419960,
+  "webFirstStopBytes": 645967,
+  "assets": [
+    {
+      "version": 1,
+      "id": "san-francisco",
+      "name": "San Francisco de Asís",
+      "city_id": "nochistlan",
+      "center": [
+        -102.84650898,
+        21.36385662
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "7": "Albero",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera",
+        "12": "Bronce",
+        "16": "Estuco"
+      },
+      "source": "models/nochistlan.mjs",
+      "credit": "Secretaría de Cultura y Universidad Autónoma de Zacatecas. Consulta arquitectónica y visual.",
+      "checked": "2027-01-02",
+      "notes": "Map-derived nave, transept and two rear annexes. The frontal reference guides the placement of the clock. The temporal median describes the roof area, not the tower top.",
+      "references": [
+        "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/san-francisco-de-asis-63/",
+        "https://labestad.reduaz.mx/web/turismo/patrimonew/ejecutivo/034.pdf#page=25"
+      ],
+      "osm": [
+        "w623589419",
+        "w623589420",
+        "w623589421"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 150420,
+          "sha256": "ff3a78aa32b117e0d404b33a320a408da80666129834829385604529340eb870",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 28770,
+            "sha256": "698355a35a1e5be13251e1820593d67ebcdcf0b7bd2f552b31101af059f8b76b"
+          },
+          "triangles": 2432,
+          "boundsM": [
+            [
+              -25.043,
+              0,
+              -20.534
+            ],
+            [
+              29.055,
+              33.16,
+              29.307
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1104232,
+          "sha256": "96fafd4beb4a006b0fb6ac402b436b06d1fe826f18ced9c868b39554336f231d",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 226007,
+            "sha256": "cb90f7a292ad8321f9a00bcb6b286f852c96ccca7eb6539e57df7e45c5aa37cd"
+          },
+          "triangles": 16104,
+          "boundsM": [
+            [
+              -25.043,
+              0,
+              -20.534
+            ],
+            [
+              29.055,
+              33.16,
+              29.307
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "jardin",
+      "name": "Jardín Morelos",
+      "city_id": "nochistlan",
+      "center": [
+        -102.84718892,
+        21.36330964
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "10": "Hierro",
+        "11": "Madera",
+        "13": "Ciprés",
+        "14": "Jardín",
+        "15": "Tronco"
+      },
+      "source": "models/nochistlan.mjs",
+      "credit": "Periódico Oficial del Estado de Zacatecas y Gaceta Municipal de Nochistlán, marzo de 2023.",
+      "checked": "2027-01-02",
+      "notes": "Park perimeter mapped. No separately surveyed kiosk point. Eight paths, stone plinth and columns interpret the official description and a municipal view.",
+      "references": [
+        "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Zacatecas/Todos%20los%20Municipios/wo104997.pdf#page=23",
+        "https://nochistlan.gob.mx/wp-content/uploads/2023/05/3GACETA-MUNICIPAL-MARZO-2023.pdf#page=1"
+      ],
+      "osm": [
+        "w106291727"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 158828,
+          "sha256": "856fc6e16f70243e9894ef9fdb81cbf4f79bd593aad36e0cce50bd399e147ee0",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 30090,
+            "sha256": "2d2b5f4396588b5582af22e256c8e230ad89f49b2ed14f41e006f2ffb157c914"
+          },
+          "triangles": 2572,
+          "boundsM": [
+            [
+              -55.925,
+              0,
+              -51.398
+            ],
+            [
+              54.176,
+              7.08,
+              53.179
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 477504,
+          "sha256": "d0bab378ba673792d0f0c8eaf1fff6768afea195f4b46b8d3ebd7d2a7e9959a1",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 95795,
+            "sha256": "abd31dc3c43b307c8779098cf1d4a625790e71e485281191b5e77354dbaa14a4"
+          },
+          "triangles": 9116,
+          "boundsM": [
+            [
+              -55.925,
+              0,
+              -51.398
+            ],
+            [
+              54.176,
+              7.08,
+              53.179
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "parian",
+      "name": "El Parián",
+      "city_id": "nochistlan",
+      "center": [
+        -102.84698616,
+        21.36409575
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera"
+      },
+      "source": "models/nochistlan.mjs",
+      "credit": "Programa de desarrollo urbano de Nochistlán. Vista de Sinuhé Reyes, Wikimedia Commons, CC BY-SA 3.0.",
+      "checked": "2027-01-02",
+      "notes": "Mapped long axis. Open arcade, quarry trim and balconies are an interpretation. Arch count, parapet heights, shop bays and finishes are approximate.",
+      "references": [
+        "https://nochistlan.gob.mx/wp-content/uploads/2019/12/PROGRAMA-DE-DESARROLLO-URBANO-DE-NOCHISTLAN-1.pdf#page=25",
+        "https://commons.wikimedia.org/wiki/File:Pari%C3%A1n_Nochistl%C3%A1n.jpg"
+      ],
+      "osm": [
+        "w623591411"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 159260,
+          "sha256": "bb704dd98bebe499ca43d67215e0f791347fd1ec9a122d130ea3f68c3d2d9dff",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 25693,
+            "sha256": "e15a3c5af6c9575ba48a13170920e3ec6069f5a8a73a7102281013d37b3deebd"
+          },
+          "triangles": 2000,
+          "boundsM": [
+            [
+              -31.805,
+              0,
+              -38.075
+            ],
+            [
+              31.805,
+              8.88,
+              38.075
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1202276,
+          "sha256": "c159c2097de26155e090cbfd8458c76efa06e0407588166af0b38af0b5334ca9",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 210920,
+            "sha256": "244b39d84a93e1d98f1380661911c5b6fe5aebdfb64327cda989d1c849472c2c"
+          },
+          "triangles": 16028,
+          "boundsM": [
+            [
+              -31.909,
+              0,
+              -38.222
+            ],
+            [
+              31.909,
+              8.88,
+              38.222
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "san-jose",
+      "name": "Templo de San José",
+      "city_id": "nochistlan",
+      "center": [
+        -102.84639448,
+        21.36467669
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "5": "Almagre",
+        "6": "Ladrillo",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera",
+        "16": "Estuco"
+      },
+      "source": "models/nochistlan.mjs",
+      "credit": "Inventario federal de la Secretaría de Cultura. Vista de Efrain Jimenez, Wikimedia Commons, CC BY-SA 3.0.",
+      "checked": "2027-01-02",
+      "notes": "The cruciform footprint sets the span of the facade and twin towers. Atrium fence and pinnacles are schematic. No measured heights.",
+      "references": [
+        "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/san-jose-110/",
+        "https://commons.wikimedia.org/wiki/File:Nochistlan,_Zacatecas.JPG"
+      ],
+      "osm": [
+        "w623591412"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 190024,
+          "sha256": "d18b71b1c4af7b32de07447cd37147a70128345829ff00e86bec22e15dea4223",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 38851,
+            "sha256": "a10958f2a5899acbe2a035fa3286ab3f30490ea7c4f5ff6d8fa86345c0261c49"
+          },
+          "triangles": 2880,
+          "boundsM": [
+            [
+              -17.932,
+              0,
+              -15.555
+            ],
+            [
+              13.133,
+              26.5,
+              21.48
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 433056,
+          "sha256": "94856af5b6d365d913137cd2860fee3b0d6109f5443d1ded92638e26dcc83a5d",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 97535,
+            "sha256": "080098db53e9503540bcea847e3f5e8c9967c0898a966d71ffceb38fc66b66d3"
+          },
+          "triangles": 7252,
+          "boundsM": [
+            [
+              -17.932,
+              0,
+              -15.555
+            ],
+            [
+              13.133,
+              26.5,
+              21.48
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "san-sebastian",
+      "name": "Templo de San Sebastián",
+      "city_id": "nochistlan",
+      "center": [
+        -102.84815312,
+        21.36979123
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "2": "Cantera rosa",
+        "3": "Piedra clara",
+        "4": "Cal",
+        "6": "Ladrillo",
+        "8": "Ocre",
+        "9": "Vano",
+        "10": "Hierro",
+        "11": "Madera",
+        "12": "Bronce"
+      },
+      "source": "models/nochistlan.mjs",
+      "credit": "Ayuntamiento de Nochistlán y ZonaTurística. Referencia documental y visual.",
+      "checked": "2027-01-02",
+      "notes": "The point does not establish a surveyed footprint or separate the old chapel from newer construction. Only the historic volume is interpreted here.",
+      "references": [
+        "https://vive.nochistlan.gob.mx/portfolio-view/templo-de-san-sebastian/",
+        "https://www.zonaturistica.com/que-hacer-en/zacatecas/nochistlan/templo-de-san-sebastian"
+      ],
+      "osm": [
+        "n3105788956"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 68896,
+          "sha256": "78f4645414a041734ddd209a8b78b09556ea5b8c9f7464c7809edb983a248102",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 11307,
+            "sha256": "b39f142d19747239ab5e4b6c37b020ffb85c969b253e72018bbe1189049c353a"
+          },
+          "triangles": 1052,
+          "boundsM": [
+            [
+              -9.944,
+              0,
+              -14.729
+            ],
+            [
+              7.427,
+              24.62,
+              13.509
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 526308,
+          "sha256": "149e93ef7b90baa6796fabc38a43af9395db6f22b4c99185aafcd9a25e9f8f59",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 107500,
+            "sha256": "6e792484ebeceab5b022060a0a1064d939bfbeae70ee77ace557d397baca0847"
+          },
+          "triangles": 7624,
+          "boundsM": [
+            [
+              -9.944,
+              0,
+              -14.729
+            ],
+            [
+              7.427,
+              24.62,
+              13.509
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "los-arcos",
+      "name": "Acueducto Los Arcos",
+      "city_id": "nochistlan",
+      "center": [
+        -102.85218145,
+        21.37526526
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Sillar",
+        "3": "Piedra clara",
+        "17": "Recinto"
+      },
+      "source": "models/nochistlan.mjs",
+      "credit": "Plan Municipal de Desarrollo de Nochistlán y Periódico Oficial del Estado de Zacatecas.",
+      "checked": "2027-01-02",
+      "notes": "The OSM polygon runs about 330 m with a bend. The central 99 m interpret piers and a water channel. No surveyed bay count, exact surviving span or hydraulic grade is asserted.",
+      "references": [
+        "https://nochistlan.gob.mx/wp-content/uploads/2017/02/Plan-Municipal-de-Desarrollo-Nochistlan-de-Mejia-2016-2018.pdf#page=52",
+        "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Zacatecas/Todos%20los%20Municipios/wo104997.pdf#page=14",
+        "https://www.openstreetmap.org/way/313717155"
+      ],
+      "osm": [
+        "w313717155"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 144920,
+          "sha256": "a8245b395481cdfddc0d4ef45040173e52e3876e224e88a317c7d68f495f3027",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 23401,
+            "sha256": "7796c52b900e82b656f5be00bfcbd74ea9e3f8f2f3dfb43786dfb6b7e37b7ec4"
+          },
+          "triangles": 1704,
+          "boundsM": [
+            [
+              -30.367,
+              0,
+              -42.528
+            ],
+            [
+              30.367,
+              9.51,
+              42.528
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 609008,
+          "sha256": "0cca84bfd7e98968f57a69fd7fb385d388e69edaa2c1136e65e1c68975cc8b0d",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 112781,
+            "sha256": "2d22fb40fe7d1e5b345f30496a543de359a6203f57cc804f17e506433e053334"
+          },
+          "triangles": 8376,
+          "boundsM": [
+            [
+              -30.367,
+              0,
+              -42.528
+            ],
+            [
+              30.367,
+              9.51,
+              42.528
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}

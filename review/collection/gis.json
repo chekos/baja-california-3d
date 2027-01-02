@@ -1,0 +1,77 @@
+{
+  "gdal": "3.10.3",
+  "layers": {
+    "paradas": 25,
+    "ventanas": 5,
+    "vialidades": 21159,
+    "arboles": 3203,
+    "parcelas": 525,
+    "cauces": 195,
+    "mar": 3,
+    "sector-2018": 1,
+    "localidades": 6,
+    "huellas": 100030
+  },
+  "features": 125152,
+  "heightMethods": {
+    "unknown": 34709,
+    "tag": 526,
+    "levels": 611,
+    "municipal": 27933,
+    "ml": 36251
+  },
+  "rasterCells": 368467,
+  "terrain": {
+    "tijuana": {
+      "size": [
+        211,
+        211
+      ],
+      "samples": 44521,
+      "min_m": 9.9,
+      "max_m": 288.5,
+      "sampleSha256": "cfe0a720f4c02d32cf48236f16c2f5788b0e90f5e68cc671084e4cb3b24285a8"
+    },
+    "mexicali": {
+      "size": [
+        204,
+        204
+      ],
+      "samples": 41616,
+      "min_m": -6.7,
+      "max_m": 12.9,
+      "sampleSha256": "eecc5f8ad9524b9eab99f23f74dd893b671e31af5b36058716012baa4fcfcf86"
+    },
+    "ensenada": {
+      "size": [
+        224,
+        224
+      ],
+      "samples": 50176,
+      "min_m": -20.0,
+      "max_m": 300.1,
+      "sampleSha256": "38e7a20680e34f259c6d2adf9a93ece2331db74b6f551a7782d2317aaa791e5f"
+    },
+    "playas-de-rosarito": {
+      "size": [
+        227,
+        227
+      ],
+      "samples": 51529,
+      "min_m": -40.0,
+      "max_m": 212.7,
+      "sampleSha256": "6214d8e9b054f5b537a8d37195dc68606b16900c74ca88c7e3c3113a2e65bc93"
+    },
+    "valle-de-guadalupe": {
+      "size": [
+        425,
+        425
+      ],
+      "samples": 180625,
+      "min_m": 2.4,
+      "max_m": 1331.8,
+      "sampleSha256": "7d5b97df3954cb3cc43b14c1af2002ceb8868c297ae2488613fc29e2c2179503"
+    }
+  },
+  "exchangeSha256": "cc8ec3cd5198251290ea0c9db0238e5bebc7eac9188b40c5fddd9bed9aeb4f6a"
+}

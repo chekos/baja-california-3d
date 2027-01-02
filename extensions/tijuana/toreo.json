@@ -1,0 +1,80 @@
+{
+  "id": "toreo",
+  "name": "El Toreo",
+  "district": "Agua Caliente · Calete",
+  "osm": "w60323586",
+  "model": "toreo",
+  "at": [
+    -117.01845,
+    32.5177
+  ],
+  "replace": [
+    "w743061710",
+    "w997536519",
+    "w997536520",
+    "w997536521",
+    "w997536522",
+    "w997536523",
+    "w1026869903",
+    "w1173602709",
+    "w1045100686"
+  ],
+  "camera": [
+    316,
+    307,
+    32
+  ],
+  "focus": [
+    1,
+    32,
+    -2
+  ],
+  "ground": [
+    332,
+    117,
+    2.2
+  ],
+  "groundLabel": "Desde el bulevar",
+  "groundFocus": [
+    -12,
+    22,
+    -32
+  ],
+  "pad": [
+    14,
+    0,
+    68,
+    96,
+    -5
+  ],
+  "text": "En este sector estuvo El Toreo, demolido en 2007. Hoy lo ocupan torres, un hotel y locales. La Plaza Monumental, junto al mar, es otra plaza.",
+  "credit": "OpenStreetMap y fotografía aérea de Urbaner44 (CC BY-SA 4.0). Historia del recinto en Redalyc, AFN y SOHO. Ubicación aproximada contrastada en la hoja de USGS.",
+  "notes": "Modern buildings use OSM footprints. Torre heights tagged 44.8, 60, 55, 55 and 98 m are unverified OSM values. The hotel, hall, common base, field of glass colors, facade subdivisions and storey rhythms are schematic. The historical scene is a separate interpretation. Neither variant is a surveyed record.",
+  "evidence": "OSM registra 44.8, 60, 55, 55 y 98 m en cinco torres, sin certificación de obra. En las demás piezas las alturas son de estudio. La foto aérea muestra fachadas verdes, oscuras y claras, no acredita la asignación de cada acabado.",
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Zona_Rio_Agua_Caliente.jpg",
+    "https://www.redalyc.org/pdf/1934/193435584002.pdf#page=10",
+    "https://afntijuana.info/fotos_historicas/166188_fotos_historicas_primera_plaza_de_toros_en_tijuana",
+    "https://www.sohosandiego.org/endangered/mel2007/bullring.htm",
+    "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CA/24000/CA_Imperial%20Beach_291531_1967_24000_geo.pdf"
+  ],
+  "past": {
+    "id": "toreo-historico",
+    "model": "toreo-historico",
+    "name": "El Toreo · 1957–2007",
+    "camera": [
+      318,
+      185,
+      40
+    ],
+    "focus": [
+      0,
+      6,
+      0
+    ],
+    "text": "Reconstrucción aproximada de la plaza metálica, demolida en 2007. El entorno es actual. La primera estructura, de madera, abrió en 1938.",
+    "credit": "SOHO, San Diego, y cronología de Redalyc. Ubicación contrastada con la hoja de USGS, sección de CETENAL de 1974.",
+    "notes": "Optional conceptual study of the metal ring after 1957, not the original timber stand or a documented as-built elevation. The site is approximate. The modeled diameter of 86 m, seat profile, capacity implied by the tiers and all vertical dimensions are illustrative. No historical imagery is redistributed.",
+    "evidence": "El mapa histórico sitúa una plaza en esta manzana. Su signo no determina medidas. La forma, el diámetro ilustrativo de 86 m, la estructura y las gradas son de estudio. Los edificios circundantes son contemporáneos."
+  }
+}

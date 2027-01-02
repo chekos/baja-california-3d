@@ -1,0 +1,455 @@
+{
+  "base": "0cd8301983380bdc3af1bb14b3cc451f9b761e17",
+  "control": {
+    "originalBuildSha256": "8ad454c5d42014ed55b8edfdb3898f42ec9b0fc8069e6c712db99b821c38ccf5",
+    "identicalOutsideBundle": true,
+    "surroundingSha256": "165b76b10c49692cba692e83c669d345153fed481b1855e51a287adcde14d837",
+    "originalBundleSha256": "b9eaffb2ff87c433f40537549e3123dc1db94d8f6cca55310ed4c3e0fecf4112",
+    "candidateBundleSha256": "77c2ade3ecc05b4e779605b1549ee9668b9b5b5222d7e3a13537ca20e44695ac"
+  },
+  "sha256": {
+    "original": "92b17335a908e5c3c8d489b16f43c16b5df0847231b9d40854fb709c6f578707",
+    "candidate": "2687bf417b672a1f03fb8fe0ee9ca9d3b29036fd67a78deb122d8a73393a55da"
+  },
+  "catalogSha256": "df7e50b7a898671c746eb58410b0c78aa101350220606433a9712dc8852afd31",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScale": 2,
+  "cpuSlowdown": 4,
+  "networking": "disabled",
+  "reducedMotion": true,
+  "renderer": "SwiftShader",
+  "rounds": 4,
+  "procedure": "Fresh context each time, same browser. Alternate order by round and area. Two Tijuana warmups excluded. Candidate warmup disables native base64. settledMs includes automation waiting for detail and two animation frames.",
+  "chromium": "158.0.8127.0",
+  "nativeDecoderAvailable": true,
+  "areas": {
+    "tijuana": {
+      "trials": [
+        {
+          "original": {
+            "firstMs": 3498,
+            "baseMs": 4929,
+            "longestMs": 1607,
+            "settledMs": 6576
+          },
+          "candidate": {
+            "firstMs": 3190,
+            "baseMs": 4485,
+            "longestMs": 780,
+            "settledMs": 4769
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 3117,
+            "baseMs": 4656,
+            "longestMs": 745,
+            "settledMs": 5157
+          },
+          "original": {
+            "firstMs": 3470,
+            "baseMs": 4785,
+            "longestMs": 1784,
+            "settledMs": 6563
+          }
+        },
+        {
+          "original": {
+            "firstMs": 3360,
+            "baseMs": 4807,
+            "longestMs": 1594,
+            "settledMs": 6434
+          },
+          "candidate": {
+            "firstMs": 3359,
+            "baseMs": 5029,
+            "longestMs": 855,
+            "settledMs": 5374
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 3293,
+            "baseMs": 4634,
+            "longestMs": 753,
+            "settledMs": 4961
+          },
+          "original": {
+            "firstMs": 3414,
+            "baseMs": 4709,
+            "longestMs": 1475,
+            "settledMs": 6200
+          }
+        }
+      ],
+      "rendered": {
+        "renderer": "WebGL2",
+        "canvas": [
+          663,
+          909
+        ],
+        "stop": "cecut",
+        "triangles": 237822,
+        "geometryBytes": 39253821,
+        "drawCalls": 71
+      },
+      "median": {
+        "original": {
+          "firstMs": 3442.0,
+          "baseMs": 4796.0,
+          "longestMs": 1600.5,
+          "settledMs": 6498.5
+        },
+        "candidate": {
+          "firstMs": 3241.5,
+          "baseMs": 4645.0,
+          "longestMs": 766.5,
+          "settledMs": 5059.0
+        }
+      }
+    },
+    "mexicali": {
+      "trials": [
+        {
+          "candidate": {
+            "firstMs": 2889,
+            "baseMs": 3778,
+            "longestMs": 893,
+            "settledMs": 3991
+          },
+          "original": {
+            "firstMs": 3066,
+            "baseMs": 4089,
+            "longestMs": 1115,
+            "settledMs": 5238
+          }
+        },
+        {
+          "original": {
+            "firstMs": 3372,
+            "baseMs": 4277,
+            "longestMs": 1016,
+            "settledMs": 5333
+          },
+          "candidate": {
+            "firstMs": 2739,
+            "baseMs": 3702,
+            "longestMs": 797,
+            "settledMs": 3925
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 2841,
+            "baseMs": 3663,
+            "longestMs": 813,
+            "settledMs": 3874
+          },
+          "original": {
+            "firstMs": 3148,
+            "baseMs": 4046,
+            "longestMs": 1191,
+            "settledMs": 5257
+          }
+        },
+        {
+          "original": {
+            "firstMs": 3072,
+            "baseMs": 3910,
+            "longestMs": 1091,
+            "settledMs": 5022
+          },
+          "candidate": {
+            "firstMs": 3028,
+            "baseMs": 3893,
+            "longestMs": 929,
+            "settledMs": 4088
+          }
+        }
+      ],
+      "rendered": {
+        "renderer": "WebGL2",
+        "canvas": [
+          663,
+          943
+        ],
+        "stop": "arco",
+        "triangles": 137196,
+        "geometryBytes": 18654191,
+        "drawCalls": 31
+      },
+      "median": {
+        "original": {
+          "firstMs": 3110.0,
+          "baseMs": 4067.5,
+          "longestMs": 1103.0,
+          "settledMs": 5247.5
+        },
+        "candidate": {
+          "firstMs": 2865.0,
+          "baseMs": 3740.0,
+          "longestMs": 853.0,
+          "settledMs": 3958.0
+        }
+      }
+    },
+    "ensenada": {
+      "trials": [
+        {
+          "original": {
+            "firstMs": 2570,
+            "baseMs": 3139,
+            "longestMs": 762,
+            "settledMs": 3815
+          },
+          "candidate": {
+            "firstMs": 2396,
+            "baseMs": 3037,
+            "longestMs": 652,
+            "settledMs": 3204
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 2720,
+            "baseMs": 3343,
+            "longestMs": 701,
+            "settledMs": 3514
+          },
+          "original": {
+            "firstMs": 2663,
+            "baseMs": 3234,
+            "longestMs": 792,
+            "settledMs": 3991
+          }
+        },
+        {
+          "original": {
+            "firstMs": 2522,
+            "baseMs": 3073,
+            "longestMs": 690,
+            "settledMs": 3685
+          },
+          "candidate": {
+            "firstMs": 2467,
+            "baseMs": 3081,
+            "longestMs": 757,
+            "settledMs": 3223
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 2676,
+            "baseMs": 3225,
+            "longestMs": 640,
+            "settledMs": 3362
+          },
+          "original": {
+            "firstMs": 2849,
+            "baseMs": 3443,
+            "longestMs": 696,
+            "settledMs": 4156
+          }
+        }
+      ],
+      "rendered": {
+        "renderer": "WebGL2",
+        "canvas": [
+          663,
+          943
+        ],
+        "stop": "riviera",
+        "triangles": 142629,
+        "geometryBytes": 14155339,
+        "drawCalls": 54
+      },
+      "median": {
+        "original": {
+          "firstMs": 2616.5,
+          "baseMs": 3186.5,
+          "longestMs": 729.0,
+          "settledMs": 3903.0
+        },
+        "candidate": {
+          "firstMs": 2571.5,
+          "baseMs": 3153.0,
+          "longestMs": 676.5,
+          "settledMs": 3292.5
+        }
+      }
+    },
+    "playas-de-rosarito": {
+      "trials": [
+        {
+          "candidate": {
+            "firstMs": 2395,
+            "baseMs": 2690,
+            "longestMs": 455,
+            "settledMs": 2789
+          },
+          "original": {
+            "firstMs": 2497,
+            "baseMs": 2828,
+            "longestMs": 459,
+            "settledMs": 3269
+          }
+        },
+        {
+          "original": {
+            "firstMs": 2401,
+            "baseMs": 2649,
+            "longestMs": 497,
+            "settledMs": 3138
+          },
+          "candidate": {
+            "firstMs": 2308,
+            "baseMs": 2589,
+            "longestMs": 383,
+            "settledMs": 2689
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 2332,
+            "baseMs": 2654,
+            "longestMs": 400,
+            "settledMs": 2788
+          },
+          "original": {
+            "firstMs": 2649,
+            "baseMs": 2987,
+            "longestMs": 445,
+            "settledMs": 3420
+          }
+        },
+        {
+          "original": {
+            "firstMs": 2280,
+            "baseMs": 2534,
+            "longestMs": 478,
+            "settledMs": 3054
+          },
+          "candidate": {
+            "firstMs": 2472,
+            "baseMs": 2789,
+            "longestMs": 421,
+            "settledMs": 2911
+          }
+        }
+      ],
+      "rendered": {
+        "renderer": "WebGL2",
+        "canvas": [
+          663,
+          909
+        ],
+        "stop": "hotel",
+        "triangles": 149995,
+        "geometryBytes": 7730252,
+        "drawCalls": 46
+      },
+      "median": {
+        "original": {
+          "firstMs": 2449.0,
+          "baseMs": 2738.5,
+          "longestMs": 468.5,
+          "settledMs": 3203.5
+        },
+        "candidate": {
+          "firstMs": 2363.5,
+          "baseMs": 2672.0,
+          "longestMs": 410.5,
+          "settledMs": 2788.5
+        }
+      }
+    },
+    "valle-de-guadalupe": {
+      "trials": [
+        {
+          "original": {
+            "firstMs": 2545,
+            "baseMs": 2782,
+            "longestMs": 896,
+            "settledMs": 3086
+          },
+          "candidate": {
+            "firstMs": 2266,
+            "baseMs": 2497,
+            "longestMs": 559,
+            "settledMs": 2581
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 2558,
+            "baseMs": 2792,
+            "longestMs": 573,
+            "settledMs": 2862
+          },
+          "original": {
+            "firstMs": 2378,
+            "baseMs": 2616,
+            "longestMs": 655,
+            "settledMs": 2804
+          }
+        },
+        {
+          "original": {
+            "firstMs": 2511,
+            "baseMs": 2828,
+            "longestMs": 679,
+            "settledMs": 3155
+          },
+          "candidate": {
+            "firstMs": 2101,
+            "baseMs": 2284,
+            "longestMs": 536,
+            "settledMs": 2382
+          }
+        },
+        {
+          "candidate": {
+            "firstMs": 2458,
+            "baseMs": 2799,
+            "longestMs": 589,
+            "settledMs": 2871
+          },
+          "original": {
+            "firstMs": 2500,
+            "baseMs": 2714,
+            "longestMs": 698,
+            "settledMs": 3096
+          }
+        }
+      ],
+      "rendered": {
+        "renderer": "WebGL2",
+        "canvas": [
+          663,
+          943
+        ],
+        "stop": "museo",
+        "triangles": 377754,
+        "geometryBytes": 13290253,
+        "drawCalls": 28
+      },
+      "median": {
+        "original": {
+          "firstMs": 2505.5,
+          "baseMs": 2748.0,
+          "longestMs": 688.5,
+          "settledMs": 3091.0
+        },
+        "candidate": {
+          "firstMs": 2362.0,
+          "baseMs": 2644.5,
+          "longestMs": 566.0,
+          "settledMs": 2721.5
+        }
+      }
+    }
+  }
+}

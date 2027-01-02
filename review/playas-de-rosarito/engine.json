@@ -1,0 +1,103 @@
+{
+  "mapLayers": {
+    "roads": 1538,
+    "green": 149,
+    "land": 2,
+    "water": 27,
+    "piers": 5
+  },
+  "place": "mx/playas-de-rosarito",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "method": "mountCity, tour, show, setCamera, complete, spotOf. No avatar or badge.",
+  "viewport": [
+    780,
+    540
+  ],
+  "sights": [
+    {
+      "id": "w892985276",
+      "name": "Hotel Rosarito",
+      "targetLatLon": [
+        32.335147,
+        -117.05546
+      ],
+      "engineLatLon": [
+        32.33518783686669,
+        -117.05539320989656
+      ],
+      "focusHeightM": 29.5,
+      "centerDifferenceM": 7.75
+    },
+    {
+      "id": "w561628755",
+      "name": "Mercado de Artesanías",
+      "targetLatLon": [
+        32.339301,
+        -117.056411
+      ],
+      "engineLatLon": [
+        32.33927380524614,
+        -117.05639069084879
+      ],
+      "focusHeightM": 13.6,
+      "centerDifferenceM": 3.58
+    },
+    {
+      "id": "w285604273",
+      "name": "Parque Abelardo L. Rodríguez",
+      "targetLatLon": [
+        32.341605,
+        -117.058721
+      ],
+      "engineLatLon": [
+        32.341651634926336,
+        -117.0587099935746
+      ],
+      "focusHeightM": 11.5,
+      "centerDifferenceM": 5.29
+    },
+    {
+      "id": "w558301231",
+      "name": "Palacio Municipal",
+      "targetLatLon": [
+        32.363819,
+        -117.054405
+      ],
+      "engineLatLon": [
+        32.36372673374057,
+        -117.05438403140653
+      ],
+      "focusHeightM": 34.5,
+      "centerDifferenceM": 10.46
+    },
+    {
+      "id": "w559596428",
+      "name": "Centro Acuático Rosarito",
+      "targetLatLon": [
+        32.382595,
+        -117.058429
+      ],
+      "engineLatLon": [
+        32.38259306503773,
+        -117.05840638929756
+      ],
+      "focusHeightM": 43.8,
+      "centerDifferenceM": 2.14
+    }
+  ],
+  "nearResponses": [
+    "acuatico.bin",
+    "hotel.bin",
+    "mercado.bin",
+    "palacio.bin",
+    "parque.bin"
+  ],
+  "patchReceiptSha256": "beef51033a15a274139cee80d2bc7d7444ce1362d1eada7dc572c054568810b0",
+  "captures": {
+    "opencities-hotel.jpg": "4085db26ed526067e9cbf35a48ec4887ecf1e1813bcc51a7673b98c8857c3bd5",
+    "opencities-mercado.jpg": "4c830a917280e3d3fbb8bc83b60e1dc0012335bbbc556432a95b5924a9d61f1e",
+    "opencities-parque.jpg": "9316428a4ec9a01d59d49b6eb597482e09f382a9dce09b216a27979b89c9329d",
+    "opencities-palacio.jpg": "75e5e79609b7341caca4d9d4ab313218ffaf01b2efe217f9707e2b844bab3a3d",
+    "opencities-acuatico.jpg": "b4b6044f7cb57e9c14c7a882b9a4f1972c92d825ce24d48b29bf5dcd052b46b7"
+  }
+}

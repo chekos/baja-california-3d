@@ -1,0 +1,214 @@
+{
+  "area": "mexicali",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "conditions": "Loopback, no throttling, DPR 1, emulated touch. One cold load per viewport. Heap after requested GC. Geometry includes retained buffers and instances. Excludes textures, framebuffer, driver allocations and process overhead.",
+  "resourceSha256": {
+    "index.html": "0fb4288b7198a7d6faf5a94c765cc77a786b30a3bbbfbdc1a1c9070c6ade664b",
+    "atlas.js": "65e0769103c6d6d78d2ea8d460c199775278be1a011c93e466a41bb1d4a190b6",
+    "atlas.css": "eed315efe1d8342b2f71e11123090cd02b21a7b8d58ca45664d693b1cf592c74",
+    "catalog.json": "dd835759b28af3c76889bf1b366ef021ac93da6ed27d9ab8af1d6a31cdfed422",
+    "data/mexicali/receipt.json": "d8db47451724cbd11542ff8dffb3d294455b923db9e77e9ed04ce2e7429dc693"
+  },
+  "desktop": {
+    "viewport": [
+      1360,
+      860
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 1016,
+      "sceneReadyMs": 2142,
+      "decodedMapMs": 163,
+      "longestStartupTaskMs": 456,
+      "responseBodyBytes": 2452544
+    },
+    "stops": [
+      {
+        "stop": "arco",
+        "triangles": 137196,
+        "draws": 31,
+        "geometryBytes": 18654191,
+        "modelBytes": 2057692,
+        "heapBytes": 31925034,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "catedral",
+        "triangles": 110383,
+        "draws": 46,
+        "geometryBytes": 19068115,
+        "modelBytes": 2482740,
+        "heapBytes": 33048361,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "cuauhtemoc",
+        "triangles": 125609,
+        "draws": 25,
+        "geometryBytes": 20254187,
+        "modelBytes": 3678228,
+        "heapBytes": 34448383,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "rectoria",
+        "triangles": 135368,
+        "draws": 35,
+        "geometryBytes": 21146331,
+        "modelBytes": 4578868,
+        "heapBytes": 35670470,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      },
+      {
+        "stop": "calafia",
+        "triangles": 187302,
+        "draws": 43,
+        "geometryBytes": 22505035,
+        "modelBytes": 5946964,
+        "heapBytes": 37407975,
+        "textureCount": 5,
+        "backingCanvas": [
+          966,
+          784
+        ]
+      }
+    ],
+    "captures": {
+      "desktop-arco.jpg": "4763108ddc69f83e2c9b64e537f44bb6a5ca45441fc5ffa1ac65cde3c33ed5f4",
+      "desktop-arco-ground.jpg": "229fefa135ac9a206a6172d99a09a61105e0fe9e03cdb38ac7708a7ded4c43e2",
+      "desktop-catedral.jpg": "71d9179e44f2fc3413a3f2b818d656866f1d604a72e87f7e85e75081372f978b",
+      "desktop-cuauhtemoc.jpg": "ac05d16469998cf344dfa6225a9d9eb11d774a2a482fb926ccde8fe6bdd35d3e",
+      "desktop-rectoria.jpg": "4a9da52a493eea3261beee9eb71f2df008a4c7bbd8ba1435bccccdf062e9748d",
+      "desktop-calafia.jpg": "27a2c40fa36c6af768c95e8483c2d10b8642fd23bc814a5309066b6ab108dfd7",
+      "desktop-calafia-ground.jpg": "b9fa1f7b0b0fc9b2a228fc54b5206053986a6ee9e45908669b314e9f6043db19",
+      "desktop-overview.jpg": "a7b36714a27f22c63222271066bd561a32c54e66a227f08f72a441389715afde",
+      "desktop-map.jpg": "b80354deae6d919900c1df08a833ed9c10582fcbb254fa3fcffe67383eeaf086",
+      "desktop-heights.jpg": "ef7400d6c10abbcd9ce82424e80f333ebf91e72fc64038df1ca902d3268eee2c"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": []
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "startup": {
+      "firstRenderSubmissionMs": 485,
+      "sceneReadyMs": 649,
+      "decodedMapMs": 117,
+      "longestStartupTaskMs": 225,
+      "responseBodyBytes": 2452544
+    },
+    "stops": [
+      {
+        "stop": "arco",
+        "triangles": 137196,
+        "draws": 31,
+        "geometryBytes": 18654191,
+        "modelBytes": 2057692,
+        "heapBytes": 31949370,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "catedral",
+        "triangles": 105718,
+        "draws": 36,
+        "geometryBytes": 19068115,
+        "modelBytes": 2482740,
+        "heapBytes": 32974025,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "cuauhtemoc",
+        "triangles": 124887,
+        "draws": 24,
+        "geometryBytes": 20254187,
+        "modelBytes": 3678228,
+        "heapBytes": 34476299,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "rectoria",
+        "triangles": 130084,
+        "draws": 33,
+        "geometryBytes": 21146331,
+        "modelBytes": 4578868,
+        "heapBytes": 35694494,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      },
+      {
+        "stop": "calafia",
+        "triangles": 182827,
+        "draws": 40,
+        "geometryBytes": 22505035,
+        "modelBytes": 5946964,
+        "heapBytes": 37416891,
+        "textureCount": 5,
+        "backingCanvas": [
+          390,
+          555
+        ]
+      }
+    ],
+    "captures": {
+      "phone-arco.jpg": "81aa731d9a4fd351fff9a06dedc6b6aaab3d048957746c7a7e1ca4ee870037ed",
+      "phone-arco-ground.jpg": "1b8122964410360b8cef0e4bf2c8a3065fcb549872378322223a2bb771821bb5",
+      "phone-catedral.jpg": "eb6e5a506f15f5f78a38201448fbc09ec7a981c75b73c5e0036fe5fa6c91a65d",
+      "phone-cuauhtemoc.jpg": "dfdb99c8254457d9dc18e3111cd200d443bdb9d1a105e38f2276535d3bb32f73",
+      "phone-rectoria.jpg": "0f0324c9929c350f58b4c700df2dabce6dd8a7ec7a06f0347f8e55c1461beadc",
+      "phone-calafia.jpg": "7c7cda674daa95a3319fa161d9886379f7c3cc2d94ff61b6eb7430cbb4236895",
+      "phone-calafia-ground.jpg": "8a9eabfdeb16e9f6d22be192d4315d50b084d3b72c01da5569a8de8218e9a7b6",
+      "phone-map.jpg": "e18ea2cc7544e2f1862fee86b7935427aa4748ab36522bf5566c80345504ed32"
+    },
+    "axe21AA": [
+      "tour",
+      "map with height classification",
+      "credits"
+    ],
+    "runtimeErrors": []
+  },
+  "noWebGL": "passed forced 2D",
+  "phoneMapTargetsTapped": 5,
+  "offline": {
+    "bytes": 4090437,
+    "sha256": "a445fa360427865b9f206b2fa15460fd04b458cabf5ae0a3cc0cf4bb46b7e341",
+    "phoneAnimatedStops": 5,
+    "networking": "disabled"
+  }
+}

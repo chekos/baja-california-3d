@@ -1,0 +1,131 @@
+{
+  "revision": "d01d83dd73e8633dc8fde42636179773376f1bde",
+  "catalogEntries": 344,
+  "scenes": [
+    "ae/dubai",
+    "ar/cordoba",
+    "au/sydney",
+    "br/sao-paulo",
+    "fi/turku",
+    "fr/paris",
+    "fr/rouen",
+    "gb/london",
+    "it/rome",
+    "jp/osaka",
+    "jp/yokohama",
+    "kr/seoul",
+    "mx/ensenada",
+    "mx/mexicali",
+    "mx/mexico-city",
+    "mx/playas-de-rosarito",
+    "mx/tijuana",
+    "nl/amsterdam",
+    "pl/warsaw",
+    "th/ayutthaya",
+    "us/boston",
+    "us/camden",
+    "us/chicago",
+    "us/hanover",
+    "us/las-vegas",
+    "us/mesa",
+    "us/new-york",
+    "us/oakland",
+    "us/philadelphia",
+    "us/san-francisco",
+    "us/scottsdale",
+    "us/seattle",
+    "us/washington",
+    "us/yosemite"
+  ],
+  "patches": {
+    "tijuana": "b59847d10b7f359c636351901c7f968e5b0250239605bd896f7ee4eade73215a",
+    "mexicali": "9db9c8771ac524fb941bc718239d600fa6dc2873a4cf697f9057f488cda212a6",
+    "ensenada": "94f9eb4e0290e8be0e401255e84c7602055f11487f295ee6cf374a88f9e842bd",
+    "playas-de-rosarito": "520c6ff1ee67f6acb2dc1c06e8f531a7e9122ff0a3a3a2b5487f3afebd709dd5"
+  },
+  "checks": {
+    "opencities": {
+      "code": 1,
+      "counts": {
+        "tests": 1362,
+        "pass": 1361,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [
+        "tests/grid.test.mjs:76:1"
+      ]
+    },
+    "opencities-live": {
+      "code": 0,
+      "counts": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    "site": {
+      "code": 1,
+      "counts": {
+        "tests": 652,
+        "pass": 650,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [
+        "tests/language.test.mjs:12:1",
+        "tests/mail.test.mjs:21:1"
+      ]
+    },
+    "typecheck": {
+      "code": 0,
+      "counts": {},
+      "failures": []
+    },
+    "localGrid": {
+      "code": 0,
+      "counts": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    }
+  },
+  "imagePathsInGitOnly": {
+    "site/public/brand/logo.png": "c8a95fe6d627002e431c3634685ce9aadc8fddd8",
+    "site/public/brand/mail-banner.jpg": "f629a4f4256a836820f76d680896f0f4a8fbcab9",
+    "site/public/share/ar.jpg": "255849eac9805be881360282e0ac76f45e938ceb",
+    "site/public/share/de.jpg": "e568928a61bb38f0aff4c6698bc8ced834902f33",
+    "site/public/share/es.jpg": "c94081aba8066574ed01e727d6689979cc678ab2",
+    "site/public/share/fi.jpg": "9ad965566805bb204c63c26ba0d84baae2e69de7",
+    "site/public/share/fr.jpg": "55350bef05b186f01305d68af37e7171ef45e299",
+    "site/public/share/he.jpg": "1845314039aabcdb526c9a896a7240067e9f3896",
+    "site/public/share/hi.jpg": "2185ab2d9282ab7dceea418ed987b2d75610bc53",
+    "site/public/share/id.jpg": "99cae45ee189448c6d663b6d79effc7f716feec8",
+    "site/public/share/it.jpg": "406493a98f1e156ddf0805dd30f4cd6a2fb4fd77",
+    "site/public/share/ja.jpg": "bfff47275251789e3439f48b2d0f30dbae6f7bc6",
+    "site/public/share/ko.jpg": "ba8decdbf536f4e108b106b0e2faec8a6483d694",
+    "site/public/share/ne.jpg": "e84b8f4b65d778a5b8d6cf17e91878c81b888bac",
+    "site/public/share/pl.jpg": "cf752149822203a4073520fb861aa8ea72c82119",
+    "site/public/share/pt.jpg": "cd444934e462a4bb94c6eb8b0c944b354b099ff6",
+    "site/public/share/ru.jpg": "585b152b916719b59d1c2e168e60fe93e0490244",
+    "site/public/share/th.jpg": "ff109463b70ee3d5aa760cba0d6dce7e02a72ce4",
+    "site/public/share/tr.jpg": "a7606ac37ac1b02f4c3f1bc73c99dc6462d702b9",
+    "site/public/share/vi.jpg": "d9aa07f8564b1b668a34284128d67685fb8e6cea",
+    "site/public/share/zh.jpg": "35bedfa4907015c552ef8da73e81d2e747f864ce"
+  },
+  "coverage": "Sparse checkouts. Only localGrid uses the smaller catalog.",
+  "scope": "Unmodified test suites. Excludes other scenes, brand images and hosted media."
+}

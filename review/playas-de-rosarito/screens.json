@@ -1,0 +1,77 @@
+{
+  "sha256": "b6fe1daaf9b7bd8805289021a6d095f3a55c13b972ac52ac0ac671727bbe452f",
+  "chromium": "158.0.8127.0",
+  "screens": {
+    "playas-de-rosarito": [
+      {
+        "size": [
+          320,
+          568
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 291.859375
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 291.859375
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          568,
+          320
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 276
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          844,
+          390
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 346
+        },
+        "markers": 5
+      },
+      {
+        "size": [
+          390,
+          844
+        ],
+        "tour": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 535.328125
+        },
+        "map": {
+          "fail": [],
+          "scrollingPanel": false,
+          "stageHeight": 535.328125
+        },
+        "markers": 5
+      }
+    ]
+  },
+  "switches": []
+}

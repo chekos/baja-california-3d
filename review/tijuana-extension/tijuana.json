@@ -1,0 +1,1619 @@
+{
+  "version": 1,
+  "id": "tijuana",
+  "checked": "2026-12-30",
+  "bbox": [
+    -117.056992,
+    32.492854,
+    -116.988808,
+    32.550346
+  ],
+  "context": {
+    "version": 1,
+    "osm": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+      "asOf": "2026-12-23T02:18:51Z",
+      "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+      "license": "ODbL-1.0"
+    },
+    "symbols": {
+      "tree": "Locations only. Generic crown and height for visual context.",
+      "palm": "Only when mapped by leaf type, family or genus."
+    },
+    "count": 2938,
+    "trees": {
+      "file": "trees.json.gz",
+      "bytes": 20922,
+      "sha256": "7326799f12b3546d72aa070855a1af7d28ee49dc56a4ad36ee1216b1f4887bd3"
+    },
+    "locator": {
+      "path": "review/tijuana/region.svg",
+      "sha256": "cc8f45afee992b28aef495cc79ddf4ff3c84befb3f706a63b35626a7cad3bff9"
+    }
+  },
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+          "asOf": "2026-12-23T02:18:51Z",
+          "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N32W118",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W118.hgt.gz",
+            "sha256": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b"
+          },
+          {
+            "tile": "N32W117",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W117.hgt.gz",
+            "sha256": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 1346,
+    "sha256": "aeccc247f7fd84474e6251582e3a60dcd1541d174975d45fca0393fc868774c2"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA"
+  ],
+  "extension": {
+    "inputs": [
+      {
+        "file": "extension.geojson",
+        "bytes": 36580,
+        "sha256": "c1ffd33eb5430a3f492a23badbcbd465c59cf2c5fe5e3b1d1de21a851e0f073e",
+        "source": "sources/tijuana/extension.geojson"
+      },
+      {
+        "file": "tijuana-extension.mjs",
+        "bytes": 5006,
+        "sha256": "af386275d96a0bb569b8f9401fda3c857524ca47bad46deaa46952364fccba03",
+        "source": "pipeline/tijuana-extension.mjs"
+      },
+      {
+        "file": "tijuana-sites.mjs",
+        "bytes": 3469,
+        "sha256": "51f0acd701a2fcf843dc5081e1593cdaea872fd5388a3cb18ed5b46144b6e5cc",
+        "source": "models/tijuana-sites.mjs"
+      },
+      {
+        "file": "plaza-rio.mjs",
+        "bytes": 5202,
+        "sha256": "7b6e2157c9f41cff94ea37d6fdd1aca96985c353b9c4c8e7386eef91bba23e3c",
+        "source": "models/plaza-rio.mjs"
+      },
+      {
+        "file": "plaza-rio.json",
+        "bytes": 2016,
+        "sha256": "7735e22e8c81f378ec2d1bf3588eabf6eca4e6be935f40c9226499e4433c48cf",
+        "source": "extensions/tijuana/plaza-rio.json"
+      },
+      {
+        "file": "mercado-hidalgo.mjs",
+        "bytes": 3965,
+        "sha256": "c9ca1145157c1eab5180e9cf1cc4db31eedbfc4fba8c61152205c447c3ef7e6c",
+        "source": "models/mercado-hidalgo.mjs"
+      },
+      {
+        "file": "mercado-hidalgo.json",
+        "bytes": 1877,
+        "sha256": "f548ffcfa9a77cf50554ff894d237b3ad5374c51347466708ca4dd8c625e858f",
+        "source": "extensions/tijuana/mercado-hidalgo.json"
+      },
+      {
+        "file": "toreo.mjs",
+        "bytes": 3280,
+        "sha256": "fea2a69e0a1110a9a465d3a3b986782a9983a9c17e470b34b13e3c07bf8df67a",
+        "source": "models/toreo.mjs"
+      },
+      {
+        "file": "tijuana-arenas.mjs",
+        "bytes": 3114,
+        "sha256": "6318e4e5d267170053ad84340ad713261c8cd53124aa4997cc28ca879bcd6f0b",
+        "source": "models/tijuana-arenas.mjs"
+      },
+      {
+        "file": "toreo.json",
+        "bytes": 3058,
+        "sha256": "b15bc9c6d8381b5bd0c68c832b16d55ec2a75ce2ce7e2f960715a0328cb79794",
+        "source": "extensions/tijuana/toreo.json"
+      },
+      {
+        "file": "revolucion.mjs",
+        "bytes": 11343,
+        "sha256": "1af0c27c1145e306d2fe45ca58fb256ea31c1e18fda437b97214f29897afc2f0",
+        "source": "models/revolucion.mjs"
+      },
+      {
+        "file": "revolucion.py",
+        "bytes": 4129,
+        "sha256": "d0fd0c599bb3e2221d42671d86114be23ae0444c3b2d882535658ee531306102",
+        "source": "pipeline/revolucion.py"
+      },
+      {
+        "file": "revolucion.mjs",
+        "bytes": 3350,
+        "sha256": "aa20211d6276cdf4781e23783f51a8a07fc9f599021081eb214aeb09d50d5478",
+        "source": "pipeline/revolucion.mjs"
+      },
+      {
+        "file": "revolucion.geojson",
+        "bytes": 8719,
+        "sha256": "fc9dc8f8071ffc9c1a1e33195a8dc01a108856c6b7ebc38a3c4dd87ea0f9e803",
+        "source": "sources/tijuana/revolucion.geojson"
+      },
+      {
+        "file": "revolucion.md",
+        "bytes": 5140,
+        "sha256": "ec22962e62260d49ab2ebe519a2d8b8c037aecf5051f0b62ab835857b857c76b",
+        "source": "sources/tijuana/revolucion.md"
+      },
+      {
+        "file": "avenida-revolucion.json",
+        "bytes": 7201,
+        "sha256": "3d2b43c6c9bb125509b67c5e3392b7f8e60420b166981c02866a37c2a79215dc",
+        "source": "extensions/tijuana/avenida-revolucion.json"
+      }
+    ],
+    "controlsDate": "2026-12-23T02:18:51Z",
+    "alternativeViews": [
+      "toreo-historico"
+    ]
+  },
+  "index": {
+    "file": "tijuana.json",
+    "bytes": 9817,
+    "sha256": "7d06437a1782d9b04270bc77f6024549b56df7f5ff16d5ddc69f233b261302de"
+  },
+  "stats": {
+    "footprints": 29958,
+    "roads": 8798,
+    "mappedTrees": 2938,
+    "heights": {
+      "tag": 512,
+      "levels": 175,
+      "municipal": 27933,
+      "ml": 0,
+      "unknown": 1338
+    },
+    "measuredBaseHeights": 0,
+    "models": 9,
+    "relief": {
+      "min": 9.9,
+      "p02": 14.2,
+      "median": 85.6,
+      "p98": 246,
+      "max": 288.5
+    },
+    "companionModels": 3
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 1709341,
+    "sha256": "9bed1ba65d44454083a03a622a1d9db73e1ac5c91fcc5e14b8b6f9d3ccb00889"
+  },
+  "baseAndLOD0Bytes": 2967581,
+  "webBaseBytes": 1956671,
+  "webFirstStopBytes": 2187737,
+  "assets": [
+    {
+      "version": 1,
+      "id": "cecut",
+      "name": "La Bola del CECUT",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0238672,
+        32.5300896
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Domo",
+        "2": "Concreto",
+        "3": "Piedra clara",
+        "4": "Muro de la fuente",
+        "5": "Bronce",
+        "6": "Cristal",
+        "7": "Vasos de la fuente",
+        "8": "El Cubo",
+        "9": "Celosía",
+        "10": "Juntas",
+        "11": "Jardín",
+        "12": "Entrada",
+        "13": "Explanada"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "CECUT, plano y memoria de instalaciones. Referencias visuales de El Randy y Omar Bárcena (CC BY 2.0), Chiko elektriko (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The model distinguishes the dome, its two arc-shaped fountain basins, lateral stairs, the hall, Museo de las Californias and El Cubo. Footprints and basin orientation follow OSM, spatial relationships follow the CECUT plan. The estimated shell spans about 36 m within a 44 m mapped footprint. The theatre screen is smaller. Heights and finishes are visual approximations. Still basin surfaces do not indicate active water jets.",
+      "references": [
+        "https://www.cecut.gob.mx/pdf/cartelera/febrero_2025.pdf#page=3",
+        "https://www.cecut.gob.mx/oit/pdf/rendicioncuentas_etapa1.pdf#page=75",
+        "https://commons.wikimedia.org/wiki/File:Cecut.jpg",
+        "https://commons.wikimedia.org/wiki/File:CECUT_9_-_Flickr_-_Arquitecto_Defecto.jpg",
+        "https://commons.wikimedia.org/wiki/File:El_Cubo_Tijuana_II.jpg",
+        "https://www.jornada.com.mx/2022/08/02/cultura/a04n1cul"
+      ],
+      "osm": [
+        "w32455876",
+        "w511176426",
+        "w685729073",
+        "w685729074",
+        "w546464907",
+        "w546464908"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 170920,
+          "sha256": "dbb24cff57729ca24659bed4589f672c1ea4b00ddca263cdfa45a0c2dafebfe6",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 35164,
+            "sha256": "05673bc4da29502d74e8b23ee7e869e90809eb849a35b5e5bc85dcdc9c466404"
+          },
+          "triangles": 2984,
+          "boundsM": [
+            [
+              -40.887,
+              0,
+              -85.668
+            ],
+            [
+              120.017,
+              30.86,
+              84.649
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 880864,
+          "sha256": "9277c192f968138df8b58587d60f0c7fce79b4acf3e9756916d8df5952f6501a",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 231066,
+            "sha256": "45b24e95e33e7bb333c3a0b02261c721eb83f268222f5457fa2283737c61abb9"
+          },
+          "triangles": 21200,
+          "boundsM": [
+            [
+              -40.991,
+              0,
+              -85.668
+            ],
+            [
+              120.017,
+              30.86,
+              84.829
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "casa-de-la-cultura",
+      "name": "Casa de la Cultura",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0521083,
+        32.5318439
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Ladrillo",
+        "2": "Columnas",
+        "3": "Ventanas",
+        "4": "Marcos",
+        "5": "Cornisa",
+        "6": "Rejas",
+        "7": "Basamento",
+        "8": "Puerta",
+        "9": "Azotea"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "Sistema de Información Cultural, Secretaría de Cultura. Referencia visual de CesarBojorquez (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The former school in Altamira has an entrance facing the mapped north-east footpath. Brick wings, pale cornices, stairs and a central colonnade follow the frontal photograph. Heights, window grids and rear elevation are illustrative.",
+      "references": [
+        "https://sic.cultura.gob.mx/ficha.php?estado_id=2&table=centro_cultural&table_id=876",
+        "https://commons.wikimedia.org/wiki/File:Casa_de_la_Cultura_en_Tijuana..jpg"
+      ],
+      "osm": [
+        "w743075883"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 124132,
+          "sha256": "a4e930a23f6ebbdd24815ccc7d959cec504f523e0761e6c48e92b8ef102e793b",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 22651,
+            "sha256": "c6b74e9e362453ef8f8c742af011f1bbf96609e23b13ea5e5cb4c631f889de5b"
+          },
+          "triangles": 1944,
+          "boundsM": [
+            [
+              -31.197,
+              0,
+              -32.448
+            ],
+            [
+              31.422,
+              16.04,
+              32.192
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 584620,
+          "sha256": "1f3f87803cb3cae87262b50cf68afe0e0de37cc630358399d7d2ffa3147f5ed5",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 113893,
+            "sha256": "00c81329d1d9ed8cccc27dfa4f01b8f5f28d15235cf2bd9db06db1d27e36f654"
+          },
+          "triangles": 10884,
+          "boundsM": [
+            [
+              -31.197,
+              0,
+              -32.448
+            ],
+            [
+              31.422,
+              16.04,
+              32.192
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "torre-agua-caliente",
+      "name": "Torre de Agua Caliente",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0329709,
+        32.5225077
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Estuco",
+        "2": "Alero",
+        "3": "Teja",
+        "4": "Herrería",
+        "5": "Ventanas",
+        "6": "Mosaico",
+        "7": "Ocre",
+        "8": "Base",
+        "9": "Friso",
+        "10": "Apoyos"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "Agencia Fronteriza de Noticias y Semanario ZETA. Referencia visual de Chiko elektriko (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "This is the 1988 replica at the sports hall of fame, distinct from the Minarete. The lantern orientation and four arm ends follow the mapped outline (© OpenStreetMap contributors, ODbL 1.0). Curved supports, arches, painted frieze, balconies and stepped eaves are visual estimates, including overall height.",
+      "references": [
+        "https://afntijuana.info/arte_y_cultura/28998_la_torre_de_agua_caliente_de_tijuana",
+        "https://zetatijuana.com/2017/06/el-salon-de-la-fama/",
+        "https://commons.wikimedia.org/wiki/File:Torre_de_Agua_Caliente.jpg"
+      ],
+      "osm": [
+        "w972113425"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 142024,
+          "sha256": "a74402c65f9d7543977fc62386a18b0551dce5a6fe427c1714f24fcb0ac27510",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 22429,
+            "sha256": "d8b8c3470a23206dc3c0a2193910d85d184147fc66cc88cd9c9a96ddde74a6de"
+          },
+          "triangles": 1948,
+          "boundsM": [
+            [
+              -13.201,
+              0,
+              -13.201
+            ],
+            [
+              13.201,
+              21.75,
+              13.201
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 574820,
+          "sha256": "97d9248e63f66ba3f0b559aa45d38defd79b117c25cee204e154e3a12308aa84",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 109788,
+            "sha256": "c4337cc0aa728c01fec28e9376802f6d1cd2321fb50b2b59639cbea60d6ba363"
+          },
+          "triangles": 8588,
+          "boundsM": [
+            [
+              -13.299,
+              0,
+              -13.299
+            ],
+            [
+              13.299,
+              21.75,
+              13.299
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "las-torres",
+      "name": "Las Torres de Agua Caliente",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0071777,
+        32.5127157
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cristal azul",
+        "2": "Cristal plata",
+        "3": "Montante",
+        "4": "Esquinas",
+        "5": "Juntas",
+        "6": "Concreto",
+        "7": "Podio",
+        "8": "Vestíbulo",
+        "9": "Corona"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "The Skyscraper Center, fichas 49076 y 49075. Referencia visual de Scalif (CC BY-SA 3.0).",
+      "checked": "2026-12-29",
+      "notes": "Both buildings have a published architectural height of 89.9 m. This overrides conflicting 110 m tags on the two OSM ways. The center of the shared base bounds anchors both towers. The shared podium, faceted crowns, vertical fins and glazing are approximate. Only the two overall heights are documented.",
+      "references": [
+        "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+        "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
+        "https://commons.wikimedia.org/wiki/File:Tijuana_Twin_Towers.jpg"
+      ],
+      "osm": [
+        "w484667407",
+        "w413771906",
+        "w60788236"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 170024,
+          "sha256": "0dee0d732aed42e78f0f9d7e0ed33413d8a0e41b630679424233821d4882da58",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 33853,
+            "sha256": "51b4b533cfb6e9b8c74fe5832ca8b7495fad3d60539d114beb75755d1cc41ecf"
+          },
+          "triangles": 2524,
+          "boundsM": [
+            [
+              -130.649,
+              0,
+              -55.391
+            ],
+            [
+              130.645,
+              89.9,
+              55.4
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 623164,
+          "sha256": "16e3453a77a7aa571c579ddc740614a0ecc795d65e3438a9e9f57443539d383a",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 125922,
+            "sha256": "3187ffcd27b41cd5ebc9c8bca9329ee27762f6ce6b951954c372f4396b8efddc"
+          },
+          "triangles": 9832,
+          "boundsM": [
+            [
+              -130.657,
+              0,
+              -55.411
+            ],
+            [
+              130.659,
+              89.9,
+              55.406
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "published",
+      "height_m": 89.9,
+      "height_source": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076"
+    },
+    {
+      "version": 1,
+      "id": "estadio-caliente",
+      "name": "Estadio Caliente",
+      "city_id": "baja-tijuana",
+      "center": [
+        -116.9932234,
+        32.5062006
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cancha",
+        "2": "Césped",
+        "3": "Líneas",
+        "4": "Banda",
+        "5": "Concreto",
+        "6": "Palcos",
+        "7": "Gradas",
+        "8": "Gradas oscuras",
+        "9": "Estructura",
+        "10": "Pantalla",
+        "11": "Cubiertas laterales"
+      },
+      "source": "models/tijuana.mjs",
+      "credit": "Club Tijuana. Referencia visual de AnakTianshi (CC BY-SA 3.0).",
+      "checked": "2026-12-29",
+      "notes": "The field and stands use separate local origins. Three side buildings use mapped outlines (© OpenStreetMap contributors, ODbL 1.0). Seat banks, light masts, aisles and stand heights are illustrative. No advertising or team insignia are reproduced.",
+      "references": [
+        "https://www.xolos.com.mx/mas/club/estadio",
+        "https://commons.wikimedia.org/wiki/File:Estadio_Caliente.JPG"
+      ],
+      "osm": [
+        "w415386530",
+        "w685700132",
+        "w1067732003",
+        "w1067732004",
+        "w224519515",
+        "w1067728914"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 163184,
+          "sha256": "3c6fe2e5ca4837f2ba669ce219785c8ef75154493f7afd1d6387fa305200e6f4",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 34558,
+            "sha256": "3e1ddedbdb11b0c9261cf469dd378125c56428bcfc8c2b41553809b694449540"
+          },
+          "triangles": 2308,
+          "boundsM": [
+            [
+              -93.254,
+              0,
+              -91.294
+            ],
+            [
+              100.237,
+              40.5,
+              107.524
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 485240,
+          "sha256": "10f9759fac10c2baef5e6f82c58cd17c577e1c5bc661dead851428ef9b24bab8",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 113045,
+            "sha256": "630c3a5732e9d2bc4a50be9273c7d6dbb6e89fe12d189bbe7fb30c4b1065b86d"
+          },
+          "triangles": 7788,
+          "boundsM": [
+            [
+              -93.457,
+              0,
+              -92.245
+            ],
+            [
+              100.454,
+              40.5,
+              107.524
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "plaza-rio",
+      "name": "Plaza Río",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0194981,
+        32.52785
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cantera",
+        "2": "Estuco",
+        "3": "Ventanas",
+        "4": "Sombras",
+        "5": "Aluminio",
+        "6": "Techo",
+        "7": "Ladrillo",
+        "8": "Herreria",
+        "9": "Explanada",
+        "10": "Agua",
+        "16": "Madera"
+      },
+      "source": "models/plaza-rio.mjs",
+      "credit": "OpenStreetMap y Plaza Río Tijuana. Fotos de Keizers y PedroEmiliano (CC BY-SA 4.0).",
+      "checked": "2026-12-29",
+      "notes": "The outer retail boundary is not a building. Twelve mapped structures and the separate circular fountain preserve sight lines between the volumes. Parking decks and upper storeys use mapped counts where present. Wall heights, cornices, door rhythms, the water level and current occupancy are unknown. Diagonal joints and masonry details take cues from the DAX arcade reference. The repetition across the court is illustrative. No signs copied.",
+      "references": [
+        "https://www.plazariotijuana.com.mx/index.html",
+        "https://commons.wikimedia.org/wiki/File:DAX_Plaza_R%C3%ADo_Tijuana_nov_2023.png",
+        "https://commons.wikimedia.org/wiki/File:Dorian%27s.jpg",
+        "https://www.openstreetmap.org/way/546456744"
+      ],
+      "osm": [
+        "w546459818",
+        "w32612496",
+        "w415355075",
+        "w473944920",
+        "w473944921",
+        "w473944922",
+        "w473944923",
+        "w473944924",
+        "w473944925",
+        "w474945091",
+        "w474947810",
+        "w546456746",
+        "w960718952",
+        "w546456744"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 220628,
+          "sha256": "8c39a647f142c00508c4348590a5b3738ff3d5826b5228f874523a7f6da29f12",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 44779,
+            "sha256": "aa2b60e062de029db64c62b6c1a9a27d9e335e6088afbd0be9571026dd5e3b21"
+          },
+          "triangles": 2952,
+          "boundsM": [
+            [
+              -237.844,
+              0,
+              -268.292
+            ],
+            [
+              309.753,
+              18.43,
+              258.975
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1112032,
+          "sha256": "e869e8919c4542b1ad4dff3c0da865a7dc9456a1a74b4c9228a1e3cce6877aa0",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 265085,
+            "sha256": "6c2172096cc564c09893d285827085099f59f854f7321c6fb57db6d2ff955f53"
+          },
+          "triangles": 19476,
+          "boundsM": [
+            [
+              -238.522,
+              0,
+              -268.835
+            ],
+            [
+              309.781,
+              18.43,
+              259.483
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "mercado-hidalgo",
+      "name": "Mercado Hidalgo",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0254978,
+        32.5276237
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cantera",
+        "2": "Estuco",
+        "3": "Ventanas",
+        "4": "Sombras",
+        "5": "Aluminio",
+        "6": "Techo",
+        "7": "Ladrillo",
+        "8": "Herreria",
+        "9": "Explanada",
+        "11": "Tela carmin",
+        "12": "Tela amarilla",
+        "13": "Tela turquesa",
+        "14": "Tela magenta",
+        "15": "Tela verde",
+        "16": "Madera",
+        "17": "Azulejo",
+        "18": "Mosaico"
+      },
+      "source": "models/mercado-hidalgo.mjs",
+      "credit": "OpenStreetMap. Foto de VitaleBaby (dominio público). Descripciones de San Diego Reader y Gustavo Arellano para Alta.",
+      "checked": "2026-12-29",
+      "notes": "Open rings and mapped wings, not a single block. The four primary outlines carry two levels. The small chapel is placed over the mapped unit closest to the public toilets. The 2000 account documents its blue dome. Its current finish and exact footprint, display colors, crate count, pennants, stall spacing and all heights are estimates. No business names or original signage reproduced.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:MercadoHidalgoTJ.JPG",
+        "https://www.sandiegoreader.com/news/2000/dec/28/best-2000-best-market-square-tj/",
+        "https://www.altaonline.com/culture/food-drink/a45977027/tijuana-mexico-market-mercado-hidalgo-gustavo-arellano/",
+        "https://www.openstreetmap.org/node/5861422389"
+      ],
+      "osm": [
+        "w439652905",
+        "w475552614",
+        "w475552615",
+        "w475552616",
+        "w475552617",
+        "w545612517",
+        "w547778839"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 125164,
+          "sha256": "09554e39adde6b8de0f7c686701c92cd4a9e0c6161aaeff430af321236b0d27e",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 22054,
+            "sha256": "fab1af45813e0e0a1e4249f362ced851cc29915bd136739ea4660bbf83502b07"
+          },
+          "triangles": 1738,
+          "boundsM": [
+            [
+              -87.576,
+              0,
+              -100.584
+            ],
+            [
+              98.361,
+              14,
+              90.984
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1321652,
+          "sha256": "511b750a1c0c49b2916974391de854d38d578dbbaa77e6b2d019edb99af53842",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 280037,
+            "sha256": "0b50b96c76e1bffcc0e26bc221bf2d842645c9e93b014c2c4751882ded2e6aeb"
+          },
+          "triangles": 20832,
+          "boundsM": [
+            [
+              -87.576,
+              0,
+              -100.584
+            ],
+            [
+              98.361,
+              14,
+              90.984
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "toreo",
+      "name": "El Toreo",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.01845,
+        32.5177
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Concreto",
+        "2": "Aluminio",
+        "3": "Basamento",
+        "4": "Acero",
+        "5": "Ventanas",
+        "6": "Cristal verde",
+        "7": "Cristal claro",
+        "8": "Vidrio profundo",
+        "9": "Celosia",
+        "10": "Remate",
+        "11": "Paneles",
+        "12": "Azotea"
+      },
+      "source": "models/toreo.mjs",
+      "credit": "OpenStreetMap y fotografía aérea de Urbaner44 (CC BY-SA 4.0). Historia del recinto en Redalyc, AFN y SOHO. Ubicación aproximada contrastada en la hoja de USGS.",
+      "checked": "2026-12-29",
+      "notes": "Modern buildings use OSM footprints. Torre heights tagged 44.8, 60, 55, 55 and 98 m are unverified OSM values. The hotel, hall, common base, field of glass colors, facade subdivisions and storey rhythms are schematic. The historical scene is a separate interpretation. Neither variant is a surveyed record.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Zona_Rio_Agua_Caliente.jpg",
+        "https://www.redalyc.org/pdf/1934/193435584002.pdf#page=10",
+        "https://afntijuana.info/fotos_historicas/166188_fotos_historicas_primera_plaza_de_toros_en_tijuana",
+        "https://www.sohosandiego.org/endangered/mel2007/bullring.htm",
+        "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CA/24000/CA_Imperial%20Beach_291531_1967_24000_geo.pdf"
+      ],
+      "osm": [
+        "w60323586",
+        "w743061710",
+        "w997536519",
+        "w997536520",
+        "w997536521",
+        "w997536522",
+        "w997536523",
+        "w1026869903",
+        "w1173602709",
+        "w1045100686"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 79888,
+          "sha256": "c591c2823e798ff5e8e2f1a31418c96a81288f064ed1b0ca56495c8a35956a18",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 13224,
+            "sha256": "367a9355ed723a6c1b80b4685801137c27fec27b20a12ee50b4d42a305cf1319"
+          },
+          "triangles": 864,
+          "boundsM": [
+            [
+              -47.464,
+              0,
+              -86.262
+            ],
+            [
+              82.979,
+              98,
+              88.989
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1079012,
+          "sha256": "d5f414189466a814e41c36345c55f8ee971740c3df642e921676a8b5587ea819",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 188608,
+            "sha256": "3de388c8777b8cad2f502e692b04269d66468f94b0fe0d39e82b1338a2adef59"
+          },
+          "triangles": 16918,
+          "boundsM": [
+            [
+              -47.939,
+              0,
+              -86.769
+            ],
+            [
+              83.487,
+              98,
+              89.463
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "toreo-historico",
+      "name": "El Toreo · 1957–2007",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.01845,
+        32.5177
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "2": "Barrera",
+        "3": "Pasillos",
+        "4": "Graderío",
+        "6": "Pretil",
+        "7": "Acceso",
+        "9": "Metal histórico",
+        "10": "Gradas históricas",
+        "11": "Albero histórico"
+      },
+      "source": "models/tijuana-arenas.mjs",
+      "historical": true,
+      "credit": "SOHO, San Diego, y cronología de Redalyc. Ubicación contrastada con la hoja de USGS, sección de CETENAL de 1974.",
+      "checked": "2026-12-29",
+      "notes": "Optional conceptual study of the metal ring after 1957, not the original timber stand or a documented as-built elevation. The site is approximate. The modeled diameter of 86 m, seat profile, capacity implied by the tiers and all vertical dimensions are illustrative. No historical imagery is redistributed.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Zona_Rio_Agua_Caliente.jpg",
+        "https://www.redalyc.org/pdf/1934/193435584002.pdf#page=10",
+        "https://afntijuana.info/fotos_historicas/166188_fotos_historicas_primera_plaza_de_toros_en_tijuana",
+        "https://www.sohosandiego.org/endangered/mel2007/bullring.htm",
+        "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CA/24000/CA_Imperial%20Beach_291531_1967_24000_geo.pdf"
+      ],
+      "osm": [
+        "w60323586",
+        "w743061710",
+        "w997536519",
+        "w997536520",
+        "w997536521",
+        "w997536522",
+        "w997536523",
+        "w1026869903",
+        "w1173602709",
+        "w1045100686"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 145164,
+          "sha256": "e7770f8a929285bc21ab921f8c2879fa5d476fd3369931e7f7e8223303b962ca",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 36928,
+            "sha256": "e2726cd8a9932363e6174d08aac6ab2adf946d5e44c3cb694c83d9f092749c6a"
+          },
+          "triangles": 4288,
+          "boundsM": [
+            [
+              -42.976,
+              0,
+              -43
+            ],
+            [
+              42.976,
+              15.606,
+              43
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 632704,
+          "sha256": "6b798d935ca46a63dd74925677e7b7ca8bba3cad605a620b3670c198cd957798",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 160746,
+            "sha256": "65a89f811c7f5373dfa38d35562c36d8784740aae44a0e76e45ca98d5156dfcb"
+          },
+          "triangles": 22016,
+          "boundsM": [
+            [
+              -43,
+              0,
+              -43
+            ],
+            [
+              43,
+              15.602,
+              43
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "avenida-revolucion",
+      "name": "Avenida Revolución",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0371188,
+        32.5364512
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Acero claro",
+        "2": "Juntas",
+        "3": "Tirantes",
+        "4": "Óxido rojo",
+        "5": "Cristal",
+        "8": "Marfil",
+        "9": "Ocre",
+        "16": "Rotulación"
+      },
+      "source": "models/revolucion.mjs",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "La Revu. Arco Monumental at OSM n4414025210. Secondary sources report a height of 60 m and length of 33.5 m. The span, profile, bracing, lettering, display and street furniture are illustrative. Portal surroundings, hotel and theatre footprints are represented by separate companion models. No surveyed height asserted.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "n4414025210",
+        "w707049891",
+        "w475597256",
+        "w707049853",
+        "w971768373"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 33876,
+          "sha256": "de1e0892c8efa7760e2135302342dc40fb09d477541f49f70357c8bbba5c3c78",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 11684,
+            "sha256": "7e8620a34c3db422832f377afc688f8c2bd6dc65bbf5e816318e70540de2de28"
+          },
+          "triangles": 820,
+          "boundsM": [
+            [
+              -18.413,
+              0,
+              -3.714
+            ],
+            [
+              18.413,
+              60,
+              3.714
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 343476,
+          "sha256": "bfa4878c45cb6b0973ffa67187b75d5c46ac5a139329b4df1c0c109d3e579172",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 138069,
+            "sha256": "fd6fb2201920dc0d77771ecc654cd5ec2bba3ca5492c6c6f96dcce15df3fee62"
+          },
+          "triangles": 11636,
+          "boundsM": [
+            [
+              -18.413,
+              0,
+              -3.714
+            ],
+            [
+              18.413,
+              60,
+              17.469
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "revu-pasaje",
+      "name": "Pasaje Rodríguez",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0369647,
+        32.5337818
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "5": "Cristal",
+        "6": "Aplanado",
+        "7": "Cantera",
+        "8": "Marfil",
+        "9": "Ocre",
+        "10": "Umbral",
+        "11": "Azulejo",
+        "12": "Teja",
+        "13": "Bronce",
+        "15": "Cal"
+      },
+      "source": "models/revolucion.mjs",
+      "companionOf": "avenida-revolucion",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "Threshold proxy at vertex 5 of OSM footway w545606516, ≈13 m west of the junction. Doorway size, form and colours are illustrative. No survey of the interiors. Adjacent OSM outlines w707049853 and w971768373 have unknown heights. Their schematic extrusions (5.4 and 5.8 m) frame the entrance. No invented tenants.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "w545606516",
+        "w707049853",
+        "w971768373"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 11184,
+          "sha256": "6bdbc9595b17d97fa042813c6054b103967eda7b1e71942a1f4e2cd07831ea3e",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 2626,
+            "sha256": "9faa57d0ac194d5c2848a3682514112ec18ab40e53f8556143788af16ce5a97e"
+          },
+          "triangles": 88,
+          "boundsM": [
+            [
+              -56.555,
+              0,
+              -21.752
+            ],
+            [
+              3.904,
+              5.8,
+              32.973
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 134216,
+          "sha256": "0e5d0072102afcd0e6968155de718e075e24a4e7276d2427e403526702672d18",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 24382,
+            "sha256": "8a47274db82c2fef3577235a045b6073c12004ec23fb75e3ad74e73b31deb57d"
+          },
+          "triangles": 2090,
+          "boundsM": [
+            [
+              -56.555,
+              0,
+              -21.775
+            ],
+            [
+              4.906,
+              5.8,
+              32.973
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "revu-caesars",
+      "name": "Caesar’s",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0367994,
+        32.5321435
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "3": "Tirantes",
+        "5": "Cristal",
+        "6": "Aplanado",
+        "7": "Cantera",
+        "8": "Marfil",
+        "9": "Ocre",
+        "10": "Umbral",
+        "12": "Teja",
+        "13": "Bronce",
+        "14": "Verde"
+      },
+      "source": "models/revolucion.mjs",
+      "companionOf": "avenida-revolucion",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "Hotel plan from w707049891. Height tag 9.4 m, unverified. Frontage faces east. Restaurant point n5011197699 locates the view independently of conflicting street numbers. Bays and awning are a study.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "n5011197699",
+        "w707049891"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 9044,
+          "sha256": "2ac5ea416226287f60fac63ed5e690a49d9a7301941efd6e207a8b53063ad1af",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 2241,
+            "sha256": "ef2fab5017d0d30e914a4168a724adb4c2442f5c8f95d7234fc75fa83cce21b1"
+          },
+          "triangles": 66,
+          "boundsM": [
+            [
+              -62.703,
+              0,
+              -12.945
+            ],
+            [
+              6.841,
+              9.4,
+              24.023
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 374128,
+          "sha256": "30ecff18a5e1df78aa0377278d1f84d35228d36e7201ba647cab07ab34eaf688",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 69420,
+            "sha256": "5e15ff917c33bad6daf6c5668e63cea680c7dde44ff26fb0cccfde733a38ca9a"
+          },
+          "triangles": 5654,
+          "boundsM": [
+            [
+              -62.803,
+              0,
+              -12.945
+            ],
+            [
+              7.787,
+              9.4,
+              24.122
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "revu-jai-alai",
+      "name": "El Foro · Jai Alai",
+      "city_id": "baja-tijuana",
+      "center": [
+        -117.0360277,
+        32.5287508
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Acero claro",
+        "3": "Tirantes",
+        "5": "Cristal",
+        "7": "Cantera",
+        "8": "Marfil",
+        "9": "Ocre",
+        "10": "Umbral",
+        "11": "Azulejo",
+        "13": "Bronce",
+        "15": "Cal"
+      },
+      "source": "models/revolucion.mjs",
+      "companionOf": "avenida-revolucion",
+      "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+      "checked": "2026-12-30",
+      "notes": "El Foro on w475597256, west-facing elevation across the garden from n9546320105. No verified height. The 17.6 m envelope, openings, simplified monument and finishes are illustrative.",
+      "references": [
+        "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+        "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+        "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+        "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+        "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+        "https://hotelcaesars.com.mx/contactenos/",
+        "https://tijuanacaesars.com/contacto/",
+        "https://tijuanacaesars.com/historia/",
+        "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+        "https://www.elforojaialai.com/",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+        "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+      ],
+      "osm": [
+        "n9546320105",
+        "w475597256"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 8172,
+          "sha256": "3fe0af12ac74eca0989427fe831d85845c271287d5fbeb5ee8282634bf5742ef",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 2067,
+            "sha256": "bce05261dbff3638b5ba847d0fbf99a8c459c6225bf5205e94f944d05d06fda4"
+          },
+          "triangles": 58,
+          "boundsM": [
+            [
+              9.489,
+              0,
+              -36.001
+            ],
+            [
+              62.865,
+              17.6,
+              43.604
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 229276,
+          "sha256": "de7505c274157042b0736de4d90f9e47d7a158452134c0e0093e8b3d41e0162b",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 54112,
+            "sha256": "dc8fc3cef2deea69d8f8b678faac3a957348e890ae894e92665c897aa7ca8bc2"
+          },
+          "triangles": 4381,
+          "boundsM": [
+            [
+              -1.851,
+              0,
+              -36.001
+            ],
+            [
+              62.865,
+              17.6,
+              43.604
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}

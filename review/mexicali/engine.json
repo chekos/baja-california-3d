@@ -1,0 +1,97 @@
+{
+  "mapLayers": {
+    "roads": 2528,
+    "green": 272,
+    "land": 1,
+    "water": 11
+  },
+  "place": "mx/mexicali",
+  "engine": "Chromium 158.0.8127.0 · SwiftShader",
+  "method": "mountCity, tour, show, setCamera, complete, spotOf. No avatar or badge.",
+  "viewport": [
+    780,
+    540
+  ],
+  "sights": [
+    {
+      "id": "w1230836990",
+      "name": "Umbral de La Chinesca",
+      "targetLatLon": [
+        32.661596,
+        -115.489714
+      ],
+      "engineLatLon": [
+        32.66159608336328,
+        -115.48971353416157
+      ],
+      "centerDifferenceM": 0.04
+    },
+    {
+      "id": "w558315991",
+      "name": "Catedral de Guadalupe",
+      "targetLatLon": [
+        32.663221,
+        -115.489324
+      ],
+      "engineLatLon": [
+        32.66322786561265,
+        -115.48950016760118
+      ],
+      "centerDifferenceM": 16.53
+    },
+    {
+      "id": "w373200189",
+      "name": "Escuela Cuauhtémoc",
+      "targetLatLon": [
+        32.664876,
+        -115.491056
+      ],
+      "engineLatLon": [
+        32.6649324110672,
+        -115.49096759612024
+      ],
+      "centerDifferenceM": 10.4
+    },
+    {
+      "id": "w194026755",
+      "name": "Rectoría de la UABC",
+      "targetLatLon": [
+        32.663395,
+        -115.469118
+      ],
+      "engineLatLon": [
+        32.663408426158824,
+        -115.46892202968446
+      ],
+      "centerDifferenceM": 18.43
+    },
+    {
+      "id": "w194043382",
+      "name": "Plaza Calafia",
+      "targetLatLon": [
+        32.640693,
+        -115.472242
+      ],
+      "engineLatLon": [
+        32.640696424721526,
+        -115.47224201336411
+      ],
+      "centerDifferenceM": 0.38
+    }
+  ],
+  "nearResponses": [
+    "arco.bin",
+    "calafia.bin",
+    "catedral.bin",
+    "cuauhtemoc.bin",
+    "rectoria.bin"
+  ],
+  "patchReceiptSha256": "e8725ae9937797de5bcf10a3585ea0c75e2c64ac53d3025b85267196d1497cfc",
+  "captures": {
+    "opencities-arco.jpg": "0b1a77c15b230378b4d4c932a76d461f4c7ba3675ceb7e30d16afab11fc6708d",
+    "opencities-catedral.jpg": "b7b2bc84b7aaadf8ff87d8015e122ccb412e9bfe3929a576d99900aed0b138f0",
+    "opencities-cuauhtemoc.jpg": "1b06582596df95c7b4d83c80a887886166e1ccccc1e6fbfd06d05f224e3280a4",
+    "opencities-rectoria.jpg": "dbcb55332b2d74e9af2ed9ed1201ecb612b4f1a3ee8c6f9b91be415b9c4e230d",
+    "opencities-calafia.jpg": "88851e644305b99a0367caf9a31e1c333cd64ce16d622e84b506665afe388004"
+  }
+}

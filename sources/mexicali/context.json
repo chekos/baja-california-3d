@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "symbols": {
+    "tree": "Locations only. Generic crown and height for visual context.",
+    "palm": "Only when mapped by leaf type, family or genus."
+  },
+  "count": 29,
+  "trees": {
+    "file": "trees.json.gz",
+    "bytes": 279,
+    "sha256": "d3ad39f2b6a434e13459b865ab28db445139e9974babed3c73048fbd15cf00bc"
+  },
+  "locator": {
+    "path": "review/mexicali/region.svg",
+    "sha256": "7ca7b5f8c012bd7caeaa18db7010ed16c823ddadbc07334a4404c8717b132cff"
+  }
+}

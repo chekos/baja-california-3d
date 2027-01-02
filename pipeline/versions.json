@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "modelSources": {
+    "tijuana": {
+      "revision": "5e82310c990ddfd53638c0f4e93708fc92f4a16e",
+      "sha256": {
+        "models/tijuana.mjs": "fb08065059d433dc2b5c47901a48dd1f6786c9c6895de9ad3db0fcec5aa98b81",
+        "models/control-frame.mjs": "c38c769d63337618afb8c1d40a97d1428928ea2b06cdaa01cfdc0cda90d8a07d",
+        "models/tools.mjs": "f368006b6d92e3cd2a5190d733b36c001b3c4dc23bcebcca47610079b89dbb8f",
+        "pipeline/geometry.mjs": "40113987234c27f9449fd241e0357592d73429a1453e37708d391c55c6b6ec31",
+        "places/tijuana.json": "7d06437a1782d9b04270bc77f6024549b56df7f5ff16d5ddc69f233b261302de",
+        "sources/landmark-controls.geojson": "272acea9b11bb769bf45ec789ed87460a69cb68dd057eb2759d91f5b8bd64db9",
+        "review/tijuana/assets.json": "f8508d90697be5656dcbda0887fe1fc8b998613b1f0cfe4c47386eeff8355e1a"
+      }
+    }
+  },
+  "upstream": {
+    "oc": {
+      "repository": "https://github.com/william-wei-zhu/opencities.git",
+      "revision": "1fa64e24ff311b095699b372ec57b5050f212b74",
+      "paths": [
+        "/packages/opencities/",
+        "/site/",
+        "!/site/public/",
+        "!/site/assets/",
+        "/live/",
+        "/places/*/*/place.json",
+        "/.agents/skills/submit-pr/"
+      ]
+    },
+    "mx": {
+      "repository": "https://github.com/CoyStan/mexico-3d.git",
+      "revision": "10317389e51ce548bdc5648c9814126e31ce130b",
+      "paths": [
+        "/spec/",
+        "/cities/*.json",
+        "/starter/README.md",
+        "/scripts/",
+        "/web/",
+        "!/web/public/"
+      ]
+    }
+  },
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/{row}/{tile}.hgt.gz",
+    "source": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "datum": "EGM96",
+    "sha256": {
+      "N32W118": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b",
+      "N32W117": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159",
+      "N32W116": "36225a561457be53bf4f69ed6d9c087f9a66583801c93e71c0906a3fc9461895",
+      "N31W117": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4",
+      "N31W116": "84c5b873712b5920a55f54419937fadcaf634dbb5db27f32142b24dc0c78c703",
+      "N31W118": "f0d1a92f29115d7ac994122ded81253e8cefd2f0038ba8709023bbf18626c0e9",
+      "N21W103": "a96662b6212f26c2eb30d54d6abab14e07b4b1228b0c7f5c78361316af5aea02"
+    }
+  },
+  "microsoft": {
+    "source": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+    "license": "CDLA-Permissive-2.0",
+    "mexico": {
+      "023013231": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013231/part-00145-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "69b90fb21e7155620c9e571342362fcdf4430f09a566b3da74ce7f60933b7511"
+      },
+      "023031010": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031010/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "329da862e5761bcc79083de65f1582679936cf309da200fc00b90e475203b25a"
+      },
+      "023013223": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013223/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f"
+      },
+      "023013232": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013232/part-00127-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "33327ab67218a64ca55b2db6b1ac5076269a4a80a5c57d9da564a89e0210f629"
+      },
+      "023031001": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "33b4aa3b63e76b07135faf177f33948b7454158284d4de79be56d5c2d637390b"
+      },
+      "023301101": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301101/part-00106-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "18c1767556d3ba6db3414e1bf5873cdefc69e589bf58f1a0b3a14d15365701af"
+      },
+      "023301110": {
+        "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301110/part-00151-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+        "uploadDate": "2026-02-23",
+        "sha256": "2dd6c9af7b2f436af329fcc2c87d504328f40f59ab1aa91e957713b2ba8a5377"
+      }
+    }
+  },
+  "openBuildings": {
+    "name": "Google Research Open Buildings 2.5D Temporal V1",
+    "license": "ODbL-1.0",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+    "input": "Contains modified Copernicus Sentinel data (2023)",
+    "date": "2023-06-30",
+    "index": {
+      "file": "81_EPSG_32611_2023_06_30.json",
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/81_EPSG_32611_2023_06_30.json",
+      "sha256": "8df51a5a2a1118c0cd1dfba1534fa477906127954e465b0727f934f5b8e8ac3f"
+    }
+  },
+  "stateExtracts": {
+    "jalisco": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/jalisco-latest.osm.pbf",
+      "asOf": "2027-01-01T01:05:59Z",
+      "sha256": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
+      "license": "ODbL-1.0"
+    },
+    "zacatecas": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/zacatecas-latest.osm.pbf",
+      "asOf": "2027-01-01T01:01:51Z",
+      "sha256": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+      "license": "ODbL-1.0"
+    }
+  },
+  "temporalSources": {
+    "occidente": {
+      "name": "Google Research Open Buildings 2.5D Temporal V1",
+      "license": "ODbL-1.0",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+      "input": "Contains modified Copernicus Sentinel data (2023)",
+      "date": "2023-06-30",
+      "index": {
+        "file": "85_EPSG_32613_2023_06_30.json",
+        "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/85_EPSG_32613_2023_06_30.json",
+        "sha256": "0d38acf02ecde5df6c16427110037d4330040c2ac38b548d84f255a334f8bf76"
+      },
+      "grid": "EPSG:32613"
+    }
+  },
+  "openPolygons": {
+    "name": "Google Research Open Buildings v3",
+    "license": "ODbL-1.0",
+    "source": "https://sites.research.google/gr/open-buildings/",
+    "repack": "https://source.coop/hdx/google-open-buildings",
+    "url": "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/hdx/google-open-buildings/geoparquet/843_buildings.parquet",
+    "bytes": 1174894402,
+    "asOf": "2026-06-10",
+    "cell": "843",
+    "ranges": {
+      "486024966": {
+        "bytes": 2005179,
+        "sha256": "01682ff38d67a83e6bab31adb603b7d95825e56ffd77615894c7475814098aa4",
+        "groups": [
+          707,
+          708,
+          709
+        ]
+      },
+      "561174784": {
+        "bytes": 3408628,
+        "sha256": "2b297d4830f8506c8abc332e847c8fe38881cd29eed2d01b5e7e442db7b72e04",
+        "groups": [
+          815,
+          816,
+          817,
+          818,
+          819
+        ]
+      },
+      "1174393321": {
+        "bytes": 501081,
+        "sha256": "3e1aaca4c78beac5faf58a296eda7f69d33c8c66e43200f7fdbaa54c4f14bc2f",
+        "groups": []
+      }
+    },
+    "scores": {
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/score_thresholds_s2_level_4.csv",
+      "sha256": "136b0d491ccac4ca15a95656dbf996106b5222c1a6dc71d77dfeeae56c2c8d80"
+    },
+    "floor": 0.7,
+    "strong": 0.843
+  }
+}

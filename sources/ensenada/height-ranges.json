@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "dataset": {
+    "name": "Google Research Open Buildings 2.5D Temporal V1",
+    "license": "ODbL-1.0",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+    "input": "Contains modified Copernicus Sentinel data (2023)",
+    "date": "2023-06-30",
+    "index": {
+      "file": "81_EPSG_32611_2023_06_30.json",
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/81_EPSG_32611_2023_06_30.json",
+      "sha256": "8df51a5a2a1118c0cd1dfba1534fa477906127954e465b0727f934f5b8e8ac3f"
+    }
+  },
+  "grid": "EPSG:32611",
+  "cellMeters": 4,
+  "bounds": [
+    533004,
+    3521696,
+    539836,
+    3528492
+  ],
+  "bands": [
+    "building_height",
+    "building_presence"
+  ],
+  "pieces": [
+    {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/80d8c_2023_06_30/tile_prLXscG3xe8.tif",
+      "origin": [
+        532304,
+        3527504
+      ],
+      "window": [
+        175,
+        0,
+        1708,
+        1452
+      ],
+      "ranges": [
+        [
+          0,
+          262144,
+          "5e35da362473c05c317ee938463d34ea54845be04ed8403390ca86faa89eb285"
+        ],
+        [
+          252620054,
+          1142126,
+          "6bab128108c1a7baf50bc24005d356aad7029dcb1213b57efbba1df79aed223e"
+        ],
+        [
+          253937152,
+          795475,
+          "304488118a88a2369f9f8f3532a38a357866906d3e9c6b4698fb167dd40d25a7"
+        ],
+        [
+          254961416,
+          303961,
+          "aacfaaec4ae90a4ac035dabad0a5b729bdba1cb21e1e263c2a31ebdff47ba095"
+        ],
+        [
+          256478707,
+          2507328,
+          "f60fc90f891b58a70e8973d5cb55174fd5ec3088846794dd9a3836822e65849a"
+        ],
+        [
+          259538345,
+          1760031,
+          "68a73e404e558aacac0ff1fffd0dcedf55885a3158138d1e1f418acf070506e9"
+        ],
+        [
+          261900672,
+          673400,
+          "e60527496e1596235b4e29910e12570f58e90e68056df74610d79e4e69114182"
+        ]
+      ]
+    },
+    {
+      "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/80d8c_2023_06_30/tile_QR1DBeU9KSU.tif",
+      "origin": [
+        532304,
+        3540004
+      ],
+      "window": [
+        175,
+        2878,
+        1708,
+        247
+      ],
+      "ranges": [
+        [
+          0,
+          262144,
+          "a26f9c6cf8ee97f9d5c2ff97c483d5dcb20a30ae05c44e05e210334b29ae8534"
+        ],
+        [
+          112928493,
+          628570,
+          "473982beff9f80dbbc31accdc602223dfd157fed933f7048ac153c52bae2b2ac"
+        ],
+        [
+          113861259,
+          131301,
+          "8845ac19f21198aa1dc457e3721d5ce144980f97dbd2b9fe9018b9844cb48c30"
+        ],
+        [
+          115759373,
+          1431183,
+          "6dbc5d832afb8d54debeaa7d3a6a74037cd8ed2e57975b7f5de38a064b38e519"
+        ],
+        [
+          117974994,
+          278305,
+          "e0e328c145c98156a3602b3b3709e42f7fddf1c0b4db78fc72972f1f864a7804"
+        ]
+      ]
+    }
+  ],
+  "sourceBytes": 10175968
+}

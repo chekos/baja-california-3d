@@ -1,0 +1,65 @@
+{
+  "id": "plaza-rio",
+  "name": "Plaza Río",
+  "district": "Zona Río · Centro comercial",
+  "osm": "w546459818",
+  "model": "plaza-rio",
+  "replace": [
+    "w32612496",
+    "w415355075",
+    "w473944920",
+    "w473944921",
+    "w473944922",
+    "w473944923",
+    "w473944924",
+    "w473944925",
+    "w474945091",
+    "w474947810",
+    "w546456746",
+    "w960718952",
+    "w546456744"
+  ],
+  "at": [
+    -117.0194981,
+    32.52785
+  ],
+  "camera": [
+    245,
+    774,
+    42
+  ],
+  "focus": [
+    -26,
+    7,
+    -18
+  ],
+  "ground": [
+    325.78,
+    92.35,
+    1.92
+  ],
+  "groundFocus": [
+    -73.2,
+    2.74,
+    -92
+  ],
+  "groundLabel": "Desde el pasaje",
+  "pad": [
+    20,
+    -25,
+    166,
+    322,
+    37
+  ],
+  "text": "El centro comercial está abierto al cielo. Sus pasajes diagonales rodean una fuente y enlazan las tiendas con los estacionamientos. Hacia el noroeste se levanta el CECUT.",
+  "credit": "OpenStreetMap y Plaza Río Tijuana. Fotos de Keizers y PedroEmiliano (CC BY-SA 4.0).",
+  "evidence": "Doce estructuras se distinguen del terreno comercial. Los pisos proceden de OSM cuando están registrados. Los arcos y voladizos retoman fotos de época. No están verificados los alzados, los giros interiores ni la actividad de la fuente.",
+  "notes": "The outer retail boundary is not a building. Twelve mapped structures and the separate circular fountain preserve sight lines between the volumes. Parking decks and upper storeys use mapped counts where present. Wall heights, cornices, door rhythms, the water level and current occupancy are unknown. Diagonal joints and masonry details take cues from the DAX arcade reference. The repetition across the court is illustrative. No signs copied.",
+  "sources": [
+    "https://www.plazariotijuana.com.mx/index.html",
+    "https://commons.wikimedia.org/wiki/File:DAX_Plaza_R%C3%ADo_Tijuana_nov_2023.png",
+    "https://commons.wikimedia.org/wiki/File:Dorian%27s.jpg",
+    "https://www.openstreetmap.org/way/546456744"
+  ],
+  "fixedEye": true
+}

@@ -1,0 +1,225 @@
+{
+  "id": "avenida-revolucion",
+  "name": "Avenida Revolución",
+  "district": "La Revu · Centro",
+  "osm": "n4414025210",
+  "model": "avenida-revolucion",
+  "at": [
+    -117.0371188,
+    32.5364512
+  ],
+  "replace": [
+    "w707049891",
+    "w475597256",
+    "w707049853",
+    "w971768373"
+  ],
+  "camera": [
+    153,
+    126,
+    20
+  ],
+  "focus": [
+    0,
+    27,
+    0
+  ],
+  "ground": [
+    174,
+    93,
+    2.45
+  ],
+  "groundLabel": "A pie de calle",
+  "groundFocus": [
+    0,
+    27,
+    0
+  ],
+  "fixedEye": true,
+  "pad": [
+    0,
+    0,
+    19,
+    6,
+    6
+  ],
+  "text": "Del Arco Monumental a El Foro, conoce La Revu en cinco vistas. El tramo incluye calles con tráfico.",
+  "credit": "© OpenStreetMap, Cabildo de Tijuana, Visit La Revu, Design Week, Hotel Caesars, Caesar’s y Secretaría de Cultura. Referencias visuales de WendyAvilesR y Chiko elektriko (CC BY-SA 4.0) y Orlando Reynoso Orozco (CC0).",
+  "notes": "La Revu. Arco Monumental at OSM n4414025210. Secondary sources report a height of 60 m and length of 33.5 m. The span, profile, bracing, lettering, display and street furniture are illustrative. Portal surroundings, hotel and theatre footprints are represented by separate companion models. No surveyed height asserted.",
+  "evidence": "El Cabildo sitúa el arco en Primera y Revolución. Las fuentes secundarias citan 60 m de alto y 33.5 m de longitud. La curva, los cables y la pantalla son ilustrativos. Las distancias siguen el eje de la avenida hasta Miguel Hidalgo. No son indicaciones para caminar ni un informe del tránsito actual.",
+  "sources": [
+    "https://www.tijuana.gob.mx/dependencias/Cabildo/pdf/actas/ACTA-78.pdf#page=35",
+    "https://www.nomadicborder.com/la-historia-detraacutes-del-hito-el-arco-y-reloj-monumental-de-tijuana.html",
+    "https://www.sandiegored.com/noticia/reloj-monumental-de-tijuana-historia-y-legado-del-icono-urbano-que-transformo-la-avenida-revolucion/",
+    "https://visitlarevu.com/experiencias/Pasajes/37/Pasaje-Rodriguez",
+    "https://2021.sddesignweek.org/es/2021/programs/design-article/salvando-a-los-pasajes-historia-tijuanense/",
+    "https://hotelcaesars.com.mx/contactenos/",
+    "https://tijuanacaesars.com/contacto/",
+    "https://tijuanacaesars.com/historia/",
+    "https://sic.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=1026",
+    "https://www.elforojaialai.com/",
+    "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jai_Alai_Tijuana.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fachada_del_hotel_Caesar%E2%80%99s_Hotel_en_Tijuana.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arcos_de_Tijuana_05.jpg"
+  ],
+  "stations": [
+    {
+      "id": "arco",
+      "label": "Arco Monumental",
+      "cross": "Primera",
+      "osm": "n4414025210",
+      "status": "60 m publicados · sin levantamiento"
+    },
+    {
+      "id": "pasaje-rodriguez",
+      "label": "Pasaje Rodríguez",
+      "cross": "Entre Tercera y Cuarta",
+      "osm": "w545606516",
+      "vertex": 5,
+      "model": "revu-pasaje",
+      "camera": [
+        96,
+        19,
+        26
+      ],
+      "focus": [
+        0,
+        2.4,
+        1.1
+      ],
+      "ground": [
+        94,
+        11.6,
+        1.7
+      ],
+      "groundFocus": [
+        0,
+        2.3,
+        1.04
+      ],
+      "pad": [
+        -26,
+        3,
+        34,
+        28,
+        5
+      ],
+      "text": "Un portal angosto al oeste de La Revu da acceso a este pasaje en el corazón de la manzana.",
+      "status": "Acceso y altura ilustrativos",
+      "notes": "Threshold proxy at vertex 5 of OSM footway w545606516, ≈13 m west of the junction. Doorway size, form and colours are illustrative. No survey of the interiors. Adjacent OSM outlines w707049853 and w971768373 have unknown heights. Their schematic extrusions (5.4 and 5.8 m) frame the entrance. No invented tenants.",
+      "evidence": "El ramal del mapa sitúa el umbral unos 13 m al oeste de la avenida. El portal y los frentes laterales de 5.4 y 5.8 m son ilustrativos. No hay alturas registradas para estas dos plantas.",
+      "sides": [
+        "w707049853",
+        "w971768373"
+      ]
+    },
+    {
+      "id": "caesars",
+      "label": "Caesar’s",
+      "cross": "Cerca de Quinta",
+      "osm": "n5011197699",
+      "footprint": "w707049891",
+      "model": "revu-caesars",
+      "camera": [
+        124,
+        43,
+        22
+      ],
+      "focus": [
+        2.75,
+        4.2,
+        3.2
+      ],
+      "ground": [
+        99,
+        22.2,
+        1.8
+      ],
+      "groundFocus": [
+        2.75,
+        4.6,
+        3.2
+      ],
+      "pad": [
+        -29,
+        4,
+        34,
+        17,
+        5.35
+      ],
+      "text": "La marquesina del hotel cubre la entrada al restaurante donde nació la ensalada César.",
+      "status": "Hotel · 9.4 m según OpenStreetMap",
+      "notes": "Hotel plan from w707049891. Height tag 9.4 m, unverified. Frontage faces east. Restaurant point n5011197699 locates the view independently of conflicting street numbers. Bays and awning are a study.",
+      "evidence": "La planta y el punto del restaurante ubican la fachada. El hotel indica 1079 y el restaurante 8190. Los 9.4 m son una etiqueta de OpenStreetMap sin verificación. La marquesina y los vanos son interpretaciones."
+    },
+    {
+      "id": "sexta",
+      "label": "Calle Sexta",
+      "cross": "Flores Magón",
+      "osm": "w787828170",
+      "camera": [
+        17,
+        92,
+        36
+      ],
+      "focus": [
+        0,
+        0,
+        4
+      ],
+      "ground": [
+        354,
+        30,
+        2.4
+      ],
+      "groundFocus": [
+        2.6,
+        2.8,
+        30
+      ],
+      "text": "Aquí cruza Calle Sexta. El trazo verde del mapa sigue el tramo peatonal hasta Galeana.",
+      "status": "358 m de eje peatonal en el mapa",
+      "evidence": "El cruce con Flores Magón está sobre w361686015. El tipo de vía procede del extracto de OpenStreetMap. No se ha verificado el tránsito actual ni la accesibilidad."
+    },
+    {
+      "id": "jai-alai",
+      "label": "El Foro · Jai Alai",
+      "cross": "Entre Galeana e Hidalgo",
+      "osm": "n9546320105",
+      "footprint": "w475597256",
+      "model": "revu-jai-alai",
+      "camera": [
+        236,
+        79,
+        22
+      ],
+      "focus": [
+        14,
+        8.1,
+        0
+      ],
+      "ground": [
+        264,
+        16.5,
+        1.86
+      ],
+      "groundFocus": [
+        16,
+        7.1,
+        -1
+      ],
+      "pad": [
+        31,
+        2,
+        34,
+        39,
+        5
+      ],
+      "text": "Los tres arcos dan al jardín. El antiguo frontón del Jai Alai hoy recibe conciertos.",
+      "status": "Fachada y altura ilustrativas",
+      "notes": "El Foro on w475597256, west-facing elevation across the garden from n9546320105. No verified height. The 17.6 m envelope, openings, simplified monument and finishes are illustrative.",
+      "evidence": "El Sistema de Información Cultural y OpenStreetMap sitúan el recinto en Revolución 1500. El cuerpo de 17.6 m es una aproximación visual, sin medición de altura. El monumento se representa de forma esquemática."
+    }
+  ]
+}

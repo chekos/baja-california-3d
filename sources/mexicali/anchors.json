@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "area": "mexicali",
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "note": "Last edit of each object in the extract. Moving an individual node can alter a way without updating the way version. These dates do not establish construction or survey dates.",
+  "stops": {
+    "arco": [
+      "w1230836990"
+    ],
+    "catedral": [
+      "w558315991"
+    ],
+    "cuauhtemoc": [
+      "w373200189"
+    ],
+    "rectoria": [
+      "w194026755"
+    ],
+    "calafia": [
+      "w194043382",
+      "w610293952"
+    ]
+  },
+  "objects": {
+    "w1230836990": {
+      "version": 1,
+      "edited": "2023-12-13T12:50:06Z"
+    },
+    "w194026755": {
+      "version": 2,
+      "edited": "2012-12-15T01:14:08Z"
+    },
+    "w194043382": {
+      "version": 10,
+      "edited": "2025-01-13T14:31:22Z"
+    },
+    "w373200189": {
+      "version": 5,
+      "edited": "2025-04-01T21:56:18Z"
+    },
+    "w558315991": {
+      "version": 6,
+      "edited": "2026-07-14T04:34:25Z"
+    },
+    "w610293952": {
+      "version": 5,
+      "edited": "2020-07-11T23:22:55Z"
+    }
+  }
+}

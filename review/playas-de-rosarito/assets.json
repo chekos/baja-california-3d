@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "id": "playas-de-rosarito",
+  "checked": "2026-12-29",
+  "bbox": [
+    -117.0896877,
+    32.3245083,
+    -117.0163123,
+    32.3864917
+  ],
+  "context": {
+    "version": 1,
+    "osm": {
+      "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+      "asOf": "2026-12-23T02:18:51Z",
+      "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+      "license": "ODbL-1.0"
+    },
+    "symbols": {
+      "tree": "Locations only. Generic crown and height for visual context.",
+      "palm": "Only when mapped by leaf type, family or genus."
+    },
+    "count": 0,
+    "trees": {
+      "file": "trees.json.gz",
+      "bytes": 22,
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f"
+    },
+    "locator": {
+      "path": "review/playas-de-rosarito/region.svg",
+      "sha256": "4acf3b04565bb9fdc9c744127712aca5a1efcd3f7a9b47b17b5dd05b6bcfa519"
+    }
+  },
+  "attribution": {
+    "sourceCode": "MIT · see LICENSE",
+    "modelGeometry": "Original procedural studies, MIT. See each asset for reference authors and dimensions.",
+    "referencePolicy": "Citations only. No photographs, logos, basemap images or textures were embedded.",
+    "layers": [
+      {
+        "name": "Street lines, mapped polygons, masks and anchors",
+        "source": "OpenStreetMap contributors",
+        "license": "ODbL-1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "extract": {
+          "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+          "asOf": "2026-12-23T02:18:51Z",
+          "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+          "license": "ODbL-1.0"
+        }
+      },
+      {
+        "name": "Resampled Skadi elevations",
+        "source": "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+        "tiles": [
+          {
+            "tile": "N32W118",
+            "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W118.hgt.gz",
+            "sha256": "01d9d32d9ac8c5f1952c1dbfdb302de353d817c57ae1b52f2caba57fb22d0b6b"
+          }
+        ],
+        "licenses": [
+          "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+          "https://www.inegi.org.mx/inegi/terminos.html"
+        ]
+      },
+      {
+        "name": "Supplementary building outlines",
+        "source": "Microsoft Global ML Building Footprints",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "license": "CDLA-Permissive-2.0",
+        "agreement": "licenses/CDLA-Permissive-2.0.txt",
+        "releaseFiles": [
+          {
+            "quadkey": "023013223",
+            "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013223/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+            "uploadDate": "2026-02-23",
+            "sha256": "8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f"
+          }
+        ],
+        "count": 9608,
+        "positiveHeights": 0,
+        "localExclusions": {
+          "detectionOverlap": 162,
+          "osmOverlap": 1115,
+          "outside": 1118,
+          "smallOrInvalid": 39,
+          "street": 58
+        }
+      },
+      {
+        "version": 1,
+        "name": "Inferred heights within footprints",
+        "source": "Google Research Open Buildings 2.5D Temporal V1",
+        "date": "2023-06-30",
+        "license": "ODbL-1.0",
+        "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+        "input": "Contains modified Copernicus Sentinel data (2023)",
+        "sources": [
+          {
+            "file": "osm.json.gz",
+            "bytes": 185349,
+            "sha256": "9b23a60c5a3ba7a35013c399d4f983fd78d4896a489bafdb823b3d39eb35003c"
+          },
+          {
+            "file": "ml.json.gz",
+            "bytes": 315691,
+            "sha256": "ac375aa9b7a269b171e933875bb3691e459565f3101caf429f624b070065943f"
+          }
+        ],
+        "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
+        "minPresenceScore": 0.65,
+        "validMeters": [
+          2,
+          100
+        ],
+        "counts": {
+          "alreadyTagged": 383,
+          "estimated": 4606,
+          "tooSmall": 218,
+          "weakCoverage": 6275
+        },
+        "samples": {
+          "file": "height-ranges.json",
+          "sha256": "a0926e944bb677d6cce31014c2dae52c90fbce34874697d2b0c1b8d30d28075e",
+          "bytes": 5257
+        },
+        "data": {
+          "file": "heights.json.gz",
+          "sha256": "d9a691db26b0562ea84e0a332bb72ef163e454aeddb31767011755003e43558a",
+          "bytes": 15355
+        }
+      }
+    ]
+  },
+  "sources": {
+    "file": "manifest.json",
+    "bytes": 2252,
+    "sha256": "ad8fa49ec6fed4351c4b4f4aa58cd572222be7e8de61111f72ea564928cf25da"
+  },
+  "credits": [
+    "© OpenStreetMap contributors (ODbL 1.0), extracto de OpenStreetMap France",
+    "Mapzen Terrain Tiles, INEGI Relieve continental 2016, USGS, NOAA",
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research, Open Buildings 2.5D Temporal V1 · 2023 · ODbL 1.0. Contains modified Copernicus Sentinel data (2023)."
+  ],
+  "index": {
+    "file": "playas-de-rosarito.json",
+    "bytes": 14211,
+    "sha256": "e0b4bcb3fbeb970ac87605e4f6fd4a2c52213b42bb50831f9623e23ea9b2cb76"
+  },
+  "stats": {
+    "footprints": 11472,
+    "roads": 2752,
+    "mappedTrees": 0,
+    "heights": {
+      "tag": 3,
+      "levels": 379,
+      "municipal": 0,
+      "ml": 4602,
+      "unknown": 6488
+    },
+    "measuredBaseHeights": 0,
+    "models": 5,
+    "relief": {
+      "min": -40,
+      "p02": -35.1,
+      "median": 29.7,
+      "p98": 154.4,
+      "max": 212.7
+    }
+  },
+  "map": {
+    "file": "map.bin",
+    "bytes": 530427,
+    "sha256": "e695b961e8d3421490ed0e18fb8351a4c834fa44a93e3aafa1cf1a45c85009c6"
+  },
+  "baseAndLOD0Bytes": 1346703,
+  "webBaseBytes": 677893,
+  "webFirstStopBytes": 914297,
+  "assets": [
+    {
+      "version": 1,
+      "id": "hotel",
+      "name": "Hotel Rosarito",
+      "city_id": "baja-playas-de-rosarito",
+      "center": [
+        -117.0553244,
+        32.3353358
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Cal",
+        "2": "Estuco",
+        "3": "Cornisa",
+        "4": "Teja",
+        "6": "Sombra",
+        "7": "Cristal",
+        "8": "Balcón",
+        "9": "Alberca",
+        "10": "Terraza",
+        "11": "Jardín",
+        "12": "Hojas",
+        "13": "Madera",
+        "14": "Palapa"
+      },
+      "source": "models/playas-de-rosarito.mjs",
+      "credit": "Rosarito Beach Hotel, Semanario ZETA y Baja Times. Fotos de Los viajes del Cangrejo y tj scenes (CC BY 2.0), Kennybozzle y Roman Eugeniusz (CC BY-SA 3.0).",
+      "checked": "2026-12-29",
+      "notes": "A study of the ocean side, with three named towers, stepped arcades, a seafront pavilion and the older entrance wing. The mapped hotel boundary and L-shaped footprint set the axis. Published room listings give 17 floors for Pacífico, eight for Coronado and three for Playas. The ten-floor OSM tag for the L is preserved separately. The northern volume uses the length and position of Microsoft detection m02301322300175704 in the pinned tile. Estimates cover all heights, gardens and secondary volumes. No logo or mural is reproduced. The map retains the historical pier line. The damaged outer span was closed in December 2026. No current access claim is made.",
+      "references": [
+        "https://www.rosaritobeachhotel.com/100-years",
+        "https://www.rosaritobeachhotel.com/rooms-suites",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel_and_Pier.jpg",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach_Hotel.jpg",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,_Baja_California,_Mexico.jpg",
+        "https://commons.wikimedia.org/wiki/File:Rosarito_Beach,B.C.Mexico._-_panoramio.jpg",
+        "https://zetatijuana.com/2026/11/hotel-rosarito-demolera-75-de-su-muelle-por-danos-del-oleaje/",
+        "https://www.bajatimes.com.mx/2026/12/04/rosarito-beach-hotel-to-keep-part-of-its-pier-open-to-the-public/"
+      ],
+      "osm": [
+        "w892985276",
+        "w561630241",
+        "w563942702",
+        "w563942704",
+        "w563942707",
+        "w443094828"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 247216,
+          "sha256": "6d6953290f504de9af0f9b4dccecf2befa9f074a92bcdf4df2eb2e247347f2f0",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 44110,
+            "sha256": "fd2012b6e733465744022fd10eac174da1f13a91fbfa4a77e827da89729c4c9f"
+          },
+          "triangles": 3804,
+          "boundsM": [
+            [
+              -131.712,
+              0,
+              -107.837
+            ],
+            [
+              118.555,
+              61.81,
+              140.694
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1212252,
+          "sha256": "9bee2bf12486c1327d925b7d7fda0c37509a4e40899fde86835a92683f0a2277",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 236404,
+            "sha256": "0096bdd30a34b27833d3b7c48417b6767524a559a01d1562945bd6c85fda2f12"
+          },
+          "triangles": 17222,
+          "boundsM": [
+            [
+              -131.712,
+              0,
+              -108.2
+            ],
+            [
+              118.601,
+              61.912,
+              140.694
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "mercado",
+      "name": "Mercado de Artesanías",
+      "city_id": "baja-playas-de-rosarito",
+      "center": [
+        -117.0563332,
+        32.3391706
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Adoquín",
+        "2": "Lona",
+        "3": "Calabaza",
+        "4": "Barro rojo",
+        "5": "Jade",
+        "6": "Añil",
+        "7": "Salvia",
+        "8": "Pino",
+        "9": "Viga",
+        "10": "Fondo",
+        "11": "Arcilla",
+        "12": "Miel",
+        "13": "Palma tejida",
+        "14": "Lucernario"
+      },
+      "source": "models/playas-de-rosarito.mjs",
+      "credit": "Ecos de Rosarito, El Imparcial y Tijuana en Ruta. Disposición de las calles interiores según OpenStreetMap.",
+      "checked": "2026-12-29",
+      "notes": "The market outline and pedestrian ways w563960070, w563960072, w563960074, w563960076, w563960080, w563960083 and w563960085 establish a grid of walkable corridors. The eastern opening faces Boulevard Benito Juárez. Stall divisions, low roofs and placement of merchandise are illustrative. Mapped commercial buildings along the south edge stay in the base layer. All colors and textile details are original.",
+      "references": [
+        "https://ecosderosarito.com/repuntan-ventas-en-mercado-de-artesanias/",
+        "https://www.elimparcial.com/tij/rosarito/2022/09/23/disminuyen-ventas-de-mercado-de-artesanias-de-rosarito/",
+        "https://tijuanaenruta.com/es/que-hacer/mercado-de-artesanias-rosarito"
+      ],
+      "osm": [
+        "w561628755"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 130044,
+          "sha256": "95e3470f9bda4a380636e11bc01a3c05a6c60798448cff301140bbe66d0ac4d9",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 19813,
+            "sha256": "e5f71e8bbb24c16d011c3d60b45cc621055e23981185aeff46707f11f2a22dcb"
+          },
+          "triangles": 1932,
+          "boundsM": [
+            [
+              -54.827,
+              0,
+              -66.654
+            ],
+            [
+              43.855,
+              6.11,
+              43.855
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 1379048,
+          "sha256": "0ba5728bf2701fd7257385a1ba5031efe7c0b2d2f3a0b7a146a7dd5186d3fe5c",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 265111,
+            "sha256": "fe1e2b30cee00cb77e2f57c466ad59a986197d66adc4ac51a14dfd5014331c81"
+          },
+          "triangles": 23604,
+          "boundsM": [
+            [
+              -54.906,
+              0,
+              -66.96
+            ],
+            [
+              43.855,
+              6.11,
+              43.855
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "parque",
+      "name": "Parque Abelardo L. Rodríguez",
+      "city_id": "baja-playas-de-rosarito",
+      "center": [
+        -117.0587111,
+        32.3416517
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Andador",
+        "2": "Orilla",
+        "3": "Césped",
+        "4": "Jardín",
+        "5": "Follaje",
+        "6": "Palma",
+        "7": "Tronco",
+        "8": "Estuco",
+        "9": "Cantera",
+        "10": "Barandal",
+        "11": "Cubierta",
+        "12": "Marquesina",
+        "13": "Escenario",
+        "14": "Ventana",
+        "15": "Bambalinas"
+      },
+      "source": "models/playas-de-rosarito.mjs",
+      "credit": "Archivo Histórico de Playas de Rosarito, Ayuntamiento y Ecos de Rosarito. Huellas y andadores de OpenStreetMap.",
+      "checked": "2026-12-29",
+      "notes": "A study of the earlier arrangement. The three OSM building ways were edited in February 2018. The old Centro cultural, Teatro del pueblo and the unnamed northern wing appear here as simple massing. Twelve mapped walks (w561346038 through w561346049) define the garden beds. Detections m02301322300087948 and m02301322300196330 reinforce the location of the theater and cultural wing. The positions of benches, trees and open stage furnishings are illustrative. Heights, the theater opening and all elevations are inferred. A recent cultural center project affects this site. Site review is needed before representing the new buildings or their uses.",
+      "references": [
+        "https://imacrosarito.wixsite.com/archivorosarito/post/cemac-un-antecedente-del-desarrollo-art%C3%ADstico-y-cultural-de-playas-de-rosarito",
+        "https://www.rosarito.gob.mx/archivo_nuevo/2026-04/06-enero-2026%2C-1120058826000004%2C-informacion-del-parque-abelardo-l.-rodriguez..pdf#page=4",
+        "https://ecosderosarito.com/reactivan-biblioteca-del-parque-abelardo-l-rodriguez/",
+        "https://ecosderosarito.com/prepara-ayuntamiento-festival-cultural-de-apertura-del-nuevo-centro-cultural-rosarito/"
+      ],
+      "osm": [
+        "w285604273",
+        "w561626201",
+        "w561390089",
+        "w561390091"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 129880,
+          "sha256": "ccc354e82f36405a53b9d9e00aedffc0bb25532aac1c84a712b95ca6e1034e46",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 26373,
+            "sha256": "79158b3d93e2512317856cf3a9df2b00510e1ce549967233982dca221c7e6ed0"
+          },
+          "triangles": 1744,
+          "boundsM": [
+            [
+              -58.467,
+              0,
+              -59.994
+            ],
+            [
+              58.55,
+              12.85,
+              60.001
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 472536,
+          "sha256": "5957b230b918cc3bef28ca4db7d733732161aa38a3a5116636070d5ad4560557",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 105077,
+            "sha256": "2f754c555b488ab69ac54d6f74b5c175a010c17007879738a51331e2784a722d"
+          },
+          "triangles": 8072,
+          "boundsM": [
+            [
+              -58.467,
+              0,
+              -59.994
+            ],
+            [
+              58.55,
+              12.85,
+              60.001
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "palacio",
+      "name": "Palacio Municipal",
+      "city_id": "baja-playas-de-rosarito",
+      "center": [
+        -117.05439,
+        32.3636999
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Estuco",
+        "2": "Cal",
+        "3": "Vino",
+        "4": "Moldura",
+        "5": "Plaza",
+        "6": "Sombra",
+        "7": "Cristal",
+        "8": "Aluminio",
+        "9": "Bronce",
+        "10": "Acero",
+        "11": "Tronco",
+        "12": "Jardín",
+        "13": "Palma"
+      },
+      "source": "models/playas-de-rosarito.mjs",
+      "credit": "Fotografía de José González Peña (2021, CC BY-SA 4.0). Ayuntamiento de Playas de Rosarito y Ecos de Rosarito.",
+      "checked": "2026-12-29",
+      "notes": "The six shallow arches on the projecting central front and the offset arched window follow the open 2021 view. The indexed April 2026 cover description identifies blue glass, wine trim, an entrance ramp, palms and the lettering. The institutional emblem is omitted. The modeled entrance faces the larger parking setback next to Calle Páramo. Its orientation, the hidden entrance area, rear, wings, roof and all vertical dimensions need verification. The source estimate for the building is not a surveyed height.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Palacio_municipal_Playas_de_Rosarito.png",
+        "https://www.rosarito.gob.mx/archivo_nuevo/2022-02/22-de-octubre-del-2021%2C-020058821000038%2C-informacion-de-oficialia-mayor.pdf#page=7",
+        "https://ecosderosarito.com/wp/wp-content/uploads/2026/04/ECOS-2038.pdf#page=1"
+      ],
+      "osm": [
+        "w558301231"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 203172,
+          "sha256": "fd2e5d50e9fecdc6e885c6bc92a6f930f298994adbb52322105ee155b7f78e86",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 38909,
+            "sha256": "88558a5d795dc0b53018ed55660c488ba77ac75691fb542e46740555442f5ee1"
+          },
+          "triangles": 2908,
+          "boundsM": [
+            [
+              -28.933,
+              0,
+              -36.335
+            ],
+            [
+              27.57,
+              16.21,
+              28.165
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 782408,
+          "sha256": "a6c394bbe13c920b7c0d54cd84870bad2bd7c63d2c48f8693ee93300c11c523a",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 147361,
+            "sha256": "d82d4c3224773ab5745d379cdb0f42eb5792d0c5966b9abfbd2cf1dea7e111b4"
+          },
+          "triangles": 11924,
+          "boundsM": [
+            [
+              -28.933,
+              0,
+              -36.874
+            ],
+            [
+              27.57,
+              16.273,
+              28.165
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    },
+    {
+      "version": 1,
+      "id": "acuatico",
+      "name": "Centro Acuático Rosarito",
+      "city_id": "baja-playas-de-rosarito",
+      "center": [
+        -117.0584085,
+        32.382604
+      ],
+      "author": "chekos",
+      "license": "MIT",
+      "units": "m",
+      "up": "Y",
+      "base_y": 0,
+      "lod0": "lod0.glb",
+      "lod1": "lod1.glb",
+      "attributes": [
+        "NORMAL",
+        "_PANEL"
+      ],
+      "panels": {
+        "1": "Acabado",
+        "2": "Lámina",
+        "3": "Borde",
+        "4": "Tragaluz",
+        "5": "Mosaico",
+        "6": "Fondo",
+        "7": "Carril",
+        "8": "Agua",
+        "9": "Sombra",
+        "10": "Blanco",
+        "11": "Acero",
+        "12": "Amarillo",
+        "13": "Naranja",
+        "14": "Vidrio"
+      },
+      "source": "models/playas-de-rosarito.mjs",
+      "credit": "Ayuntamiento de Playas de Rosarito, RTNoticias y Places2Swim.",
+      "checked": "2026-12-29",
+      "notes": "The semi-Olympic pool, wading pool and service areas are listed in the municipal works report. Its indexed photo descriptions identify triangular trusses, translucent strips, flags, blue tile, starting platforms and bleachers. The 2010 report and directory support 25 m. The directory reports six lanes. Lane width, water depth, the axes and spacing of the pools, entrance location, exterior materials, roof pitch, interior details and total height are display estimates. No club insignia, personal or contact information, or reference image is included.",
+      "references": [
+        "https://www.rosarito.gob.mx/archivo_nuevo/2023-08/informe-del-programa-de-obra-al-segundo-trimestre-2023.pptx.pdf#page=6",
+        "https://rosaritoenlanoticia.blogspot.com/2010/09/",
+        "https://www.places2swim.com/locations/centro-acuatico-rosarito-in-rosarito-mexico/ce484976-d2b0-482f-b3f0-e18d2b7f2e4f"
+      ],
+      "osm": [
+        "w559596428"
+      ],
+      "levels": [
+        {
+          "file": "lod0.glb",
+          "bytes": 105964,
+          "sha256": "0454db25b0aa8452e276ca5a7f6d640794732779ce8d60c9fb59628e4363e61e",
+          "web": {
+            "file": "lod0.glb.bin",
+            "bytes": 18261,
+            "sha256": "0e85afe8791114de4d2593e381bf80c97e8c4aa3755bc0807791e62079227fc2"
+          },
+          "triangles": 1504,
+          "boundsM": [
+            [
+              -34.505,
+              0,
+              -21.019
+            ],
+            [
+              34.896,
+              10.84,
+              23.441
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "file": "lod1.glb",
+          "bytes": 881548,
+          "sha256": "5fc7283eae819ad1bee8b7902eb9f88f91c200d47373753377a1b1df97f78e15",
+          "web": {
+            "file": "lod1.glb.bin",
+            "bytes": 178813,
+            "sha256": "9c9e5cb7bf3952a649e64974b8054c463791f7e408cf64185bc2ed79d20f6b37"
+          },
+          "triangles": 13740,
+          "boundsM": [
+            [
+              -34.505,
+              0,
+              -21.019
+            ],
+            [
+              34.896,
+              10.84,
+              23.441
+            ]
+          ],
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "heightStatus": "study only · no verified height"
+    }
+  ]
+}

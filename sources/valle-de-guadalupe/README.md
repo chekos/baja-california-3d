@@ -1,0 +1,19 @@
+# Valle de Guadalupe · scope of the atlas
+
+## Three different extents
+
+1. The [earlier consultation draft](https://imipens.org/IMIP_files/SECTORIAL-DEL-VINO.pdf#page=5) describes a wider wine region including La Misión. The later [sector program, pp. 6–8](https://imipens.org/download/3274/#page=6) describes a 2010 area of about 95,191 ha based on catchments.
+2. The [IMIP plan index](https://imipens.org/planes-y-programas/) and [territorial information service](https://imipens.org/situ/) identify the 2018 northern wine valleys program. The [September 2018 publication, pp. 17–20](https://imipens.org/download/3277/#page=17) gives 18,127 ha for its core. The [2019 regulation, p. 4, item V](https://imipens.org/wp-content/uploads/2024/04/20191213_Reglamento_PSDUTVVZNME.pdf#page=4) identifies the 267-vertex table. This is the dated reference drawn here. The index lists the 2024–2036 urban population center plan separately.
+3. The atlas uses a 29.6 km square to show that core in the context of its approach roads, neighboring communities and surrounding slopes. The center at 116.5915° W, 32.069° N leaves room around both ends of the perimeter. This is a visual study. It does not establish a legal, municipal, appellation, property or hydrological boundary.
+
+## What is included
+
+The [GeoJSON](sector.geojson) contains a simplified historical planning perimeter and seven locality points. The five inside are [Francisco Zarco](https://www.openstreetmap.org/node/5256785531), [El Porvenir](https://www.openstreetmap.org/node/5256785532), [Artículo 115](https://www.openstreetmap.org/node/5256785530), [Villa de Juárez, also called San Antonio de las Minas](https://www.openstreetmap.org/node/5256785533) and [San Antonio Necua](https://www.openstreetmap.org/node/5256785529). The point for [San José de la Zorra](https://www.openstreetmap.org/node/9749736638) is north of the core within the study square. [La Misión](https://www.openstreetmap.org/node/7042642248) is farther west, outside both. Points represent locality markers. They cannot establish settlement extents, land rights or community boundaries.
+
+## Audit
+
+The program reproduced in the state bulletin includes the administrative construction table. The layout-preserving text extraction uses the [IMIP copy, §3.3.1, pp. 8–11](https://imipens.org/download/3274/#page=8) whose table is machine readable. The bulletin is a scan. Its section, area, table layout, selected coordinates and methodological note were cross-checked. See [source hashes](scope.json). The 267 rows include the repeated closing point. The last page explains the reduction from 14,324 entries.
+
+The table does not identify a datum on these pages. WGS 84 / UTM zone 11N is an interpretation checked against IMIP's primary zoning KMZ. Two of 118 comparison geometries needed validity repair before union. All seven locality checks agree between the two sources. The largest table vertex offset is 5.79 m. The discrete Hausdorff distance between the projected exterior rings is 99.71 m, and the ratio of intersection to union is 0.97927. The table gives a projected area of 18,104.75 ha. Expect visible differences near the edge. No zoning geometry, government map, image or PDF is reproduced.
+
+The ordinary build reads the checked GeoJSON. For optional verification, use Poppler's `pdftotext`, GDAL's `gdaltransform` and the project Python dependencies. Run `.venv/bin/python pipeline/sector.py` from the root. It checks the table and comparison file against [scope.json](scope.json), then uses the [pinned OSM extract](../../pipeline/versions.json) to check locality points. Use `--record` only to write the reviewed result. The government documents can also be read from `work/imip/` under the filenames in the source record. See [reuse notes](../../NOTICES.md).

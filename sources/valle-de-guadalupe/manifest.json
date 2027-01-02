@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "id": "valle-de-guadalupe",
+  "center": [
+    -116.5915,
+    32.069
+  ],
+  "reach": 14800,
+  "bbox": [
+    -116.74839,
+    31.9360499,
+    -116.43461,
+    32.2019501
+  ],
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/baja_california-latest.osm.pbf",
+    "asOf": "2026-12-23T02:18:51Z",
+    "sha256": "bdde371391c161bc33e26e920392005ae5b508d55f1b9d0ae4a7332f58149458",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N31W117",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N31/N31W117.hgt.gz",
+      "sha256": "8ead460f99be79b1f05bdf956d58e9a72ee84456f473d9670c099a3bf99e5eb4"
+    },
+    {
+      "tile": "N32W117",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N32/N32W117.hgt.gz",
+      "sha256": "06e07d0d17b407f101eb86ec17d59cca459cc143a8f8aab073aaf221bcd0e159"
+    }
+  ],
+  "candidates": 78,
+  "features": {
+    "roads": 1655,
+    "ground": 581,
+    "points": 1,
+    "buildings": 78
+  },
+  "artifacts": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 188751,
+      "sha256": "004c600eee79f67c433faa9f999f721e8995d7092e4d466c1d0b54470066c66f"
+    },
+    {
+      "file": "terrain.json.gz",
+      "bytes": 248887,
+      "sha256": "cba27460cb870c9c098ab99cf79aad69c0a1e2beabfa9a50a5fcc4fd9e8001b6"
+    },
+    {
+      "file": "ml.json.gz",
+      "bytes": 189492,
+      "sha256": "3dcf9a0e58b3c4a2ce839f37986561cab324025d60e68a91bd7a7eb30bff7925"
+    }
+  ],
+  "extraLayers": [
+    {
+      "name": "Supplementary building outlines",
+      "source": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0",
+      "agreement": "licenses/CDLA-Permissive-2.0.txt",
+      "releaseFiles": [
+        {
+          "quadkey": "023013223",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013223/part-00045-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "8224db7a1a8283b96a079f8aecfd8bfb24bea624c747744b7a74883c762b596f"
+        },
+        {
+          "quadkey": "023013232",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023013232/part-00127-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "33327ab67218a64ca55b2db6b1ac5076269a4a80a5c57d9da564a89e0210f629"
+        },
+        {
+          "quadkey": "023031001",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031001/part-00021-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "33b4aa3b63e76b07135faf177f33948b7454158284d4de79be56d5c2d637390b"
+        },
+        {
+          "quadkey": "023031010",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023031010/part-00172-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "329da862e5761bcc79083de65f1582679936cf309da200fc00b90e475203b25a"
+        }
+      ],
+      "count": 5586,
+      "positiveHeights": 0,
+      "localExclusions": {
+        "detectionOverlap": 28,
+        "osmOverlap": 52,
+        "outside": 79,
+        "smallOrInvalid": 21,
+        "street": 67
+      }
+    }
+  ]
+}

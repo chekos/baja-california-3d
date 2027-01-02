@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "id": "nochistlan",
+  "center": [
+    -102.846996,
+    21.36356
+  ],
+  "reach": 2350,
+  "bbox": [
+    -102.8696639,
+    21.3424497,
+    -102.8243281,
+    21.3846703
+  ],
+  "osm": {
+    "url": "https://download.openstreetmap.fr/extracts/north-america/mexico/zacatecas-latest.osm.pbf",
+    "asOf": "2027-01-01T01:01:51Z",
+    "sha256": "207371adffb83cc4fa1e235e8a6cc584a9e9f663f07688ba42d3f0fd77c54f7b",
+    "license": "ODbL-1.0"
+  },
+  "terrain": [
+    {
+      "tile": "N21W103",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N21/N21W103.hgt.gz",
+      "sha256": "a96662b6212f26c2eb30d54d6abab14e07b4b1228b0c7f5c78361316af5aea02"
+    }
+  ],
+  "candidates": 23,
+  "features": {
+    "roads": 918,
+    "ground": 171,
+    "points": 3,
+    "buildings": 23
+  },
+  "artifacts": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 59741,
+      "sha256": "a6d6c0d89907cf6915c5ca9ba649b7b36f09392706b566c6615a704437ecb125"
+    },
+    {
+      "file": "terrain.json.gz",
+      "bytes": 25736,
+      "sha256": "09aeec1f9c2c4f958cd363c115aa75083b53f651d78ebd9a521dfdd093abebc3"
+    },
+    {
+      "file": "ml.json.gz",
+      "bytes": 276788,
+      "sha256": "835bb2d75af0905129477bdefae5a660e004ff444de24e56b3acc45675c4eb47"
+    }
+  ],
+  "collection": "occidente",
+  "extraLayers": [
+    {
+      "name": "Supplementary building outlines",
+      "source": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA-Permissive-2.0",
+      "agreement": "licenses/CDLA-Permissive-2.0.txt",
+      "releaseFiles": [
+        {
+          "quadkey": "023301101",
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Mexico/quadkey=023301101/part-00106-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "uploadDate": "2026-02-23",
+          "sha256": "18c1767556d3ba6db3414e1bf5873cdefc69e589bf58f1a0b3a14d15365701af"
+        }
+      ],
+      "count": 4055,
+      "positiveHeights": 0,
+      "localExclusions": {
+        "detectionOverlap": 277,
+        "osmOverlap": 3,
+        "outside": 317,
+        "smallOrInvalid": 2,
+        "street": 95
+      }
+    },
+    {
+      "name": "Additional outline candidates",
+      "dataset": {
+        "name": "Google Research Open Buildings v3",
+        "license": "ODbL-1.0",
+        "source": "https://sites.research.google/gr/open-buildings/",
+        "repack": "https://source.coop/hdx/google-open-buildings",
+        "url": "https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/hdx/google-open-buildings/geoparquet/843_buildings.parquet",
+        "bytes": 1174894402,
+        "asOf": "2026-06-10",
+        "cell": "843",
+        "ranges": {
+          "486024966": {
+            "bytes": 2005179,
+            "sha256": "01682ff38d67a83e6bab31adb603b7d95825e56ffd77615894c7475814098aa4",
+            "groups": [
+              707,
+              708,
+              709
+            ]
+          },
+          "561174784": {
+            "bytes": 3408628,
+            "sha256": "2b297d4830f8506c8abc332e847c8fe38881cd29eed2d01b5e7e442db7b72e04",
+            "groups": [
+              815,
+              816,
+              817,
+              818,
+              819
+            ]
+          },
+          "1174393321": {
+            "bytes": 501081,
+            "sha256": "3e1aaca4c78beac5faf58a296eda7f69d33c8c66e43200f7fdbaa54c4f14bc2f",
+            "groups": []
+          }
+        },
+        "scores": {
+          "url": "https://storage.googleapis.com/open-buildings-data/v3/score_thresholds_s2_level_4.csv",
+          "sha256": "136b0d491ccac4ca15a95656dbf996106b5222c1a6dc71d77dfeeae56c2c8d80"
+        },
+        "floor": 0.7,
+        "strong": 0.843
+      },
+      "count": 6269,
+      "needsRaster": 5302,
+      "localExclusions": {
+        "detectionOverlap": 1774,
+        "osmOverlap": 6406,
+        "smallOrInvalid": 379,
+        "street": 657
+      }
+    }
+  ]
+}

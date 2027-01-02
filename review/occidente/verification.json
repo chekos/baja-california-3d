@@ -1,0 +1,212 @@
+{
+  "scope": "Local staged assets and browser emulation. No live release, physical device, GPU speed or survey claim.",
+  "browser": {
+    "scope": "Local prebuilt Worker and ASSETS simulation, no live requests",
+    "webSha256": "bb89c612dc9555668d6a5b3d72109040ef46892c39b6304764016071839db2c2",
+    "workerSha256": "70473d309118dd1eb97d73b19312b8dc250d74e4382c0ae5f5568c9e17c6257c",
+    "playwright": "1.62.0",
+    "crawler": 56,
+    "decoded": 56,
+    "destinations": {
+      "desktop": {
+        "viewport": {
+          "width": 1365,
+          "height": 830
+        },
+        "twoDimensional": 55,
+        "currentSiteFallback": true,
+        "walkMetres": 87,
+        "credits": true,
+        "citySwitchNextAndReload": true,
+        "regionalReload": true,
+        "reliefDecodedBothRegions": true
+      },
+      "phone": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "twoDimensional": 55,
+        "currentSiteFallback": true,
+        "walkMetres": 87,
+        "credits": true,
+        "citySwitchNextAndReload": true,
+        "regionalReload": true,
+        "reliefDecodedBothRegions": true
+      }
+    },
+    "viewer": {
+      "toreo": "historia",
+      "cecut": "tour",
+      "malecon": "paseo"
+    },
+    "errors": [],
+    "externalRequests": [],
+    "chromium": "158.0.8127.0"
+  },
+  "assets": {
+    "assets": 194,
+    "assetBytes": 27774474,
+    "unchanged": 142,
+    "changed": [
+      "NOTICES.md",
+      "atlas.css",
+      "atlas.js",
+      "catalog.json",
+      "index.html",
+      "manifest.webmanifest",
+      "sitemap.xml"
+    ],
+    "added": 45
+  },
+  "accessibility": "axe-core 4.14.1, wcag2a/2aa/21a/21aa/22aa. Automatic violations only.",
+  "metrics": "Maxima in settled tour and street views, sampled after detail load. Heap is the browser estimate, not total process RAM.",
+  "areas": {
+    "teocaltiche": {
+      "assetsSha256": "e89da26e0b87d4a1a8c469d49a01d3fe3ec152188e639a087bc2eef7be69adc4",
+      "routeSha256": "3df9d3295b6f4dc2b686ec78d7734b5806c31dd1a06cf2f1b36ce0a162e29796",
+      "tourMetres": 1145,
+      "controlsSha256": "3e1e9b61fce255c1b0da048c7da6c0abcb3a5418e1c274362e79b9c1e5fb4c85",
+      "buildingControls": 4,
+      "maxPlanCentroidSeparationM": 0.6,
+      "glb": 12,
+      "errors": 0,
+      "warnings": 0,
+      "maxLodBytes": [
+        261216,
+        1426508
+      ],
+      "profiles": {
+        "1280x800": {
+          "frames": 12,
+          "axeViolations": 0,
+          "maxima": {
+            "triangles": 110011,
+            "draws": 73,
+            "geometryBytes": 7796698,
+            "modelBytes": 5202408,
+            "heapBytes": 12700000
+          }
+        },
+        "390x844": {
+          "frames": 12,
+          "axeViolations": 0,
+          "maxima": {
+            "triangles": 108048,
+            "draws": 78,
+            "geometryBytes": 7796698,
+            "modelBytes": 5202408,
+            "heapBytes": 12700000
+          }
+        },
+        "320x568": {
+          "frames": 12,
+          "axeViolations": 0,
+          "maxima": {
+            "triangles": 110873,
+            "draws": 80,
+            "geometryBytes": 7796698,
+            "modelBytes": 5202408,
+            "heapBytes": 12700000
+          }
+        }
+      }
+    },
+    "nochistlan": {
+      "assetsSha256": "262d6d9b286a559cd830c4d3a6cf41426668f43cdfe3c77afc8fcfeede932de6",
+      "routeSha256": "1845b7849651b8e45722c4ddff9c467b202247906f2b19ffe2fd22e8c1a58c4d",
+      "tourMetres": 1973,
+      "controlsSha256": "0c3786336012b6e760c3807586a0cccde28ea1cef496161c57d56a8a75e9d40b",
+      "buildingControls": 3,
+      "maxPlanCentroidSeparationM": 0.98,
+      "glb": 12,
+      "errors": 0,
+      "warnings": 0,
+      "maxLodBytes": [
+        190024,
+        1202276
+      ],
+      "profiles": {
+        "1280x800": {
+          "frames": 12,
+          "axeViolations": 0,
+          "maxima": {
+            "triangles": 122693,
+            "draws": 82,
+            "geometryBytes": 8461404,
+            "modelBytes": 5224732,
+            "heapBytes": 13400000
+          }
+        },
+        "390x844": {
+          "frames": 12,
+          "axeViolations": 0,
+          "maxima": {
+            "triangles": 118228,
+            "draws": 79,
+            "geometryBytes": 8461404,
+            "modelBytes": 5224732,
+            "heapBytes": 10000000
+          }
+        },
+        "320x568": {
+          "frames": 12,
+          "axeViolations": 0,
+          "maxima": {
+            "triangles": 121689,
+            "draws": 82,
+            "geometryBytes": 8461404,
+            "modelBytes": 5224732,
+            "heapBytes": 14300000
+          }
+        }
+      }
+    }
+  },
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "checks": [
+    "stop-list-and-credits",
+    "street-stations-endpoints-keyboard",
+    "reload-on-route",
+    "map-selection",
+    "regional-navigation",
+    "2d-deep-links"
+  ],
+  "axeStates": [
+    "street",
+    "credits",
+    "walk",
+    "map",
+    "relief"
+  ],
+  "offline": {
+    "pair": {
+      "bytes": 5283000,
+      "sha256": "da9749de52ad00df6e71d9414f76d4fe7aa449c76760c8848e06c3dc5b92541e",
+      "streetStopsPerRun": 12,
+      "viewport": [
+        [
+          390,
+          844
+        ],
+        [
+          1280,
+          800
+        ]
+      ],
+      "errors": 0
+    },
+    "all": {
+      "bytes": 21610379,
+      "sha256": "4f60912e8863a36a6ba04e2cadbf32d9cd2aa73e4c2a31541367304f25d6bc49",
+      "streetStopsPerRun": 2,
+      "viewport": [
+        [
+          390,
+          844
+        ]
+      ],
+      "errors": 0
+    }
+  }
+}

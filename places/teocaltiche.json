@@ -1,0 +1,415 @@
+{
+  "id": "teocaltiche",
+  "name": "Teocaltiche",
+  "kind": "city",
+  "order": 6,
+  "state": "Jalisco",
+  "extract": "jalisco",
+  "collection": "occidente",
+  "checked": "2027-01-02",
+  "center": [
+    -102.57619,
+    21.43698
+  ],
+  "reach": 2150,
+  "node": 1223949086,
+  "locality": "140910001",
+  "population": 24580,
+  "wikidata": "Q1921334",
+  "footprintTiles": [
+    "023301110"
+  ],
+  "dataSources": [
+    "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+    "Google Research Open Buildings v3 · HDX / Source Cooperative · ODbL 1.0",
+    "Google Research Open Buildings 2.5D Temporal V1 · ODbL 1.0 · Contains modified Copernicus Sentinel data (2023)"
+  ],
+  "extraCredits": [
+    {
+      "name": "Microsoft Global ML Building Footprints · CDLA Permissive 2.0",
+      "short": "Microsoft",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"
+    },
+    {
+      "name": "Google Research Open Buildings v3 · ODbL 1.0",
+      "short": "Google Research",
+      "url": "https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "name": "Humanitarian Data Exchange · GeoParquet",
+      "short": "HDX",
+      "url": "https://source.coop/hdx/google-open-buildings"
+    },
+    {
+      "name": "Open Buildings 2.5D Temporal V1 · ODbL 1.0 · Contains modified Copernicus Sentinel data (2023)",
+      "short": "Temporal V1",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1"
+    },
+    {
+      "short": "Población",
+      "name": "IIEG Jalisco · población de la localidad en 2020",
+      "url": "https://iieg.jalisco.gob.mx/acervo/portal/cuadernillos/2026/91_teocaltiche_cuadernillo_municipal_2026.pdf#page=67"
+    }
+  ],
+  "stops": [
+    {
+      "id": "kiosco",
+      "name": "Kiosco de la Plaza Principal",
+      "osm": "w625104959",
+      "model": "kiosco",
+      "at": [
+        -102.57619444,
+        21.43697731
+      ],
+      "street": [
+        "w592884993",
+        17,
+        -19
+      ],
+      "district": "Plaza Principal",
+      "camera": [
+        131,
+        47,
+        27
+      ],
+      "focus": [
+        0.0,
+        4.2,
+        0.0
+      ],
+      "ground": [
+        137.34515,
+        25.59254,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        0.0,
+        4,
+        0.0
+      ],
+      "groundLabel": "Desde el andador",
+      "pad": [
+        0,
+        0,
+        6,
+        6,
+        0
+      ],
+      "text": "Los senderos de la plaza convergen en un kiosco octagonal. Entre sus columnas se alcanza a ver el Hospitalito, al otro lado de Francisco I. Madero.",
+      "credit": "Luisalvaz, Wikimedia Commons, CC BY-SA 4.0. Referencia visual sin reproducción.",
+      "evidence": "La planta sigue los ocho lados trazados en OSM. La cubierta roja, la franja clara y el barandal interpretan la vista de la plaza. Altura y detalles aproximados.",
+      "notes": "The octagonal footprint is mapped. Stair width, columns, dome relief and railing spacing are illustrative.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Plaza_principal_de_Teocaltiche,_Jalisco_1.JPG",
+        "https://www.teocaltiche.gob.mx/about/"
+      ],
+      "streetFov": 36
+    },
+    {
+      "id": "hospitalito",
+      "name": "Capilla del Hospitalito",
+      "osm": "w595242309",
+      "model": "hospitalito",
+      "at": [
+        -102.57678053,
+        21.43683259
+      ],
+      "street": [
+        "w595238584",
+        -31,
+        -24
+      ],
+      "district": "Francisco I. Madero",
+      "camera": [
+        117,
+        79,
+        26
+      ],
+      "focus": [
+        3.636,
+        5,
+        4.333
+      ],
+      "ground": [
+        103.98706,
+        31.36496,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        18.318,
+        6.5,
+        8.629
+      ],
+      "groundLabel": "Hacia la capilla",
+      "pad": [
+        0,
+        0,
+        20,
+        21,
+        85
+      ],
+      "text": "La Casa de Cultura ocupa el antiguo Hospital de Indios. Busca la espadaña de tres vanos sobre la capilla y el patio detrás de la fachada.",
+      "credit": "INAH y Sistema de Información Cultural. Vista de Luisalvaz, Wikimedia Commons, CC BY-SA 4.0.",
+      "evidence": "El polígono comprende el conjunto. La esquina de Madero y Alberto Orozco Romero orienta la vista. La separación de la capilla, el patio y las alas es interpretativa.",
+      "notes": "OSM maps the compound as one public building. The belfry, red lower trim and stone surround reflect visual references. No surveyed wing or volume heights.",
+      "sources": [
+        "https://lugares.inah.gob.mx/es/node/6415",
+        "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=centro_cultural&table_id=2773",
+        "https://commons.wikimedia.org/wiki/File:Antiguo_hospital_de_Indios,_Teocaltiche,_Jalisco_04.JPG",
+        "https://lugares.inah.gob.mx/en/taxonomy/term/56452"
+      ],
+      "streetFov": 78
+    },
+    {
+      "id": "dolores",
+      "name": "Parroquia de los Dolores",
+      "osm": "w317596014",
+      "model": "dolores",
+      "at": [
+        -102.57661251,
+        21.43587256
+      ],
+      "named": [
+        "n5849951486"
+      ],
+      "street": [
+        "w317022059",
+        -36,
+        -42
+      ],
+      "district": "Victoriano Salado Álvarez",
+      "camera": [
+        330,
+        155,
+        27
+      ],
+      "focus": [
+        0.436,
+        15,
+        -4.981
+      ],
+      "ground": [
+        5.46761,
+        81.6515,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        3.661,
+        18,
+        -41.84
+      ],
+      "groundLabel": "Hacia las torres",
+      "pad": [
+        0,
+        0,
+        23,
+        47,
+        175
+      ],
+      "text": "Las torres enmarcan el reloj. Al girar hacia el costado aparece la cúpula de gajos que corona el cruce entre la nave y los brazos del templo.",
+      "credit": "Ayuntamiento de Teocaltiche y Gobierno de Jalisco. Vistas de Luisalvaz, Wikimedia Commons, CC BY-SA 4.0.",
+      "evidence": "El plan municipal describe la planta de cruz latina. La huella de OSM delimita el conjunto. La cúpula, las torres y sus remates son estudios visuales sin altura comprobada.",
+      "notes": "Paired belfries, clock, eight-sided drum, red dome and lantern are visual studies. The footprint is an envelope, not a measured floor plan.",
+      "sources": [
+        "https://www.teocaltiche.gob.mx/wp-content/uploads/2022/06/PDM2022.pdf#page=21",
+        "https://sepaf.jalisco.gob.mx/sites/sepaf.jalisco.gob.mx/files/plan_municipal_de_desarrollo_de_teocaltiche_2015-2018.pdf#page=48",
+        "https://commons.wikimedia.org/wiki/File:Parroquia_de_Nuestra_Se%C3%B1ora_de_los_Dolores,_Teocaltiche,_Jalisco_01.JPG",
+        "https://commons.wikimedia.org/wiki/File:Vista_lateral_de_la_Parroquia_de_Nuestra_Se%C3%B1ora_de_los_Dolores,_Teocaltiche,_Jalisco_02.jpg"
+      ],
+      "streetFov": 72
+    },
+    {
+      "id": "santuario",
+      "name": "Santuario de Jesús Nazareno",
+      "osm": "n5849935734",
+      "model": "santuario",
+      "at": [
+        -102.57488049,
+        21.43442062
+      ],
+      "street": [
+        "w335752677",
+        120,
+        -299
+      ],
+      "district": "Barrio del Santuario",
+      "camera": [
+        150,
+        79,
+        27
+      ],
+      "focus": [
+        1.706,
+        9,
+        -2.888
+      ],
+      "ground": [
+        228.51118,
+        20.94422,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        0.719,
+        10,
+        4.06
+      ],
+      "groundLabel": "Hacia el atrio",
+      "pad": [
+        0,
+        -6,
+        11,
+        18,
+        -4
+      ],
+      "text": "Un muro sostiene el atrio del Santuario de Nuestro Padre Jesús Nazareno. La cantera rosa dibuja el acceso y una sola torre se levanta a su derecha.",
+      "credit": "Inventario de inmuebles federales de la Secretaría de Cultura. Vista de Luisalvaz, Wikimedia Commons, CC BY-SA 4.0.",
+      "evidence": "OSM registra un punto, a unos 14 m de la referencia federal. La planta, la orientación, el desnivel del atrio y todas las alturas se interpretan con esa incertidumbre.",
+      "notes": "Point anchor only. The separate street-facing tower, bell gable, retaining wall and raised platform are schematic. No surveyed plot or stair count.",
+      "sources": [
+        "https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/2499033-2/",
+        "https://commons.wikimedia.org/wiki/File:Santuario_de_Nuestro_Padre_Jes%C3%BAs_Nazareno,_Teocaltiche,_Jalisco_01.jpg"
+      ],
+      "replaceML": [
+        "m02330111000083017",
+        "m02330111000131238"
+      ],
+      "streetFov": 77
+    },
+    {
+      "id": "renacimiento",
+      "name": "Plaza de Toros El Renacimiento",
+      "osm": "w317714607",
+      "model": "renacimiento",
+      "at": [
+        -102.5740485,
+        21.43560424
+      ],
+      "street": [
+        "w621617712",
+        185,
+        -193
+      ],
+      "district": "El Renacimiento",
+      "camera": [
+        216,
+        100,
+        38
+      ],
+      "focus": [
+        0.0,
+        4,
+        0.0
+      ],
+      "ground": [
+        223.06277,
+        53.98805,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        -14.0,
+        4.2,
+        16.0
+      ],
+      "groundLabel": "Hacia el ruedo",
+      "pad": [
+        0,
+        0,
+        29,
+        29,
+        0
+      ],
+      "text": "La forma circular rompe la cuadrícula del centro. Desde arriba se distinguen el ruedo de tierra, el tendido escalonado y la cubierta que sólo protege parte de las gradas.",
+      "credit": "Inventario de patrimonio de Teocaltiche y crónica local de La Neta. Consulta visual y documental.",
+      "evidence": "OSM delimita una zona deportiva de unos 56 m de diámetro. El modelo cabe en ese círculo. El perímetro exterior, la orientación de la cubierta y el número de filas son aproximados.",
+      "notes": "The circumscribed pitch is not a verified exterior diameter. Partial shade, red barrier and white seating are interpreted. No event is depicted.",
+      "sources": [
+        "https://www.teocaltiche.gob.mx/wp-content/uploads/2016/03/pch-teocaltiche.pdf#page=18",
+        "https://www.lanetaen.com.mx/historia-de-la-plaza-de-toros-el-renacimiento-de-teocaltiche/"
+      ],
+      "streetFov": 45
+    },
+    {
+      "id": "mercado",
+      "name": "Mercado Municipal",
+      "osm": "w597932806",
+      "model": "mercado",
+      "at": [
+        -102.57498443,
+        21.43707585
+      ],
+      "street": [
+        "w592884772",
+        99,
+        36
+      ],
+      "district": "Andador 5 de Mayo",
+      "camera": [
+        307,
+        79,
+        30
+      ],
+      "focus": [
+        -0.0,
+        4,
+        0.0
+      ],
+      "ground": [
+        314.07058,
+        36.00779,
+        1.7
+      ],
+      "fixedEye": true,
+      "groundFocus": [
+        -13.059,
+        4.3,
+        -13.945
+      ],
+      "groundLabel": "Desde el andador",
+      "pad": [
+        0,
+        0,
+        21,
+        17,
+        -94
+      ],
+      "text": "El Mercado Municipal ocupa la esquina que enlaza la calle Hidalgo con el andador 5 de Mayo. Sigue el eje del andador hacia poniente para volver a la plaza.",
+      "credit": "OpenStreetMap y Google Research Open Buildings 2.5D Temporal V1. ODbL 1.0.",
+      "evidence": "La planta se ajusta al contorno comercial. La muestra de 2023 sugiere unos 8 m para la cubierta. Accesos, vanos y color son ilustrativos. No se representan locales individuales.",
+      "notes": "The hall uses the mapped quadrilateral and an approximate raster-derived height. No stalls, tenant names or surveyed facade details.",
+      "sources": [
+        "https://www.openstreetmap.org/way/597932806",
+        "https://www.openstreetmap.org/way/592884772",
+        "https://www.openstreetmap.org/way/1055788688"
+      ],
+      "streetFov": 48
+    }
+  ],
+  "researchTiles": [
+    "843"
+  ],
+  "temporal": true,
+  "loop": true,
+  "branch": "main",
+  "description": "Un circuito entre el kiosco, la capilla del Hospitalito y las torres de los Dolores. Vuelve a la plaza por el Mercado Municipal y el andador 5 de Mayo.",
+  "scope": "Ventana de 4.3 km de lado centrada en la Plaza Principal de Teocaltiche, Jalisco. Incluye el centro y el barrio del Santuario. Los bordes son un recorte de estudio.",
+  "lesson": "La plaza une las calles y los andadores. Sigue el circuito virtual sobre los ejes del mapa. Confirma el paso peatonal en sitio.",
+  "populationSource": "https://iieg.jalisco.gob.mx/acervo/portal/cuadernillos/2026/91_teocaltiche_cuadernillo_municipal_2026.pdf#page=67",
+  "streetTour": true,
+  "view": {
+    "at": [
+      21.43697731,
+      -102.57619444
+    ],
+    "facing": 311,
+    "distance": 47,
+    "rise": 0.42,
+    "lookUp": 6
+  },
+  "history": "El municipio recuerda a las comunidades tecuexes y caxcanas que habitaron esta región antes de la llegada de los españoles.",
+  "historySource": "https://www.teocaltiche.gob.mx/about/"
+}

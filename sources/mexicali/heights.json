@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Inferred heights within footprints",
+  "source": "Google Research Open Buildings 2.5D Temporal V1",
+  "date": "2023-06-30",
+  "license": "ODbL-1.0",
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1",
+  "input": "Contains modified Copernicus Sentinel data (2023)",
+  "sources": [
+    {
+      "file": "osm.json.gz",
+      "bytes": 215167,
+      "sha256": "87cd0792fa8ff50157d60865a2bfa06ae4a6ba5e8a2ff0eeaddcf821c092a6e0"
+    },
+    {
+      "file": "ml.json.gz",
+      "bytes": 965325,
+      "sha256": "1201a6a90ca16356151aa16878a7138daa1562179851d2a6863e0f457d1e96aa"
+    }
+  ],
+  "method": "Whole-meter median of 4 m overview cells. At least half of interior centers and at least two cells must pass the presence and height tests.",
+  "minPresenceScore": 0.65,
+  "validMeters": [
+    2,
+    100
+  ],
+  "counts": {
+    "alreadyTagged": 27,
+    "estimated": 14723,
+    "tooSmall": 661,
+    "weakCoverage": 10984
+  },
+  "samples": {
+    "file": "height-ranges.json",
+    "sha256": "a3ace76785f74047e342f2479f5a9278d41999219483de066c45af231d68b323",
+    "bytes": 2365
+  },
+  "data": {
+    "file": "heights.json.gz",
+    "sha256": "9507d378947b5524ab563dcc5b0e653d6f709dc25d89e38b430ea8c80a888b3e",
+    "bytes": 42627
+  }
+}

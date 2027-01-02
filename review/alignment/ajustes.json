@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "before": "d381232c59105216f6b6f1d0dbf2ab1afb4fcf5d",
+  "referenceFrame": "east, south in metres",
+  "basis": "Same OSM drawing used in construction. No independent survey.",
+  "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+  "tower": "w972113425",
+  "levels": [
+    {
+      "before": {
+        "glbSha256": {
+          "torre-agua-caliente": "55ca2c4fb807bbe78ac5792ada71d997b48891893645bbccbef6989f66519ac5",
+          "estadio-caliente": "0f7b63c4f2e672d39570905e68adc158c6d64c644390e3452307c29e654c1638"
+        },
+        "endMidpointErrorM": {
+          "north": 2.9733,
+          "east": 2.9222,
+          "south": 0.593,
+          "west": 3.788
+        },
+        "sideRoofs": {
+          "w1067732004": {
+            "osm": [
+              "w1067732004"
+            ],
+            "modelBoundsM": [
+              -75.226,
+              -41.88,
+              -68.564,
+              -1.008
+            ],
+            "mappedBoundsM": [
+              -93.066,
+              -38.895,
+              -87.293,
+              0.635
+            ],
+            "centroidSeparationM": 18.213,
+            "projectedM2": 257.99,
+            "mappedM2": 173.42,
+            "overlapM2": 0.0,
+            "intersectionOverUnion": 0.0
+          },
+          "w1067732003": {
+            "osm": [
+              "w1067732003"
+            ],
+            "modelBoundsM": [
+              -75.863,
+              30.118,
+              -69.168,
+              74.989
+            ],
+            "mappedBoundsM": [
+              -93.254,
+              31.615,
+              -87.631,
+              74.974
+            ],
+            "centroidSeparationM": 17.806,
+            "projectedM2": 283.25,
+            "mappedM2": 205.07,
+            "overlapM2": 0.0,
+            "intersectionOverUnion": 0.0
+          },
+          "w685700132": {
+            "osm": [
+              "w685700132"
+            ],
+            "modelBoundsM": [
+              74.569,
+              -44.119,
+              100.959,
+              83.909
+            ],
+            "mappedBoundsM": [
+              64.118,
+              -70.432,
+              100.237,
+              107.524
+            ],
+            "centroidSeparationM": 2.158,
+            "projectedM2": 3236.4,
+            "mappedM2": 4237.03,
+            "overlapM2": 3173.87,
+            "intersectionOverUnion": 0.73818
+          }
+        }
+      },
+      "after": {
+        "glbSha256": {
+          "torre-agua-caliente": "a74402c65f9d7543977fc62386a18b0551dce5a6fe427c1714f24fcb0ac27510",
+          "estadio-caliente": "3c6fe2e5ca4837f2ba669ce219785c8ef75154493f7afd1d6387fa305200e6f4"
+        },
+        "endMidpointErrorM": {
+          "north": 0.0,
+          "east": 0.0,
+          "south": 0.0,
+          "west": 0.0
+        },
+        "sideRoofs": {
+          "w1067732004": {
+            "osm": [
+              "w1067732004"
+            ],
+            "modelBoundsM": [
+              -93.066,
+              -38.895,
+              -87.293,
+              0.635
+            ],
+            "mappedBoundsM": [
+              -93.066,
+              -38.895,
+              -87.293,
+              0.635
+            ],
+            "centroidSeparationM": 0.0,
+            "projectedM2": 173.43,
+            "mappedM2": 173.42,
+            "overlapM2": 173.43,
+            "intersectionOverUnion": 1.00009
+          },
+          "w1067732003": {
+            "osm": [
+              "w1067732003"
+            ],
+            "modelBoundsM": [
+              -93.254,
+              31.615,
+              -87.631,
+              74.974
+            ],
+            "mappedBoundsM": [
+              -93.254,
+              31.615,
+              -87.631,
+              74.974
+            ],
+            "centroidSeparationM": 0.001,
+            "projectedM2": 205.09,
+            "mappedM2": 205.07,
+            "overlapM2": 205.08,
+            "intersectionOverUnion": 1.0
+          },
+          "w685700132": {
+            "osm": [
+              "w685700132"
+            ],
+            "modelBoundsM": [
+              64.118,
+              -70.432,
+              100.237,
+              107.524
+            ],
+            "mappedBoundsM": [
+              64.118,
+              -70.432,
+              100.237,
+              107.524
+            ],
+            "centroidSeparationM": 0.001,
+            "projectedM2": 4237.03,
+            "mappedM2": 4237.03,
+            "overlapM2": 4236.99,
+            "intersectionOverUnion": 0.99998
+          }
+        }
+      }
+    },
+    {
+      "before": {
+        "glbSha256": {
+          "torre-agua-caliente": "8b1e1ad627381a807e74e9ba4fcb4438ea14cf627e5fdd3471c2849206075cd5",
+          "estadio-caliente": "9492f4c6bc8336a65cd988dd677e5baad66f42eb501562a746b8dfea3fd81e5f"
+        },
+        "endMidpointErrorM": {
+          "north": 2.9733,
+          "east": 2.9222,
+          "south": 0.593,
+          "west": 3.788
+        },
+        "sideRoofs": {
+          "w1067732004": {
+            "osm": [
+              "w1067732004"
+            ],
+            "modelBoundsM": [
+              -75.226,
+              -41.88,
+              -68.564,
+              -1.008
+            ],
+            "mappedBoundsM": [
+              -93.066,
+              -38.895,
+              -87.293,
+              0.635
+            ],
+            "centroidSeparationM": 18.213,
+            "projectedM2": 257.99,
+            "mappedM2": 173.42,
+            "overlapM2": 0.0,
+            "intersectionOverUnion": 0.0
+          },
+          "w1067732003": {
+            "osm": [
+              "w1067732003"
+            ],
+            "modelBoundsM": [
+              -75.863,
+              30.118,
+              -69.168,
+              74.989
+            ],
+            "mappedBoundsM": [
+              -93.254,
+              31.615,
+              -87.631,
+              74.974
+            ],
+            "centroidSeparationM": 17.806,
+            "projectedM2": 283.25,
+            "mappedM2": 205.07,
+            "overlapM2": 0.0,
+            "intersectionOverUnion": 0.0
+          },
+          "w685700132": {
+            "osm": [
+              "w685700132"
+            ],
+            "modelBoundsM": [
+              74.569,
+              -44.119,
+              100.959,
+              83.909
+            ],
+            "mappedBoundsM": [
+              64.118,
+              -70.432,
+              100.237,
+              107.524
+            ],
+            "centroidSeparationM": 2.158,
+            "projectedM2": 3236.4,
+            "mappedM2": 4237.03,
+            "overlapM2": 3173.87,
+            "intersectionOverUnion": 0.73818
+          }
+        }
+      },
+      "after": {
+        "glbSha256": {
+          "torre-agua-caliente": "97d9248e63f66ba3f0b559aa45d38defd79b117c25cee204e154e3a12308aa84",
+          "estadio-caliente": "10f9759fac10c2baef5e6f82c58cd17c577e1c5bc661dead851428ef9b24bab8"
+        },
+        "endMidpointErrorM": {
+          "north": 0.0,
+          "east": 0.0,
+          "south": 0.0,
+          "west": 0.0
+        },
+        "sideRoofs": {
+          "w1067732004": {
+            "osm": [
+              "w1067732004"
+            ],
+            "modelBoundsM": [
+              -93.066,
+              -38.895,
+              -87.293,
+              0.635
+            ],
+            "mappedBoundsM": [
+              -93.066,
+              -38.895,
+              -87.293,
+              0.635
+            ],
+            "centroidSeparationM": 0.0,
+            "projectedM2": 173.43,
+            "mappedM2": 173.42,
+            "overlapM2": 173.43,
+            "intersectionOverUnion": 1.00009
+          },
+          "w1067732003": {
+            "osm": [
+              "w1067732003"
+            ],
+            "modelBoundsM": [
+              -93.254,
+              31.615,
+              -87.631,
+              74.974
+            ],
+            "mappedBoundsM": [
+              -93.254,
+              31.615,
+              -87.631,
+              74.974
+            ],
+            "centroidSeparationM": 0.001,
+            "projectedM2": 205.09,
+            "mappedM2": 205.07,
+            "overlapM2": 205.08,
+            "intersectionOverUnion": 1.0
+          },
+          "w685700132": {
+            "osm": [
+              "w685700132"
+            ],
+            "modelBoundsM": [
+              64.118,
+              -70.432,
+              100.237,
+              107.524
+            ],
+            "mappedBoundsM": [
+              64.118,
+              -70.432,
+              100.237,
+              107.524
+            ],
+            "centroidSeparationM": 0.001,
+            "projectedM2": 4237.03,
+            "mappedM2": 4237.03,
+            "overlapM2": 4236.99,
+            "intersectionOverUnion": 0.99998
+          }
+        }
+      }
+    }
+  ],
+  "svgSha256": "af495ab5d136ae272e31b1d4ebc6c0172fb35a528bab9620472234d418725571"
+}

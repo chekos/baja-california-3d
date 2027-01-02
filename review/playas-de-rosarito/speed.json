@@ -1,0 +1,25 @@
+{
+  "patchReceiptSha256": "beef51033a15a274139cee80d2bc7d7444ce1362d1eada7dc572c054568810b0",
+  "method": "SIZES · Chromium software renderer · 390 × 844, DPR 2, 4× CPU slowdown · localhost",
+  "diagnostic": {
+    "place": "mx/playas-de-rosarito",
+    "opens ms": 1169,
+    "all in ms": 1776,
+    "longest freeze ms": 208,
+    "shapes MB": 21,
+    "page MB": 52,
+    "data to open MB": 0.69,
+    "M triangles": 0.27,
+    "draws": 22
+  },
+  "limits": {
+    "opens ms": 2000,
+    "longest freeze ms": 200,
+    "shapes MB": 250,
+    "page MB": 150,
+    "data to open MB": 2.5
+  },
+  "exceeded": [
+    "longest freeze ms"
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "tijuana": {
+    "collection": [
+      "cecut",
+      "las-torres",
+      "estadio-caliente"
+    ],
+    "avenida-revolucion": {
+      "window": [85, 107, 34],
+      "pitch": 18,
+      "bearing": 147
+    },
+    "las-torres": {
+      "caption": [
+        "Las Torres",
+        "Agua Caliente · Tijuana"
+      ],
+      "pitch": 24,
+      "bearing": 218
+    },
+    "torre-agua-caliente": {
+      "caption": [
+        "Torre de Agua Caliente",
+        "Tijuana"
+      ],
+      "pitch": 24
+    },
+    "casa-de-la-cultura": {
+      "pitch": 23
+    },
+    "plaza-rio": {
+      "bearing": 254,
+      "pitch": 32
+    },
+    "toreo": {
+      "caption": [
+        "El Toreo",
+        "Tijuana · Sitio actual"
+      ]
+    },
+    "toreo-historico": {
+      "caption": [
+        "El Toreo · 1957–2007",
+        "Tijuana · Reconstrucción"
+      ],
+      "pitch": 36
+    },
+    "cecut": {
+      "pitch": 28
+    },
+    "mercado-hidalgo": {
+      "bearing": 267,
+      "pitch": 32
+    }
+  },
+  "tijuana-playas": {
+    "collection": [
+      "malecon",
+      "monumental",
+      "parque-mexico"
+    ],
+    "malecon": {
+      "bearing": 246,
+      "pitch": 28,
+      "coast": [
+        -224,
+        569,
+        82,
+        69
+      ],
+      "detail": {
+        "bearing": 298,
+        "coast": [
+          -195,
+          581,
+          12,
+          28
+        ]
+      }
+    },
+    "mondragon": {
+      "bearing": 235,
+      "pitch": 34,
+      "coast": [
+        -200,
+        52,
+        119,
+        83
+      ]
+    },
+    "parque-mexico": {
+      "bearing": 206,
+      "pitch": 40,
+      "coast": [
+        -76,
+        -118,
+        446,
+        211
+      ]
+    },
+    "acantilado": {
+      "bearing": 292,
+      "pitch": 25,
+      "coast": [
+        -233,
+        -301,
+        105,
+        184
+      ]
+    }
+  },
+  "mexicali": {
+    "collection": [
+      "rectoria",
+      "arco",
+      "calafia"
+    ],
+    "arco": {
+      "pitch": 17,
+      "bearing": 118
+    },
+    "rectoria": {
+      "pitch": 22
+    },
+    "catedral": {
+      "pitch": 19
+    },
+    "cuauhtemoc": {
+      "pitch": 22
+    }
+  },
+  "ensenada": {
+    "collection": [
+      "caracol",
+      "riviera",
+      "aduana"
+    ],
+    "asta": {
+      "bearing": 202,
+      "pitch": 28,
+      "coast": [
+        -883,
+        -201,
+        244,
+        168
+      ]
+    },
+    "mercado": {
+      "pitch": 20
+    },
+    "caracol": {
+      "pitch": 25
+    },
+    "riviera": {
+      "pitch": 26,
+      "bearing": 194
+    }
+  },
+  "playas-de-rosarito": {
+    "collection": [
+      "mercado",
+      "hotel",
+      "palacio"
+    ],
+    "hotel": {
+      "bearing": 210,
+      "pitch": 30,
+      "coast": [
+        -298,
+        -2251,
+        508,
+        348
+      ]
+    },
+    "parque": {
+      "caption": [
+        "Parque Abelardo L. Rodríguez",
+        "Playas de Rosarito · 2018"
+      ]
+    }
+  },
+  "valle-de-guadalupe": {
+    "collection": [
+      "liceaga",
+      "museo",
+      "cetto"
+    ],
+    "porvenir": {
+      "pitch": 43
+    },
+    "cetto": {
+      "pitch": 33
+    },
+    "museo": {
+      "bearing": 149,
+      "pitch": 29
+    }
+  },
+  "teocaltiche": {
+    "layout": [[-6.8, 4.25, 10.5], [0, -4.25, 9.75], [7.35, 1.45, 9.2]],
+    "collection": [
+      "dolores",
+      "kiosco",
+      "renacimiento"
+    ],
+    "kiosco": {
+      "caption": [
+        "Kiosco de la plaza",
+        "Teocaltiche"
+      ],
+      "bearing": 133,
+      "pitch": 22
+    },
+    "hospitalito": {
+      "caption": [
+        "El Hospitalito",
+        "Teocaltiche"
+      ],
+      "bearing": 114,
+      "pitch": 26
+    },
+    "dolores": {
+      "caption": [
+        "Parroquia de los Dolores",
+        "Teocaltiche"
+      ],
+      "bearing": 332,
+      "pitch": 22
+    },
+    "santuario": {
+      "caption": [
+        "Jesús Nazareno",
+        "Teocaltiche"
+      ],
+      "bearing": 155,
+      "pitch": 20
+    },
+    "renacimiento": {
+      "caption": [
+        "El Renacimiento",
+        "Teocaltiche"
+      ],
+      "bearing": 216,
+      "pitch": 36
+    },
+    "mercado": {
+      "caption": [
+        "Mercado Municipal",
+        "Teocaltiche"
+      ],
+      "bearing": 308,
+      "pitch": 20
+    }
+  },
+  "nochistlan": {
+    "layout": [[-7.6, 4.75, 11.25], [-0.8, -4.25, 9.75], [7.5, -0.45, 11.6]],
+    "collection": [
+      "san-francisco",
+      "jardin",
+      "los-arcos"
+    ],
+    "san-francisco": {
+      "caption": [
+        "San Francisco de Asís",
+        "Nochistlán"
+      ],
+      "bearing": 282,
+      "pitch": 21
+    },
+    "jardin": {
+      "caption": [
+        "Jardín Morelos",
+        "Nochistlán"
+      ],
+      "bearing": 39,
+      "pitch": 29
+    },
+    "parian": {
+      "caption": [
+        "El Parián",
+        "Nochistlán"
+      ],
+      "bearing": 273,
+      "pitch": 19
+    },
+    "san-jose": {
+      "caption": [
+        "Templo de San José",
+        "Nochistlán"
+      ],
+      "bearing": 176,
+      "pitch": 21
+    },
+    "san-sebastian": {
+      "caption": [
+        "San Sebastián",
+        "Nochistlán"
+      ],
+      "bearing": 176,
+      "pitch": 21
+    },
+    "los-arcos": {
+      "caption": [
+        "Los Arcos",
+        "Nochistlán"
+      ],
+      "bearing": 94,
+      "pitch": 15
+    }
+  }
+}

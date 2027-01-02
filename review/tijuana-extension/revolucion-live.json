@@ -1,0 +1,168 @@
+{
+  "place": "Tijuana, Baja California",
+  "url": "https://atlas.bns.studio/?lugar=tijuana&parada=avenida-revolucion",
+  "branch": "atlas/tijuana-revolucion-20261230",
+  "source": "de5108734987a54b7379b323b4ea37a0a4472dd4",
+  "sourceTree": "320ee6c477b5e3f46c990d0bb0dccf77cf93a95a",
+  "previousSource": "6ccd030a8f479fc7601d032aa003a6d679a80fa4",
+  "deploy": {
+    "publishedUtc": "2026-12-30T22:53:57.869785Z",
+    "worker": "baja-california-atlas-public",
+    "version": "79a75998-e5cb-4250-ade8-378f698aa0fc",
+    "deployment": "87e6b934-ab48-4543-80cf-62f0cdaffe05",
+    "percent": 100,
+    "rollbackVersion": "164fef7e-f97a-49bb-abc4-0e21e6c41009",
+    "cli": "cf 1.4.0 deploy --prebuilt --no-provision",
+    "scope": "Public atlas only, existing ASSETS binding, same domain and headers. No alternate hosts or changes to Access.",
+    "workerSha256": "092cc4f3e369eda635a18125fd28bb3d4d87ed382aa6c042cca9ab73810c126b",
+    "configSha256": "6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff",
+    "headersSha256": "e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c",
+    "manifestSha256": "1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d",
+    "staticAssets": 149,
+    "staticBytes": 22600017,
+    "uploaded": 16,
+    "retained": 133
+  },
+  "street": {
+    "controls": 25,
+    "controlsSha256": "fc9dc8f8071ffc9c1a1e33195a8dc01a108856c6b7ebc38a3c4dd87ea0f9e803",
+    "mappedLengthMetres": 925,
+    "pedestrianTagMetres": 358,
+    "views": [
+      "Arco Monumental",
+      "Pasaje Rodríguez",
+      "Caesar’s",
+      "Calle Sexta",
+      "El Foro · Jai Alai"
+    ],
+    "data": "../../sources/tijuana/revolucion.md",
+    "mapSha256": "9bed1ba65d44454083a03a622a1d9db73e1ac5c91fcc5e14b8b6f9d3ccb00889",
+    "provenance": "Cartographic anchors and modelled façades. No field survey. Traffic and access can change."
+  },
+  "card": {
+    "url": "https://atlas.bns.studio/social/miniaturas/tijuana--avenida-revolucion.61c5096937b29842.jpg",
+    "sha256": "61c5096937b298428f5c5b155f151d2cb27ed1f212af677e31a542ee9e8f7fbe",
+    "bytes": 106468,
+    "dimensions": [
+      1200,
+      630
+    ],
+    "otherImagesByteIdentical": 41,
+    "glbSha256": "bfa4878c45cb6b0973ffa67187b75d5c46ac5a139329b4df1c0c109d3e579172",
+    "context": "13 mapped footprints and eight tree locations",
+    "illustrative": true
+  },
+  "local": {
+    "sourceControlRebuild": "25/25 byte identical",
+    "nodeTests": 158,
+    "nodeFailures": 0,
+    "assetBuildsIdentical": 2,
+    "originalRasterCheck": "Five original datasets, both sizes and all close-ups passed the original thresholds.",
+    "noJsTwitterbot": 42,
+    "desktop2D": 41,
+    "phone2D": 41,
+    "axeWcag21RouteGroupOnly": {
+      "tour": 15,
+      "eje": 17
+    },
+    "axeViolations": 0,
+    "offlineJaiAlaiAndAxis": {
+      "Baja California 3D - Tijuana.html": "06721de7b1a3879c82c678aca7e5a6138ed9837688587b97de77363b23ab382b",
+      "Baja California 3D.html": "bfdea547ff91a9ce9cd9776b879e28eb1d8bd8182c0562d4a0d880e0f5fa0e0e"
+    },
+    "axes": "Both directions at every metre from 0 through 925 inclusive.",
+    "publicAssetBytes": 22600017
+  },
+  "edge": {
+    "utc": "2026-12-30T22:58:04.876774+00:00",
+    "webSha256": "1029cfd0e6b4a69ffc6605c7abb668ce912c7988814f079dd5f0fd7c878c1e7d",
+    "plainAndVersionedHTML": 84,
+    "exactImages": 42,
+    "exactStatic": 147,
+    "specialResponses": {
+      "index.html": "root HTML via Worker",
+      "robots.txt": "managed directives and original rules"
+    },
+    "detailAliases": 3,
+    "earlyObservation": "Both previous and current HTML appeared during initial edge propagation. Rechecked against the final hashes.",
+    "htmlSha256": "7917f962dd24594446e9035cf59f1d361b91e477192bf21dc6db0cf42b4e27f6"
+  },
+  "browser": {
+    "chromium": "158.0.8127.0",
+    "renderer": "WebGL2 with SwiftShader",
+    "input": "Desktop and emulated touch viewports, no physical phone or cellular test.",
+    "actions": "Per viewport: open stop from CECUT, five oblique and street pairs, five source panels, 15 map labels including heights and forced 2D, reverse and reload at 925 m, switch to map and move to 900 m, wrap and return.",
+    "columns": [
+      "viewport",
+      "observedPeakTriangles",
+      "observedPeakDraws",
+      "observedPeakGeometryBytes"
+    ],
+    "local": [
+      [
+        "1280x800",
+        272492,
+        100,
+        40711144
+      ],
+      [
+        "320x568",
+        272492,
+        90,
+        40711144
+      ],
+      [
+        "390x844",
+        277690,
+        88,
+        40711144
+      ],
+      [
+        "568x320",
+        272492,
+        94,
+        40711144
+      ],
+      [
+        "768x1024",
+        250054,
+        86,
+        40711144
+      ]
+    ],
+    "hosted": [
+      [
+        "320x568",
+        272492,
+        90,
+        40711144
+      ],
+      [
+        "1280x800",
+        272492,
+        100,
+        40711144
+      ],
+      [
+        "390x844",
+        277690,
+        88,
+        40711144
+      ]
+    ],
+    "hostedErrors": 0,
+    "network": "Public origin over HTTPS using the cloud system proxy with certificate validation enabled. The QA tool accepts --system-proxy for networks where it is required."
+  },
+  "reproducibility": [
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "npm run build",
+    "npm test",
+    "node social/release.mjs --stage",
+    "node pipeline/offline.mjs",
+    "node pipeline/offline.mjs tijuana",
+    "python3 social/check-browser.py",
+    "python3 pipeline/revolucion_qa.py --extras --screens 1280x800 320x568 390x844 568x320 768x1024",
+    "python3 social/verify-public.py",
+    "python3 pipeline/revolucion_qa.py --public --screens 320x568 1280x800 390x844"
+  ]
+}

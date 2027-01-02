@@ -1,0 +1,157 @@
+{
+  "area": "teocaltiche",
+  "sourceSha256": "8067828e1c45d66837098db87431d07790656ab4e0d8c934746907b2c9ade5f1",
+  "geometrySha256": "3e1e9b61fce255c1b0da048c7da6c0abcb3a5418e1c274362e79b9c1e5fb4c85",
+  "caution": "Top-down LOD1 outline including steps and roofs. No surveyed heights, imagery or building inference from point, site or line.",
+  "stops": [
+    {
+      "id": "kiosco",
+      "glbSha256": "83cc0cdd97359ad7d4311ad130ef7afd7196ebb3cc87cda8d0a0bb4d7ef16b84",
+      "primary": "w625104959",
+      "role": "building",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w625104959": {
+          "role": "building",
+          "distanceFromAnchorM": 0.0
+        }
+      },
+      "boundsM": [
+        -8.155,
+        -6.762,
+        8.155,
+        6.762
+      ],
+      "comparison": {
+        "mappedM2": 62.34,
+        "projectedM2": 88.21,
+        "intersectionM2": 62.34,
+        "centroidSeparationM": 0.01
+      }
+    },
+    {
+      "id": "hospitalito",
+      "glbSha256": "a1a840bbc68ab0a247284df517b7b0e30d465bb7e1f7ca89d32c5c9527423e65",
+      "primary": "w595242309",
+      "role": "building",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w595242309": {
+          "role": "building",
+          "distanceFromAnchorM": 0.0
+        }
+      },
+      "boundsM": [
+        -22.215,
+        -21.289,
+        20.75,
+        18.529
+      ],
+      "comparison": {
+        "mappedM2": 1410.18,
+        "projectedM2": 1311.31,
+        "intersectionM2": 1296.1,
+        "centroidSeparationM": 0.6
+      }
+    },
+    {
+      "id": "dolores",
+      "glbSha256": "320dd932232a34724d353158b99169745b4cf6792c99aa4654de836fe6e8209c",
+      "primary": "w317596014",
+      "role": "building",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w317596014": {
+          "role": "building",
+          "distanceFromAnchorM": 0.0
+        },
+        "n5849951486": {
+          "role": "point",
+          "distanceFromAnchorM": 1.217
+        }
+      },
+      "boundsM": [
+        -26.49,
+        -47.812,
+        26.679,
+        48.001
+      ],
+      "comparison": {
+        "mappedM2": 4293.52,
+        "projectedM2": 4231.32,
+        "intersectionM2": 4229.67,
+        "centroidSeparationM": 0.15
+      }
+    },
+    {
+      "id": "santuario",
+      "glbSha256": "0138922cb5f18543fa2dd82927c3a63e405fa082044af00fd930d9587d1bec93",
+      "primary": "n5849935734",
+      "role": "point",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "n5849935734": {
+          "role": "point",
+          "distanceFromAnchorM": 0.002
+        }
+      },
+      "boundsM": [
+        -8.887,
+        -20.446,
+        9.674,
+        12.142
+      ],
+      "comparison": {
+        "pointInsideProjection": true
+      }
+    },
+    {
+      "id": "renacimiento",
+      "glbSha256": "e031cd32ed46c12cb58e273d9b46f5a16e31df1a50b1501e8d99b8d64c0348d0",
+      "primary": "w317714607",
+      "role": "site",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w317714607": {
+          "role": "site",
+          "distanceFromAnchorM": 0.0
+        }
+      },
+      "boundsM": [
+        -28.515,
+        -28.515,
+        28.515,
+        28.515
+      ],
+      "comparison": {
+        "siteM2": 2468.81,
+        "modelInsideSiteM2": 2463.63
+      }
+    },
+    {
+      "id": "mercado",
+      "glbSha256": "ecdfa1d80a2f3f8db4aaafc4e14a6ee9feb77a2c9d0ea5bf40417787c142f80f",
+      "primary": "w597932806",
+      "role": "building",
+      "heightStatus": "study only · no verified height",
+      "controls": {
+        "w597932806": {
+          "role": "building",
+          "distanceFromAnchorM": 0.0
+        }
+      },
+      "boundsM": [
+        -18.427,
+        -22.637,
+        18.899,
+        22.371
+      ],
+      "comparison": {
+        "mappedM2": 1272.44,
+        "projectedM2": 1444.23,
+        "intersectionM2": 1272.44,
+        "centroidSeparationM": 0.09
+      }
+    }
+  ]
+}
