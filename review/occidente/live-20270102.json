@@ -1,0 +1,124 @@
+{
+  "source": "f56ba076ec3048fcef114be0bc7c26afe74f7652",
+  "tree": "59f50d250f30eaa039bb206c1e77342c66d224d0",
+  "reviewedHead": "78530faadb975c3afcaaa2dc8362db960e5759bb",
+  "links": {
+    "teocaltiche": "https://atlas.bns.studio/?lugar=teocaltiche",
+    "nochistlan": "https://atlas.bns.studio/?lugar=nochistlan"
+  },
+  "crawler": {
+    "utc": "2027-01-02T06:31:17.401171+00:00",
+    "webSha256": "bb89c612dc9555668d6a5b3d72109040ef46892c39b6304764016071839db2c2",
+    "plainAndVersionedHTML": 112,
+    "exactImages": 56,
+    "exactStatic": 192,
+    "specialResponses": {
+      "index.html": "root HTML via Worker",
+      "robots.txt": "managed directives and original rules"
+    }
+  },
+  "browser": {
+    "mobileTours": [
+      {
+        "city": "teocaltiche",
+        "origin": "https://atlas.bns.studio/",
+        "browser": "158.0.8127.0",
+        "touch": [
+          390,
+          844
+        ],
+        "checks": [
+          "stop-list-and-credits",
+          "street-stations-endpoints-keyboard",
+          "reload-on-route",
+          "map-selection",
+          "regional-navigation",
+          "2d-deep-links"
+        ],
+        "frames": 12,
+        "errors": 0
+      },
+      {
+        "city": "nochistlan",
+        "origin": "https://atlas.bns.studio/",
+        "browser": "158.0.8127.0",
+        "touch": [
+          390,
+          844
+        ],
+        "checks": [
+          "stop-list-and-credits",
+          "street-stations-endpoints-keyboard",
+          "reload-on-route",
+          "map-selection",
+          "regional-navigation",
+          "2d-deep-links"
+        ],
+        "frames": 12,
+        "errors": 0
+      }
+    ],
+    "priorRoutesAnd2D": {
+      "origin": "https://atlas.bns.studio/",
+      "browser": "158.0.8127.0",
+      "legacy3D": {
+        "toreo": "historia",
+        "cecut": "tour",
+        "malecon": "paseo"
+      },
+      "fallback2D": [
+        [
+          "tijuana",
+          "avenida-revolucion"
+        ],
+        [
+          "mexicali",
+          "arco"
+        ],
+        [
+          "ensenada",
+          "riviera"
+        ],
+        [
+          "playas-de-rosarito",
+          "hotel"
+        ],
+        [
+          "valle-de-guadalupe",
+          "museo"
+        ],
+        [
+          "teocaltiche",
+          "dolores"
+        ],
+        [
+          "nochistlan",
+          "los-arcos"
+        ]
+      ],
+      "external": [],
+      "errors": []
+    },
+    "scope": "Mobile viewport emulation only. No physical handset or cellular test."
+  },
+  "caveats": [
+    "The earlier Metal run documented a 795 ms cold-start task. See review/occidente/metal.md.",
+    "The performance of the live site depends on network and device. Neither town has surveyed base heights."
+  ],
+  "repeat": [
+    "npm ci --ignore-scripts --no-audit --no-fund",
+    "npm run build",
+    "node social/release.mjs --stage",
+    "python3 -B social/verify-public.py",
+    "python3 -B pipeline/occidente_live.py --public",
+    "python3 -B pipeline/occidente_live.py --public --legacy"
+  ],
+  "assets": {
+    "files": 194,
+    "bytes": 27774474,
+    "cards": 56,
+    "newCards": 14,
+    "preservedCards": 42
+  },
+  "notes": "Tests use Chromium with software WebGL2 and simulated touch. Install the normal Playwright dependencies for the host. The live URLs can change after this check."
+}
