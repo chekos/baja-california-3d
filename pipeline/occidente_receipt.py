@@ -23,6 +23,7 @@ def collect():
     assert cards['webSha256'] == crawl['webSha256'] == digest('social/review/web.sha256')
     assert not crawl['errors'] and not crawl['externalRequests']
     assert crawl['crawler'] == crawl['decoded'] == len(cards['cards']) == 56
+    assert all(r['reliefDecodedBothRegions'] for r in crawl['destinations'].values())
     assert {r['twoDimensional'] for r in crawl['destinations'].values()} == {55}
     result = dict(scope="Local staged assets and browser emulation. No live release, physical device, GPU speed or survey claim.",
         browser=crawl, assets={k:cards[k] for k in ['assets','assetBytes','unchanged','changed','added']},

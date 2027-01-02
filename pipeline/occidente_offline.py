@@ -1,4 +1,4 @@
-"""Verify the two-town export and the complete file with Chromium offline."""
+"""Verify the two-town export and the complete file, blocking external network requests."""
 import argparse
 from hashlib import sha256
 import json
@@ -15,8 +15,18 @@ TOWNS = ('teocaltiche', 'nochistlan')
 def check(browser, path, areas, size, complete):
     mobile = size[0] < 760
     errors = []
-    context = browser.new_context(offline=True, service_workers='block', reduced_motion='reduce',
+    # WPE's offline switch also rejects a file: navigation to a plain empty
+    # document. Deny network access explicitly while keeping local files usable.
+    webkit = browser.browser_type.name == 'webkit'
+    context = browser.new_context(offline=not webkit, service_workers='block', reduced_motion='reduce',
         is_mobile=mobile, has_touch=mobile, viewport={'width':size[0], 'height':size[1]})
+    if webkit:
+        def guard(route):
+            if route.request.url.startswith(('file:', 'data:', 'blob:')):
+                return route.continue_()
+            errors.append('External request blocked')
+            route.abort()
+        context.route('**/*',guard)
     page = context.new_page()
     page.set_default_timeout(40000)
     page.on('pageerror',lambda error:errors.append(str(error)))
@@ -76,6 +86,7 @@ def check(browser, path, areas, size, complete):
 
 if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--webkit',action='store_true',help='Run the WebKit file test with a network deny rule')
     cli.add_argument('pair',type=Path)
     cli.add_argument('complete',type=Path)
     cli.add_argument('--report',default='offline.json',choices=['offline.json','delivery.json'])
@@ -83,7 +94,7 @@ if __name__=='__main__':
     areas={a['id']:a for a in json.loads((ROOT/'dist/catalog.json').read_text())}
     results={}
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path=os.environ.get('ATLAS_CHROMIUM'),
+        browser=pw.webkit.launch(executable_path=pw.webkit.executable_path) if args.webkit else pw.chromium.launch(executable_path=os.environ.get('ATLAS_CHROMIUM'),
             args=['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
         try:
             for complete, path in enumerate([args.pair, args.complete]):
@@ -99,4 +110,5 @@ if __name__=='__main__':
         finally:
             browser.close()
     OUT.mkdir(exist_ok=True,parents=True)
-    (OUT/args.report).write_text(json.dumps(results,indent=2)+'\n')
+    report=('webkit-' if args.webkit else '')+args.report
+    (OUT/report).write_text(json.dumps(results,indent=2)+'\n')

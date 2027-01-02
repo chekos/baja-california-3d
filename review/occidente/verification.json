@@ -18,7 +18,8 @@
         "walkMetres": 87,
         "credits": true,
         "citySwitchNextAndReload": true,
-        "regionalReload": true
+        "regionalReload": true,
+        "reliefDecodedBothRegions": true
       },
       "phone": {
         "viewport": {
@@ -30,7 +31,8 @@
         "walkMetres": 87,
         "credits": true,
         "citySwitchNextAndReload": true,
-        "regionalReload": true
+        "regionalReload": true,
+        "reliefDecodedBothRegions": true
       }
     },
     "viewer": {

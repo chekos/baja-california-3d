@@ -57,3 +57,13 @@ node social/prebuilt.mjs
 ```
 
 El SHA-256 de la configuración es `6a61a95f917ae157ae5fd58f82d5c92175f91ba0f739924fa81ada21df0626ff` y el del archivo de cabeceras es `e63d4384a325860b89271d5700f69cdacf43d520e5c64c22879292d1d2fa745c`. El sitio sólo reserva las dos entradas HTML para el controlador de tarjetas. Las imágenes, las mallas y los datos se sirven como archivos estáticos.
+
+## Continuidad y archivo local
+
+La [prueba adicional](../../pipeline/occidente_continuity.mjs) parte del catálogo ya compilado. Al ejecutar `node pipeline/occidente_continuity.mjs`, los cinco registros de Baja California, incluido el capítulo de Playas, reconstruyen los 99,069 bytes del catálogo previo. SHA-256 `9c20ada720c90f58c29094817f8b10d886df15001bc2c463cf4485eeaad43640`. Se verificó contra la respuesta anónima del 2 de enero y contra el [inventario de la versión anterior](../../social/review/previous-42.sha256).
+
+Las 42 entradas antiguas conservan la consulta canónica, el título, la descripción, la ruta de la imagen, el texto alternativo y el hash de cada imagen. El resumen de la tabla original de metadatos es `ed0ac471a2c71f8ad4de4b6ffe28fa015c60e59cd4b2ed5d79e7d06c657cb5e5`. El [informe de la revisión local](verification.json) incluye la nueva prueba de decodificación de ambos relieves una vez recargada la página.
+
+La exportación estándar de dos destinos sigue el procedimiento de la [guía local](README.md#comprobación-local). Repite el último comando con `--webkit` para usar WebKit. El interruptor de desconexión de WPE rechaza incluso un archivo local vacío. Para esta prueba se bloquean las solicitudes de red y sólo se admiten archivos locales, datos y objetos en memoria. En Chromium se activa además la desconexión del navegador.
+
+La copia de lectura de dos localidades quitó las etiquetas de publicación web del encabezado y dejó el estilo y el cuerpo del archivo sin cambios. Se abrió directamente desde disco con Chromium 158 y WebKit 26.5 en ventana de escritorio y de teléfono. En ambas configuraciones se recorrieron las doce paradas, sus vistas a pie de calle, los dos recorridos, el mapa regional y dos enlaces en 2D sin peticiones externas. El mismo control en el archivo de siete destinos verificó que se puede salir de Tijuana, abrir Playas y entrar en ambas localidades de occidente.
